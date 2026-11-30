@@ -247,7 +247,7 @@ Connect a USB cable to the USB-to-UART port, open SiFli Technology's firmware fl
 3. Development Board Reset
     - Reset the MCU by controlling the RTS# pin of the CH340N through the PC tool.
 
-**For details, refer to&emsp;[Firmware Flashing Tool Impeller](烧录工具)**
+**For details, refer to&emsp;[Firmware Flashing Tool Impeller](../../tools/烧录工具)**
 
 ```{note}
 Some development boards, such as Huangshan Pi and SF32LB52-DevKit-Nano-N16R16, reset through the RTS pin of the onboard USB-to-UART chip. This is mainly intended to make board reset easier. The newer SifliTrace tool already supports RTS reset.
@@ -295,4 +295,4 @@ Open-source contributors may apply for free samples and can join QQ group 674699
 - [SF32LB52x Chip Datasheet](https://wiki.sifli.com/silicon/index.html)
 - [SF32LB52x User Manual](https://wiki.sifli.com/silicon/index.html)
 - [SF32LB52-DevKit-Nano Design Drawings](https://downloads.sifli.com/hardware/files/documentation/SF32LB52-DevKit-Nano_V1.0.0.zip?)
-- [SF32LB52-DevKit-LCD Adapter Board Fabrication Guide](SF32LB52-DevKit-LCD-Adapter)
+- [SF32LB52-DevKit-LCD Adapter Board Fabrication Guide](../../hardware/SF32LB52-DevKit-LCD-Adapter.md)

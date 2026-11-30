@@ -535,7 +535,7 @@ SF32LB58-DevKit-LCD开发板支持 USB Type-C 供电。
 2.  软件开发模式
 - 去掉Mode跳线帽，上电，开机后进入串口log打印模式，便进入软件调试模式。
 
-**具体请参考&emsp;[固件烧录工具 Impeller](../tools/烧录工具.md)**
+**具体请参考&emsp;[固件烧录工具 Impeller](../../tools/烧录工具.md)**
 
 #### Jlink SWD工具下载和调试
 
@@ -551,7 +551,7 @@ SF32LB58-DevKit-LCD开发板支持 USB Type-C 供电。
 <div align="center"> Jlink调试器接线图 </div>   <br> <br> <br> 
 
  
-为了方便连接，开发板附带了下图的转接板，转接板可以按缺口方向连接到JLink调试器，再插上附带的杜邦线，并将杜邦线的另一端连接到{numref}`SF32LB58-DevKit-LCD-Jlink-PIN`对应的管脚，其中VCC即3.3V管脚。
+为了方便连接，开发板附带了下图的转接板，转接板可以按缺口方向连接到JLink调试器，再插上附带的杜邦线，并将杜邦线的另一端连接到下图对应的管脚，其中VCC即3.3V管脚。
 
 <img src="assets/swd-adaptor.png" width="80%" align="center" /> 
 
@@ -563,14 +563,14 @@ SF32LB58-DevKit-LCD开发板支持 USB Type-C 供电。
 
 SF32LB58-DevKit-LCD开发板支持：
 - MIPI-DSI接口（30p 0.5mm间距 FPC座），最高支持 2lane数据传输，最高支持1280*800分辨率
-    * 已支持屏型号：[TFT-H080A11HDIFT4C30_V0-1](鑫洪泰)
+    * 已支持屏型号：[TFT-H080A11HDIFT4C30_V0-1](https://item.taobao.com/item.htm?abbucket=9&id=845117257237&mi_id=0000g6MiqTpDDeXLbvkuWyl50YkVqRqf5n-483zOFMKXdQg&ns=1&priceTId=215046a317960307311763716e1bed&skuId=5898497869493&spm=a21n57.1.hoverItem.2&utparam=%7B%22aplus_abtest%22%3A%22b282ffae8294ea12f8eaf4c5e828fd28%22%7D&xxc=taobaoSearch)
 - RGB接口（40p 0.5mm间距 FPC座），最高支持RGB888 24bit数据传输，最高支持1280*800分辨率
     * 已支持屏型号：
         * [IPS版7寸RGB屏模块1024*600（正点原子）](https://detail.tmall.com/item.htm?abbucket=17&id=609758563397&rn=b8068af8e33ece4aa2c043b54a77a153&spm=a1z10.5-b-s.w4011-24686329149.72.255354adb0S1oV)
         * [HTM-H070A20-RGB-A01C_V0-1](https://item.taobao.com/item.htm?id=845117257237&spm=a213gs.v2success.0.0.42674831Eg7yk8&skuId=5791172462409)
 - QSPI接口（通过40p接口引出），最高支持512*512分辨率
 
-**具体请参考&emsp;[屏幕调试工具](../tools/屏幕调试工具.md)**
+**具体请参考&emsp;[屏幕调试工具](../../tools/屏幕模组调试.md)**
 
 #### MIPI屏接口
 

@@ -13,14 +13,12 @@ SF32LB52-DevKit-LCD是一款基于SF32LB52x系列芯片模组的开发板，主�
 SF32LB52_DevKit-LCD的外形如{numref}`图 {number} <SF32LB52x_DevKit-LCD_Front_Look>`、{numref}`图 {number} <SF32LB52x_DevKit-LCD_Back_Look>`所示。
 
 ```{figure} assets/SF32LB52x-DevKit-LCD_Front_Look.png
-
 :scale: 20%
 :name: SF32LB52x_DevKit-LCD_Front_Look
 SF32LB52x_DevKit-LCD开发板实物正面照
 ```
 
 ```{figure} assets/SF32LB52x_DevKit-LCD_Back_Look.png
-
 :scale: 20%
 :name: SF32LB52x_DevKit-LCD_Back_Look
 SF32LB52x_DevKit-LCD开发板实物背面照
@@ -52,7 +50,6 @@ SF32LB52x_DevKit-LCD开发板实物背面照
 ### 功能框图
 
 ```{figure} assets/SF32LB52x_DevKit-LCD_Block_Diagram.png
-
 :scale: 110%
 开发板功能框图
 ```
@@ -61,13 +58,11 @@ SF32LB52x_DevKit-LCD开发板实物背面照
 SF32LB52-DevKit-LCD开发板的主板是整个套件的核心，该主板集成了SF32LB52-MOD-N16R8模组，并提供QSPI和MUC8的LCD连接座
 
 ```{figure} assets/52KIT-LCD-T-Notes.png
-
 :scale: 70%
 SF32LB52-DevKit-LCD Board - 正面（点击放大）
 ```
 
 ```{figure} assets/52KIT-LCD-B-Notes.png
-
 :scale: 70%
 SF32LB52-DevKit-LCD Board - 背面（点击放大）
 ```
@@ -217,7 +212,6 @@ SF32LB52-DevKit-LCD的开发板，如何快速设置开发环境，请参考软�
 ### 40P排针接口定义
 
 ```{figure} assets/SF32LB52x_DevKit-40p-define.png
-
 :scale: 10%
 :name: SF32LB52x_DevKit-40p-define
 开发板40p排针接口定义（点击放大）
@@ -270,7 +264,7 @@ SF32LB52-DevKit-LCD开发板有2种供电方式：USB Type-C和电池供电。
 2.  软件开发模式
 - 去掉BOOT项，上电，开机后进入串口log打印模式，便进入软件调试模式。
 
-**具体请参考&emsp;[固件烧录工具 Impeller](烧录工具)**
+**具体请参考&emsp;[固件烧录工具 Impeller](../../tools/烧录工具)**
 
 ### 充电及电池选型
 
@@ -282,7 +276,7 @@ SF32LB52-DevKit-LCD开发板集成了ETA9640P 线性充电芯片，最大支持1
 
 SF32LB52-DevKit-LCD开发板支持QSPI接口LCD屏，接插件为22p-0.5pitch FPC，上翻下接触。
 信号线序请参考上文定义，线序不同需要做转接板测试，请参考《SF32LB52-DevKit-LCD转接板制作指南》。
-* 已支持屏型号：[TFT-H043A28WQISTKN22_V0-3](鑫洪泰)
+* 已支持屏型号：[TFT-H043A28WQISTKN22_V0-3](https://item.taobao.com/item.htm?abbucket=9&id=845117257237&mi_id=0000g6MiqTpDDeXLbvkuWyl50YkVqRqf5n-483zOFMKXdQg&ns=1&priceTId=215046a317960307311763716e1bed&skuId=5898497869493&spm=a21n57.1.hoverItem.2&utparam=%7B%22aplus_abtest%22%3A%22b282ffae8294ea12f8eaf4c5e828fd28%22%7D&xxc=taobaoSearch)
 
 ### 音频接口
 
@@ -302,7 +296,7 @@ SF32LB52-DevKit-LCD开发板集成MEMS MIC和音频功放芯片。
 - [SF32LB52-MOD-1技术规格书](https://wiki.sifli.com/silicon/index.html)
 - [SF32LB52-MOD-1设计图纸](https://downloads.sifli.com/hardware/files/documentation/SF32LB52-MOD-1-V1.0.0.zip?)
 - [SF32LB52-DevKit-LCD设计图纸](https://downloads.sifli.com/hardware/files/documentation/SF32LB52-DevKit-LCD_V1.2.0.zip?)
-- [SF32LB52-DevKit-LCD转接板制作指南](SF32LB52-DevKit-LCD-Adapter)
+- [SF32LB52-DevKit-LCD转接板制作指南](../../hardware/SF32LB52-DevKit-LCD-Adapter.md)
 
 
 

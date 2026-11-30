@@ -443,7 +443,7 @@ The chip supports power switch control for the boot storage media to reduce shut
 
 ### Buttons
 #### Power On/Off Button
-The chip's PA34 supports a long-press reset function and can be designed as a button to implement power on/off + long-press reset. The long-press reset function of PA34 is active high, so it should be designed with a default pull-down to low; when the button is pressed, the level is high, as shown in {numref}`Figure {number} <sf32lb52X-B-PWKEY>`.
+The chip's PA34 supports a long-press reset function and can be designed as a button to implement power on/off + long-press reset. The long-press reset function of PA34 is active high, so it should be designed with a default pull-down to low; when the button is pressed, the level is high, as shown in Figure 4-9.
 
 <img src="assets/52xB/sf32lb52X-B-PWKEY.png" width="80%" align="center" />  
 

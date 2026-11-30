@@ -97,7 +97,7 @@ You can check in the SI (Source Insight) project whether the corresponding macro
 If you purchased a matching screen module, connect the FFC directly to the connector<br>
 ### 4.2 Fly-wire connection
 If the FPC pin arrangement of the new screen module is inconsistent, you need to design an FPC adapter board yourself or debug using jumper wires from the pin headers.  
-For the adapter board design, refer to [SF32LB52-DevKit-LCD Adapter Board Fabrication Guide](../../board/sf32lb52x/SF32LB52-DevKit-LCD-Adapter.md#qspi-lcd接口转接板)  
+For the adapter board design, refer to [SF32LB52-DevKit-LCD Adapter Board Fabrication Guide](../../hardware/SF32LB52-DevKit-LCD-Adapter.md#qspi-lcd)  
 ## 5 Screen driver configuration
 ### 5.1 Default IO configuration
 If the default IO is used, you can skip this section

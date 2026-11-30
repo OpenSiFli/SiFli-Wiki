@@ -535,7 +535,7 @@ Connect a USB cable to the USB-to-UART port, open SiFli Technology's firmware fl
 2.  Software Development Mode
 - Remove the Mode jumper cap, power on, and after startup the board enters serial log printing mode, which is software debugging mode.
 
-**For details, refer to&emsp;[Firmware Flashing Tool Impeller](../tools/烧录工具.md)**
+**For details, refer to&emsp;[Firmware Flashing Tool Impeller](../../tools/烧录工具.md)**
 
 #### J-Link SWD tool download and debugging
 
@@ -551,7 +551,7 @@ As shown in the two figures below, use DuPont wires to connect the corresponding
 <div align="center"> Jlink Debugger Wiring Diagram </div>   <br> <br> <br> 
 
  
-For convenient connection, the development board comes with the adapter board shown below. The adapter board can be connected to the JLink debugger in the direction of the notch. Then plug in the included DuPont wires, and connect the other ends of the DuPont wires to the corresponding pins in {numref}`SF32LB58-DevKit-LCD-Jlink-PIN`, where VCC is the 3.3 V pin.
+For convenient connection, the development board comes with the adapter board shown below. The adapter board can be connected to the JLink debugger in the direction of the notch. Then plug in the included DuPont wires, and connect the other ends of the DuPont wires to the corresponding pins in 下图, where VCC is the 3.3 V pin.
 
 <img src="assets/swd-adaptor.png" width="80%" align="center" /> 
 
@@ -563,14 +563,14 @@ For convenient connection, the development board comes with the adapter board sh
 
 The SF32LB58-DevKit-LCD development board supports:
 - MIPI-DSI interface (30p, 0.5 mm-pitch FPC connector), supporting up to 2-lane data transmission and up to 1280*800 resolution
-    * Supported display model: [TFT-H080A11HDIFT4C30_V0-1](鑫洪泰)
+    * Supported display model: [TFT-H080A11HDIFT4C30_V0-1](https://item.taobao.com/item.htm?abbucket=9&id=845117257237&mi_id=0000g6MiqTpDDeXLbvkuWyl50YkVqRqf5n-483zOFMKXdQg&ns=1&priceTId=215046a317960307311763716e1bed&skuId=5898497869493&spm=a21n57.1.hoverItem.2&utparam=%7B%22aplus_abtest%22%3A%22b282ffae8294ea12f8eaf4c5e828fd28%22%7D&xxc=taobaoSearch)
 - RGB interface (40p, 0.5 mm-pitch FPC connector), supporting up to RGB888 24-bit data transmission and up to 1280*800 resolution
     * Supported display models:
         * [IPS Version 7-inch RGB Display Module 1024*600 (ALIENTEK)](https://detail.tmall.com/item.htm?abbucket=17&id=609758563397&rn=b8068af8e33ece4aa2c043b54a77a153&spm=a1z10.5-b-s.w4011-24686329149.72.255354adb0S1oV)
         * [HTM-H070A20-RGB-A01C_V0-1](https://item.taobao.com/item.htm?id=845117257237&spm=a213gs.v2success.0.0.42674831Eg7yk8&skuId=5791172462409)
 - QSPI interface (routed out through the 40p interface), supporting up to 512*512 resolution
 
-**For details, refer to&emsp;[Display Debugging Tool](../tools/屏幕调试工具.md)**
+**For details, refer to&emsp;[Display Debugging Tool](../../tools/屏幕模组调试.md)**
 
 #### MIPI display interface
 

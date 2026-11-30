@@ -42,7 +42,7 @@ SF32LB52JUD6，合封16MB OPI-PSRAM
 ```
 
 
-<img src="assets/52xB/sf32lb52X-B-package-layout.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-package-layout.png" width="80%" align="center" />  
 
 <div align="center"> SF32LB52X QFN68L 管脚分布 </div>
 
@@ -52,7 +52,7 @@ SF32LB52JUD6，合封16MB OPI-PSRAM
 
 下图是典型的SF32LB52A/52D运动手表组成框图，主要功能有显示、存储、传感器、震动马达和音频输入和输出。
 
-<img src="assets/52xB/sf32lb52X-B-watch-app-diagram-52X.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-watch-app-diagram-52X.png" width="80%" align="center" />  
 
 <div align="center"> SF32LB52B/52E运动手表组成框图 </div>
 

@@ -41,8 +41,7 @@ SF32LB527UD6，合封16MB OPI-PSRAM
 
 ```
 
-```{figure} assets/sf32lb52x-A-package-layout.png
-
+```{figure} ../assets/sf32lb52x-A-package-layout.png
 :scale: 60%
 :name: sf32lb52X-B-package-layout
 SF32LB52x QFN68L 管脚分布
@@ -53,8 +52,7 @@ SF32LB52x QFN68L 管脚分布
 
 {numref}`图 {number} <sf32lb52X-B-watch-app-diagram-52xU>`是典型的SF32LB520/521/523/525/527运动手表组成框图，主要功能有显示、存储、传感器、震动马达和音频输入和输出。
 
-```{figure} assets/sf32lb52X-B-watch-app-diagram-52xU.png
-
+```{figure} ../assets/sf32lb52X-B-watch-app-diagram-52xU.png
 :scale: 60%
 :name: sf32lb52X-B-watch-app-diagram-52xU
 SF32LB520/521/523/525/527运动手表组成框图

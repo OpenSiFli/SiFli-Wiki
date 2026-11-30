@@ -247,7 +247,7 @@ SF32LB52-DevKit-Nano是基于思澈科技SF32LB52BU56/SF32LB52JUD6芯片的开�
 3. 开发板复位
     - 通过上位机工具控制CH340N的RTS#管脚来复位MCU。
 
-**具体请参考&emsp;[固件烧录工具 Impeller](烧录工具)**
+**具体请参考&emsp;[固件烧录工具 Impeller](../../tools/烧录工具)**
 
 ```{note}
 部分开发板如黄山派、SF32LB52-DevKit-Nano-N16R16 等，通过板载串口的 RTS 管脚复位，主要是方便使用者复位板子。新的 SifliTrace 工具已经添加了 RTS 复位功能。
@@ -297,5 +297,5 @@ A：可以关闭硬件流控来解决这个问题。打开设备管理器 -> 右
 - [SF32LB52x芯片技术规格书](https://wiki.sifli.com/silicon/index.html)
 - [SF32LB52x用户手册](https://wiki.sifli.com/silicon/index.html)
 - [SF32LB52-DevKit-Nano设计图纸](https://downloads.sifli.com/hardware/files/documentation/SF32LB52-DevKit-Nano_V1.0.0.zip?)
-- [SF32LB52-DevKit-LCD转接板制作指南](SF32LB52-DevKit-LCD-Adapter)
+- [SF32LB52-DevKit-LCD转接板制作指南](../../hardware/SF32LB52-DevKit-LCD-Adapter.md)
 
