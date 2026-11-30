@@ -10,7 +10,6 @@ QSPI-LCD转接板可以从22pin的FPC座子转接，也可以从40pin的双排�
 
 
 ```{figure} assets/52Kit-22p-FPC-pin-define.png
-
 :scale: 60%
 :name: sf32lb5x-lcd-board-back
 SF32LB52-DevKit-LCD板22p FPC座信号定义
@@ -48,7 +47,6 @@ SF32LB52-DevKit-LCD板22p FPC座信号定义
 SF32LB52-DevKit-LCD开发板的22pin FPC座子，支持MIPI-DBI(8080)和SPI(3/4wire,2/4data)接口，可以通过软件配置IO的MUX来适配数据格式。
 
 ```{figure} assets/52Kit-LED-driver.png
-
 :scale: 50%
 :name: sf32lb5x-lcd-board-back1
 SF32LB52-DevKit-LCD板22p FPC座LED driver电路
@@ -67,7 +65,6 @@ SF32LB52-DevKit-LCD开发板提供一路LED驱动，默认驱动电流40mA，可
 ### 40pin 双排针转接方式
 
 ```{figure} assets/52Kit-2x20p-pin-define.png
-
 :scale: 60%
 :name: sf32lb5x-lcd-board-back2
 SF32LB52-DevKit-LCD板40pin 双排针信号定义

@@ -42,7 +42,7 @@ The processor peripheral resources are as follows:
 ```
 
 
-<img src="assets/52xB/sf32lb52X-B-package-layout.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-package-layout.png" width="80%" align="center" />  
 
 <div align="center"> SF32LB52X QFN68L Pinout </div>
 
@@ -52,7 +52,7 @@ The processor peripheral resources are as follows:
 
 The figure below is a block diagram of a typical SF32LB52A/52D sports watch. Its main function blocks include display, storage, sensors, a vibration motor, and audio input and output.
 
-<img src="assets/52xB/sf32lb52X-B-watch-app-diagram-52X.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-watch-app-diagram-52X.png" width="80%" align="center" />  
 
 <div align="center"> SF32LB52B/52E Sports Watch Block Diagram </div>
 

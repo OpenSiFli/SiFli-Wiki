@@ -95,7 +95,7 @@ If you purchased a matching screen module, simply connect the ribbon cable to th
 ![alt text](./assets/em-lb525-lcd-interface.png)<br>
 #### 3.2 Fly-wire connection
 If the FPC pin arrangement of the new screen module is inconsistent, you need to design an FPC adapter board yourself or debug using jumper wires from the pin headers.  
-For the adapter board design, refer to [SF32LB52-DevKit-LCD Adapter Board Fabrication Guide](../../board/sf32lb52x/SF32LB52-DevKit-LCD-Adapter.md#sf32lb52-devkit-lcd转接板制作指南)  
+For the adapter board design, refer to [SF32LB52-DevKit-LCD Adapter Board Fabrication Guide](../../hardware/SF32LB52-DevKit-LCD-Adapter.md#sf32lb52-devkit-lcd)  
 ### 4 Screen driver configuration
 #### 4.1 Default IO configuration
 If the default IO is used, you can skip this section

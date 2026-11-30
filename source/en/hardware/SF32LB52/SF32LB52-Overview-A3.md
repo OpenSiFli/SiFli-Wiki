@@ -41,7 +41,7 @@ The processor peripheral resources are as follows:
 
 ```
 
-```{figure} assets/sf32lb52x-A-package-layout.png
+```{figure} ../assets/sf32lb52x-A-package-layout.png
 :scale: 60%
 :name: sf32lb52X-B-package-layout
 
@@ -53,7 +53,7 @@ SF32LB52x QFN68L pinout
 
 {numref}`Figure {number} <sf32lb52X-B-watch-app-diagram-52xU>` is a block diagram of a typical SF32LB520/521/523/525/527 sports watch. Its main functions include display, storage, sensors, a vibration motor, and audio input/output.
 
-```{figure} assets/sf32lb52X-B-watch-app-diagram-52xU.png
+```{figure} ../assets/sf32lb52X-B-watch-app-diagram-52xU.png
 :scale: 60%
 :name: sf32lb52X-B-watch-app-diagram-52xU
 

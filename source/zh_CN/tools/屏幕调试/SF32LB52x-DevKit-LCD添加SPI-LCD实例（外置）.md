@@ -95,7 +95,7 @@ endif
 ![alt text](./assets/em-lb525-lcd-interface.png)<br>
 #### 3.2 飞线连接
 如果新的屏幕模组，排线排列不一致，就需要自己设计排线转接板或者从插针飞线调试。  
-转接板的设计可以参考[SF32LB52-DevKit-LCD转接板制作指南](../../board/sf32lb52x/SF32LB52-DevKit-LCD-Adapter.md#sf32lb52-devkit-lcd转接板制作指南)  
+转接板的设计可以参考[SF32LB52-DevKit-LCD转接板制作指南](../../hardware/SF32LB52-DevKit-LCD-Adapter.md#sf32lb52-devkit-lcd)  
 ### 4 屏驱动配置
 #### 4.1 默认IO配置
 如果采用的默认IO，此处可以跳过

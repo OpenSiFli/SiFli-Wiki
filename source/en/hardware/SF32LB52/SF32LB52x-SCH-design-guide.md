@@ -83,7 +83,7 @@ The chip requires two external clock sources: a 48 MHz main crystal and a 32.768
 
 The RF traces require a 50-ohm characteristic impedance. If the antenna is already matched, no additional RF components are required. It is recommended to reserve a π-type matching network in the design for spurious filtering or antenna matching.
 
-<img src="assets/52xB/sf32lb52X-B-rf-diagram.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-rf-diagram.png" width="80%" align="center" />  
 
 <div align="center"> RF Circuit Diagram </div>
 
@@ -226,9 +226,9 @@ The chip supports power switch control for the boot storage media to reduce shut
 
 ### Buttons
 #### Power On/Off Button
-The chip's PA34 supports a long-press reset function and can be designed as a button to implement power on/off + long-press reset. The long-press reset function of PA34 is active high, so it should be designed with a default pull-down to low; when the button is pressed, the level is high, as shown in {numref}`Figure {number} <sf32lb52X-B-PWKEY>`.
+The chip's PA34 supports a long-press reset function and can be designed as a button to implement power on/off + long-press reset. The long-press reset function of PA34 is active high, so it should be designed with a default pull-down to low; when the button is pressed, the level is high, as shown in the power on/off button circuit below.
 
-<img src="assets/52xB/sf32lb52X-B-PWKEY.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-PWKEY.png" width="80%" align="center" />  
 
 <div align="center"> Power On/Off Button Circuit Diagram </div>
 
@@ -243,7 +243,7 @@ The chip's PA34 supports a long-press reset function and can be designed as a bu
 The chip supports PWM output to control a vibration motor.
 
 
-<img src="assets/52xB/sf32lb52X-B-VIB.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-VIB.png" width="80%" align="center" />  
 
 <div align="center"> Vibration Motor Circuit Diagram </div>
 
@@ -266,23 +266,23 @@ The chip's audio-related interfaces are shown in Table 4-16. The audio interface
 |AU_DAC1N |DACN |Differential analog output N    |
 ```
 
-The recommended circuit for an analog MEMS MIC is shown in {numref}`Figure {number} <sf32lb52X-B-MEMS-MIC>`, and the recommended single-ended circuit for an analog ECM MIC is shown in {numref}`Figure {number} <sf32lb52X-B-ECM-MIC>`. MEMS_MIC_ADC_IN and ECM_MIC_ADC_IN are connected to the ADCP input pin of SF32LB52X.
+The recommended circuit for an analog MEMS MIC is shown in the analog MEMS MIC circuit below, and the recommended single-ended circuit for an analog ECM MIC is shown in the analog ECM MIC circuit below. MEMS_MIC_ADC_IN and ECM_MIC_ADC_IN are connected to the ADCP input pin of SF32LB52X.
 
 
-<img src="assets/52xB/sf32lb52X-B-MEMS-MIC.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-MEMS-MIC.png" width="80%" align="center" />  
 
 <div align="center"> Analog MEMS MIC Single-Ended Input Circuit Diagram </div>
 
 
-<img src="assets/52xB/sf32lb52X-B-ECM-MIC.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-ECM-MIC.png" width="80%" align="center" />  
 
 <div align="center"> Analog ECM Single-Ended Input Circuit Diagram </div>
 
 
-The recommended circuit for analog audio output is shown in {numref}`Figure {number} <sf32lb52X-B-DAC-PA>`. Note that the differential low-pass filter inside the dashed box should be placed close to the chip.
+The recommended circuit for analog audio output is shown in the analog audio output circuit below. Note that the differential low-pass filter inside the dashed box should be placed close to the chip.
 
 
-<img src="assets/52xB/sf32lb52X-B-DAC-PA.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-DAC-PA.png" width="80%" align="center" />  
 
 <div align="center"> Analog Audio PA Circuit Diagram </div>
 

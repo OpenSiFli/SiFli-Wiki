@@ -13,14 +13,12 @@ The development board also includes analog MIC input, analog audio output, an SD
 The appearance of the SF32LB52_DevKit-LCD is shown in {numref}`Figure {number} <SF32LB52x_DevKit-LCD_Front_Look>` and {numref}`Figure {number} <SF32LB52x_DevKit-LCD_Back_Look>`.
 
 ```{figure} assets/SF32LB52x-DevKit-LCD_Front_Look.png
-
 :scale: 20%
 :name: SF32LB52x_DevKit-LCD_Front_Look
 Front photo of the SF32LB52x_DevKit-LCD development board
 ```
 
 ```{figure} assets/SF32LB52x_DevKit-LCD_Back_Look.png
-
 :scale: 20%
 :name: SF32LB52x_DevKit-LCD_Back_Look
 Rear photo of the SF32LB52x_DevKit-LCD development board
@@ -52,7 +50,6 @@ This development board has the following features:
 ### Functional Block Diagram
 
 ```{figure} assets/SF32LB52x_DevKit-LCD_Block_Diagram.png
-
 :scale: 110%
 Development board functional block diagram
 ```
@@ -61,13 +58,11 @@ Development board functional block diagram
 The main board of the SF32LB52-DevKit-LCD development board is the core of the entire kit. This main board integrates the SF32LB52-MOD-N16R8 module and provides QSPI and MUC8 LCD connectors.
 
 ```{figure} assets/52KIT-LCD-T-Notes.png
-
 :scale: 70%
 SF32LB52-DevKit-LCD board - front (click to enlarge)
 ```
 
 ```{figure} assets/52KIT-LCD-B-Notes.png
-
 :scale: 70%
 SF32LB52-DevKit-LCD board - rear (click to enlarge)
 ```
@@ -217,7 +212,6 @@ The following table provides the GPIO assignment list for the pins of the SF32LB
 ### 40P Pin Header Interface Definition
 
 ```{figure} assets/SF32LB52x_DevKit-40p-define.png
-
 :scale: 10%
 :name: SF32LB52x_DevKit-40p-define
 Development board 40-pin header interface definition (click to enlarge)
@@ -270,7 +264,7 @@ Connect a USB cable to the USB-to-UART port, open SiFli Technology's firmware fl
 2.  Software Development Mode
 - Clear the BOOT option and power on. After startup, the board enters serial port log output mode, which is software debugging mode.
 
-**For details, refer to&emsp;[Firmware Flashing Tool Impeller](烧录工具)**
+**For details, refer to&emsp;[Firmware Flashing Tool Impeller](../../tools/烧录工具)**
 
 ### Charging and Battery Selection
 
@@ -282,7 +276,7 @@ It is recommended to select a 450 mAh–500 mAh single-cell polymer lithium batt
 
 The SF32LB52-DevKit-LCD development board supports QSPI-interface LCD screens. The connector is a 22p-0.5pitch FPC, flip-up, bottom-contact type.
 Refer to the signal pin sequence defined above. If the pin sequence differs, use an adapter board for testing; see the SF32LB52-DevKit-LCD Adapter Board Fabrication Guide.
-* Supported display model: [TFT-H043A28WQISTKN22_V0-3](鑫洪泰)
+* Supported display model: [TFT-H043A28WQISTKN22_V0-3](https://item.taobao.com/item.htm?abbucket=9&id=845117257237&mi_id=0000g6MiqTpDDeXLbvkuWyl50YkVqRqf5n-483zOFMKXdQg&ns=1&priceTId=215046a317960307311763716e1bed&skuId=5898497869493&spm=a21n57.1.hoverItem.2&utparam=%7B%22aplus_abtest%22%3A%22b282ffae8294ea12f8eaf4c5e828fd28%22%7D&xxc=taobaoSearch)
 
 ### Audio Interface
 
@@ -302,7 +296,7 @@ Open-source contributors may apply for free samples and can join QQ group 674699
 - [SF32LB52-MOD-1 Datasheet](https://wiki.sifli.com/silicon/index.html)
 - [SF32LB52-MOD-1 Design Drawings](https://downloads.sifli.com/hardware/files/documentation/SF32LB52-MOD-1-V1.0.0.zip?)
 - [SF32LB52-DevKit-LCD Design Drawings](https://downloads.sifli.com/hardware/files/documentation/SF32LB52-DevKit-LCD_V1.2.0.zip?)
-- [SF32LB52-DevKit-LCD Adapter Board Fabrication Guide](SF32LB52-DevKit-LCD-Adapter)
+- [SF32LB52-DevKit-LCD Adapter Board Fabrication Guide](../../hardware/SF32LB52-DevKit-LCD-Adapter.md)
 
 
 

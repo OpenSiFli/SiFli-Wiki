@@ -83,7 +83,7 @@ L(电感值) = 4.7uH ± 20%，DCR(直流阻抗) ≦ 0.4 ohm，Isat(饱和电流)
 
 射频走线要求为50ohms特征阻抗。如果天线是匹配好的，射频上无需再增加额外器件。设计时建议预留π型匹配网络用来杂散滤波或天线匹配。
 
-<img src="assets/52xB/sf32lb52X-B-rf-diagram.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-rf-diagram.png" width="80%" align="center" />  
 
 <div align="center"> 射频电路图 </div>
 
@@ -226,9 +226,9 @@ L(电感值) = 4.7uH ± 20%，DCR(直流阻抗) ≦ 0.4 ohm，Isat(饱和电流)
 
 ### 按键
 #### 开关机按键
-芯片的PA34支持长按复位功能，可以设计成按键，实现开关机+长按复位功能。PA34的长按复位功能要求高电平有效，所以设计成默认下拉为低，按键按下后电平为高，如{numref}`图 {number} <sf32lb52X-B-PWKEY>`所示。
+芯片的PA34支持长按复位功能，可以设计成按键，实现开关机+长按复位功能。PA34的长按复位功能要求高电平有效，所以设计成默认下拉为低，按键按下后电平为高，如下面开关机按键电路图所示。
 
-<img src="assets/52xB/sf32lb52X-B-PWKEY.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-PWKEY.png" width="80%" align="center" />  
 
 <div align="center"> 开关机按键电路图 </div>
 
@@ -243,7 +243,7 @@ L(电感值) = 4.7uH ± 20%，DCR(直流阻抗) ≦ 0.4 ohm，Isat(饱和电流)
 芯片支持PWM输出来控制振动马达。
 
 
-<img src="assets/52xB/sf32lb52X-B-VIB.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-VIB.png" width="80%" align="center" />  
 
 <div align="center"> 振动马达电路图 </div>
 
@@ -266,23 +266,23 @@ L(电感值) = 4.7uH ± 20%，DCR(直流阻抗) ≦ 0.4 ohm，Isat(饱和电流)
 |AU_DAC1N |DACN |差分模拟输出N    |
 ```
 
-模拟MEMS MIC推荐电路如{numref}`图 {number} <sf32lb52X-B-MEMS-MIC>`所示，模拟ECM MIC 单端推荐电路如{numref}`图 {number} <sf32lb52X-B-ECM-MIC>`所示，其中MEMS_MIC_ADC_IN和ECM_MIC_ADC_IN连接到SF32LB52X的ADCP输入管脚。
+模拟MEMS MIC推荐电路如下图（模拟MEMS MIC电路）所示，模拟ECM MIC 单端推荐电路如下图（模拟ECM MIC电路）所示，其中MEMS_MIC_ADC_IN和ECM_MIC_ADC_IN连接到SF32LB52X的ADCP输入管脚。
 
 
-<img src="assets/52xB/sf32lb52X-B-MEMS-MIC.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-MEMS-MIC.png" width="80%" align="center" />  
 
 <div align="center"> 模拟MEMS MIC单端输入电路图 </div>
 
 
-<img src="assets/52xB/sf32lb52X-B-ECM-MIC.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-ECM-MIC.png" width="80%" align="center" />  
 
 <div align="center"> 模拟ECM单端输入电路图 </div>
 
 
-模拟音频输出推荐电路如{numref}`图 {number} <sf32lb52X-B-DAC-PA>`所示，注意虚线框内的差分低通滤波器要靠近芯片端放置。
+模拟音频输出推荐电路如下图（模拟音频输出电路）所示，注意虚线框内的差分低通滤波器要靠近芯片端放置。
 
 
-<img src="assets/52xB/sf32lb52X-B-DAC-PA.png" width="80%" align="center" />  
+<img src="../assets/52xB/sf32lb52X-B-DAC-PA.png" width="80%" align="center" />  
 
 <div align="center"> 模拟音频PA电路图 </div>
 

@@ -10,7 +10,6 @@ The QSPI-LCD adapter board can be adapted from the 22-pin FPC connector or from 
 
 
 ```{figure} assets/52Kit-22p-FPC-pin-define.png
-
 :scale: 60%
 :name: sf32lb5x-lcd-board-back
 SF32LB52-DevKit-LCD board 22-pin FPC connector signal definition
@@ -48,7 +47,6 @@ SF32LB52-DevKit-LCD board 22-pin FPC connector signal definition
 The 22-pin FPC connector on the SF32LB52-DevKit-LCD development board supports MIPI-DBI (8080) and SPI (3-/4-wire, 2-/4-data) interfaces. The data format can be adapted by configuring the I/O MUX in software.
 
 ```{figure} assets/52Kit-LED-driver.png
-
 :scale: 50%
 :name: sf32lb5x-lcd-board-back1
 SF32LB52-DevKit-LCD board 22-pin FPC connector LED driver circuit
@@ -67,7 +65,6 @@ The SF32LB52-DevKit-LCD development board provides one LED driver with a default
 ### 40-pin Dual-Row Header Adapter Method
 
 ```{figure} assets/52Kit-2x20p-pin-define.png
-
 :scale: 60%
 :name: sf32lb5x-lcd-board-back2
 SF32LB52-DevKit-LCD board 40-pin dual-row header signal definition
