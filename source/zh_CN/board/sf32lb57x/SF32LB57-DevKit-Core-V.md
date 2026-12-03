@@ -2,11 +2,15 @@
 
 ## 开发板版本信息：
 
-* SF32LB57-DevKit-Core-V-V1.0：支持下列四种 BGA112 芯片配置，本版物料清单中 U5 为 SF32LB57ZVN7N6。
+* *-3p3-N1-V1.0.0： 配置SF32LB57ZVN3N6芯片（内部合封1MB NOR Flash）
+* *-3p3-N16-V1.0.0：配置SF32LB57ZVN7N6芯片（内部合封16MB NOR Flash）
+* *-3p3-N32R16-V1.0.0：配置SF32LB57GVD776芯片（内部合封32MB NOR Flash + 16MB OPI-PSRAM）
+* *-bat-N16-V1.0.0：配置SF32LB570VN7N6芯片（内部合封16MB NOR Flash）
+* *-bat-N8R32-V1.0.0：配置SF32LB579V6EN6芯片（内部合封8MB NOR Flash + 32MB OPI-PSRAM）
 
 ## 1. 开发板概述
 
-SF32LB57-DevKit-Core-V 是基于思澈科技 SF32LB57 系列芯片的开发板，两侧各有一排 24 针扩展排针。开发板支持GPIO、UART、I2C、SPI、LCD、I2S、GPADC、PWM和模拟音频输入输出。
+SF32LB57-DevKit-Core-V 是基于思澈科技 SF32LB57 BGA112 系列芯片的开发板，两侧各有一排 24 针扩展排针。开发板支持GPIO、UART、I2C、SPI、LCD、I2S、GPADC、PWM和模拟音频输入输出。
 
 ```{image} assets/SF32LB57-DevKit-Core-V-Front_look.png
 :width: 20%
@@ -29,6 +33,7 @@ SF32LB57-DevKit-Core-V 是基于思澈科技 SF32LB57 系列芯片的开发板�
 1. 芯片配置
     - SF32LB57ZVN3N6：合封 1 MB NOR Flash
     - SF32LB57ZVN7N6：合封 16 MB NOR Flash
+    - SF32LB57GVD776：合封 32 MB NOR Flash 和 16 MB OPI-PSRAM
     - SF32LB570VN7N6：合封 16 MB NOR Flash
     - SF32LB579V6EN6：合封 8 MB NOR Flash 和 32 MB OPI-PSRAM
 2. 晶体
@@ -205,6 +210,34 @@ Core-V 将显示和触摸信号引至 J2 排针。下表按 J2 针号列出接�
 
 H1 与 H12 须按同一供电系列成对设置。H3、H13 分别按所装芯片 SA、SB 域的存储器类型选择。H2 选择的是 GPIO 电平，板载运动传感器的 I²C 上拉始终接 SENSOR_3V3。
 
+```{image} assets/SF32LB57-DevKit-Core-V-bat-N8R32-powersupply.svg
+:width: 100%
+:align: center
+```
+
+<div align="center"> bat-N8R32版本跳线帽接法（点击放大） </div>  <br>  <br>
+
+```{image} assets/SF32LB57-DevKit-Core-V-bat-N16-powersupply.svg
+:width: 100%
+:align: center
+```
+
+<div align="center"> bat-N16版本跳线帽接法（点击放大） </div>  <br>  <br>
+
+```{image} assets/SF32LB57-DevKit-Core-V-3p3-N1-N16-powersupply.svg
+:width: 100%
+:align: center
+```
+
+<div align="center"> 3p3-N1和3p3-N16版本跳线帽接法（点击放大） </div>  <br>  <br>
+
+```{image} assets/SF32LB57-DevKit-Core-V-3p3-N32R16-powersupply.svg
+:width: 100%
+:align: center
+```
+
+<div align="center"> 3p3-N32R16版本跳线帽接法（点击放大） </div>  <br>  <br>
+
 ### LED控制
 
 开发板板载1颗可寻址RGB LED，数据输入连接PA32，使用WS2812协议控制。
@@ -232,8 +265,6 @@ H1 与 H12 须按同一供电系列成对设置。H3、H13 分别按所装芯片
 
 外置存储启动类型由 R15、R30 的装配组合选择。两者均不装为 SPI NOR，仅装 R15 为 SPI NAND，仅装 R30 为 SD NAND，两者均装为 eMMC。eMMC 为启动配置选项，U4 为 8 引脚焊位。
 
-原理图中 PA12 至 PA17 的网络名含 MPI2。软件配置请使用 HKB Pinmux 中的 MPI3 或 SD1 功能，见下表。
-
 <div align="center"> Flash信号定义 </div>
 
 ```{table}
@@ -260,10 +291,11 @@ H1 与 H12 须按同一供电系列成对设置。H3、H13 分别按所装芯片
 :widths: 42 28 30
 :class: devkit-model-table
 
-|Core-V 支持的 MCU|合封存储规格|外置存储|
+|开发板支持的 MCU|合封存储规格|外置存储|
 |:--|:--|:--|
 |SF32LB57ZVN3N6 | 1 MB NOR Flash | U4 预留 |
-|SF32LB57ZVN7N6（本版 BOM） | 16 MB NOR Flash | U4 预留 |
+|SF32LB57ZVN7N6 | 16 MB NOR Flash | U4 预留 |
+|SF32LB57GVD776 | 32 MB NOR Flash + 16 MB OPI-PSRAM | U4 预留 |
 |SF32LB570VN7N6 | 16 MB NOR Flash | U4 预留 |
 |SF32LB579V6EN6 | 8 MB NOR Flash + 32 MB OPI-PSRAM | U4 预留 |
 ```
@@ -305,13 +337,6 @@ H4 接通 CH343P 供电，H7、H8 分别接通 MCU 的 PA19（TXD）和 PA18（R
 
 开发板通过 J2 排针连接 QSPI 显示屏，板上没有 16 针 FPC 插座。使用 FPC 屏时，请按上文“QSPI 显示和触摸接口定义”选择或制作转接板，并核对屏幕的供电和 I/O 电平。
 
-```{image} assets/SF32LB57-DevKit-Core-V-LCD-Adapter.png
-:width: 80%
-:align: center
-```
-
-<div align="center"> J2 排针与显示屏转接板接线示意 </div>  <br>  <br>  <br>
-
 ### 音频扩展
 
 外接模拟麦克风时，信号接 J2-12，偏置接 J2-13。外接差分音频功放时，将 J2-14、J2-15 分别接至功放输入正端、负端，再由功放驱动喇叭。
@@ -322,7 +347,7 @@ H4 接通 CH343P 供电，H7、H8 分别接通 MCU 的 PA19（TXD）和 PA18（R
 
 ### PCB元件位置查询
 
-Core-V 的 PCB 元件位置查询文件待补充。
+<a href="../../_static/SF32LB57-DevKit-Core-V-辅助焊接.html">SF32LB57-DevKit-Core-V-PCB</a>
 
 ## 5. 样品获取
 
@@ -333,6 +358,6 @@ Core-V 的 PCB 元件位置查询文件待补充。
 
 - [SF32LB57X芯片技术规格书](https://downloads.sifli.com/docs/Datasheet/%E5%B8%B8%E4%BE%9B%E7%94%B5/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf)
 - [SF32LB57X用户手册](https://downloads.sifli.com/docs/Datasheet/%E9%94%82%E7%94%B5/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf)
-- SF32LB57-DevKit-Core-V 设计图纸（下载链接待补充）
-- [SF32LB57 系列产品资料（按供电系列查阅）](../../docs/product-index)
+- [SF32LB57-DevKit-Core-V设计图纸](https://downloads.sifli.com/hardware/files/documentation/SF32LB57-DevKit-Core-V-V100_2026-12-03.zip)
+- [显示屏转接板制作指南](SF-DevKit-LCM-Adapter)
 - [硬件知识库-查询信息和原理图审图](https://github.com/OpenSiFli/SiFli-HKB)
