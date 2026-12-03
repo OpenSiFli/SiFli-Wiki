@@ -1,41 +1,198 @@
-# SF32LB57-DevKit-Core-V 开发板使用指南
+# SF32LB57-DevKit-Core-V开发板使用指南
 
-## 1. 开发板与芯片配置
+## 开发板版本信息：
 
-SF32LB57-DevKit-Core-V V1.0 采用 SF32LB57 系列 BGA112 芯片。板上集成 USB 转串口、六轴运动传感器、RGB LED 和两个按键。两侧各有一排 24 针扩展接口，可连接显示屏、触摸控制器、模拟音频和其他 GPIO 外设。
+* SF32LB57-DevKit-Core-V-V1.0：支持下列四种 BGA112 芯片配置，本版物料清单中 U5 为 SF32LB57ZVN7N6。
 
-原理图首页列出以下四种芯片配置。本版物料清单中的 U5 为 **SF32LB57ZVN7N6**。
+## 1. 开发板概述
 
-| MCU 型号 | 合封 NOR Flash | 合封 OPI-PSRAM |
-|---|---:|---:|
-| SF32LB57ZVN3N6 | 1 MB | — |
-| SF32LB57ZVN7N6 | 16 MB | — |
-| SF32LB570VN7N6 | 16 MB | — |
-| SF32LB579V6EN6 | 8 MB | 32 MB |
+SF32LB57-DevKit-Core-V 是基于思澈科技 SF32LB57 系列芯片的开发板，两侧各有一排 24 针扩展排针。开发板支持GPIO、UART、I2C、SPI、LCD、I2S、GPADC、PWM和模拟音频输入输出。
 
-J1、J2 共引出 37 个以 PA 命名的 GPIO。PA28 至 PA38 对应 11 路外部模拟输入 GPADC_CH0 至 GPADC_CH10，PA33 至 PA42 支持唤醒。芯片的 BRF_ANT 经匹配网络接板载天线 L6，图纸另预留外接天线位置 SMA1。
-
-```{figure} assets/SF32LB57-DevKit-Core-V-Front_look.png
-:width: 30%
+```{image} assets/SF32LB57-DevKit-Core-V-Front_look.png
+:width: 20%
 :align: center
-:alt: Core-V 正面，示出 USB Type-C、按键和供电跳线
-
-Core-V 正面
 ```
 
-```{figure} assets/SF32LB57-DevKit-Core-V-Back_look.png
-:width: 30%
-:align: center
-:alt: Core-V 背面，示出两侧排针丝印和配置标记
+<div align="center"> 开发板实物正面照 </div>  <br>  <br>  <br>
 
-Core-V 背面
+```{image} assets/SF32LB57-DevKit-Core-V-Back_look.png
+:width: 20%
+:align: center
 ```
 
-## 2. 供电与跳线
+<div align="center"> 开发板实物背面照 </div>  <br>  <br>  <br>
 
-USB1 的 Type-C 电源脚接板上 **+5V**，也可从 **J2-24** 和 GND 引入 5 V。**J1-17 接 MCU 的 VBUS，J2-17 接 MCU 的 VBAT**。这两个针脚与 Type-C 的 +5V 分属不同网络，接线前请核对所装 MCU 的供电系列和跳线位置。
+## 2. 特性列表
 
-+5V 经 H5 向两路降压电路供电，U7 输出 VDD_3V3，U8 输出 VDD_4V0。另一支路经 H10 向两路 LDO 供电，U6 输出 LDO_3V3，U9 输出 LDO_1V8。下表按原理图第 2 页列出各三针跳线的连接，2 脚为公共端。更换跳线前先断电。
+该开发板具有以下特性：
+
+1. 芯片配置
+    - SF32LB57ZVN3N6：合封 1 MB NOR Flash
+    - SF32LB57ZVN7N6：合封 16 MB NOR Flash
+    - SF32LB570VN7N6：合封 16 MB NOR Flash
+    - SF32LB579V6EN6：合封 8 MB NOR Flash 和 32 MB OPI-PSRAM
+2. 晶体
+    - 48MHz晶体
+    - 32.768KHz晶体
+3. 天线
+    - 板载天线 L6
+    - 预留外接天线座 SMA1
+4. GPIO
+    - J1 和 J2 共引出 37 个 GPIO
+5. UART-I2C-GPTIM
+    - 3x UART
+    - 4x I2C
+    - 2x GPTIM
+    - 57系列GPIO采用矩阵路由，通用外设信号可按芯片Pinmux配置分配到GPIO；具体复用以HKB知识库《SF32LB57 引脚复用矩阵》为准
+6. SPI
+    - 2x SPI
+7. GPADC
+    - PA28 至 PA38 引出 11 路模拟输入（GPADC_CH0 至 GPADC_CH10）
+8. 显示
+    - J2 排针引出显示和触摸信号
+    - SPI/DSPI/Quad SPI，支持DDR模式QSPI显示接口
+    - 支持I2C接口的触摸屏
+9. 音频
+    - 支持音频ADC输入，可以接模拟麦克风或硅麦克风
+    - 支持PDM数字麦克风输入
+    - 模拟音频输出，需要外接Class-AB/D音频PA来驱动喇叭
+10. USB
+    - Type C-UART接口，板载CH343P串口芯片，实现程序下载和软件DEBUG，可供电
+    - USB接口，支持USB2.0 FS，通过排针引出
+11. 按键
+    - 1x 功能按键
+    - 1x 开关机按键，支持长按10s复位功能
+12. LED灯
+    - 1x WS2812B-2020-V6 RGB LED，由PA32控制
+13. 电源
+    - USB Type-C 或 J2-24 输入 5 V，板上 Buck 和 LDO 提供各路电源
+    - 跳线可选择 MCU 供电系列、GPIO 电平、合封存储器电压及模拟电源，接法见“供电说明”
+14. 六轴运动传感器
+    - 板载 LSM6DS3TR-C（U10），集成三轴加速度计和三轴陀螺仪
+    - I²C 的 SDA 接 PA46，SCL 接 PA47，INT1 接 PA49。SDA、SCL 分别通过 2.2 kΩ 上拉到 SENSOR_3V3
+    - SA0 接至 SENSOR_3V3，对应 7 位地址 `0x6B`（写地址字节 `0xD6`）。原理图第 4 页的地址注释 `0xD2` 与接线不符。[器件寄存器定义](https://github.com/STMicroelectronics/lsm6ds3tr-c-pid/blob/master/lsm6ds3tr-c_reg.h)
+
+## 3. 管脚定义
+
+```{image} assets/SF32LB57-DevKit-Core-V-T-pinout.svg
+:width: 100%
+:align: center
+```
+
+<div align="center"> 开发板Pinout（点击放大） </div>  <br>  <br>  <br>
+
+### 管脚详细描述
+
+下表为 SF32LB57-DevKit-Core-V 开发板管脚的详细描述。
+
+表中列出的专用复用功能依据HKB知识库《SF32LB57 引脚复用矩阵》。SF32LB57采用矩阵路由，UART、I2C、SPI、CAN、定时器、PWM、I2S、PDM、LCDC和DCMI等矩阵信号可路由到GPIO；各引脚的专用复用及模拟/唤醒功能见下表和HKB Pinmux。
+
+<div align="center"> LEFT PIN（J1）管脚描述表 </div>
+
+```{table}
+:align: center
+:width: 100%
+:widths: 10 16 64 10
+:class: devkit-pin-table
+
+|管脚|管脚名称|复位默认及复用功能|上下拉|
+|:--|:-----------------------|:-----------|------|
+|1  | GND   | 接地                     |  |
+|2  | PA_44 | **PA44**、SWDIO（HKB Pinmux）                         | PD |
+|3  | PA_43 | **PA43**、SWCLK（HKB Pinmux）                         | PD |
+|4  | PA_42 | **PA42**、SD1_DIO1、WKUP_PIN                          | PU |
+|5  | PA_41 | **PA41**、SD1_DIO0、WKUP_PIN                          | PU |
+|6  | PA_40 | **PA40**、SPI2_CS、SD1_CMD、WKUP_PIN                  | PU |
+|7  | PA_39 | **PA39**、SPI2_CLK、SD1_CLK、WKUP_PIN                 | PU |
+|8  | PA_38 | **PA38**、SPI2_DI、SD1_DIO3、WKUP_PIN、GPADC_CH10     | PD |
+|9  | PA_37 | **PA37**、SPI2_DIO、SD1_DIO2、WKUP_PIN、GPADC_CH9     | PD |
+|10 | PA_36 | **PA36**、USB11_DM、WKUP_PIN、GPADC_CH8                 | PD |
+|11 | PA_35 | **PA35**、USB11_DP、WKUP_PIN、GPADC_CH7                 | PD |
+|12 | PA_31 | **PA31**、SD2_CMD、GPADC_CH3                          | PD |
+|13 | PA_30 | **PA30**、SD2_CLK、GPADC_CH2、EFUSE_PWR               | PD |
+|14 | PA_29 | **PA29**、SPI1_CS、SD2_DIO3、GPADC_CH1                | PD |
+|15 | PA_28 | **PA28**、SPI1_CLK、SD2_DIO2、GPADC_CH0               | PD |
+|16 | GND   | 接地                     |  |
+|17 | VBUS | 接 MCU K5（电池供电系列为 VBUS，常规供电系列为 NC3） |  |
+|18 | PA_27 | **PA27**、SD1_DIO1、SD2_DIO1、RTC_CLK、LPTIM2_OUT、LPTIM2_OUTB | PU |
+|19 | PA_26 | **PA26**、SD1_DIO0、SD2_DIO0、RTC_CLK、LPTIM2_OUT、LPTIM2_OUTB | PU |
+|20 | PA_25 | **PA25**、SPI1_DI、SD1_CMD、SD2_CMD、RTC_CLK、LPTIM2_OUT、LPTIM2_OUTB、XTAL32K_EXT | PD |
+|21 | PA_24 | **PA24**、SPI1_DIO、SD1_CLK、SD2_CLK、RTC_CLK、LPTIM2_OUT、LPTIM2_OUTB | PD |
+|22 | PA_34 | **PA34**、WKUP_PIN、GPADC_CH6、电源键长按复位                | PD |
+|23 | PA_33 | **PA33**、SD2_DIO1、WKUP_PIN、GPADC_CH5                | PD |
+|24 | PA_32 | **PA32**、SD2_DIO0、GPADC_CH4、WS2812B数据              | PD |
+```
+
+<div align="center"> RIGHT PIN（J2）管脚描述表 </div>
+
+```{table}
+:align: center
+:width: 100%
+:widths: 10 16 64 10
+:class: devkit-pin-table
+
+|管脚|管脚名称|复位默认及复用功能|上下拉|
+|:--|:-----------------------|:-----------|------|
+|1  | GND   | 接地                     |  |
+|2  | PA_00 | **PA00**、LCDC1_SPI_RSTB、SD2_DIO2                    | PD |
+|3  | PA_01 | **PA01**、SD2_DIO3                                    | PD |
+|4  | PA_02 | **PA02**、LCDC1_SPI_TE、SD2_CLK                       | PD |
+|5  | PA_03 | **PA03**、LCDC1_SPI_CS、SD2_CMD                       | PU |
+|6  | PA_04 | **PA04**、LCDC1_SPI_CLK、SD2_DIO0                     | PD |
+|7  | PA_05 | **PA05**、LCDC1_SPI_DIO0、SD2_DIO1                    | PD |
+|8  | PA_06 | **PA06**、LCDC1_SPI_DIO1、SD1_DIO2                    | PD |
+|9  | PA_07 | **PA07**、LCDC1_SPI_DIO2、SD1_DIO3                    | PD |
+|10 | PA_08 | **PA08**、LCDC1_SPI_DIO3、SD1_CLK                     | PD |
+|11 | PA_09 | **PA09**、SD1_CMD、ADC1N、TP_INT                      | PD |
+|12 | MIC_ADC_IN | 模拟麦克风输入，经 C15 耦合至 PA55 / ADC1P           |  |
+|13 | MIC_BIAS | MIC偏置电压           |  |
+|14 | AU_DAC1P_OUT | 差分音频输出正端          |  |
+|15 | AU_DAC1N_OUT | 差分音频输出负端          |  |
+|16 | GND   | 接地                    |  |
+|17 | VBAT | 接 MCU J4（电池供电系列为 VBAT，常规供电系列为 VBATS） |  |
+|18 | PA_10 | **PA10**、SD1_DIO0、ADC2P、TP_RST                     | PD |
+|19 | PA_11 | **PA11**、MPI3_CS2、SD1_DIO1、ADC2N、TP_SDA           | PU |
+|20 | PA_20 | **PA20**、SWO、TP_SCL                                | PD |
+|21 | PA_21 | **PA21**（通用GPIO）                                 | PD |
+|22 | PA_18 | **PA18**、USART1_RXD（调试串口）、SWCLK（HKB Pinmux）        | PU |
+|23 | PA_19 | **PA19**、USART1_TXD（调试串口）、SWDIO（HKB Pinmux）        | PU |
+|24 | +5V | 与 USB Type-C 的 5 V 电源脚相连 |  |
+```
+
+### QSPI 显示和触摸接口定义
+
+Core-V 将显示和触摸信号引至 J2 排针。下表按 J2 针号列出接线，供连接屏幕或制作转接板时查阅。
+
+```{table}
+:align: center
+:width: 100%
+:widths: 18 18 64
+:class: devkit-pin-table
+
+|J2 针号|MCU 管脚|板上信号及用途|
+|:--|:--|:--|
+|2 | PA00 | LCD_RSTB，屏复位，与 BOOT 共用 |
+|3 | PA01 | BL_PWM，背光控制 |
+|4 | PA02 | LCD_TE，屏幕刷新同步 |
+|5 | PA03 | LCD_CS，片选 |
+|6 | PA04 | LCD_CLK，时钟 |
+|7 | PA05 | LCD_D0，数据 0 |
+|8 | PA06 | LCD_D1，数据 1 |
+|9 | PA07 | LCD_D2，数据 2 |
+|10 | PA08 | LCD_D3，数据 3 |
+|11 | PA09 | TP_INT，触摸中断 |
+|18 | PA10 | TP_RST，触摸复位 |
+|19 | PA11 | TP_SDA，触摸 I²C 数据 |
+|20 | PA20 | TP_SCL，触摸 I²C 时钟 |
+```
+
+## 4. 功能介绍
+
+### 供电说明
+
+调试时可通过 USB Type-C 接口供电。使用外部 5 V 电源时，断开 USB 供电，将 5 V 接 J2-24，地接 J1 或 J2 的 1 脚或 16 脚。J1-17（VBUS）和 J2-17（VBAT）分别连到 MCU 的电源管脚，接线前请核对所装芯片的供电系列。
+
++5V 经 H5 接到 U7、U8 两路 Buck，分别输出 VDD_3V3 和 VDD_4V0。+5V 经 H10 接到 U6、U9 两路 LDO，分别输出 LDO_3V3 和 LDO_1V8。下表中的跳线均以 2 脚为公共端，请在断电后更换跳线。
 
 | 跳线 | 2 脚所接电源域 | 短接 1–2 | 短接 2–3 |
 |---|---|---|---|
@@ -48,138 +205,124 @@ USB1 的 Type-C 电源脚接板上 **+5V**，也可从 **J2-24** 和 GND 引入 
 
 H1 与 H12 须按同一供电系列成对设置。H3、H13 分别按所装芯片 SA、SB 域的存储器类型选择。H2 选择的是 GPIO 电平，板载运动传感器的 I²C 上拉始终接 SENSOR_3V3。
 
-## 3. 扩展排针
+### LED控制
 
-```{figure} assets/SF32LB57-DevKit-Core-V-T-pinout.svg
-:width: 100%
+开发板板载1颗可寻址RGB LED，数据输入连接PA32，使用WS2812协议控制。
+
+<div align="center"> LED灯信号控制表 </div>
+
+```{table}
 :align: center
-:alt: Core-V 正视图，标有 J1、J2 的针号、供电和信号
+:width: 100%
+:widths: 20 20 60
+:class: devkit-simple-table
 
-Core-V 排针定义（正视图）
+|LED编号|对应GPIO|描述|
+|:--|:-----------------------|:-----------|
+|WS2812B RGB LED| PA32 | WS2812单线数据输入 |
 ```
 
-两侧排针的 1 脚和 16 脚均为 GND。下表按连接器针号排列。GPIO 的 F0 功能为通用输入输出，F16 可通过矩阵路由 UART、I²C、SPI、CAN、定时器、PWM、I²S 或 PDM 等信号。表中列出 HKB《SF32LB57 引脚复用矩阵》中的专用功能及默认上下拉（PU 为上拉，PD 为下拉）。
+### 外置Flash
 
-### J1 左排针
+芯片已合封 NOR Flash。外置存储焊位 U4 支持以下器件，本版物料清单未列装 U4。
+
+- SPI NOR Flash，WSON8-8x6mm或WSON8-6x5mm
+- SPI NAND Flash，WSON8-8x6mm
+- SD NAND Flash，WSON8-8x6mm
+
+外置存储启动类型由 R15、R30 的装配组合选择。两者均不装为 SPI NOR，仅装 R15 为 SPI NAND，仅装 R30 为 SD NAND，两者均装为 eMMC。eMMC 为启动配置选项，U4 为 8 引脚焊位。
+
+原理图中 PA12 至 PA17 的网络名含 MPI2。软件配置请使用 HKB Pinmux 中的 MPI3 或 SD1 功能，见下表。
+
+<div align="center"> Flash信号定义 </div>
 
 ```{table}
-:widths: 7 17 26 42 8
+:align: center
+:width: 100%
+:widths: 10 16 64 10
 :class: devkit-pin-table
 
-| 针号 | 管脚 | 板上连接 | 专用复用 / 模拟功能 | 上下拉 |
-|---:|---|---|---|---|
-| 1 | GND | 接地 | — | — |
-| 2 | PA44 | GPIO 扩展 | SWDIO | PD |
-| 3 | PA43 | GPIO 扩展 | SWCLK | PD |
-| 4 | PA42 | GPIO 扩展 | SD1_DIO1、WKUP_PIN | PU |
-| 5 | PA41 | GPIO 扩展 | SD1_DIO0、WKUP_PIN | PU |
-| 6 | PA40 | GPIO 扩展 | SPI2_CS、SD1_CMD、WKUP_PIN | PU |
-| 7 | PA39 | GPIO 扩展 | SPI2_CLK、SD1_CLK、WKUP_PIN | PU |
-| 8 | PA38 | GPIO 扩展 | SPI2_DI、SD1_DIO3、WKUP_PIN、GPADC_CH10 | PD |
-| 9 | PA37 | GPIO 扩展 | SPI2_DIO、SD1_DIO2、WKUP_PIN、GPADC_CH9 | PD |
-| 10 | PA36 | MCU USB D− | USB11_DM、WKUP_PIN、GPADC_CH8 | PD |
-| 11 | PA35 | MCU USB D+ | USB11_DP、WKUP_PIN、GPADC_CH7 | PD |
-| 12 | PA31 | GPIO 扩展 | SD2_CMD、GPADC_CH3 | PD |
-| 13 | PA30 | GPIO 扩展 | SD2_CLK、EFUSE_PWR、GPADC_CH2 | PD |
-| 14 | PA29 | GPIO 扩展 | SPI1_CS、SD2_DIO3、GPADC_CH1 | PD |
-| 15 | PA28 | GPIO 扩展 | SPI1_CLK、SD2_DIO2、GPADC_CH0 | PD |
-| 16 | GND | 接地 | — | — |
-| 17 | VBUS | U5 K5（电池系列 VBUS，常规系列 NC3） | — | — |
-| 18 | PA27 | GPIO 扩展 | SD1_DIO1、SD2_DIO1、RTC_CLK、LPTIM2_OUT、LPTIM2_OUTB | PU |
-| 19 | PA26 | GPIO 扩展 | SD1_DIO0、SD2_DIO0、RTC_CLK、LPTIM2_OUT、LPTIM2_OUTB | PU |
-| 20 | PA25 | GPIO 扩展 | SPI1_DI、SD1_CMD、SD2_CMD、RTC_CLK、LPTIM2_OUT、LPTIM2_OUTB、XTAL32K_EXT | PD |
-| 21 | PA24 | GPIO 扩展 | SPI1_DIO、SD1_CLK、SD2_CLK、RTC_CLK、LPTIM2_OUT、LPTIM2_OUTB | PD |
-| 22 | PA34 | KEY1 | WKUP_PIN、GPADC_CH6 | PD |
-| 23 | PA33 | KEY2 | SD2_DIO1、WKUP_PIN、GPADC_CH5 | PD |
-| 24 | PA32 | RGB LED 数据输入 | SD2_DIO0、GPADC_CH4 | PD |
+|管脚|管脚名称|复位默认及复用功能|上下拉|
+|:--|:-----------------------|:-----------|------|
+|1  | PA_12 | **PA12**、MPI3_CS、SD1_DIO2    | PU   |
+|2  | PA_13 | **PA13**、MPI3_DIO1、SD1_DIO3    | PD   |
+|3  | PA_14 | **PA14**、MPI3_DIO2、SD1_CLK   | PD   |
+|4  | PA_15 | **PA15**、MPI3_DIO0、SD1_CMD   | PD   |
+|5  | PA_16 | **PA16**、MPI3_CLK、SD1_DIO0    | PD   |
+|6  | PA_17 | **PA17**、MPI3_DIO3、SD1_DIO1    | PD   |
 ```
 
-### J2 右排针
+<div align="center"> 板型和Flash信息对应表 </div>
 
 ```{table}
-:widths: 7 17 26 42 8
-:class: devkit-pin-table
+:align: center
+:width: 100%
+:widths: 42 28 30
+:class: devkit-model-table
 
-| 针号 | 管脚 | 板上连接 | 专用复用 / 模拟功能 | 上下拉 |
-|---:|---|---|---|---|
-| 1 | GND | 接地 | — | — |
-| 2 | PA00 | 屏复位 / BOOT | LCDC1_SPI_RSTB、SD2_DIO2 | PD |
-| 3 | PA01 | 背光 PWM | SD2_DIO3 | PD |
-| 4 | PA02 | 屏 TE | LCDC1_SPI_TE、SD2_CLK | PD |
-| 5 | PA03 | 屏片选 | LCDC1_SPI_CS、SD2_CMD | PU |
-| 6 | PA04 | 屏时钟 | LCDC1_SPI_CLK、SD2_DIO0 | PD |
-| 7 | PA05 | 屏 D0 | LCDC1_SPI_DIO0、SD2_DIO1 | PD |
-| 8 | PA06 | 屏 D1 | LCDC1_SPI_DIO1、SD1_DIO2 | PD |
-| 9 | PA07 | 屏 D2 | LCDC1_SPI_DIO2、SD1_DIO3 | PD |
-| 10 | PA08 | 屏 D3 | LCDC1_SPI_DIO3、SD1_CLK | PD |
-| 11 | PA09 | 触摸中断 | SD1_CMD、ADC1N | PD |
-| 12 | MIC_ADC_IN | 麦克风输入，经 C15 耦合至 PA55 / ADC1P | — | — |
-| 13 | MIC_BIAS | 麦克风偏置，接 PA56 / MICBIAS | — | — |
-| 14 | AU_DAC1P_OUT | 差分音频输出正端 | — | — |
-| 15 | AU_DAC1N_OUT | 差分音频输出负端 | — | — |
-| 16 | GND | 接地 | — | — |
-| 17 | VBAT | U5 J4（电池系列 VBAT，常规系列 VBATS） | — | — |
-| 18 | PA10 | 触摸复位 | SD1_DIO0、ADC2P | PD |
-| 19 | PA11 | 触摸 SDA | MPI3_CS2、SD1_DIO1、ADC2N | PU |
-| 20 | PA20 | 触摸 SCL | SWO | PD |
-| 21 | PA21 | GPIO 扩展 | — | PD |
-| 22 | PA18 | 调试串口 RXD | USART1_RXD、SWCLK | PU |
-| 23 | PA19 | 调试串口 TXD | USART1_TXD、SWDIO | PU |
-| 24 | +5V | USB1 的 5 V 电源网络 | — | — |
+|Core-V 支持的 MCU|合封存储规格|外置存储|
+|:--|:--|:--|
+|SF32LB57ZVN3N6 | 1 MB NOR Flash | U4 预留 |
+|SF32LB57ZVN7N6（本版 BOM） | 16 MB NOR Flash | U4 预留 |
+|SF32LB570VN7N6 | 16 MB NOR Flash | U4 预留 |
+|SF32LB579V6EN6 | 8 MB NOR Flash + 32 MB OPI-PSRAM | U4 预留 |
 ```
 
-## 4. 板载功能
+### 按键
 
-### 下载、日志和 SWD
+开发板板载2个按键，需要软件自定义功能，其中KEY1支持硬件长按10秒复位功能，开发者可参考下表进行对应管脚的控制。
 
-使用 USB 数据线连接 USB1，选择 CH343P（U2）枚举的 COM 口。H4 接通串口桥电源，H7 连接 CH343P 的 RXD 与 MCU 的 PA19/TXD，H8 连接 CH343P 的 TXD 与 MCU 的 PA18/RXD。H9 连接串口桥的 VIO 与 CH_3V。
+<div align="center"> 按键信号控制表 </div>
 
-上位机可通过 DTR 驱动 Q1（AO3401A），经 R79 控制 PA00 上的 BOOT 电平，并通过 RTS# 控制 U7、U8 的使能以复位 MCU。PA00 同时连接 J2-2 的屏复位信号，外接屏时须留意上电采样时该线的电平。下载步骤见 [固件烧录工具 Impeller](../../tools/烧录工具)。
+```{table}
+:align: center
+:width: 100%
+:widths: 20 20 60
+:class: devkit-simple-table
 
-使用 SWD 调试时，可从 J1-3（PA43 / SWCLK）、J1-2（PA44 / SWDIO）和 GND 接线。使用 MCU 自带的 USB 全速接口时，D+ 接 J1-11（PA35），D− 接 J1-10（PA36）。板载 Type-C 的数据线接 CH343P。
+|按键编号|对应GPIO|描述|
+|:--|:-----------------------|:-----------|
+|KEY1  | PA34    | 高电平有效，支持长按10秒复位 |
+|KEY2  | PA33    | 高电平有效                |
+```
 
-### 六轴运动传感器
+### 下载和调试
 
-U10（LSM6DS3TR-C）集成三轴加速度计和三轴陀螺仪。R81（0 Ω）将 VDD_3V3 接至 SENSOR_3V3，为 U10 供电。SDA 和 SCL 各通过 2.2 kΩ 上拉至该电源。
+H4 接通 CH343P 供电，H7、H8 分别接通 MCU 的 PA19（TXD）和 PA18（RXD），H9 将 CH343P 的 VIO 接至 CH_3V。通过 USB Type-C 接口连接数据线，打开思澈科技的程序下载工具，选取相应的COM口和程序。
 
-| U10 信号 | MCU 管脚 | 用途 |
-|---|---|---|
-| SDA | PA46 | I²C 数据 |
-| SCL | PA47 | I²C 时钟 |
-| INT1 | PA49 | 传感器中断 |
+1. 下载模式
+    - 勾选BOOT项，上电，开机后进入下载模式，就可以完成程序的下载。
+2. 软件开发模式
+    - 去掉BOOT项，上电，开机后进入串口log打印模式，便进入软件调试模式。
+3. 开发板复位
+    - 上位机通过 CH343P 的 RTS# 控制 U7、U8 的使能以复位 MCU。DTR 经 Q1、R79 控制 PA00 的 BOOT 电平，外接屏幕时需留意 J2-2 在复位期间的电平。
 
-U10 的 SA0 接地，按器件定义推得 **7 位 I²C 地址为 0x6A**。原理图第 4 页的地址注释为 0xD2，与接线不一致。首次调试可读取 WHO_AM_I（寄存器 0x0F），器件标识应为 0x6A。参见 [ST 官方驱动寄存器定义](https://github.com/STMicroelectronics/lsm6ds3tr-c-pid/blob/master/lsm6ds3tr-c_reg.h)。
+使用 SWD 调试时，SWCLK 接 J1-3（PA43），SWDIO 接 J1-2（PA44），并连接 GND。
 
-### 显示、触摸与音频扩展
+**具体请参考&emsp;[固件烧录工具 Impeller](../../tools/烧录工具)**
 
-Core-V 的显示和触摸信号由 **J2 排针**引出。连接 QSPI 屏时，J2-2 至 J2-10 依次为复位、背光 PWM、TE、CS、CLK、D0、D1、D2、D3。触摸控制器的 INT、RST、SDA、SCL 分别接 J2-11、J2-18、J2-19、J2-20。接屏前按模组要求配置供电及 I/O 电平，FPC 屏需使用与其线序匹配的排针转接板。
+### LCD显示屏接口
 
-模拟麦克风使用 J2-12（输入）和 J2-13（偏置）。外接差分音频功放时，将 J2-14、J2-15 分别接功放输入正端、负端，再由功放驱动扬声器。
+开发板通过 J2 排针连接 QSPI 显示屏，板上没有 16 针 FPC 插座。使用 FPC 屏时，请按上文“QSPI 显示和触摸接口定义”选择或制作转接板，并核对屏幕的供电和 I/O 电平。
 
-### 按键、指示灯与时钟
+```{image} assets/SF32LB57-DevKit-Core-V-LCD-Adapter.png
+:width: 80%
+:align: center
+```
 
-| 器件 | 接线 | 操作 |
-|---|---|---|
-| KEY1（SW1） | PA34，J1-22 | 按下为高电平。PA34 支持电源键及硬件长按复位。 |
-| KEY2（SW2） | PA33，J1-23 | 按下为高电平，功能由软件定义。 |
-| RGB LED（U3） | PA32，J1-24 | 通过 R29 向 WS2812B-2020-V6 的 DI 发送单线颜色数据。 |
+<div align="center"> J2 排针与显示屏转接板接线示意 </div>  <br>  <br>  <br>
 
-Y1 提供 48 MHz 主时钟。Y2 为 32.768 kHz 晶体，连接 PA22 和 PA23。
+### 音频扩展
 
-### 外置存储器焊盘
+外接模拟麦克风时，信号接 J2-12，偏置接 J2-13。外接差分音频功放时，将 J2-14、J2-15 分别接至功放输入正端、负端，再由功放驱动喇叭。
 
-芯片的合封容量见第 1 节。板上的 U4 是另设的外置存储器焊盘，图纸标示参考器件 PY25Q128HA-WXH-IR，本版 BOM 未列 U4。焊盘兼容 SPI NOR（6 × 5 mm 或 8 × 6 mm）、SPI NAND 或 SD NAND（8 × 6 mm）。
+- [参考驻极体麦克风板](https://item.taobao.com/item.htm?id=891546819215&pisk=g3ttX5NYqXciCTxOKdu3mg2lmpDkD2vNvCJ7msfglBdphC1GiNsbdM6A3l1f5K6fDBOmQ1vj_IKAOG_2SsfGMip2wFhoq0vwQiSSZbmk_owrJgP_f1Ncdk6RDONxuxqpQiSjZbmoqdJwNSry3l6fdvBG3tsfGl1IpT6lcl_bfyNCT6sbfO__Ry6fhSZ1GIwIAtX8crZf5D_CnTIfGI6jpp1Fhi1j9jlAOR10DUgQANrLBEqbcHBORwv11a7-n97T3dfac9-NB05WC6Ebm14gj8ppIfEyKG-MwTAiAldJhL8fJnFIws-pdhTXL5hAXpAw2Gt-6lXhv1Q5d3M0z6xdsItORYqRoMtlPGTn8fbcXts1zek4SsTXe3IMsXrfsUpB9ax3tujWzBKAPgsr_3xJmCVlwt4tpna4uN6E_bxHypqU4QWdZAnYur7ELo49mA44uw-Pp_DtWrzV8X5..&spm=a21xtw.29178619.product_shelf.3.34d33772zuSkO1&skuId=5740404937614)
+- [参考MEMS麦克风板](https://detail.tmall.com/item.htm?id=814534179060&ns=1&pisk=g53Se-TCQTXSM7adOuA4GovZEnUEB2t27L5IsfeFzMU-hJej6Q2yx3DIcvH048eyZyZKpYHQxQ2UpJME90oW7FloZy4KRd8w7X1wqAH79uIJ9ZF_9IPRFEzkwy4pQd8w7bcu-A0VoWbdDSe0NMFKpuIvk72Y9gUKp-EY65W8JvHpksF3TaILvWIvG7VCJge8prBYaWILpvUpGje09yF-pyhh41NBV8cWwk_r8dRlbJwfJw3bMJDrGUSQ3cNSvRGRYjGxlNq7Bbef8d9YgqwQnVp2cjDr2YPmdF9bWcDjRlUBPOVSDfaYUPLRkzuowcEKWpjKNzwSpkiDCNP7zmZsP0AhHbHaFcUoT19rGkFsrzo2FNetfbnai2JcyJixv4ru-TpQKqGxyDsrmNy1kVsCGlbLGgAXGMjHuIb4G5SWKTq8i7Z2GI6-xObd8iRXGTnu2SV77IOfevf..&priceTId=213e054e17429838198525727ea59a&skuId=5678321102126&spm=a21n57.1.hoverItem.1&utparam=%7B%22aplus_abtest%22%3A%22730abba11fa183522caa7f9e2e59074c%22%7D&xxc=ad_ztc)
+- [参考音频功放板](https://item.taobao.com/item.htm?id=12602258834&pisk=g0_-U1DKS-2uuY_Ji_rm-FD4yzVGJofPMT5s-pvoAtBAOT9kKBTBGjOptDiCOpYdp9BpEHwyrwBvzZjo-L2yJ66MWR2gSPfPaF8QIRD0Vn9v5CJINvAShrTH9SVDsp5Pae8QIR4gS_kKdDDKAB9QMrOBteOBRHNYlBpjPBgWOxNv3KgWN3tWhrOkwQiCd3tjcBRHO0gIRKOX3BTBd9TQMs92OfrQpKGWK2I_ccEC086nR2_vwntcNLGv-ZOJCdCSx2gIYQKJC_94QNZ2_n1evwlEJnf5b9R1FYwpLZCfPG6_n0v5XBCGvOUs8IS5eZtdoWzNMUIAkUb7Lc5cMLt9oiq4EHYReGJwVoyVChCGjU7_HV9dVTWebw2ZzL1C_NSMWzHwwi19kgyOSNQhEAv9t0FARDoeVIyzIZjt6G1omIpgwynEYnPq-0Q3ZDoe0NRvI7E-YD-43&spm=a21xtw.29178619.product_shelf.2.654a20dbhEwOYd)
 
-| MCU 管脚 | MPI3 功能 | SD1 功能 | 默认上下拉 |
-|---|---|---|---|
-| PA12 | MPI3_CS | SD1_DIO2 | PU |
-| PA13 | MPI3_DIO1 | SD1_DIO3 | PD |
-| PA14 | MPI3_DIO2 | SD1_CLK | PD |
-| PA15 | MPI3_DIO0 | SD1_CMD | PD |
-| PA16 | MPI3_CLK | SD1_DIO0 | PD |
-| PA17 | MPI3_DIO3 | SD1_DIO1 | PD |
+### PCB元件位置查询
 
-图纸上的六根网络沿用 MPI2 字样，配置 SF32LB57 引脚复用时使用上表的 **MPI3** 或 **SD1**。原理图第 4 页的启动配置表指定 R15、R30 的装配组合，两者均不装为 SPI NOR，仅装 R15 为 SPI NAND，仅装 R30 为 SD NAND，两者均装为 eMMC。
+Core-V 的 PCB 元件位置查询文件待补充。
 
 ## 5. 样品获取
 
@@ -188,5 +331,8 @@ Y1 提供 48 MHz 主时钟。Y2 为 32.768 kHz 晶体，连接 PA22 和 PA23。
 
 ## 6. 相关文档
 
-- [SF32LB57 系列规格书、用户手册与硬件设计指南](../../docs/product-index)
-- [硬件知识库（含 SF32LB57 引脚复用矩阵）](https://github.com/OpenSiFli/SiFli-HKB)
+- [SF32LB57X芯片技术规格书](https://downloads.sifli.com/docs/Datasheet/%E5%B8%B8%E4%BE%9B%E7%94%B5/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf)
+- [SF32LB57X用户手册](https://downloads.sifli.com/docs/Datasheet/%E9%94%82%E7%94%B5/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf)
+- SF32LB57-DevKit-Core-V 设计图纸（下载链接待补充）
+- [SF32LB57 系列产品资料（按供电系列查阅）](../../docs/product-index)
+- [硬件知识库-查询信息和原理图审图](https://github.com/OpenSiFli/SiFli-HKB)
