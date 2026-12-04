@@ -46,11 +46,11 @@
 
 [SIFLI-MCU-AVL-认证表](https://downloads.sifli.com/hardware/files/documentation/SIFLI-MCU-AVL-%E8%AE%A4%E8%AF%81%E8%A1%A8-V0.3-20260121.xlsx?)
 
-[嘉立创库](https://downloads.sifli.com/hardware/files/documentation/ProPrj_sifli-iclib_2026-04-20.epro2?)
-[PADS库](https://downloads.sifli.com/hardware/files/documentation/PADS-SIFLI-IC.ZIP?)
-[Orcad库](https://downloads.sifli.com/hardware/files/documentation/OrCAD-SIFLI-IC.OLB?)
+[嘉立创库](https://downloads.sifli.com/hardware/files/documentation/ProPrj_sifli-iclib_2026-12-01.epro2?)
+[PADS库](https://downloads.sifli.com/hardware/files/documentation/Sifli_IC_pads-20261116.7z?)
+[Orcad库](https://downloads.sifli.com/hardware/files/documentation/OrCAD-SIFLI-IC-20261116.OLB?)
 [Kicad库](https://github.com/OpenSiFli/kicad-libraries)
-
+[57x Kicad库](https://downloads.sifli.com/hardware/files/documentation/SiFLi_SF32LB57x_KiCad_Lib-20261201.7z?)
 
 ```{toctree}
 :hidden:
