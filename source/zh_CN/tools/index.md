@@ -21,8 +21,6 @@
 
 [打开 SiFli Web 工具](https://wiki.sifli.com/tools/sftool/index.html)
 
-[打开墨水屏波形转换工具（网页版）](https://wiki.sifli.com/_static/epd-waveform/index.html)
-
 ```
 
 :::{list-table} 常用工具列表
@@ -59,14 +57,18 @@
     - Lauterbach公司的离线调试工具 [[使用方法](../faq/tools/trace32.md/)]
     - [Simulator for ARM/CORTEX/XSCALE
   simarm.zip](https://repo.lauterbach.com/download_demo.html)
-*   - SFW 波形转换工具
-    - 墨水屏（E-Paper）厂商波形 → SiFli 标准 bin（提供网页版，无需下载）
-    - [WaveformTool工具包](https://downloads.sifli.com/tools/WaveformTool/WaveformTool_latest.7z)
 :::
 
 
 
 
+
+<!-- 墨水屏波形转换工具相关内容暂全部隐藏（2026-12-05），恢复展示时按以下四处加回：
+     1) seealso 链接：[打开墨水屏波形转换工具（网页版）](https://wiki.sifli.com/_static/epd-waveform/index.html)
+     2) 常用工具列表行：* - SFW 波形转换工具 / 墨水屏（E-Paper）厂商波形 → SiFli 标准 bin（提供网页版，无需下载） / [WaveformTool工具包](https://downloads.sifli.com/tools/WaveformTool/WaveformTool_latest.7z)
+     3) 下方 toctree 条目：墨水屏波形转换工具
+     4) conf.py 的 exclude_patterns 中删除 'tools/墨水屏波形转换工具.md' 这一项
+     注：表格行不能用 HTML 注释包裹（会破坏 list-table 解析），故直接移除、在此留底。 -->
 
 ```{toctree}
 :hidden:
@@ -77,5 +79,4 @@
 屏幕模组调试
 SFTool
 bin2bmp工具
-墨水屏波形转换工具
 ```

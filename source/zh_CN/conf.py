@@ -20,7 +20,8 @@ extensions = [
 
 templates_path = ['../_templates']
 language = 'zh_CN'
-exclude_patterns = []
+# 墨水屏波形转换工具页面暂不放出来（2026-12-05）；恢复展示时删除此项并把 toctree 条目加回 tools/index.md
+exclude_patterns = ['tools/墨水屏波形转换工具.md']
 
 html_theme = 'shibuya'
 html_title = 'SiFli Wiki'
