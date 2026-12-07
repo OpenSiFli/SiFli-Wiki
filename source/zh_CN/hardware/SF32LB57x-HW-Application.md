@@ -1469,7 +1469,7 @@ GPADC 功能所对应的 GPIO 引脚分配详情参见`表2-8-9-1`
 
 <div align="center"> 图2-11-4 QFN80L 3.3V供电系列芯片最小系统原理图 </div>   <br>  <br>
 
-<img src="assets/57x/SF32LB57-VH-MHS-SCH-V3.svg" width="80%" align="center" />  
+<img src="assets/57x/SF32LB57-VH-MHS-SCH-V4.svg" width="80%" align="center" />  
 
 <div align="center"> 图2-11-5 BGA112 电池供电系列芯片最小系统原理图 </div>   <br>  <br>
 
