@@ -7,7 +7,7 @@ The main purpose of this document is to help hardware engineers complete schemat
 
 SF32LB58x is a series of highly integrated, high-performance system-on-chip (SoC) MCU chips for ultra-low-power artificial intelligence of things (AIoT) applications. The processor in the chip can effectively balance the high computing performance required for human-machine interaction with the ultra-low operating and sleep power consumption required for long standby time. It can be widely used in various application scenarios such as wristband wearable electronic devices, smart mobile terminals, and smart home products.
 
-This chip integrates a world-class low-power Bluetooth 5.3 transceiver, featuring high receive sensitivity, high transmit power, and low power consumption.
+This chip integrates a world-class low-power Bluetooth 6.3 transceiver, featuring high receive sensitivity, high transmit power, and low power consumption.
 
 The chip provides abundant internal and external storage resources. The fully packaged chip has multiple QSPI memory interfaces and SD/eMMC interfaces. In addition, for different models, the chip's internal SiP provides different-capacity combinations of NorFlash and PSRAM.
 

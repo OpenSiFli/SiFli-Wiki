@@ -24,8 +24,8 @@
 - Vbat：支持锂电池供电系列
 - y: 52模组专用子类别
     - 1：支持锂电池供电系列，板载SF32LB525UC6/SF32LB527UD6芯片
-    - A：不支持锂电池供电，常规3.3V供电系列，板载SF32LB52BU36/SF32LB52BU36芯片,合封FLASH
-    - B：不支持锂电池供电，常规3.3V供电系列，板载SF32LB52DUB6/SF32LB52JUD6芯片,合封PSRAM
+    - A：不支持锂电池供电，常规3.3V供电系列，板载SF32LB52BU36/SF32LB52BU56芯片,合封FLASH
+    - B：不支持锂电池供电，板载SF32LB52DUB6（1.8V）/SF32LB52JUD6（3.3V）芯片,合封PSRAM
 
 ### 配置类别 *AaaaBbbbCccc*
 - Aaaa：可变Flash容量

@@ -24,8 +24,8 @@
 - Vbat: series supporting lithium battery power supply
 - y: subcategory dedicated to 52 modules
     - 1: series supporting lithium battery power supply, with an onboard SF32LB525UC6/SF32LB527UD6 chip
-    - A: does not support lithium battery power supply; standard 3.3 V power supply series, with an onboard SF32LB52BU36/SF32LB52BU36 chip and co-packaged FLASH
-    - B: does not support lithium battery power supply; standard 3.3 V power supply series, with an onboard SF32LB52DUB6/SF32LB52JUD6 chip and co-packaged PSRAM
+    - A: does not support lithium battery power supply; standard 3.3 V power supply series, with an onboard SF32LB52BU36/SF32LB52BU56 chip and co-packaged FLASH
+    - B: does not support lithium battery power supply; with an onboard SF32LB52DUB6 (1.8 V)/SF32LB52JUD6 (3.3 V) chip and co-packaged PSRAM
 
 ### Configuration Category *AaaaBbbbCccc*
 - Aaaa: variable Flash capacity
