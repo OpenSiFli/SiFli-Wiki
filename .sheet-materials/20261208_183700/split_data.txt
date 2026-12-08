@@ -1,0 +1,162 @@
+
+=== 网19 SF30147C 逐文件行号 ===
+zh_CN/hardware/SF32LB56xU-HW-Application.md | 行 182,184,186,188,192,221,225,657 | 共8处
+zh_CN/hardware/SF32LB56xV-HW-Application.md | 行 189,191,193,195,199,227,231,731 | 共8处
+zh_CN/hardware/SF32LB58x-HW-Application.md | 行 29,33,35,39,143,145,147 | 共7处
+zh_CN/self-check/SF32-Voltage-Self-Check.md | 行 178,234,269 | 共3处
+zh_CN/self-check/SF32LB56xU-HW-Self-Check.md | 行 20,83,170 | 共3处
+zh_CN/self-check/SF32LB56xV-HW-Self-Check.md | 行 20,25,84,172 | 共4处
+zh_CN/self-check/SF32LB58x-HW-Self-Check.md | 行 20,25,87,177 | 共4处
+en/hardware/SF32LB56xU-HW-Application.md | 行 172,174,176,178,182,211,215,647 | 共8处
+en/hardware/SF32LB56xV-HW-Application.md | 行 179,181,183,185,189,217,221,721 | 共8处
+en/hardware/SF32LB58x-HW-Application.md | 行 20,24,26,30,133,135,137 | 共7处
+en/self-check/SF32-Voltage-Self-Check.md | 行 178,234,269 | 共3处
+en/self-check/SF32LB56xU-HW-Self-Check.md | 行 20,83,170 | 共3处
+en/self-check/SF32LB56xV-HW-Self-Check.md | 行 20,25,84,172 | 共4处
+en/self-check/SF32LB58x-HW-Self-Check.md | 行 20,25,87,177 | 共4处
+
+=== 网22 标题层级警告逐文件行号 ===
+source/zh_CN/hardware/SF32LB52/Electrical Specification-A3.md | 警告行 1 | 共1条
+  L1: Document headings start at H4, not H1 [myst.header][39;49;00m
+source/zh_CN/hardware/SF32LB52/Electrical Specification-B3.md | 警告行 1 | 共1条
+  L1: Document headings start at H4, not H1 [myst.header][39;49;00m
+source/zh_CN/hardware/SF32LB52/SF32LB52-Overview-A3.md | 警告行 1,32,51 | 共3条
+  L1: Document headings start at H2, not H1 [myst.header][39;49;00m
+  L32: Document headings start at H2, not H1 [myst.header][39;49;00m
+  L51: Document headings start at H2, not H1 [myst.header][39;49;00m
+source/zh_CN/hardware/SF32LB52/SF32LB52-Overview-B3.md | 警告行 1,32,51 | 共3条
+  L1: Document headings start at H2, not H1 [myst.header][39;49;00m
+  L32: Document headings start at H2, not H1 [myst.header][39;49;00m
+  L51: Document headings start at H2, not H1 [myst.header][39;49;00m
+source/zh_CN/hardware/SF32LB52/SF32LB52x-PCB-layout-guide.md | 警告行 1 | 共1条
+  L1: Document headings start at H2, not H1 [myst.header][39;49;00m
+source/zh_CN/hardware/SF32LB52/SF32LB52x-SCH-design-guide.md | 警告行 1,7,15,54,82,92,159,227,241,251,291,295,299,303,317,325 | 共16条
+  L1: Document headings start at H4, not H1 [myst.header][39;49;00m
+  L7: Document headings start at H4, not H1 [myst.header][39;49;00m
+  L15: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L54: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L82: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L92: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L159: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L227: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L241: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L251: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L291: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L295: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L299: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L303: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L317: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L325: Document headings start at H3, not H1 [myst.header][39;49;00m
+source/zh_CN/tools/flash/Flash配置指南.md | 警告行 45,51,269 | 共3条
+  L45: Non-consecutive header level increase; H3 to H5 [myst.header][39;49;00m
+  L51: Non-consecutive header level increase; H3 to H5 [myst.header][39;49;00m
+  L269: Non-consecutive header level increase; H2 to H4 [myst.header][39;49;00m
+source/zh_CN/tools/屏幕调试/525添加QSPI-LCD实例（内置）.md | 警告行 3,26,72,83,90,207 | 共6条
+  L3: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L26: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L72: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L83: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L90: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L207: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+source/zh_CN/tools/屏幕调试/SF32LB52x-DevKit-LCD添加SPI-LCD实例（外置）.md | 警告行 2,25,92,99,198 | 共5条
+  L2: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L25: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L92: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L99: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L198: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+source/zh_CN/tools/屏幕调试/常见通用问题FAQ.md | 警告行 2 | 共1条
+  L2: Document headings start at H2, not H1 [myst.header][39;49;00m
+source/en/hardware/SF32LB52/Electrical Specification-A3.md | 警告行 1 | 共1条
+  L1: Document headings start at H4, not H1 [myst.header][39;49;00m
+source/en/hardware/SF32LB52/Electrical Specification-B3.md | 警告行 1 | 共1条
+  L1: Document headings start at H4, not H1 [myst.header][39;49;00m
+source/en/hardware/SF32LB52/SF32LB52-Overview-A3.md | 警告行 1,32,52 | 共3条
+  L1: Document headings start at H2, not H1 [myst.header][39;49;00m
+  L32: Document headings start at H2, not H1 [myst.header][39;49;00m
+  L52: Document headings start at H2, not H1 [myst.header][39;49;00m
+source/en/hardware/SF32LB52/SF32LB52-Overview-B3.md | 警告行 1,32,51 | 共3条
+  L1: Document headings start at H2, not H1 [myst.header][39;49;00m
+  L32: Document headings start at H2, not H1 [myst.header][39;49;00m
+  L51: Document headings start at H2, not H1 [myst.header][39;49;00m
+source/en/hardware/SF32LB52/SF32LB52x-PCB-layout-guide.md | 警告行 1 | 共1条
+  L1: Document headings start at H2, not H1 [myst.header][39;49;00m
+source/en/hardware/SF32LB52/SF32LB52x-SCH-design-guide.md | 警告行 1,7,15,54,82,92,159,227,241,251,291,295,299,303,317,325 | 共16条
+  L1: Document headings start at H4, not H1 [myst.header][39;49;00m
+  L7: Document headings start at H4, not H1 [myst.header][39;49;00m
+  L15: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L54: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L82: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L92: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L159: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L227: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L241: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L251: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L291: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L295: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L299: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L303: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L317: Document headings start at H3, not H1 [myst.header][39;49;00m
+  L325: Document headings start at H3, not H1 [myst.header][39;49;00m
+source/en/tools/flash/Flash配置指南.md | 警告行 45,51,269 | 共3条
+  L45: Non-consecutive header level increase; H3 to H5 [myst.header][39;49;00m
+  L51: Non-consecutive header level increase; H3 to H5 [myst.header][39;49;00m
+  L269: Non-consecutive header level increase; H2 to H4 [myst.header][39;49;00m
+source/en/tools/屏幕调试/525添加QSPI-LCD实例（内置）.md | 警告行 3,26,72,83,90,207 | 共6条
+  L3: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L26: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L72: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L83: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L90: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L207: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+source/en/tools/屏幕调试/SF32LB52x-DevKit-LCD添加SPI-LCD实例（外置）.md | 警告行 2,25,92,99,198 | 共5条
+  L2: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L25: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L92: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L99: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+  L198: Non-consecutive header level increase; H1 to H3 [myst.header][39;49;00m
+source/en/tools/屏幕调试/常见通用问题FAQ.md | 警告行 2 | 共1条
+  L2: Document headings start at H2, not H1 [myst.header][39;49;00m
+
+=== 网02 英文补齐页面清单 ===
+source/en/hardware/SF32LB57x-HW-Application.md | EXISTS
+source/en/board/sf32lb57x/SF32LB57-DevKit-LCD.md | EXISTS
+source/en/self-check/index.md | EXISTS
+source/en/self-check/SF32-Voltage-Self-Check.md | EXISTS
+source/en/self-check/SF32LB52x-HW-Self-Check.md | EXISTS
+source/en/self-check/SF32LB55x-HW-Self-Check.md | EXISTS
+source/en/self-check/SF32LB56xU-HW-Self-Check.md | EXISTS
+source/en/self-check/SF32LB56xV-HW-Self-Check.md | EXISTS
+source/en/self-check/SF32LB58x-HW-Self-Check.md | EXISTS
+source/en/appnote/pm/NandFlash_BBM解析指南.md | EXISTS
+source/en/appnote/pm/SF32LB52-DevKit-Core-3p3开发板测试指南.md | EXISTS
+source/en/appnote/pm/低功耗开发指南.md | EXISTS
+source/en/appnote/pm/应用程序启动流程.md | EXISTS
+source/en/tools/墨水屏波形转换工具.md | MISSING (intentionally excluded per user)
+
+=== 网05 蓝牙版本修复后行号 ===
+source/zh_CN/hardware/SF32LB56xU-HW-Application.md | L17; L97
+source/zh_CN/hardware/SF32LB56xV-HW-Application.md | L17; L95
+source/zh_CN/hardware/SF32LB58x-HW-Application.md | L19
+source/zh_CN/hardware/SF32LB57x-HW-Application.md | L7
+source/en/hardware/SF32LB56xU-HW-Application.md | L7; L87
+source/en/hardware/SF32LB56xV-HW-Application.md | L7; L85
+source/en/hardware/SF32LB58x-HW-Application.md | L10
+source/en/hardware/SF32LB57x-HW-Application.md | L7
+
+=== 其它汇总行涉及文件核对 ===
+source/zh_CN/hardware/SF32LB52/SF32LB52-Overview-B3.md | EXISTS
+source/en/hardware/SF32LB52/SF32LB52-Overview-B3.md | EXISTS
+source/zh_CN/hardware/SF32LB52B-E-G-J-HW-Application.md | EXISTS
+source/en/hardware/SF32LB52B-E-G-J-HW-Application.md | EXISTS
+source/zh_CN/silicon/模组型号指南.md | EXISTS
+source/en/silicon/模组型号指南.md | EXISTS
+source/zh_CN/hardware/SF32LB52/Electrical Specification-A3.md | EXISTS
+source/en/hardware/SF32LB52/Electrical Specification-A3.md | EXISTS
+source/zh_CN/hardware/SF32LB52/Electrical Specification-B3.md | EXISTS
+source/en/hardware/SF32LB52/Electrical Specification-B3.md | EXISTS
+source/zh_CN/board/devkit_guide.md | EXISTS
+source/en/board/devkit_guide.md | EXISTS
+source/zh_CN/board/sf32lb52x/SF32LB52-黄山派.md | EXISTS
+source/en/board/sf32lb52x/SF32LB52-黄山派.md | EXISTS
+source/zh_CN/hardware/SF32LB520-3-5-7-HW-Application.md | EXISTS
+source/en/hardware/SF32LB520-3-5-7-HW-Application.md | EXISTS
