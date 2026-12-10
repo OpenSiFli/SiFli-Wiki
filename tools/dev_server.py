@@ -144,6 +144,13 @@ def main() -> int:
         args.host,
         "--port",
         str(args.port),
+        # 中文站与英文站共用 source/_static、source/_templates，但它们不在
+        # source/zh_CN 之内，sphinx-autobuild 默认不会监听；不显式加上时，
+        # 改 custom.css / custom.js / data/*.json 只有英文站会重建，中文站停留在旧文件。
+        "--watch",
+        str(ROOT / "source" / "_static"),
+        "--watch",
+        str(ROOT / "source" / "_templates"),
     ]
     if args.open_browser:
         cmd.append("--open-browser")
