@@ -85,7 +85,7 @@
         "https://downloads.sifli.com/tools/BurnDriverEx/"
       ],
       "versions": [
-          { "version": "latest", "date": "2026", "url": "https://downloads.sifli.com/tools/BurnDriverEx/BurnDriverEx_latest.7z" }
+          { "version": "v1.5", "date": "2026", "url": "https://downloads.sifli.com/tools/BurnDriverEx/BurnDriverEx_latest.7z" }
       ]
     },
     {

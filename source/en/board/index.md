@@ -150,14 +150,9 @@ High-performance LCD development board based on the SF32LB57 module
 :hidden:
 
 devkit_guide
-sf32lb52x/SF32LB52-DevKit-LCD
 sf32lb52x/SF-DevKit-LCM-Adapter
-sf32lb52x/SF32LB52-黄山派
-sf32lb52x/SF32LB52-DevKit-Nano
-sf32lb52x/SF32LB52-DevKit-Core-3p3
-sf32lb52x/SF32LB52-OED-6'-EPD
-sf32lb56x/SF32LB56-DevKit-LCD
-sf32lb57x/SF32LB57-DevKit-LCD
-sf32lb58x/SF32LB58-DevKit-LCD
-
+sf32lb52x/index
+sf32lb56x/index
+sf32lb57x/index
+sf32lb58x/index
 ```
