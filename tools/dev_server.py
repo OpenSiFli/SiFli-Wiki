@@ -51,6 +51,11 @@ def build_english() -> bool:
         str(DOCTREE / "en"),
         str(EN_SRC),
         str(OUT / "en"),
+        # 侧边栏（toctree 导航）会被烘焙进每个 HTML 页面；只写改动文件时，
+        # 改了 index 的 toctree 结构后其它页面侧边栏仍是旧的。用 -a 全量写、
+        # -E 强制重读环境，保证调整目录结构后所有页面导航同步刷新。
+        "-a",
+        "-E",
         "-q",
     ]
     started = time.time()
@@ -144,6 +149,10 @@ def main() -> int:
         args.host,
         "--port",
         str(args.port),
+        # 同英文站：toctree 结构变化必须全量重写所有页面，否则点进具体
+        # 开发板页时侧边栏还是旧的平铺结构（导航是构建时烘焙进 HTML 的）。
+        "--write-all",
+        "--fresh-env",
         # 中文站与英文站共用 source/_static、source/_templates，但它们不在
         # source/zh_CN 之内，sphinx-autobuild 默认不会监听；不显式加上时，
         # 改 custom.css / custom.js / data/*.json 只有英文站会重建，中文站停留在旧文件。
