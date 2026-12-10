@@ -32,6 +32,9 @@
 *   - Impeller
     - 产线烧录校准工具
     - [Impeller工具包][Impeller]
+*   - BurnDriverEx
+    - 烧录驱动扩展（IO 控制外部 Flash 供电）
+    - [BurnDriverEx工具包][BurnDriverEx]
 *   - Sifli_Trace
     - Trace抓取工具
     - [Sifli_Trace工具包][Sifli_Trace]
@@ -47,9 +50,18 @@
 *   - GraphicsTool
     - 图片/视频转换工具，用于生成思澈平台图形显示素材
     - [GraphicsTool工具包][GraphicsTool]
+*   - ImgStamp
+    - 图片标记/水印工具
+    - [ImgStamp工具包][ImgStamp]
 *   - LightWork
     - 寄存器读写工具
     - [LightWork工具包][LightWork]
+*   - FsrwTool
+    - 文件系统读写工具
+    - [FsrwTool工具包][FsrwTool]
+*   - AssertDump
+    - 死机现场内存导出工具（52x/56x 串口 dump，配合 Trace32 解析）
+    - [AssertDump工具包][AssertDump]
 *   - Ozone
     - Segger公司的在线调试工具 [[使用方法](../faq/tools/ozone.md/)]
     - [Ozone - The J-Link Debugger Windows 64-bit Installer](https://www.segger.cn/downloads/jlink/#Ozone)

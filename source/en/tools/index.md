@@ -32,6 +32,9 @@ SiFli Technology provides a series of software and hardware tools for solution d
 *   - Impeller
     - Production-line programming and calibration tool
     - [Impeller Toolkit][Impeller]
+*   - BurnDriverEx
+    - Programming driver extension (IO-controlled external Flash power)
+    - [BurnDriverEx Toolkit][BurnDriverEx]
 *   - Sifli_Trace
     - Trace capture tool
     - [Sifli_Trace Toolkit][Sifli_Trace]
@@ -47,9 +50,18 @@ SiFli Technology provides a series of software and hardware tools for solution d
 *   - GraphicsTool
     - Image/video conversion tool used to generate graphics display assets for the SiFli platform
     - [GraphicsTool Toolkit][GraphicsTool]
+*   - ImgStamp
+    - Image stamping/watermark tool
+    - [ImgStamp Toolkit][ImgStamp]
 *   - LightWork
     - Register read/write tool
     - [LightWork Toolkit][LightWork]
+*   - FsrwTool
+    - File system read/write tool
+    - [FsrwTool Toolkit][FsrwTool]
+*   - AssertDump
+    - Crash memory dump tool (UART dump for 52x/56x, analyzed with Trace32)
+    - [AssertDump Toolkit][AssertDump]
 *   - Ozone
     - Online debugging tool from Segger [[Usage](../faq/tools/ozone.md/)]
     - [Ozone - The J-Link Debugger Windows 64-bit Installer](https://www.segger.cn/downloads/jlink/#Ozone)

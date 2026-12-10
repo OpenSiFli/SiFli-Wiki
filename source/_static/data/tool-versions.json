@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0",
+  "last_updated": "2026-12-10",
+  "_note": "url_prefixes 用于匹配页面中的下载链接（前缀匹配）。versions 按新→旧排列，每项为 {version, date, url}；数组为空时页面不显示下拉箭头。",
+  "tools": [
+    {
+      "id": "Impeller",
+      "name": "Impeller",
+      "url_prefixes": [
+        "https://downloads.sifli.com/tools/Impeller/"
+      ],
+      "versions": [
+         { "version": "v3.6.6", "date": "2026", "url": "https://downloads.sifli.com/tools/Impeller/Impeller_latest.7z" },
+         { "version": "v3.6.3", "date": "--", "url": "https://downloads.sifli.com/tools/Impeller/Impeller_3.6.3.7z" }
+      ]
+    },
+    {
+      "id": "Sifli_Trace",
+      "name": "Sifli_Trace",
+      "url_prefixes": [
+        "https://downloads.sifli.com/tools/SiFli_Trace/"
+      ],
+      "versions": [
+         { "version": "v2.3.6", "date": "2026", "url": "https://downloads.sifli.com/tools/SiFli_Trace/SiFli_Trace_latest.7z" },
+         { "version": "v2.3.3", "date": "--", "url": "https://downloads.sifli.com/tools/SiFli_Trace/SiFli_Trace_v2.3.3.7z" }
+      ]
+    },
+    {
+      "id": "Sifli_EQ",
+      "name": "Sifli_EQ",
+      "url_prefixes": [
+        "https://downloads.sifli.com/tools/SiFli_EQ/"
+      ],
+      "versions": [
+          { "version": "v1.1.6", "date": "2026", "url": "https://downloads.sifli.com/tools/SiFli_EQ/SiFli_EQ_latest.7z" }
+
+      ]
+    },
+    {
+      "id": "Sifli_RfTool",
+      "name": "Sifli_RfTool",
+      "url_prefixes": [
+        "https://downloads.sifli.com/tools/SiFli_RfTool/"
+      ],
+      "versions": [
+          { "version": "v1.9", "date": "2026", "url": "https://downloads.sifli.com/tools/SiFli_RfTool/SiFli_RfTool_latest.7z" }
+
+      ]
+    },
+    {
+      "id": "GraphicsTool",
+      "name": "GraphicsTool",
+      "url_prefixes": [
+        "https://downloads.sifli.com/tools/GraphicsTool"
+      ],
+      "versions": [
+          { "version": "v2.8", "date": "2026", "url": "https://downloads.sifli.com/tools/GraphicsTool/GraphicsTool_latest.7z" }
+      ]
+    },
+    {
+      "id": "LightWork",
+      "name": "LightWork",
+      "url_prefixes": [
+        "https://downloads.sifli.com/tools/LightWork/"
+      ],
+      "versions": [
+          { "version": "v2.5", "date": "2026", "url": "https://downloads.sifli.com/tools/LightWork/LightWork_latest.7z" }
+      ]
+    },
+    {
+      "id": "AssertDump",
+      "name": "AssertDump",
+      "url_prefixes": [
+        "https://downloads.sifli.com/tools/AssertDump/"
+      ],
+      "versions": [
+          { "version": "v3.3", "date": "2026", "url": "https://downloads.sifli.com/tools/AssertDump/AssertDump_latest.7z" }
+
+      ]
+    },
+    {
+      "id": "BurnDriverEx",
+      "name": "BurnDriverEx",
+      "url_prefixes": [
+        "https://downloads.sifli.com/tools/BurnDriverEx/"
+      ],
+      "versions": [
+          { "version": "latest", "date": "2026", "url": "https://downloads.sifli.com/tools/BurnDriverEx/BurnDriverEx_latest.7z" }
+      ]
+    },
+    {
+      "id": "FsrwTool",
+      "name": "FsrwTool",
+      "url_prefixes": [
+        "https://downloads.sifli.com/tools/FsrwTool/"
+      ],
+      "versions": [
+          { "version": "v1.9", "date": "2026", "url": "https://downloads.sifli.com/tools/FsrwTool/FsrwTool_latest.7z" }
+      ]
+    },
+    {
+      "id": "ImgStamp",
+      "name": "ImgStamp",
+      "url_prefixes": [
+        "https://downloads.sifli.com/tools/ImgStamp/"
+      ],
+      "versions": [
+          { "version": "v1.1", "date": "2026", "url": "https://downloads.sifli.com/tools/ImgStamp/ImgStamp_latest.7z" }
+      ]
+    }
+
+  ]
+}

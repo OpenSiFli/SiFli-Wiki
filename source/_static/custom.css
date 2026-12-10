@@ -429,3 +429,202 @@ table.devkit-model-table th:nth-child(3),
 table.devkit-model-table td:nth-child(3) {
     width: 30% !important;
 }
+
+/* ===== 工具下载：历史版本下拉 ===== */
+.tool-dl {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45em;
+    max-width: 100%;
+    vertical-align: baseline;
+}
+
+/* 次级入口：小胶囊按钮，默认低调，悬停/展开时用主题强调色 */
+.tool-dl-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2em;
+    padding: 0.08em 0.5em 0.1em;
+    border: 1px solid var(--sy-c-border, #d8dde4);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--sy-c-light, #6b7280);
+    font-family: inherit;
+    font-size: 0.7em;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.tool-dl-toggle:hover,
+.tool-dl-toggle[aria-expanded='true'] {
+    color: var(--accent-9, #26bae8);
+    border-color: var(--accent-7, #7fd8f2);
+    background: var(--accent-a3, rgba(38, 186, 232, 0.12));
+}
+
+.tool-dl-toggle:focus-visible {
+    outline: 2px solid var(--accent-a6, rgba(38, 186, 232, 0.4));
+    outline-offset: 1px;
+}
+
+.tool-dl-caret {
+    flex: none;
+    transition: transform 0.15s ease;
+}
+
+.tool-dl-toggle[aria-expanded='true'] .tool-dl-caret {
+    transform: rotate(180deg);
+}
+
+/* 弹出层挂在 body 上，避免被表格的 overflow 裁切 */
+.tool-dl-menu {
+    position: fixed;
+    z-index: 1200;
+    box-sizing: border-box;
+    min-width: 15rem;
+    max-width: min(22rem, calc(100vw - 16px));
+    max-height: min(24rem, 60vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin: 0;
+    padding: 0.35rem;
+    list-style: none;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--sy-c-text, inherit);
+    text-align: left;
+    background: var(--sy-c-background, #ffffff);
+    border: 1px solid var(--sy-c-border, #d8dde4);
+    border-radius: 10px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 12px 32px -8px rgba(15, 23, 42, 0.24);
+    animation: tool-dl-pop 0.13s ease-out;
+}
+
+.tool-dl-menu[hidden] {
+    display: none;
+}
+
+@keyframes tool-dl-pop {
+    from {
+        opacity: 0;
+        transform: translateY(-4px) scale(0.99);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.tool-dl-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.3rem 0.6rem 0.4rem;
+    margin-bottom: 0.2rem;
+    font-size: 0.72rem;
+    color: var(--sy-c-light, #6b7280);
+    border-bottom: 1px solid var(--sy-c-divider, #e5e7eb);
+    white-space: nowrap;
+}
+
+.tool-dl-head strong {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--sy-c-text, inherit);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tool-dl-menu a {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.38rem 0.6rem;
+    border-radius: 6px;
+    color: var(--sy-c-text, inherit);
+    text-decoration: none;
+}
+
+.tool-dl-menu a:hover,
+.tool-dl-menu a:focus-visible {
+    color: var(--accent-11, #0b6e93);
+    background: var(--accent-a3, rgba(38, 186, 232, 0.12));
+    text-decoration: none;
+    outline: none;
+}
+
+.tool-dl-ver {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    margin-right: auto;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.tool-dl-tag {
+    padding: 0 0.4em;
+    font-size: 0.62rem;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 1.7;
+    color: var(--accent-11, #0b6e93);
+    background: var(--accent-a4, rgba(38, 186, 232, 0.18));
+    border-radius: 999px;
+}
+
+.tool-dl-date {
+    font-size: 0.78em;
+    color: var(--sy-c-light, #6b7280);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.tool-dl-icon {
+    flex: none;
+    color: var(--accent-9, #26bae8);
+    opacity: 0;
+    transform: translateY(-2px);
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.tool-dl-menu a:hover .tool-dl-icon,
+.tool-dl-menu a:focus-visible .tool-dl-icon {
+    opacity: 1;
+    transform: none;
+}
+
+/* 窄屏：只留箭头，避免挤压表格列宽 */
+@media (max-width: 640px) {
+    .tool-dl-toggle-text {
+        display: none;
+    }
+
+    .tool-dl-toggle {
+        padding: 0.08em 0.35em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tool-dl-menu {
+        animation: none;
+    }
+
+    .tool-dl-caret,
+    .tool-dl-icon,
+    .tool-dl-toggle {
+        transition: none;
+    }
+}
+
+@media print {
+    .tool-dl-toggle,
+    .tool-dl-menu {
+        display: none !important;
+    }
+}
