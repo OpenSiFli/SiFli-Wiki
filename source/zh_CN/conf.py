@@ -48,7 +48,7 @@ html_theme_options = {
     "announcement": """
         <div style="text-align: center">
             思澈 EPD Platform 全面开放：从硬件到应用，全部开源:
-            <a href='https://docs.sifli.com/projects/epd-platform/'> EPD Platform文档</a>.
+            <a href='https://epd.sifli.com/'> EPD Platform文档</a>.
         </div>
     """,
     "github_url": "https://github.com/OpenSiFli",
@@ -57,7 +57,7 @@ html_theme_options = {
         {"title": "入门指南", "url": "docs/index"},
         {"title": "API文档", "url": "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html", "external": True},
         {"title": "Solution文档", "url": "https://docs.sifli.com/projects/solution/0.introduction/index.html", "external": True},
-        {"title": "EPD Platform文档", "url": "https://docs.sifli.com/projects/epd-platform/", "external": True},
+        {"title": "EPD Platform文档", "url": "https://epd.sifli.com/", "external": True},
         {"title": "关于我们", "url": "about/index"},
     ],
 }

@@ -1,6 +1,6 @@
 
 
-==============
+=============================
 Product Documentation Summary
 =============================
 
@@ -283,7 +283,7 @@ SF30147 Series
       * API Reference: To be released
 
 Purchase and Support
-====================
+--------------------
 
 .. grid:: 1 1 2 3
    :gutter: 2

@@ -46,7 +46,7 @@ html_theme_options = {
     "announcement": """
         <div style="text-align: center">
             SiFli EPD Platform is now fully open: from hardware to application, everything is open source.
-            <a href='https://docs.sifli.com/projects/epd-platform/'>EPD Platform Documentation</a>.
+            <a href='https://epd.sifli.com/'>EPD Platform Documentation</a>.
         </div>
     """,
     "github_url": "https://github.com/OpenSiFli",
@@ -55,7 +55,7 @@ html_theme_options = {
         {"title": "User Guide", "url": "docs/index"},
         {"title": "Examples", "url": "https://docs.sifli.com/projects/sdk/v2.3/sf32lb52x/example/hal/index.html", "external": True},
         {"title": "API Documentation", "url": "https://docs.sifli.com/projects/sdk/v2.3/sf32lb52x/api/index.html", "external": True},
-        {"title": "EPD Platform Documentation", "url": "https://docs.sifli.com/projects/epd-platform/", "external": True},
+        {"title": "EPD Platform Documentation", "url": "https://epd.sifli.com/", "external": True},
         {"title": "About Us", "url": "about/index"},
     ],
 }

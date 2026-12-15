@@ -44,7 +44,7 @@
     :caption: 最新推荐
     :hidden:
 
-    SiFli EPD Platform <https://docs.sifli.com/projects/epd-platform/>
+    SiFli EPD Platform <https://epd.sifli.com/>
 
 
 
