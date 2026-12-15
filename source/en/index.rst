@@ -44,7 +44,7 @@ SiFli Technologies
     :caption: Latest Recommendations
     :hidden:
 
-    SiFli EPD Platform <https://docs.sifli.com/projects/epd-platform/>
+    SiFli EPD Platform <https://epd.sifli.com/>
 
 
 
