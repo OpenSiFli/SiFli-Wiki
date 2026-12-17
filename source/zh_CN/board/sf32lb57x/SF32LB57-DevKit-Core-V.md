@@ -77,6 +77,10 @@ SF32LB57-DevKit-Core-V 是基于思澈科技 SF32LB57 BGA112 系列芯片的开�
     - I²C 的 SDA 接 PA46，SCL 接 PA47，INT1 接 PA49。SDA、SCL 分别通过 2.2 kΩ 上拉到 SENSOR_3V3
     - SA0 接至 SENSOR_3V3，对应 7 位地址 `0x6B`（写地址字节 `0xD6`）。原理图第 4 页的地址注释 `0xD2` 与接线不符。[器件寄存器定义](https://github.com/STMicroelectronics/lsm6ds3tr-c-pid/blob/master/lsm6ds3tr-c_reg.h)
 
+### 系统框图
+
+![SF32LB57-DevKit-Core-V 开发板系统框图](../../diagrams/sf32lb57-devkit-core-v.svg)
+
 ## 3. 管脚定义
 
 ```{image} assets/SF32LB57-DevKit-Core-V-T-pinout.svg
@@ -356,8 +360,9 @@ H4 接通 CH343P 供电，H7、H8 分别接通 MCU 的 PA19（TXD）和 PA18（R
 
 ## 6. 相关文档
 
-- [SF32LB57X芯片技术规格书](https://downloads.sifli.com/docs/Datasheet/%E5%B8%B8%E4%BE%9B%E7%94%B5/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf)
-- [SF32LB57X用户手册](https://downloads.sifli.com/docs/Datasheet/%E9%94%82%E7%94%B5/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf)
+- [SF32LB57X 芯片技术规格书（3.3 V 供电）](https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf)
+- [SF32LB57x 芯片技术规格书（锂电池供电）](https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf)
+- [SF32LB57X用户手册](https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf)
 - [SF32LB57-DevKit-Core-V设计图纸](https://downloads.sifli.com/hardware/files/documentation/SF32LB57-DevKit-Core-V-V100_2026-12-03.zip)
 - [显示屏转接板制作指南](SF-DevKit-LCM-Adapter)
 - [硬件知识库-查询信息和原理图审图](https://github.com/OpenSiFli/SiFli-HKB)

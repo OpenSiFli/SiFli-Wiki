@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1228" viewBox="0 0 1280 1228" role="img" aria-labelledby="title description" xml:lang="en">
+<title id="title">SF32LB57X  ·  3.3 V supply   Chip block diagram</title>
+<desc id="description">HCPU + ACPU · LCPU · Dual-mode Bluetooth controller · Dual-mode Bluetooth PHY · DS5702 V0.2.3</desc>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1280" height="1228" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<rect x="32" y="27" width="7" height="37" rx="2" fill="#13afcc" stroke="none" stroke-width="1.6"/>
+<text x="56" y="58" font-size="35" font-weight="700" fill="#103558" text-anchor="start">SF32LB57X  ·  3.3 V supply</text>
+<text x="995" y="54" font-size="22" font-weight="600" fill="#304e68" text-anchor="end">592 KB SRAM</text>
+<text x="1248" y="54" font-size="23" font-weight="600" fill="#006f9b" text-anchor="end">Chip block diagram</text>
+<path d="M32 84H1248" fill="none" stroke="#bcd0df" stroke-width="1.5"/>
+<g id="hpsys">
+<rect x="32" y="106" width="790" height="584" rx="13" fill="#e9f6fc" stroke="#91c7de" stroke-width="1.6"/>
+<text x="50" y="144" font-size="24" font-weight="700" fill="#103558" text-anchor="start">HPSYS  ·  High-performance system</text>
+<text x="804" y="143" font-size="20" font-weight="600" fill="#103558" text-anchor="end">512 KB shared SRAM</text>
+<rect x="48" y="162" width="372" height="150" rx="10" fill="#103558" stroke="none" stroke-width="1.6"/>
+<path d="M5 5H19V19H5Z M9 9H15V15H9Z M8 2V5 M12 2V5 M16 2V5 M8 19V22 M12 19V22 M16 19V22 M2 8H5 M2 12H5 M2 16H5 M19 8H22 M19 12H22 M19 16H22" transform="translate(66 179) scale(1.2083333333333333)" stroke="#93e4ed" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="106" y="204" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">HCPU</text>
+<text x="402" y="202" font-size="22" font-weight="600" fill="#ffffff" text-anchor="end">Up to 240 MHz</text>
+<text x="234" y="234" font-size="20" font-weight="500" fill="#ffffff" text-anchor="middle">Arm Cortex-M33  ·  STAR-MC1</text>
+<text x="234" y="265" font-size="20" font-weight="500" fill="#ffffff" text-anchor="middle">32 KB I-Cache  ·  16 KB D-Cache</text>
+<text x="234" y="296" font-size="20" font-weight="500" fill="#ffffff" text-anchor="middle">FPU  ·  MPU</text>
+<rect x="434" y="162" width="372" height="150" rx="10" fill="#103558" stroke="none" stroke-width="1.6"/>
+<path d="M5 5H19V19H5Z M9 9H15V15H9Z M8 2V5 M12 2V5 M16 2V5 M8 19V22 M12 19V22 M16 19V22 M2 8H5 M2 12H5 M2 16H5 M19 8H22 M19 12H22 M19 16H22" transform="translate(452 179) scale(1.2083333333333333)" stroke="#93e4ed" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="492" y="204" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">ACPU</text>
+<text x="788" y="202" font-size="22" font-weight="600" fill="#ffffff" text-anchor="end">Up to 240 MHz</text>
+<text x="620" y="234" font-size="20" font-weight="500" fill="#ffffff" text-anchor="middle">Arm Cortex-M33  ·  STAR-MC1</text>
+<text x="620" y="265" font-size="20" font-weight="500" fill="#ffffff" text-anchor="middle">16 KB I-Cache  ·  8 KB D-Cache</text>
+<text x="620" y="296" font-size="20" font-weight="500" fill="#ffffff" text-anchor="middle">FPU  ·  MPU</text>
+<path d="M234 312V327" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M620 312V327" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M234 341V327H620V341 M427 327V410 M234 423V410H620V423" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<circle cx="427" cy="327" r="4.5" fill="#1488aa"/>
+<circle cx="427" cy="410" r="4.5" fill="#1488aa"/>
+<rect x="48" y="341" width="372" height="56" rx="8" fill="#ffffff" stroke="#9bc9dc" stroke-width="1.6"/>
+<text x="234" y="376" font-size="20" font-weight="600" fill="#006f9b" text-anchor="middle">GPDMA  ·  PTM  ·  FreeIO</text>
+<rect x="434" y="341" width="372" height="56" rx="8" fill="#ffffff" stroke="#9bc9dc" stroke-width="1.6"/>
+<text x="620" y="376" font-size="20" font-weight="600" fill="#006f9b" text-anchor="middle">eShield  ·  AES / HASH / CRC / TRNG</text>
+<rect x="48" y="423" width="372" height="250" rx="10" fill="#ffffff" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 7L12 2L22 7L12 12Z M2 12L12 17L22 12 M2 17L12 22L22 17" transform="translate(65 437) scale(1.125)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="103" y="459" font-size="23" font-weight="700" fill="#006f9b" text-anchor="start">Graphics acceleration</text>
+<path d="M65 477h338" fill="none" stroke="#bcd0df" stroke-width="1.3"/>
+<text x="66" y="503" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">ePicasso 3.0  ·  2D / 2.5D GPU</text>
+<text x="66" y="533" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">2048 × 2048  ·  Layers + background</text>
+<text x="66" y="563" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">Rotation 0.1° / 60 fps</text>
+<text x="66" y="594" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">Scaling / projection / mirroring</text>
+<text x="66" y="624" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">eZip 3.0 lossless decode  ·  eZip-A</text>
+<text x="66" y="654" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">JPEG / MJPEG decode</text>
+<rect x="434" y="423" width="372" height="250" rx="10" fill="#ffffff" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 4H22V18H2Z M8 21H16 M12 18V21 M6 13L10 9 M10 13L12 11" transform="translate(451 437) scale(1.125)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="489" y="459" font-size="23" font-weight="700" fill="#006f9b" text-anchor="start">Display &amp; camera</text>
+<path d="M451 477h338" fill="none" stroke="#bcd0df" stroke-width="1.3"/>
+<text x="452" y="503" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">1 × LCDC  ·  AOD  ·  JDI</text>
+<text x="452" y="533" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">SPI / Dual SPI / Quad SPI</text>
+<text x="452" y="563" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">DBI 8080  ·  DPI RGB 24 bit</text>
+<text x="452" y="594" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">EPD 8 / 16 bit</text>
+<text x="452" y="624" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">1 × DCMI  ·  DVP 16 bit</text>
+<text x="452" y="654" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">Camera SPI / DSPI / QSPI</text>
+</g>
+<path d="M823 237H855" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M823 237l12 -6v12Z" fill="#1488aa"/>
+<path d="M855 237l-12 -6v12Z" fill="#1488aa"/>
+<g id="lpsys">
+<rect x="856" y="106" width="392" height="584" rx="13" fill="#e9f8f5" stroke="#95cfc8" stroke-width="1.6"/>
+<text x="874" y="144" font-size="24" font-weight="700" fill="#006e70" text-anchor="start">LPSYS  ·  Low-power system</text>
+<rect x="872" y="162" width="360" height="150" rx="10" fill="#006e70" stroke="none" stroke-width="1.6"/>
+<path d="M5 5H19V19H5Z M9 9H15V15H9Z M8 2V5 M12 2V5 M16 2V5 M8 19V22 M12 19V22 M16 19V22 M2 8H5 M2 12H5 M2 16H5 M19 8H22 M19 12H22 M19 16H22" transform="translate(890 179) scale(1.2083333333333333)" stroke="#93e4ed" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="930" y="204" font-size="28" font-weight="700" fill="#ffffff" text-anchor="start">LCPU</text>
+<text x="1214" y="202" font-size="22" font-weight="600" fill="#ffffff" text-anchor="end">Up to 24 MHz</text>
+<text x="1052" y="242" font-size="20" font-weight="500" fill="#ffffff" text-anchor="middle">Arm Cortex-M33  ·  STAR-MC1</text>
+<text x="1052" y="288" font-size="20" font-weight="500" fill="#ffffff" text-anchor="middle">80 KB Retention SRAM</text>
+<g id="bluetooth">
+<path d="M1052 312V329 M1052 387V404" fill="none" stroke="#20918e" stroke-width="2.4"/>
+<rect x="872" y="329" width="360" height="58" rx="8" fill="#ffffff" stroke="#95cfc8" stroke-width="1.6"/>
+<text x="1052" y="366" font-size="21" font-weight="700" fill="#006e70" text-anchor="middle">Dual-mode Bluetooth controller</text>
+<rect x="872" y="404" width="360" height="64" rx="8" fill="#ffffff" stroke="#95cfc8" stroke-width="1.6"/>
+<text x="1052" y="431" font-size="21" font-weight="700" fill="#006e70" text-anchor="middle">Dual-mode Bluetooth PHY</text>
+<text x="1052" y="456" font-size="19" font-weight="500" fill="#006e70" text-anchor="middle">BR / EDR2 / EDR3  +  BLE / LE LR</text>
+<path d="M12 12V22 M14 10a2 2 0 1 1-4 0a2 2 0 0 1 4 0 M8 5a6.4 6.4 0 0 0 0 10 M16 5a6.4 6.4 0 0 1 0 10 M5 2a10.7 10.7 0 0 0 0 16 M19 2a10.7 10.7 0 0 1 0 16" transform="translate(891 479) scale(1.0416666666666667)" stroke="#006e70" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1073" y="500" font-size="21" font-weight="700" fill="#006e70" text-anchor="middle">Bluetooth 6.3  ·  LE Audio</text>
+<path d="M887 513H1217" fill="none" stroke="#95cfc8" stroke-width="1.4"/>
+<text x="1052" y="542" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">Sensitivity  BLE 1 Mbps  −100 dBm</text>
+<text x="1052" y="571" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">BR   −96 dBm   ·   EDR2   −95 dBm</text>
+<text x="1052" y="600" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">RX (BR)   3.0 mA @ 3.3 V</text>
+<text x="1052" y="629" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">TX (EDR2/3)   +13 dBm</text>
+<text x="1052" y="658" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">TX (BR / BLE)   +17 dBm</text>
+</g></g>
+<rect x="32" y="710" width="392" height="256" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 5H22V17H2Z M6 9V13 M10 9V13 M14 9V13 M18 9V13 M5 17V20 M9 17V20 M15 17V20 M19 17V20" transform="translate(49 724) scale(1.125)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="87" y="746" font-size="23" font-weight="700" fill="#006f9b" text-anchor="start">Memory &amp; expansion</text>
+<path d="M49 764h358" fill="none" stroke="#bcd0df" stroke-width="1.3"/>
+<text x="50" y="791" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">3 × MPI  ·  SiP / External</text>
+<text x="50" y="822" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">SiP  ·  OPI PSRAM 156 MHz</text>
+<text x="50" y="853" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">SiP  ·  QSPI NOR 104 MHz</text>
+<text x="50" y="884" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">External QSPI NOR / NAND</text>
+<text x="50" y="915" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">External SD NAND / eMMC</text>
+<text x="50" y="946" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">On-the-fly flash decryption</text>
+<rect x="444" y="710" width="392" height="256" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 5H22V19H2Z M6 9v1 M10 9v1 M14 9v1 M18 9v1 M6 14v1 M10 14v1 M14 14v1 M18 14v1" transform="translate(461 724) scale(1.125)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="499" y="746" font-size="23" font-weight="700" fill="#006f9b" text-anchor="start">Peripheral interfaces</text>
+<path d="M461 764h358" fill="none" stroke="#bcd0df" stroke-width="1.3"/>
+<text x="462" y="791" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">3 × UART  ·  4 × I²C  ·  2 × SPI</text>
+<text x="462" y="822" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">2 × CAN 2.0B  ·  1 Mbps</text>
+<text x="462" y="853" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">2 × I²S  ·  2 × PDM</text>
+<text x="462" y="884" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">2 × SD / SDIO / eMMC</text>
+<text x="462" y="915" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">1 × USB 2.0 FS  ·  Host / Device</text>
+<text x="462" y="946" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">Up to 58 GPIOs + 6 GPOs / MPI</text>
+<rect x="856" y="710" width="392" height="256" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M22 12a10 10 0 1 1-20 0a10 10 0 0 1 20 0 M12 6V12L16 15" transform="translate(873 724) scale(1.125)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="911" y="746" font-size="23" font-weight="700" fill="#006f9b" text-anchor="start">Timers</text>
+<path d="M873 764h358" fill="none" stroke="#bcd0df" stroke-width="1.3"/>
+<text x="874" y="791" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">2 × 16-bit GPTIM  ·  General</text>
+<text x="874" y="822" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">4 × 32-bit BTIM  ·  Basic</text>
+<text x="874" y="853" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">2 × 32-bit ATIM  ·  Advanced</text>
+<text x="874" y="884" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">2 × 24-bit LPTIM  ·  Low power</text>
+<text x="874" y="915" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">1 × RTC  ·  1 × PWM</text>
+<text x="874" y="946" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">2 × WDT (24 bit)  ·  1 × IWDT</text>
+<rect x="32" y="986" width="392" height="166" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M12 2V6 M12 18V22 M2 12H6 M18 12H22 M20 12a8 8 0 1 1-16 0a8 8 0 0 1 16 0 M14 12a2 2 0 1 1-4 0a2 2 0 0 1 4 0" transform="translate(49 1000) scale(1.125)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="87" y="1022" font-size="23" font-weight="700" fill="#006f9b" text-anchor="start">Analog peripherals</text>
+<path d="M49 1040h358" fill="none" stroke="#bcd0df" stroke-width="1.3"/>
+<text x="50" y="1067" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">1 × 12-bit SAR ADC  ·  12 channels</text>
+<text x="50" y="1100" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">11 single-ended / 5 differential</text>
+<text x="50" y="1132" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">1 × Temperature sensor</text>
+<rect x="444" y="986" width="392" height="166" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 10V14 M6 6V18 M10 2V22 M14 8V16 M18 5V19 M22 10V14" transform="translate(461 1000) scale(1.125)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="499" y="1022" font-size="23" font-weight="700" fill="#006f9b" text-anchor="start">Audio</text>
+<path d="M461 1040h358" fill="none" stroke="#bcd0df" stroke-width="1.3"/>
+<text x="462" y="1067" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">2 × 24-bit ADC  ·  SNR 97 dB</text>
+<text x="462" y="1100" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">1 × 24-bit DAC  ·  SNR 109 dB</text>
+<text x="462" y="1132" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">8–96 kHz  ·  MICBIAS 1.4–2.8 V</text>
+<rect x="856" y="986" width="392" height="166" rx="10" fill="#fff8ec" stroke="#e5c090" stroke-width="1.6"/>
+<path d="M14 2L4 14H11L10 22L20 9H13Z" transform="translate(873 1000) scale(1.125)" stroke="#99520e" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="911" y="1022" font-size="23" font-weight="700" fill="#99520e" text-anchor="start">Power management</text>
+<path d="M873 1040h358" fill="none" stroke="#e5c090" stroke-width="1.3"/>
+<text x="874" y="1067" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">PVDD 2.97–3.63 V</text>
+<text x="874" y="1100" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">Buck  ·  2 × 3.3 V / 150 mA LDO</text>
+<text x="874" y="1132" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">Shutdown  1 μA @ 3.3 V</text>
+<path d="M32 1172H1248" fill="none" stroke="#bcd0df" stroke-width="1.5"/>
+<text x="32" y="1205" font-size="20" font-weight="600" fill="#304e68" text-anchor="start">QFN68L  ·  QFN80L  ·  BGA112</text>
+<text x="1248" y="1205" font-size="19" font-weight="400" fill="#304e68" text-anchor="end">DS5702 V0.2.3</text>
+</g>
+</svg>

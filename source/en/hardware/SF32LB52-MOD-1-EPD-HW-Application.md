@@ -293,7 +293,7 @@ For the analog signal output DACP/DACN pins, place the corresponding circuit com
 
 ## References
 
-[DS5203-SF32LB52-MOD-1 Technical Datasheet](index)
+[DS5203-SF32LB52-MOD-1 Technical Datasheet (Chinese)](https://downloads.sifli.com/user%20manual/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf)
 
 [SF32-OED-6'-EPD Open-Source Hardware Resources](https://oshwhub.com/sifli/sf32-oed-6-epd-v110)
 

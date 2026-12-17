@@ -67,12 +67,9 @@ The development board has the following features:
     - Independent Wi-Fi 3.3V power supply: ETA3425D2G Buck (U7), controlled by IOEX_WF_PWREN
     - IO expander: AW9523BTOR (U11), I2C interface, expanding 16 controllable IOs
 
-### Block Diagram
-  
-<img src="assets/57DEVKIT_LCD_Block_Diagram.png" alt="Block_Diagram" width="80%" align="center" /> 
+### System block diagram
 
-<div align="center"> Development board block diagram </div>   <br> <br>  
-
+![SF32LB57-DevKit-LCD development board system block diagram](../../diagrams/sf32lb57-devkit-lcd.svg)
 
 ## Component Introduction
 

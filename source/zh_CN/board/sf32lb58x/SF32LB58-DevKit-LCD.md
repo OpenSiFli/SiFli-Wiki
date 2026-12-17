@@ -75,13 +75,10 @@ SF32LB58-DevKit-LCD是一款基于SF32LB58-MOD模组的开发板，主要用于�
     - 小核GPIO输入输出接口，40pin排针
 
 
-### 功能框图
+### 系统框图
 
-<img src="assets/SF32LB58x_DevKit-LCD_Block_Diagram.png" alt="Block_Diagram" width="80%" align="center" /> 
+![SF32LB58-DevKit-LCD 开发板系统框图](../../diagrams/sf32lb58-devkit-lcd.svg)
 
-<div align="center"> 开发板功能框图 </div>   <br> <br> <br> 
-
- 
 ### 组件介绍
 
 SF32LB58-DevKit-LCD开发板的主板是整个套件的核心，该主板集成了SF32LB58-MOD-N16R32N1模组，并提供MIPI-DSI和DPI/RGB888的LCD连接座

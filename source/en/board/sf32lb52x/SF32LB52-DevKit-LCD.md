@@ -47,12 +47,14 @@ This development board has the following features:
     - Supports TF cards using the SPI interface, with an onboard Micro SD card slot
 
 
-### Functional Block Diagram
+### System block diagram
 
-```{figure} assets/SF32LB52x_DevKit-LCD_Block_Diagram.png
-:scale: 110%
-Development board functional block diagram
+```{figure} ../../diagrams/sf32lb52-devkit-lcd.svg
+:alt: SF32LB52-DevKit-LCD development board system block diagram
+
+Development board system block diagram
 ```
+
 ### Component Introduction
 
 The main board of the SF32LB52-DevKit-LCD development board is the core of the entire kit. This main board integrates the SF32LB52-MOD-N16R8 module and provides QSPI and MUC8 LCD connectors.

@@ -1,11 +1,11 @@
 {
   "schema_version": "1.0",
-  "last_updated": "2026-06-23",
+  "last_updated": "2026-12-17",
   "site": "https://wiki.sifli.com/",
   "description": "Machine-readable SiFli product index for AI, agent, and LLM retrieval. Products cover low-power Bluetooth MCU, LVGL graphics, smartwatch, wearable, and AIoT applications.",
   "indexes": {
-    "english": "https://wiki.sifli.com/en/silicon/product-index.html",
-    "chinese": "https://wiki.sifli.com/silicon/product-index.html",
+    "english": "https://wiki.sifli.com/en/docs/product-index.html",
+    "chinese": "https://wiki.sifli.com/docs/product-index.html",
     "llms": "https://wiki.sifli.com/llms-products.txt"
   },
   "products": [
@@ -17,8 +17,8 @@
       "summary": "Low-power Bluetooth MCU series for wearable, smartwatch, LVGL GUI, audio, and AIoT products.",
       "applications": ["low-power Bluetooth", "BLE", "LVGL graphics", "smartwatch", "wearable", "AIoT", "audio"],
       "canonical_urls": {
-        "en": "https://wiki.sifli.com/en/silicon/product-index.html#sf32lb52x-lithium-battery-powered-version",
-        "zh_CN": "https://wiki.sifli.com/silicon/product-index.html#sf32lb52x"
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb52x-lithium-battery-powered-version",
+        "zh_CN": "https://wiki.sifli.com/docs/product-index.html#sf32lb52x"
       },
       "sdk": "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html",
       "api": "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html",
@@ -28,16 +28,16 @@
       },
       "documents": {
         "product_brief": {
-          "en": "https://downloads.sifli.com/user%20manual/PB5201-SF32LB52x-Product%20Brief.pdf",
-          "zh_CN": "https://downloads.sifli.com/user%20manual/PB5201-SF32LB52x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B.pdf"
+          "en": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-Product%20Brief%20V0p9.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf"
         },
         "datasheet": {
-          "en": "https://downloads.sifli.com/user%20manual/DS5201-SF32LB52x-Datasheet%20V2p5p3.pdf",
-          "zh_CN": "https://downloads.sifli.com/user%20manual/DS5201-SF32LB52x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V2p5p3.pdf"
+          "en": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V2p5p5.pdf"
         },
         "user_manual": {
-          "en": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201%E2%80%90SF32LB52x%E2%80%90EN.pdf",
-          "zh_CN": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201%E2%80%90SF32LB52x%E2%80%90CN.pdf"
+          "en": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-User%20Manual%20V0p8p8.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf"
         }
       }
     },
@@ -49,8 +49,8 @@
       "summary": "3.3 V supply version of the SF32LB52 family for low-power Bluetooth, LVGL GUI, display, smartwatch, wearable, and AIoT products.",
       "applications": ["low-power Bluetooth", "BLE", "LVGL graphics", "smartwatch", "wearable", "AIoT", "3.3 V embedded design"],
       "canonical_urls": {
-        "en": "https://wiki.sifli.com/en/silicon/product-index.html#sf32lb52x-3-3-v-supply-version",
-        "zh_CN": "https://wiki.sifli.com/silicon/product-index.html#sf32lb52x-3-3-v"
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb52x-3-3-v-supply-version",
+        "zh_CN": "https://wiki.sifli.com/docs/product-index.html#sf32lb52x-3-3v"
       },
       "sdk": "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html",
       "api": "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html",
@@ -60,16 +60,16 @@
       },
       "documents": {
         "product_brief": {
-          "en": "https://downloads.sifli.com/user%20manual/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf",
-          "zh_CN": "https://downloads.sifli.com/user%20manual/PB5202-SF32LB52X-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p1.pdf"
+          "en": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p1.pdf"
         },
         "datasheet": {
-          "en": "https://downloads.sifli.com/user%20manual/DS5202-SF32LB52X-Datasheet%20V0p2p5.pdf",
-          "zh_CN": "https://downloads.sifli.com/user%20manual/DS5202-SF32LB52X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p5.pdf"
+          "en": "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p6.pdf"
         },
         "user_manual": {
-          "en": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201%E2%80%90SF32LB52x%E2%80%90EN.pdf",
-          "zh_CN": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201%E2%80%90SF32LB52x%E2%80%90CN.pdf"
+          "en": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-User%20Manual%20V0p8p8.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf"
         }
       }
     },
@@ -81,8 +81,8 @@
       "summary": "Higher-performance low-power Bluetooth MCU series for advanced GUI, LVGL graphics, multimedia, smartwatch, wearable, and AIoT products.",
       "applications": ["low-power Bluetooth", "BLE", "LVGL graphics", "smartwatch", "wearable", "AIoT", "multimedia", "audio"],
       "canonical_urls": {
-        "en": "https://wiki.sifli.com/en/silicon/product-index.html#sf32lb56x-series",
-        "zh_CN": "https://wiki.sifli.com/silicon/product-index.html#sf32lb56x"
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb56x-series",
+        "zh_CN": "https://wiki.sifli.com/docs/product-index.html#sf32lb56x"
       },
       "sdk": "https://docs.sifli.com/projects/sdk/latest/sf32lb56x/index.html",
       "api": "https://docs.sifli.com/projects/sdk/latest/sf32lb56x/api/index.html",
@@ -94,16 +94,16 @@
       },
       "documents": {
         "product_brief": {
-          "en": "https://downloads.sifli.com/silicon/PB0056-SF32LB56x-Product%20Brief%20V1p1.pdf",
-          "zh_CN": "https://downloads.sifli.com/silicon/PB0056-SF32LB56x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V1p1.pdf"
+          "en": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB56x/PB0056-SF32LB56x-Product%20Brief%20V1p2.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB56x/PB0056-SF32LB56x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V1p2.pdf"
         },
         "datasheet": {
-          "en": "https://downloads.sifli.com/user%20manual/DS5601-SF32LB56x-Datasheet%20V1p9p2.pdf",
-          "zh_CN": "https://downloads.sifli.com/user%20manual/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p2.pdf"
+          "en": "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-Datasheet%20V1p9p4.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf"
         },
         "user_manual": {
-          "en": "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601%E2%80%90SF32LB56x%E2%80%90EN.pdf",
-          "zh_CN": "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601%E2%80%90SF32LB56x%E2%80%90CN.pdf"
+          "en": "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-User%20mannual%20V1p0p5.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V1p0p5.pdf"
         }
       }
     },
@@ -115,8 +115,8 @@
       "summary": "High-performance MCU series for advanced display, LVGL graphics, multimedia, Bluetooth, smartwatch, wearable, and AIoT products.",
       "applications": ["Bluetooth", "BLE", "LVGL graphics", "smartwatch", "wearable", "AIoT", "multimedia", "display"],
       "canonical_urls": {
-        "en": "https://wiki.sifli.com/en/silicon/product-index.html#sf32lb58x-series",
-        "zh_CN": "https://wiki.sifli.com/silicon/product-index.html#sf32lb58x"
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb58x-series",
+        "zh_CN": "https://wiki.sifli.com/docs/product-index.html#sf32lb58x"
       },
       "sdk": "https://docs.sifli.com/projects/sdk/latest/sf32lb58x/index.html",
       "api": "https://docs.sifli.com/projects/sdk/latest/sf32lb58x/api/index.html",
@@ -126,16 +126,16 @@
       },
       "documents": {
         "product_brief": {
-          "en": "https://downloads.sifli.com/silicon/PB0058-SF32LB58x-Product%20Brief%20V0p7.pdf",
-          "zh_CN": "https://downloads.sifli.com/silicon/PB0058-SF32LB58x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p7.pdf"
+          "en": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB58x/PB5801-SF32LB58x-Product%20Brief%20V0p9.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB58x/PB5801-SF32LB58x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf"
         },
         "datasheet": {
-          "en": "https://downloads.sifli.com/user%20manual/DS5801-SF32LB58x-Datasheet%20V1p8p3.pdf",
-          "zh_CN": "https://downloads.sifli.com/user%20manual/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p3.pdf"
+          "en": "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-Datasheet%20V1p8p9.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf"
         },
         "user_manual": {
-          "en": "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801%E2%80%90SF32LB58x%E2%80%90EN.pdf",
-          "zh_CN": "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801%E2%80%90SF32LB58x%E2%80%90CN.pdf"
+          "en": "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-User%20mannual%20V0p4p6.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p4p6.pdf"
         }
       }
     },
@@ -147,8 +147,8 @@
       "summary": "SiFli Bluetooth MCU series with hardware design, SDK, and API documentation.",
       "applications": ["Bluetooth", "BLE", "embedded products", "wearable", "AIoT"],
       "canonical_urls": {
-        "en": "https://wiki.sifli.com/en/silicon/product-index.html#sf32lb55x-series",
-        "zh_CN": "https://wiki.sifli.com/silicon/product-index.html#sf32lb55x"
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb55x-series",
+        "zh_CN": "https://wiki.sifli.com/docs/product-index.html#sf32lb55x"
       },
       "sdk": "https://docs.sifli.com/projects/sdk/latest/sf32lb55x/index.html",
       "api": "https://docs.sifli.com/projects/sdk/latest/sf32lb55x/api/index.html",
@@ -162,8 +162,8 @@
           "zh_CN": "https://downloads.sifli.com/silicon/PB0001-SF32LB55x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V1p3.pdf"
         },
         "datasheet": {
-          "en": "https://downloads.sifli.com/user%20manual/DS5501-SF32LB55x-Datasheet%20V1p7p2.pdf",
-          "zh_CN": "https://downloads.sifli.com/user%20manual/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf"
+          "en": "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-Datasheet%20V1p7p2.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf"
         }
       }
     },
@@ -175,8 +175,8 @@
       "summary": "SiFli power-management product used in MCU system designs.",
       "applications": ["power management", "PMIC", "smartwatch", "wearable", "AIoT"],
       "canonical_urls": {
-        "en": "https://wiki.sifli.com/en/silicon/product-index.html#sf30147-series",
-        "zh_CN": "https://wiki.sifli.com/silicon/product-index.html#sf30147"
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf30147-series",
+        "zh_CN": "https://wiki.sifli.com/docs/product-index.html#sf30147"
       },
       "documents": {
         "product_brief": {
@@ -184,8 +184,8 @@
           "zh_CN": "https://downloads.sifli.com/silicon/PB0002-SF30147-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf"
         },
         "datasheet": {
-          "en": "https://downloads.sifli.com/silicon/DS0002-SF30147-Datasheet%20V0p6.pdf",
-          "zh_CN": "https://downloads.sifli.com/silicon/DS0002-SF30147-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p6.pdf"
+          "en": "https://downloads.sifli.com/docs/Datasheet/sf3017/DS0002-SF30147-Datasheet%20V0p7.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/Datasheet/sf3017/DS0002-SF30147-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p7.pdf"
         }
       }
     }

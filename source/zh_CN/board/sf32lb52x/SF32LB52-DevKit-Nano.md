@@ -73,6 +73,10 @@ SF32LB52-DevKit-Nano是基于思澈科技SF32LB52BU56/SF32LB52JUD6芯片的开�
     - 板载VBUS 5V转3.3V的LDO芯片
     - 板载电源开关，可以通过CH340N的RTS#管脚控制使能，来实现MCU的复位 
 
+### 系统框图
+
+![SF32LB52-DevKit-Nano 开发板系统框图](../../diagrams/sf32lb52-devkit-nano.svg)
+
 ## 3. 管脚定义
 
 <img src="assets/SF32LB52-DevKit-Nano-T-pinout.svg" width="100%" align="center" /> 

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SiFli 系统框图</title>
+<style>
+  * { box-sizing: border-box }
+  body {
+    margin: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column;
+    background: white; color: #10385e; font: 14px "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  header, nav, .picker, .files, button, a { display: flex; align-items: center }
+  header {
+    gap: 18px; padding: 12px clamp(12px, 2vw, 36px);
+    border-bottom: 1px solid #dce7ef; white-space: nowrap;
+  }
+  h1 { font-size: 17px; margin: 0; letter-spacing: .01em }
+  button, select, a {
+    height: 36px; border-radius: 6px; border: 1px solid #ccdae6; background: white;
+    color: inherit; padding: 0 12px; font: inherit; font-weight: 600; cursor: pointer;
+    gap: 6px; justify-content: center; text-decoration: none;
+  }
+  :is(button, a, select):hover { border-color: #0087ad; background: #eef9fc }
+  :focus-visible { outline: 2px solid #0087ad; outline-offset: 2px }
+  nav { padding: 3px; border-radius: 8px; background: #edf3f7 }
+  nav button { height: 30px; border: 0; background: none }
+  nav [aria-pressed=true] { color: white; background: #10385e }
+  .picker { flex: 1; min-width: 0; max-width: 420px; gap: 6px; margin-right: auto }
+  .picker button { width: 36px; padding: 0; flex: none }
+  select { min-width: 0; width: 100%; text-overflow: ellipsis }
+  svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round }
+  .files { gap: 6px }
+  .files a { background: #007b9e; border-color: #007b9e; color: white }
+  .files a:hover { background: #006786 }
+  button:disabled { opacity: .5; cursor: wait }
+  main { overflow: auto; display: flex; flex: 1; min-height: 0 }
+  img { display: block; flex: none; margin: auto; cursor: zoom-in }
+  img[aria-pressed=true] { cursor: zoom-out }
+  img:focus-visible { outline-offset: -3px }
+  #zoom { display: none }
+  @media (max-width: 1100px) {
+    header { gap: 10px }
+    h1 { display: none }
+    nav button { padding: 0 9px }
+  }
+  @media (max-width: 860px) {
+    header { flex-wrap: wrap; justify-content: space-between; padding: 10px 12px }
+    .picker { order: 1; flex-basis: 100%; max-width: none }
+    button, select, a { height: 40px }
+    nav button { height: 34px }
+  }
+  @media (max-width: 550px) {
+    header { gap: 8px; font-size: 13px }
+    .files { order: 2; width: 100% }
+    .files > * { flex: 1 }
+    .picker { order: 3 }
+    #zoom { display: flex; margin: 8px auto 16px; flex: none }
+  }
+  @media (max-height: 500px) {
+    header { padding-block: 4px; gap: 4px; font-size: 12px }
+    nav button, .files > * { padding-inline: 7px }
+    .picker { order: 0; flex-basis: 180px }
+    button, select, a { height: 32px }
+    nav button { height: 26px }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>SiFli 系统框图</h1>
+  <nav id="categories">
+    <button value="board">开发板</button>
+    <button value="chip">芯片</button>
+    <button value="module">模组</button>
+  </nav>
+  <div class="picker">
+    <button id="prev"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button>
+    <select id="models"></select>
+    <button id="next"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button>
+  </div>
+  <nav id="languages">
+    <button value="zh" lang="zh-CN">中文</button>
+    <button value="en" lang="en">EN</button>
+  </nav>
+  <div class="files">
+    <a id="svg" download><svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>SVG</a>
+    <button id="png"><svg viewBox="0 0 20 20"><path d="M10 2v10m-4-4 4 4 4-4M3 13v4h14v-4"/></svg>PNG ×2</button>
+  </div>
+</header>
+<main><img id="diagram" role="button" tabindex="0" draggable="false" alt=""></main>
+<button id="zoom"></button>
+<script>
+const products = /*PRODUCTS*/[]
+const $ = id => document.getElementById(id)
+const img = $('diagram'), stage = img.parentElement, models = $('models')
+let product = products.find(p => p.id === 'sf32lb57-devkit-lcd') || products[0]
+let lang = 'zh', zoom = false
+const t = (zh, en) => lang === 'zh' ? zh : en
+
+function resize() {
+  if (!img.naturalWidth) return
+  const fit = Math.min(stage.clientWidth, stage.clientHeight * img.naturalWidth / img.naturalHeight)
+  img.width = Math.floor(zoom ? Math.max(fit * 2, img.naturalWidth) : fit)
+  img.setAttribute('aria-pressed', zoom)
+  img.title = zoom ? t('还原', 'Fit to window') : t('放大', 'Zoom in')
+  $('zoom').textContent = zoom ? t('查看全图', 'Fit to window') : t('放大查看', 'Zoom in')
+}
+
+function show(p) {
+  product = p
+  const src = new Blob([p[lang + 'Svg']], { type: 'image/svg+xml;charset=utf-8' })
+  if (img.src) URL.revokeObjectURL(img.src)
+  $('svg').download = p.id + '-' + lang + '.svg'
+  $('svg').href = img.src = URL.createObjectURL(src)
+  img.alt = p[lang] + t(' 系统框图', ' block diagram')
+  document.title = img.alt + ' · SiFli'
+  models.value = p.id
+  zoom = false
+  $('png').disabled = true
+}
+
+function selectGroup(p) {
+  document.documentElement.lang = t('zh-CN', 'en')
+  document.querySelector('h1').textContent = t('SiFli 系统框图', 'SiFli Diagrams')
+  $('prev').title = t('上一款 (←)', 'Previous (←)')
+  $('next').title = t('下一款 (→)', 'Next (→)')
+  models.setAttribute('aria-label', t('产品型号', 'Product'))
+  $('svg').title = t('下载 SVG 原图', 'Download original SVG')
+  $('png').title = t('下载两倍分辨率 PNG', 'Download 2× PNG')
+  const names = {board: t('开发板', 'Boards'), chip: t('芯片', 'Chips'), module: t('模组', 'Modules')}
+  for (const b of $('categories').children) {
+    b.textContent = names[b.value]
+    b.setAttribute('aria-pressed', b.value === p.type)
+  }
+  for (const b of $('languages').children) b.setAttribute('aria-pressed', b.value === lang)
+  models.replaceChildren(...products.filter(q => q.type === p.type).map(q => new Option(q[lang], q.id)))
+  show(p)
+}
+
+function step(delta) {
+  models.selectedIndex = (models.selectedIndex + delta + models.length) % models.length
+  models.onchange()
+}
+
+models.onchange = () => show(products.find(p => p.id === models.value))
+$('prev').onclick = () => step(-1)
+$('next').onclick = () => step(1)
+for (const b of $('categories').children) {
+  b.onclick = () => selectGroup(product.type === b.value ? product : products.find(p => p.type === b.value))
+}
+for (const b of $('languages').children) {
+  b.onclick = () => { lang = b.value; selectGroup(product) }
+}
+document.onkeydown = e => {
+  if (e.altKey || e.ctrlKey || e.metaKey) return
+  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+    e.preventDefault()
+    step(e.key === 'ArrowRight' ? 1 : -1)
+  } else if (e.key === 'Escape' && zoom) img.click()
+  else if (e.target === img && (e.key === 'Enter' || e.key === ' ')) {
+    e.preventDefault()
+    img.click()
+  }
+}
+
+img.onload = () => { resize(); $('png').disabled = false }
+$('zoom').onclick = () => img.click()
+new ResizeObserver(resize).observe(stage)
+img.onclick = e => {
+  const x = e.detail ? e.offsetX / img.width : 0.5
+  const y = e.detail ? e.offsetY / img.height : 0.5
+  zoom = !zoom
+  resize()
+  stage.scrollTo(x * img.width - stage.clientWidth / 2, y * img.height - stage.clientHeight / 2)
+}
+
+$('png').onclick = () => {
+  const canvas = document.createElement('canvas')
+  canvas.width = img.naturalWidth * 2
+  canvas.height = img.naturalHeight * 2
+  canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height)
+  const link = document.createElement('a')
+  link.download = product.id + '-' + lang + '.png'
+  canvas.toBlob(blob => {
+    link.href = URL.createObjectURL(blob)
+    link.click()
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000)
+  })
+}
+if (product) selectGroup(product)
+</script>
+</body>
+</html>

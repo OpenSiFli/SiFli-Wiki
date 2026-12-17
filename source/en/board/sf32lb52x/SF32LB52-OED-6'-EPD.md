@@ -38,11 +38,9 @@ This development board has the following features:
 7.	SD Card
     - Supports TF cards using the SPI interface, with an onboard Micro SD card slot
 
-### Functional Block Diagram
+### System block diagram
 
-<img src="assets/SF32LB52_OED-6'-EPD_Block_Diagram.png" width="80%" align="center" /> 
-
-<div align="center"> Development Board Functional Block Diagram </div>  <br>  <br>
+![SF32LB52-OED-6'-EPD development board system block diagram](../../diagrams/sf32lb52-oed-epd.svg)
 
 ### Component Introduction
 
@@ -346,6 +344,6 @@ The development board has an onboard MEMS MIC and audio power amplifier chip.
 
 ## Related Documents
 
-- [DS5203-SF32LB52-MOD-1 Technical Datasheet](index)
+- [DS5203-SF32LB52-MOD-1 Technical Datasheet (Chinese)](https://downloads.sifli.com/user%20manual/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf)
 - [SF32LB52-OED-6'-EPD Design Files](https://downloads.sifli.com/hardware/files/documentation/ProPrj_SF32-OED-6'-EPD-V120.epro?)
 - [SiFli EPD_Reader Open-Source Software](https://github.com/OpenSiFli/EPD_Reader)

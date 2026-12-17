@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title description" xml:lang="zh-CN">
+<title id="title">SF32LB52-MOD-B   模组系统框图</title>
+<desc id="description">N16R4 在芯片封装内集成 PSRAM，NOR 闪存位于模组上。模组需稳压供电。</desc>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<rect x="32" y="27" width="7" height="37" rx="2" fill="#13afcc" stroke="none" stroke-width="1.6"/>
+<text x="56" y="58" font-size="35" font-weight="700" fill="#103558" text-anchor="start">SF32LB52-MOD-B</text>
+<text x="1248" y="54" font-size="23" font-weight="600" fill="#006f9b" text-anchor="end">模组系统框图</text>
+<path d="M32 84H1248" fill="none" stroke="#bcd0df" stroke-width="1.5"/>
+<rect x="32" y="111" width="1216" height="430" rx="14" fill="#ffffff" stroke="#1488aa" stroke-width="1.6" stroke-dasharray="9 6"/>
+<rect x="53" y="99" width="182" height="25" rx="10" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<text x="144" y="118" font-size="21" font-weight="700" fill="#006f9b" text-anchor="middle">模组内部</text>
+<rect x="60" y="144" width="452" height="369" rx="12" fill="#e9f6fc" stroke="#1488aa" stroke-width="1.6"/>
+<rect x="60" y="144" width="452" height="82" rx="12" fill="#103558" stroke="#103558" stroke-width="1.6"/>
+<rect x="60" y="212" width="452" height="24" rx="0" fill="#103558" stroke="#103558" stroke-width="1.6"/>
+<text x="286" y="188" font-size="29" font-weight="700" fill="#ffffff" text-anchor="middle">SF32LB52EUB6</text>
+<text x="286" y="220" font-size="21" font-weight="400" fill="#c1f1ff" text-anchor="middle">Cortex-M33 · 240 / 24 MHz</text>
+<text x="286" y="263.625" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">片上内存</text>
+<text x="286" y="292.625" font-size="22" font-weight="600" fill="#103558" text-anchor="middle">576 KB SRAM</text>
+<path d="M82 305.25h408" fill="none" stroke="#bdd9e7" stroke-width="1.4"/>
+<text x="286" y="332.875" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">无线连接</text>
+<text x="286" y="361.875" font-size="22" font-weight="600" fill="#103558" text-anchor="middle">双模蓝牙</text>
+<path d="M82 374.5h408" fill="none" stroke="#bdd9e7" stroke-width="1.4"/>
+<text x="286" y="402.125" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">图形引擎</text>
+<text x="286" y="431.125" font-size="22" font-weight="600" fill="#103558" text-anchor="middle">ePicasso 2.0</text>
+<path d="M82 443.75h408" fill="none" stroke="#bdd9e7" stroke-width="1.4"/>
+<text x="286" y="471.375" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">合封存储</text>
+<text x="286" y="500.375" font-size="22" font-weight="600" fill="#103558" text-anchor="middle">4 MB OPI PSRAM</text>
+<rect x="688" y="144" width="532" height="111" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 5H22V17H2Z M6 9V13 M10 9V13 M14 9V13 M18 9V13 M5 17V20 M9 17V20 M15 17V20 M19 17V20" transform="translate(705 183.5) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="752" y="194.5" font-size="23" font-weight="700" fill="#103558" text-anchor="start">模组闪存</text>
+<text x="752" y="222.5" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">16 MB QSPI NOR</text>
+<path d="M513 208.5H687" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M513 208.5l12 -6v12Z" fill="#1488aa"/>
+<path d="M687 208.5l-12 -6v12Z" fill="#1488aa"/>
+<text x="600" y="193.5" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">QSPI</text>
+<rect x="688" y="273" width="532" height="111" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 5H22V19H2Z M6 9v1 M10 9v1 M14 9v1 M18 9v1 M6 14v1 M10 14v1 M14 14v1 M18 14v1" transform="translate(705 312.5) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="752" y="323.5" font-size="23" font-weight="700" fill="#103558" text-anchor="start">扩展引脚</text>
+<text x="752" y="351.5" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">PA21 · 模组 62 脚</text>
+<path d="M513 337.5H687" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M513 337.5l12 -6v12Z" fill="#1488aa"/>
+<path d="M687 337.5l-12 -6v12Z" fill="#1488aa"/>
+<text x="600" y="322.5" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">GPIO</text>
+<rect x="688" y="402" width="532" height="111" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M12 12V22 M14 10a2 2 0 1 1-4 0a2 2 0 0 1 4 0 M8 5a6.4 6.4 0 0 0 0 10 M16 5a6.4 6.4 0 0 1 0 10 M5 2a10.7 10.7 0 0 0 0 16 M19 2a10.7 10.7 0 0 1 0 16" transform="translate(705 441.5) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="752" y="452.5" font-size="23" font-weight="700" fill="#103558" text-anchor="start">射频接口</text>
+<text x="752" y="480.5" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">2.4 GHz · BT / BLE</text>
+<path d="M513 466.5H687" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M513 466.5l12 -6v12Z" fill="#1488aa"/>
+<path d="M687 466.5l-12 -6v12Z" fill="#1488aa"/>
+<text x="600" y="451.5" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">RF</text>
+<path d="M286 513V580" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M176.5 580H1103.5" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<circle cx="176.5" cy="580" r="4.5" fill="#1488aa"/>
+<circle cx="485.5" cy="580" r="4.5" fill="#1488aa"/>
+<circle cx="794.5" cy="580" r="4.5" fill="#1488aa"/>
+<circle cx="1103.5" cy="580" r="4.5" fill="#1488aa"/>
+<path d="M176.5 580V615" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<rect x="32" y="615" width="289" height="106" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 4H22V18H2Z M8 21H16 M12 18V21 M6 13L10 9 M10 13L12 11" transform="translate(49 652) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="663" font-size="23" font-weight="700" fill="#103558" text-anchor="start">显示</text>
+<text x="96" y="691" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">QSPI · 8080</text>
+<path d="M485.5 580V615" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<rect x="341" y="615" width="289" height="106" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M7 6H17a6 6 0 1 1 0 12H7a6 6 0 1 1 0-12Z M6 12H18 M8 10V12 M12 10V12 M16 10V12" transform="translate(358 652) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="405" y="663" font-size="23" font-weight="700" fill="#103558" text-anchor="start">数据接口</text>
+<text x="405" y="691" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">USB 2.0 FS · UART</text>
+<path d="M794.5 580V615" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<rect x="650" y="615" width="289" height="106" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 10V14 M6 6V18 M10 2V22 M14 8V16 M18 5V19 M22 10V14" transform="translate(667 652) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="714" y="663" font-size="23" font-weight="700" fill="#103558" text-anchor="start">音频</text>
+<text x="714" y="691" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">ADC · DAC · I²S · PDM</text>
+<path d="M1103.5 580V615" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<rect x="959" y="615" width="289" height="106" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 5H22V19H2Z M6 9v1 M10 9v1 M14 9v1 M18 9v1 M6 14v1 M10 14v1 M14 14v1 M18 14v1" transform="translate(976 652) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1023" y="663" font-size="23" font-weight="700" fill="#103558" text-anchor="start">通用接口</text>
+<text x="1023" y="691" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">GPIO · I²C · SPI · PWM</text>
+<rect x="724" y="93" width="496" height="36" rx="7" fill="#fff8ec" stroke="none" stroke-width="1.6"/>
+<path d="M14 2L4 14H11L10 22L20 9H13Z" transform="translate(740 98) scale(1.0416666666666667)" stroke="#99520e" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="988" y="118" font-size="20" font-weight="600" fill="#99520e" text-anchor="middle">稳压供电   ·   2.97–3.63 V</text>
+<path d="M32 749H1248" fill="none" stroke="#bcd0df" stroke-width="1.5"/>
+<path d="M22 12a10 10 0 1 1-20 0a10 10 0 0 1 20 0 M12 7V8 M12 12V17" transform="translate(32 763) scale(0.9166666666666666)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="781" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">N16R4 在芯片封装内集成 PSRAM，NOR 闪存位于模组上。模组需稳压供电。</text>
+</g>
+</svg>

@@ -67,12 +67,9 @@ SF32LB57-DevKit-LCD开发板基于高性能 **SF32LB57-MOD-WD** 模组打造，�
     - 独立 Wi-Fi 3.3V 电源：ETA3425D2G Buck（U7），由 IOEX_WF_PWREN 控制
     - IO 扩展器：AW9523BTOR（U11），I2C 接口，扩展 16 路可控 IO
 
-### 功能框图
-  
-<img src="assets/57DEVKIT_LCD_Block_Diagram.png" alt="Block_Diagram" width="80%" align="center" /> 
+### 系统框图
 
-<div align="center"> 开发板功能框图 </div>   <br> <br>  
-
+![SF32LB57-DevKit-LCD 开发板系统框图](../../diagrams/sf32lb57-devkit-lcd.svg)
 
 ## 组件介绍
 

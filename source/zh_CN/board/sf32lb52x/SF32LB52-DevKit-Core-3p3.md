@@ -102,6 +102,10 @@ SF32LB52-DevKit-Core-3p3是基于思澈科技SF32LB52BU56/SF32LB52JUD6芯片的�
     - 支持串接电流表测试单路电源电流
     - 支持单MCU功耗测试，最小系统功耗测试，整板功耗测试
 
+### 系统框图
+
+![SF32LB52-DevKit-Core-3p3 开发板系统框图](../../diagrams/sf32lb52-devkit-core-3p3.svg)
+
 ## 3. 管脚定义
 
 ```{image} assets/SF32LB52-DevKit-Core-3p3-T-pinout.svg
