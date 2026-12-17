@@ -1,0 +1,115 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.000
+57 Core N1 · Standby
+Three supply rails, GPIO reads and BLE.
+
+00:00:03.000 --> 00:00:07.000
+Power off. Leave only the LDO5V jumper
+at the bottom right.
+
+00:00:07.000 --> 00:00:10.500
+Split PPK2 VOUT across PVDD, VDDIO
+and AVDD33.
+
+00:00:10.500 --> 00:00:14.000
+Use the center pin of each header.
+Connect PPK2 GND to board ground.
+
+00:00:14.000 --> 00:00:17.000
+Cross TXD and RXD between the 3.3 V UART adapter
+and the board.
+
+00:00:17.000 --> 00:00:20.000
+Share ground with the PPK2. Leave UART VCC
+and the board Type-C port disconnected.
+
+00:00:20.000 --> 00:00:22.500
+Connect the PPK2 to the computer.
+Use Source meter at 3300 mV.
+
+00:00:22.500 --> 00:00:25.000
+Sample continuously at 100 kSa/s.
+Check the wiring, then enable power.
+
+00:00:25.000 --> 00:00:27.500
+Choose the 57 Core N1 board
+and the Standby firmware.
+
+00:00:27.500 --> 00:00:30.000
+Click Download to board.
+Wait for the package checks to finish.
+
+00:00:30.000 --> 00:00:32.500
+Click Select port. Choose the COM port
+of the external UART adapter.
+
+00:00:32.500 --> 00:00:35.000
+Once the port is open, click Enter BOOT.
+
+00:00:35.000 --> 00:00:40.000
+Hold KEY1 at the bottom left for about 10 seconds
+to reset the board.
+
+00:00:40.000 --> 00:00:45.000
+Keep power on. Release KEY1 after reset
+and wait for BOOT confirmation in the browser.
+
+00:00:45.000 --> 00:00:47.500
+Wait for BOOT confirmed. Keep the port open.
+
+00:00:47.500 --> 00:00:50.000
+Check the board, click Start flashing
+and wait for verification.
+
+00:00:50.000 --> 00:00:52.500
+Turn off PPK2 output. Disconnect TXD, RXD
+and GND from the UART adapter.
+
+00:00:52.500 --> 00:00:55.000
+Keep the three supply leads and PPK2 ground.
+Click Start before enabling output.
+
+00:00:55.000 --> 00:00:58.000
+Do not press either key after power-up.
+Wait for one GPIO pulse per second.
+
+00:00:58.000 --> 00:01:01.000
+Shift-drag across 10 stable seconds.
+Read Average under Selection.
+
+00:01:01.000 --> 00:01:04.000
+Tap KEY2 once to start advertising.
+Keep the phone disconnected.
+
+00:01:04.000 --> 00:01:07.000
+The orange burst marks the transition.
+Exclude it from the steady-state mean.
+
+00:01:07.000 --> 00:01:10.000
+Keep advertising. Look for both GPIO reads
+and BLE advertising pulses.
+
+00:01:10.000 --> 00:01:13.000
+The mean over 50–60 s is 22.81 µA.
+
+00:01:13.000 --> 00:01:15.500
+Scan on the phone for SIFLI_PM_RAM_RUN.
+
+00:01:15.500 --> 00:01:18.000
+Connect to the device and wait for
+the initial burst to subside.
+
+00:01:18.000 --> 00:01:21.000
+Stay connected and note the negotiated interval.
+
+00:01:21.000 --> 00:01:24.000
+The mean over 100–110 s is 20.59 µA.
+
+00:01:24.000 --> 00:01:27.000
+Compare three steady 10-second windows.
+Each mean includes the baseline.
+
+00:01:27.000 --> 00:01:30.000
+Stop and save the Standby trace,
+then disconnect the phone.

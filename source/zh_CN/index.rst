@@ -1,6 +1,6 @@
 
 思澈科技
-=======
+========
 
 .. rst-class:: lead
 
@@ -9,6 +9,7 @@
 .. container:: buttons
 
     `Docs <docs/index.html>`_
+    `应用 Demo 测试 <demo/index.html>`_
     `GitHub <https://github.com/OpenSiFli>`_
 
 .. grid:: 1 1 2 3
@@ -38,17 +39,21 @@
 
     docs/index
     docs/product-index
-    .. docs/docs
-    
+
 .. toctree::
     :caption: 最新推荐
     :hidden:
 
     SiFli EPD Platform <https://epd.sifli.com/>
 
+.. toctree::
+    :caption: 应用指南
+    :hidden:
 
+    demo/index
+    appnote/index
+    application/index
 
-    
 .. toctree::
     :caption: 软件开发
     :hidden:
@@ -57,8 +62,6 @@
     API 文档 <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html>
     Solution 编程指南 <https://docs.sifli.com/projects/solution/0.introduction/index.html>
     faq/index
-    appnote/index
-    application/index
 
 .. toctree::
     :caption: 硬件开发

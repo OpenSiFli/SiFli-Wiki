@@ -1,3 +1,32 @@
+{% if pagename == "demo/index" %}
+<link rel="stylesheet" href="{{ pathto(demo_static ~ 'catalog.css', 1) }}">
+<script type="module">
+  const root = document.getElementById("demo-catalog");
+  const zh = document.documentElement.lang.startsWith("zh");
+  const status = document.createElement("div");
+  status.setAttribute("role", "status");
+  status.textContent = zh ? "正在加载官方固件列表…" : "Loading official firmware…";
+  root.replaceChildren(status);
+  try {
+    await import("{{ pathto(demo_static ~ 'catalog.js', 1) }}");
+  } catch (error) {
+    console.error("Demo catalogue failed to start", error);
+    status.textContent = zh ? "固件选择区加载失败。你仍可查看下方的测试说明。" :
+      "The firmware selector could not load. The test guides below are still available.";
+    const retry = document.createElement("button");
+    retry.type = "button";
+    retry.className = "demo-btn";
+    retry.textContent = zh ? "重新加载" : "Reload";
+    retry.addEventListener("click", () => location.reload());
+    root.replaceChildren(status, retry);
+  }
+</script>
+{% elif pagename.startswith("demo/") %}
+{% if pagename in ("demo/core-power", "demo/core-power-52") %}
+<link rel="stylesheet" href="{{ pathto(demo_static ~ 'core-power.css', 1) }}">
+{% endif %}
+<script defer src="{{ pathto(demo_static ~ 'guide.js', 1) }}"></script>
+{% endif %}
 {% if seo_noindex and pagename != "search" %}
 <meta name="robots" content="noindex, follow">
 {% endif %}

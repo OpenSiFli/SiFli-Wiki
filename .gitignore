@@ -7,12 +7,15 @@ project/
 build/
 .sphinx-doctrees/
 wiki/
+# Local previews only. Published recordings are served by downloads.sifli.com.
+/source/_static/core-power/*.mp4
 # Virtual environment
 .venv/
 venv/
 source/_ext/__pycache__/*.pyc
 # Python和Batch脚本（本地开发用）
 *.py
+!/source/_ext/sifli_demo.py
 *.bat
 *.yml
 
