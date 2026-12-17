@@ -1,0 +1,126 @@
+{
+  "power": {
+    "bt": [
+      {
+        "version": "2026-06-25",
+        "files": {
+          "sf32lb52-core_n16r16": {
+            "url": "https://downloads.sifli.com/52ble_range_test_latest/low-power/lowpower_bt_core_n16r16.7z",
+            "sha256": "12bedf15aa5b6e0d768643343edcab9e3361ba5d1244318b68c419d03a070c68"
+          }
+        }
+      },
+      {
+        "version": "v2.5.2",
+        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.2/example/pm/bt",
+        "files": {
+          "sf32lb52-core_n16r16": {},
+          "sf32lb52-core_n4": {}
+        }
+      },
+      {
+        "version": "v2.5.1",
+        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.1/example/pm/bt",
+        "files": {
+          "sf32lb52-core_n16r16": {},
+          "sf32lb52-core_n4": {}
+        }
+      }
+    ],
+    "coremark": [
+      {
+        "version": "v2.5.2",
+        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.2/example/pm/coremark",
+        "files": {
+          "sf32lb52-core_n16r16": {},
+          "sf32lb52-core_n4": {}
+        }
+      },
+      {
+        "version": "v2.5.1",
+        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.1/example/pm/coremark",
+        "files": {
+          "sf32lb52-core_n16r16": {},
+          "sf32lb52-core_n4": {}
+        }
+      }
+    ]
+  },
+  "core-power": {
+    "standby": [
+      {
+        "version": "2026-12-14",
+        "files": {
+          "sf32lb57-core_n1": {
+            "url": "https://downloads.sifli.com/sifli_demo_test/57-core%E4%BD%8E%E5%8A%9F%E8%80%97/57-core_standby.zip",
+            "sha256": "78d41bb53878d7cf2d2bb178a206b7019134d9330fbada9ea1b98274e802aebb"
+          }
+        }
+      },
+      {
+        "version": "2026-12-16",
+        "files": {
+          "sf32lb52-core_n4": {
+            "url": "https://downloads.sifli.com/sifli_demo_test/52-core%E4%BD%8E%E5%8A%9F%E8%80%97/52-core_standby.zip",
+            "sha256": "b7e35f64ee7dc4ad2c432e2e0845ee2f99da9906b216721ed49ec30459b77ca1"
+          }
+        }
+      }
+    ],
+    "deepsleep": [
+      {
+        "version": "2026-12-16",
+        "files": {
+          "sf32lb57-core_n1": {
+            "url": "https://downloads.sifli.com/sifli_demo_test/57-core%E4%BD%8E%E5%8A%9F%E8%80%97/57-core_deep.zip",
+            "sha256": "9e382d118b1559f14efcf3e1b609b251adb04548fa0e8f2d9dcdd4b332bb8378"
+          },
+          "sf32lb52-core_n4": {
+            "url": "https://downloads.sifli.com/sifli_demo_test/52-core%E4%BD%8E%E5%8A%9F%E8%80%97/52-core_deep.zip",
+            "sha256": "57f948964d8764d83b39921c0f27e03994c19c59b0283ea85e6a9b273d0ac3ac"
+          }
+        }
+      }
+    ]
+  },
+  "ble-range": {
+    "range": [
+      {
+        "version": "v5.2",
+        "files": {
+          "sf32lb52-core_n4": {
+            "url": "https://downloads.sifli.com/52ble_range_test_latest/400m_sf32lb52-core_n4_v5.2.zip",
+            "sha256": "5ab354bede081bfa4db183c614fcdc2b50c076947c7d3607b5d01de4eacf218a"
+          }
+        }
+      }
+    ]
+  },
+  "xiaozhi": {
+    "voice": [
+      {
+        "version": "v1.4.0",
+        "files": {
+          "sf32lb52-lcd_n16r8": {
+            "url": "https://github.com/78/xiaozhi-sf32/releases/download/v1.4.0/sf32lb52-lcd_n16r8.zip"
+          },
+          "sf32lb52-nano_52j": {
+            "url": "https://github.com/78/xiaozhi-sf32/releases/download/v1.4.0/sf32lb52-nano_52j.zip"
+          }
+        }
+      },
+      {
+        "version": "v1.3.5",
+        "manual": "https://docs.sifli.com/projects/xiaozhi/get-started/sftool_cmd.html",
+        "files": {
+          "sf32lb52-lcd_n16r8": {
+            "url": "https://github.com/78/xiaozhi-sf32/releases/download/v1.3.5/sf32lb52-lcd_n16r8.zip"
+          },
+          "sf32lb52-nano_52j": {
+            "url": "https://github.com/78/xiaozhi-sf32/releases/download/v1.3.5/sf32lb52-nano_52j.zip"
+          }
+        }
+      }
+    ]
+  }
+}

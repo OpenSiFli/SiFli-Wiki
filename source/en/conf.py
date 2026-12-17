@@ -16,6 +16,7 @@ extensions = [
     "sphinx_copybutton",
     "sphinx_sitemap",
     "sifli_seo",
+    "sifli_demo",
 ]
 
 templates_path = ['../_templates']

@@ -1,0 +1,9 @@
+7z-wasm 1.2.0 by Alexandru Ciuca, based on 7-Zip 24.09 by Igor Pavlov.
+The ES module and WebAssembly binary are distributed as a separate library,
+under the GNU LGPL 2.1 or later with the unRAR restriction.
+See License.txt and unRarLicense.txt in this directory.
+
+Package: https://registry.npmjs.org/7z-wasm/-/7z-wasm-1.2.0.tgz
+Source and build instructions: https://github.com/use-strict/7z-wasm
+7-Zip source: https://www.7-zip.org/a/7z2409-src.7z
+LGPL: https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html

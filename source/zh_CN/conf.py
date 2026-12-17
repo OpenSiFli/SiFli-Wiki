@@ -1,5 +1,6 @@
 # Configuration file for the Sphinx documentation builder.
 
+import shutil
 import sys
 from pathlib import Path
 
@@ -16,6 +17,7 @@ extensions = [
     "sphinx_copybutton",
     "sphinx_sitemap",
     "sifli_seo",
+    "sifli_demo",
 ]
 
 templates_path = ['../_templates']
@@ -102,5 +104,13 @@ html_context = {
 }
 
 
+def copy_web_flasher(app, exception):
+    # Web Flasher 的脚本、样式和 WASM 固定使用 /tools/sftool/，本地和线上共用这个入口。
+    if exception is None and app.builder.name == "html":
+        source = Path(app.srcdir).parent / "_static" / "sftool"
+        shutil.copytree(source, Path(app.outdir) / "tools" / "sftool", dirs_exist_ok=True)
+
+
 def setup(app):
     app.tags.add("html_en" if app.config.language == "en" else "html_zh")
+    app.connect("build-finished", copy_web_flasher)

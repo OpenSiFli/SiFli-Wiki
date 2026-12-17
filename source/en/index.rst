@@ -9,6 +9,7 @@ SiFli Technologies
 .. container:: buttons
 
     `Docs <docs/index.html>`_
+    `Application Demos <demo/index.html>`_
     `GitHub <https://github.com/OpenSiFli>`_
 
 .. grid:: 1 1 2 3
@@ -38,15 +39,20 @@ SiFli Technologies
 
     docs/index
     docs/product-index
-    .. docs/docs
-    
+
 .. toctree::
     :caption: Latest Recommendations
     :hidden:
 
     SiFli EPD Platform <https://epd.sifli.com/>
 
+.. toctree::
+    :caption: Application Guides
+    :hidden:
 
+    demo/index
+    appnote/index
+    application/index
 
 .. toctree::
     :caption: Software Development
@@ -56,8 +62,6 @@ SiFli Technologies
     API Documentation <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html>
     Solution Programming Guide <https://docs.sifli.com/projects/solution/0.introduction/index.html>
     faq/index
-    appnote/index
-    application/index
 
 .. toctree::
     :caption: Hardware Development
