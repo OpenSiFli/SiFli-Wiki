@@ -69,7 +69,7 @@ The PPK2 supplies **PVDD, VDDIO and AVDD33** on the 57 Core N1. Click **Enter BO
 
 | Item | Configuration |
 | --- | --- |
-| Board | <a href="../../board/sf32lb57x/SF32LB57-DevKit-Core-3p3.html">SF32LB57-DevKit-Core-3p3 N1</a> (Chinese guide), SF32LB57ZUN3N6, 1 MB NOR |
+| Board | [SF32LB57-DevKit-Core-3p3 N1](../board/sf32lb57x/SF32LB57-DevKit-Core-3p3.md), SF32LB57ZUN3N6, 1 MB NOR |
 | Firmware | Standby (2026-12-14) and DeepSleep (2026-12-16), dated by `main.bin`. External low-frequency crystal disabled. One GPIO read per second |
 | Flashing | External USB-to-UART adapter with 3.3 V logic, jumper wires and desktop Chrome or Edge |
 | Power and sampling | Nordic Power Profiler Kit II (PPK2) and Power Profiler in nRF Connect for Desktop. Source meter, 3300 mV, 100 kSa/s, continuous sampling |
@@ -162,6 +162,8 @@ If you already have a complete ZIP, import it under **Flash local firmware**. Ve
 
 (boot)=
 ### 4. Enter BOOT and flash in the browser
+
+**Optional BOOT check in the serial panel.** This UART wiring does not support RTS reset. Connect at 1000000 baud and check **BOOT** to start waiting for a reset. Hold **KEY1 for about 10 seconds**, release it and wait for all three handshake steps to complete. Clearing the checkbox only cancels the wait. If the board has entered BOOT, clear the checkbox and reset it again with KEY1 to start the application. Click **Disconnect** before switching to the flashing page.
 
 1. **Select the port.** Keep the PPK2 output on and close any other app using this port. In the [demo list](index.md), choose the firmware and click **Download to board**. Once the package passes verification, click **Select port** and choose the external UART adapter’s COM port. The browser uses 1000000 baud.
 2. **Enter BOOT.** Click **Enter BOOT** first. Hold **KEY1 at the bottom left for about 10 seconds**, then release it when the board resets. The browser starts the handshake when it receives `SFBL`.

@@ -73,6 +73,10 @@ This development board has the following features:
     - Onboard LDO chip for converting VBUS 5 V to 3.3 V
     - Onboard power switch, with enable controlled through the RTS# pin of the CH340N to implement MCU reset 
 
+### System block diagram
+
+![SF32LB52-DevKit-Nano development board system block diagram](../../diagrams/sf32lb52-devkit-nano.svg)
+
 ## 3. Pin Definition
 
 <img src="assets/SF32LB52-DevKit-Nano-T-pinout.svg" width="100%" align="center" /> 

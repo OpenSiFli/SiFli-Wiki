@@ -1,0 +1,85 @@
+{
+  "audio-recorder": {
+    "id": "audio-recorder",
+    "board": {
+      "id": "sf32lb57-devkit-acc",
+      "family": "SF32LB57",
+      "model": "ACC",
+      "chip": "SF32LB57"
+    },
+    "version": "dc512935",
+    "icon": "wave",
+    "title": {
+      "zh": "录音卡与回声消除",
+      "en": "Audio Recorder and Echo Cancellation"
+    },
+    "summary": {
+      "zh": "录制单麦、双麦或四麦声音，导出 WAV 并对比实时与离线 AEC。",
+      "en": "Record one, two or four microphones, export WAV files and compare real-time and offline AEC."
+    },
+    "firmware": [
+      {
+        "id": "program",
+        "title": {
+          "zh": "仅更新程序",
+          "en": "Program only"
+        },
+        "summary": {
+          "zh": "更新 4 个程序镜像，不写入文件系统镜像。请先备份重要文件。",
+          "en": "Update four program images without writing the filesystem image. Back up important files first."
+        }
+      },
+      {
+        "id": "starter",
+        "title": {
+          "zh": "初始化包（含示例音频）",
+          "en": "Starter with sample audio"
+        },
+        "summary": {
+          "zh": "适合新板，包含 8 秒的 live_music.wav 和程序。",
+          "en": "For a new board. Includes the program and an 8-second live_music.wav sample."
+        },
+        "warning": {
+          "zh": "将覆盖整个 4 MiB 文件系统，请先导出需要保留的文件。",
+          "en": "This overwrites the entire 4 MiB filesystem. Export any files you need first."
+        }
+      }
+    ],
+    "files": [
+      {
+        "id": "program",
+        "kind": "firmware",
+        "name": "audio-recorder-program.zip",
+        "size": 511334,
+        "sha256": "d98aec2cbd800a12dd89bc77ea1dc4a1dd8069691c1e8ffdbea7df5ab0118297",
+        "title": {
+          "zh": "仅更新程序",
+          "en": "Program only"
+        }
+      },
+      {
+        "id": "starter",
+        "kind": "firmware",
+        "name": "audio-recorder-starter.zip",
+        "size": 613206,
+        "sha256": "90095e7d58b99104e88a1184004bb6fd9a4d2f787fe5af1209a886878868e0f9",
+        "title": {
+          "zh": "初始化包（含示例音频）",
+          "en": "Starter with sample audio"
+        }
+      },
+      {
+        "id": "tools",
+        "kind": "asset",
+        "name": "audio-recorder-tools.zip",
+        "size": 101243,
+        "sha256": "762fb59c28b890effe846c2ae0f3433de09de488a605f76159776107e44263db",
+        "title": {
+          "zh": "电脑导出工具和示例音频",
+          "en": "PC export tool and sample audio"
+        },
+        "url": "https://downloads.sifli.com/sifli_demo_test/%E5%BD%95%E9%9F%B3%E5%8D%A1demo/audio-recorder-tools.zip"
+      }
+    ]
+  }
+}

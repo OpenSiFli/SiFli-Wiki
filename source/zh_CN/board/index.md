@@ -130,16 +130,52 @@
 ````{grid} 1 2 2 3
 :gutter: 3
 
-```{grid-item-card} SF32LB57-DevKit系列
+```{grid-item-card} SF32LB57-DevKit-Core-3p3
+:img-top: sf32lb57x/assets/SF32LB57-DevKit-Core-3p3-Front_look.png
+:link: sf32lb57x/SF32LB57-DevKit-Core-3p3.html
 :class-card: board-card
 
-基于SF32LB57模组的高性能LCD开发板
+小尺寸核心板，适合显示原型开发和功耗测试。
 
-**主要特性：**
-- ✓ 更强的性能
-- ✓ 更丰富的功能
-- ✓ 更优化的设计
-- ✓ 更广泛的应用
+**主要特性**
+- 提供 N1 和 N16 两种配置
+- 37 个 GPIO
+- 16 针 QSPI 显示接口
+- 支持单 MCU 和整板功耗测试
+
++++
+[查看详情 →](sf32lb57x/SF32LB57-DevKit-Core-3p3.md)
+```
+
+```{grid-item-card} SF32LB57-DevKit-Core-V
+:img-top: sf32lb57x/assets/SF32LB57-DevKit-Core-V-Front_look.png
+:link: sf32lb57x/SF32LB57-DevKit-Core-V.html
+:class-card: board-card
+
+基于 SF32LB57 BGA112 系列芯片，两侧各有一排 24 针扩展排针。
+
+**主要特性**
+- 提供 3.3 V 和锂电池供电系列的芯片配置
+- 37 个 GPIO 和 11 路模拟输入
+- J2 排针引出显示和触摸信号
+- 板载六轴运动传感器
+
++++
+[查看详情 →](sf32lb57x/SF32LB57-DevKit-Core-V.md)
+```
+
+```{grid-item-card} SF32LB57-DevKit-LCD
+:img-top: sf32lb57x/assets/57DEVKIT_LCD_T_Look.png
+:link: sf32lb57x/SF32LB57-DevKit-LCD.html
+:class-card: board-card
+
+基于 SF32LB57-MOD-WD 模组，适合多媒体应用开发。
+
+**主要特性**
+- DPI-RGB 显示接口
+- DCMI 摄像头接口
+- 板载 Wi-Fi 和蓝牙
+- 双 PDM 麦克风和扬声器接口
 
 +++
 [查看详情 →](sf32lb57x/SF32LB57-DevKit-LCD)

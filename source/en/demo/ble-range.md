@@ -1,6 +1,8 @@
 # BLE Range Test
 
-Use two SF32LB52-DevKit-Core-3p3 **N4** boards to measure the distance at which the BLE connection drops and check whether the boards reconnect automatically when back in range. Flash the same firmware on both boards. The level on PA27 determines each board's role at startup.
+**Goal**　Use two SF32LB52-DevKit-Core-3p3 **N4** boards to measure the distance at which the BLE connection drops and check whether the boards reconnect automatically when back in range. Flash the same firmware on both boards. The level on PA27 determines each board's role at startup.
+
+**Expected results**　Both LEDs stay on at close range, blink when the connection drops and turn steady again when the boards move closer without a reset. Record the distance at disconnection three times.
 
 [Return to the demo list](index.md) · [Source code](https://github.com/OpenSiFli/sifli-sdk-demo/tree/main/ble_range_test) · [Full application note (Chinese)](https://wiki.sifli.com/appnote/pm/思澈52平台拉距测试.html)
 

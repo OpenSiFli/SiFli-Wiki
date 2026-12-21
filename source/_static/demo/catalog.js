@@ -8,6 +8,7 @@ const paths = {
     battery: "M3 7h16v10H3z M22 10v4 M7 10v4 M10 10v4",
     bluetooth: "M6 6l12 12-6 4V2l6 4L6 18",
     mic: "M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11v1a7 7 0 0 0 14 0v-1M12 19v3",
+    wave: "M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-10v6",
     check: "m5 12 4 4L19 6",
     guide: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
     flash: "M7 2v6m10-6v6M4 8h16v3a8 8 0 0 1-16 0V8zm8 11v3",
@@ -17,17 +18,17 @@ const paths = {
     info: "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0z M12 11v5m0-9v.5",
 };
 const icon = name => `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24"
-    fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="${paths[name]}"/></svg>`;
+    fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.9"><path d="${Object.hasOwn(paths, name) ? paths[name] : paths.pulse}"/></svg>`;
 
-// All markup comes from the local, reviewed catalogue. The URL only selects existing entries.
+// Insert editable titles and descriptions as text, never as template markup.
 root.innerHTML = `
     <div class="demo-list" role="group" aria-label="${t("选择 Demo", "Select a demo")}">
         ${demos.map(item => `
-            <button type="button" data-demo="${item.id}" aria-pressed="false">
+            <button type="button" aria-pressed="false">
                 <span class="demo-symbol">${icon(item.icon)}</span>
-                <strong>${item.title}</strong>
+                <strong></strong>
                 <span class="demo-check">${icon("check")}</span>
-                <span class="demo-about">${item.summary}</span>
+                <span class="demo-about"></span>
             </button>`).join("")}
     </div>
     <div class="demo-setup">
@@ -52,10 +53,11 @@ root.innerHTML = `
             <a id="demo-photo">
                 <span id="demo-image"></span>
                 <span id="demo-chip"></span>
-                <span>${t("开发板说明", "Board guide")}${icon("external")}</span>
+                <span><span id="demo-caption"></span>${icon("external")}</span>
             </a>
         </div>
         <div class="demo-footer">
+            <div id="demo-warning" class="demo-caution" role="alert" hidden></div>
             <div id="demo-package"></div>
             <div class="demo-actions">
                 <button id="demo-flash" aria-controls="demo-panel" aria-expanded="false" type="button" class="demo-btn action">${icon("flash")}${t("下载到开发板","Download to board")}</button>
@@ -79,7 +81,13 @@ const version = el("version");
 const sdk = el("sdk");
 const save = el("save");
 const variants = el("variants");
-const buttons = root.querySelectorAll("button[data-demo]");
+const buttons = root.querySelectorAll(".demo-list button");
+buttons.forEach((button, i) => {
+    const item = demos[i];
+    button.dataset.demo = item.id;
+    button.querySelector("strong").textContent = item.title;
+    button.querySelector(".demo-about").textContent = item.summary;
+});
 const params = new URLSearchParams(location.search);
 let demo;
 let firmware, releases, sources, saveTask;
@@ -91,32 +99,46 @@ function selectDemo(item, target, firmware, tag) {
     const targets = new Set(demo.firmware.flatMap(fw => fw.releases.flatMap(r => Object.keys(r.files))));
     board.replaceChildren(...Array.from(targets, id => {
         const {family, model, variant} = boards[id];
-        return new Option(`${family}-DevKit-${model} · ${variant}`, id);
+        return new Option(`${family}-DevKit-${model}` + (variant ? " · " + variant : ""), id);
     }));
     if (targets.has(target)) board.value = target;
     selectBoard(firmware, tag);
 }
 
 function selectBoard(firmware, tag) {
-    const {family, image, model, chip, zhGuideOnly} = boards[board.value];
-    el("image").style.backgroundImage = `url("${new URL(image + ".webp", import.meta.url)}")`;
-    const base = zhGuideOnly ? t("..", "../..") : "..";
-    el("photo").href = `${base}/board/${family.toLowerCase()}x/${family}-DevKit-${model}.html`;
-    el("chip").textContent = chip;
+    const {family, image, model, chip} = boards[board.value];
+    const picture = el("image");
+    picture.classList.toggle("demo-illustration", !image);
+    picture.replaceChildren();
+    picture.style.backgroundImage = image ? `url("${new URL(image + ".webp", import.meta.url)}")` : "";
+    if (image) {
+        el("photo").href = `../board/${family.toLowerCase()}x/${family}-DevKit-${model}.html`;
+    } else {
+        picture.innerHTML = icon(demo.icon);
+    }
+    el("caption").textContent = image ? t("开发板说明", "Board guide") : t("测试说明", "Test guide");
+    el("chip").textContent = image ? chip : family + "-DevKit-" + model;
 
     const choices = demo.firmware.filter(fw => fw.releases.some(r => r.files[board.value]));
     const current = choices.find(fw => fw.id === firmware) || choices[0];
-    variants.innerHTML = choices.map(fw => `
-        <label>
-            <input type="radio" name="firmware" value="${fw.id}" ${current === fw ? "checked" : ""}>
-            <span><strong>${fw.title}</strong><span>${fw.summaryByBoard?.[board.value] ?? fw.summary}</span></span>
-        </label>`).join("");
+    variants.replaceChildren(...choices.map(fw => {
+        const label = document.createElement("label");
+        label.innerHTML = '<input type="radio" name="firmware"><span><strong></strong><span></span></span>';
+        const radio = label.querySelector("input");
+        radio.value = fw.id;
+        radio.checked = current === fw;
+        label.querySelector("strong").textContent = fw.title;
+        label.querySelector("span span").textContent = fw.summaryByBoard?.[board.value] ?? fw.summary;
+        return label;
+    }));
     selectFirmware(tag);
 }
 
 function selectFirmware(tag) {
     const id = variants.querySelector(":checked").value;
     firmware = demo.firmware.find(fw => fw.id === id);
+    el("warning").textContent = firmware.warning || "";
+    el("warning").hidden = !firmware.warning;
     const available = firmware.releases.filter(r => r.files[board.value]);
     releases = available.filter(r => r.files[board.value].url);
     sources = available.filter(r => r.source);
@@ -137,6 +159,7 @@ function updateLinks() {
     if (sdk.value) state.set("sdk", sdk.value);
     const page = `${demo.id}.html?${state}`;
     el("guide").href = page + (firmware.section ? "#" + firmware.section : "");
+    if (!boards[board.value].image) el("photo").href = el("guide").href;
     el("guide52").hidden = demo.id !== "core-power";
     if (demo.id === "core-power") {
         const is52 = boards[board.value].family === "SF32LB52";
@@ -146,6 +169,7 @@ function updateLinks() {
     el("guide").querySelector("span").textContent = demo.id === "core-power"
         ? t("57 Core 测试文档", "57 Core guide") : t("查看测试说明", "Test guide");
     if (sdk.value) el("source").href = sources[sdk.selectedIndex].source;
+    else el("source").removeAttribute("href");
     el("build").href = page + "#build-firmware";
     el("build").hidden = demo.id !== "power";
     history.replaceState(null, "", "?" + state);
@@ -161,12 +185,18 @@ function renderRelease() {
     updateLinks();
     const name = file ? new URL(file.url).pathname.split("/").pop() : "";
     el("package").textContent = name || t("当前板型和固件类型暂无官方固件包。", "No prebuilt firmware for this board and firmware type.");
+    const pending = !file && firmware.releases.find(r => r.files[board.value]?.name);
+    if (pending) {
+        el("package").textContent = t("固件包待上传", "Upload pending") + " · " + pending.version + " · " + pending.files[board.value].name;
+    }
     save.hidden = !file;
-    save.href = file?.url || "";
+    if (file) save.href = file.url;
+    else save.removeAttribute("href");
     save.download = name;
     save.classList.toggle("action", !!release?.manual);
     el("manual").hidden = !release?.manual;
     if (release?.manual) el("manual").href = release.manual;
+    else el("manual").removeAttribute("href");
     el("flash").hidden = !file || !!release.manual;
     el("local").classList.toggle("demo-btn", !file);
     el("local").classList.toggle("action", !file);
@@ -185,6 +215,9 @@ function renderRelease() {
         el("note").textContent = power + t("板载 Type-C 留空，选择外接串口板的 COM 口烧录。校验后断电，拔下串口线再测量。", "Leave the board’s Type-C port unplugged and flash via the external UART adapter. After verification, power off and remove the adapter before measuring.");
     } else if (file) {
         el("note").textContent = t("用 USB 数据线连接开发板，在桌面版 Chrome 或 Edge 中直接下载，无需先保存固件包。", "Connect the board by USB and download directly in desktop Chrome or Edge. No need to save the file first.");
+    } else if (pending) {
+        el("note").textContent = t("可先查看测试说明。已有本地固件包时，点击“自编译固件烧录”，选择“ZIP / 7z”导入。",
+            "Read the test guide now. If you have the package, choose Flash local firmware, then ZIP / 7z.");
     } else {
         el("note").textContent = t("可选择下方 SDK 源码自行编译，或导入已有的编译目录、ZIP 或 7z。", "Build from the SDK source below or import a build folder, ZIP or 7z.");
     }

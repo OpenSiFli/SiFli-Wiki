@@ -75,13 +75,10 @@ This development board has the following features:
     - Small-core GPIO input/output interface, 40-pin header
 
 
-### Functional Block Diagram
+### System block diagram
 
-<img src="assets/SF32LB58x_DevKit-LCD_Block_Diagram.png" alt="Block_Diagram" width="80%" align="center" /> 
+![SF32LB58-DevKit-LCD development board system block diagram](../../diagrams/sf32lb58-devkit-lcd.svg)
 
-<div align="center"> Development Board Functional Block Diagram </div>   <br> <br> <br> 
-
- 
 ### Component Introduction
 
 The mainboard of the SF32LB58-DevKit-LCD development board is the core of the entire kit. This mainboard integrates the SF32LB58-MOD-N16R32N1 module and provides LCD connectors for MIPI-DSI and DPI/RGB888.

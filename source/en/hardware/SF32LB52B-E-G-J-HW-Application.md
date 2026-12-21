@@ -806,7 +806,8 @@ Avoid routing a long trace from the ground pin of the TVS diode before connectin
 
 ## Related Documents
 
-- [SF32LB52x Chip Datasheet](https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p5.pdf)
+- [SF32LB52X Chip Datasheet (external supply)](https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf)
+- [SF32LB52x Chip Datasheet (lithium battery)](https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf)
 - [SF32LB52x User Manual](https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-User%20Manual%20V0p8p8.pdf)
 - [SF32LB52 Hardware Reference Design Package](https://downloads.sifli.com/hardware/files/documentation/SF32LB52-%E7%A1%AC%E4%BB%B6%E5%8F%82%E8%80%83%E8%AE%BE%E8%AE%A1-20250619.zip?)
 

@@ -46,12 +46,9 @@ SF32LB56_DevKit-LCD的外形如图1，图2所示。
     - 支持采用SDIO接口的TF卡，板载Micro SD卡插槽
 
 
-### 功能框图
+### 系统框图
 
-<img src="assets/SF32LB56x_DevKit-LCD_Block_Diagram.png" width="80%" align="center" /> 
-
-<div align="center"> 图3 开发板功能框图 </div>  <br> <br> <br> 
-
+![SF32LB56-DevKit-LCD 开发板系统框图](../../diagrams/sf32lb56-devkit-lcd.svg)
 
 ### 组件介绍
 

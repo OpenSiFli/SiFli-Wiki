@@ -14,8 +14,8 @@ Use this file as the AI, agent, and LLM entry point for the public wiki. Prefer 
 
 ## High-Value Entry Points
 
-- English product index: https://wiki.sifli.com/en/silicon/product-index.html
-- Chinese product index: https://wiki.sifli.com/silicon/product-index.html
+- English product index: https://wiki.sifli.com/en/docs/product-index.html
+- Chinese product index: https://wiki.sifli.com/docs/product-index.html
 - English development boards: https://wiki.sifli.com/en/board/index.html
 - Chinese development boards: https://wiki.sifli.com/board/index.html
 - English hardware design: https://wiki.sifli.com/en/hardware/index.html

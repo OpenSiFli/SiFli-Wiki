@@ -47,12 +47,14 @@ SF32LB52x_DevKit-LCD开发板实物背面照
     - 支持采用SPI接口的TF卡，板载Micro SD卡插槽
 
 
-### 功能框图
+### 系统框图
 
-```{figure} assets/SF32LB52x_DevKit-LCD_Block_Diagram.png
-:scale: 110%
-开发板功能框图
+```{figure} ../../diagrams/sf32lb52-devkit-lcd.svg
+:alt: SF32LB52-DevKit-LCD 开发板系统框图
+
+开发板系统框图
 ```
+
 ### 组件介绍
 
 SF32LB52-DevKit-LCD开发板的主板是整个套件的核心，该主板集成了SF32LB52-MOD-N16R8模组，并提供QSPI和MUC8的LCD连接座

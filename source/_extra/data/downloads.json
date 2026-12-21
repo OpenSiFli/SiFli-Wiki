@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_updated": "2026-06-23",
+  "last_updated": "2026-12-17",
   "site": "https://wiki.sifli.com/",
   "description": "Machine-readable SiFli download index for product documents, hardware checklists, EDA libraries, and development tools.",
   "indexes": {
@@ -11,27 +11,27 @@
   "downloads": [
     {
       "id": "sf32lb52x-vbat-product-brief-en",
-      "title": "SF32LB52x Product Brief",
+      "title": "SF32LB52x Product Brief V0p9",
       "category": "product_brief",
       "product": "SF32LB52x Series",
       "language": "en",
-      "url": "https://downloads.sifli.com/user%20manual/PB5201-SF32LB52x-Product%20Brief.pdf"
+      "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-Product%20Brief%20V0p9.pdf"
     },
     {
       "id": "sf32lb52x-vbat-datasheet-en",
-      "title": "SF32LB52x Datasheet V2p5p3",
+      "title": "SF32LB52x Datasheet V2p5p7",
       "category": "datasheet",
       "product": "SF32LB52x Series",
       "language": "en",
-      "url": "https://downloads.sifli.com/user%20manual/DS5201-SF32LB52x-Datasheet%20V2p5p3.pdf"
+      "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf"
     },
     {
       "id": "sf32lb52x-vbat-user-manual-en",
-      "title": "SF32LB52x User Manual",
+      "title": "SF32LB52x User Manual V0p8p8",
       "category": "user_manual",
       "product": "SF32LB52x Series",
       "language": "en",
-      "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201%E2%80%90SF32LB52x%E2%80%90EN.pdf"
+      "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-User%20Manual%20V0p8p8.pdf"
     },
     {
       "id": "sf32lb52x-3p3-product-brief-en",
@@ -39,63 +39,63 @@
       "category": "product_brief",
       "product": "SF32LB52X 3.3 V Supply Version",
       "language": "en",
-      "url": "https://downloads.sifli.com/user%20manual/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf"
+      "url": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf"
     },
     {
       "id": "sf32lb52x-3p3-datasheet-en",
-      "title": "SF32LB52X 3.3 V Datasheet V0p2p5",
+      "title": "SF32LB52X 3.3 V Datasheet V0p2p7",
       "category": "datasheet",
       "product": "SF32LB52X 3.3 V Supply Version",
       "language": "en",
-      "url": "https://downloads.sifli.com/user%20manual/DS5202-SF32LB52X-Datasheet%20V0p2p5.pdf"
+      "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf"
     },
     {
       "id": "sf32lb56x-product-brief-en",
-      "title": "SF32LB56x Product Brief V1p1",
+      "title": "SF32LB56x Product Brief V1p2",
       "category": "product_brief",
       "product": "SF32LB56x Series",
       "language": "en",
-      "url": "https://downloads.sifli.com/silicon/PB0056-SF32LB56x-Product%20Brief%20V1p1.pdf"
+      "url": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB56x/PB0056-SF32LB56x-Product%20Brief%20V1p2.pdf"
     },
     {
       "id": "sf32lb56x-datasheet-en",
-      "title": "SF32LB56x Datasheet V1p9p2",
+      "title": "SF32LB56x Datasheet V1p9p4",
       "category": "datasheet",
       "product": "SF32LB56x Series",
       "language": "en",
-      "url": "https://downloads.sifli.com/user%20manual/DS5601-SF32LB56x-Datasheet%20V1p9p2.pdf"
+      "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-Datasheet%20V1p9p4.pdf"
     },
     {
       "id": "sf32lb56x-user-manual-en",
-      "title": "SF32LB56x User Manual",
+      "title": "SF32LB56x User Manual V1p0p5",
       "category": "user_manual",
       "product": "SF32LB56x Series",
       "language": "en",
-      "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601%E2%80%90SF32LB56x%E2%80%90EN.pdf"
+      "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-User%20mannual%20V1p0p5.pdf"
     },
     {
       "id": "sf32lb58x-product-brief-en",
-      "title": "SF32LB58x Product Brief V0p7",
+      "title": "SF32LB58x Product Brief V0p9",
       "category": "product_brief",
       "product": "SF32LB58x Series",
       "language": "en",
-      "url": "https://downloads.sifli.com/silicon/PB0058-SF32LB58x-Product%20Brief%20V0p7.pdf"
+      "url": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB58x/PB5801-SF32LB58x-Product%20Brief%20V0p9.pdf"
     },
     {
       "id": "sf32lb58x-datasheet-en",
-      "title": "SF32LB58x Datasheet V1p8p3",
+      "title": "SF32LB58x Datasheet V1p8p9",
       "category": "datasheet",
       "product": "SF32LB58x Series",
       "language": "en",
-      "url": "https://downloads.sifli.com/user%20manual/DS5801-SF32LB58x-Datasheet%20V1p8p3.pdf"
+      "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-Datasheet%20V1p8p9.pdf"
     },
     {
       "id": "sf32lb58x-user-manual-en",
-      "title": "SF32LB58x User Manual",
+      "title": "SF32LB58x User Manual V0p4p6",
       "category": "user_manual",
       "product": "SF32LB58x Series",
       "language": "en",
-      "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801%E2%80%90SF32LB58x%E2%80%90EN.pdf"
+      "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-User%20mannual%20V0p4p6.pdf"
     },
     {
       "id": "sf32lb55x-product-brief-en",
@@ -111,7 +111,7 @@
       "category": "datasheet",
       "product": "SF32LB55x Series",
       "language": "en",
-      "url": "https://downloads.sifli.com/user%20manual/DS5501-SF32LB55x-Datasheet%20V1p7p2.pdf"
+      "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-Datasheet%20V1p7p2.pdf"
     },
     {
       "id": "sf30147-product-brief-en",
@@ -123,11 +123,11 @@
     },
     {
       "id": "sf30147-datasheet-en",
-      "title": "SF30147 Datasheet V0p6",
+      "title": "SF30147 Datasheet V0p7",
       "category": "datasheet",
       "product": "SF30147",
       "language": "en",
-      "url": "https://downloads.sifli.com/silicon/DS0002-SF30147-Datasheet%20V0p6.pdf"
+      "url": "https://downloads.sifli.com/docs/Datasheet/sf3017/DS0002-SF30147-Datasheet%20V0p7.pdf"
     },
     {
       "id": "sf32lb52-hardware-checklist",

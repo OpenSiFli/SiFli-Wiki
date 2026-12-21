@@ -293,7 +293,7 @@ EPD显示接口，信号并行走线时，尽量满足3W原则，避免信号线
 
 ## 参考资料
 
-[DS5203-SF32LB52-MOD-1技术规格书](index)
+[DS5203-SF32LB52-MOD-1技术规格书](https://downloads.sifli.com/user%20manual/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf)
 
 [SF32-OED-6'-EPD开源硬件资料](https://oshwhub.com/sifli/sf32-oed-6-epd-v110)
 

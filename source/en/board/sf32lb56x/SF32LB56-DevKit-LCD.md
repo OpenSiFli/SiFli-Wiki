@@ -46,12 +46,9 @@ This development board has the following features:
     - Supports TF cards using the SDIO interface, with an onboard Micro SD card slot
 
 
-### Functional Block Diagram
+### System block diagram
 
-<img src="assets/SF32LB56x_DevKit-LCD_Block_Diagram.png" width="80%" align="center" /> 
-
-<div align="center"> Figure 3 Development Board Functional Block Diagram </div>  <br> <br> <br> 
-
+![SF32LB56-DevKit-LCD development board system block diagram](../../diagrams/sf32lb56-devkit-lcd.svg)
 
 ### Component Introduction
 

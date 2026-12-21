@@ -19,4 +19,5 @@ core-power-52
 core-power
 ble-range
 xiaozhi
+audio-recorder
 ```

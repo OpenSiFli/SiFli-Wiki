@@ -122,5 +122,31 @@
         }
       }
     ]
+  },
+  "audio-recorder": {
+    "program": [
+      {
+        "version": "dc512935",
+        "files": {
+          "sf32lb57-devkit-acc": {
+            "name": "audio-recorder-program.zip",
+            "sha256": "d98aec2cbd800a12dd89bc77ea1dc4a1dd8069691c1e8ffdbea7df5ab0118297",
+            "url": "https://downloads.sifli.com/sifli_demo_test/%E5%BD%95%E9%9F%B3%E5%8D%A1demo/audio-recorder-program.zip"
+          }
+        }
+      }
+    ],
+    "starter": [
+      {
+        "version": "dc512935",
+        "files": {
+          "sf32lb57-devkit-acc": {
+            "name": "audio-recorder-starter.zip",
+            "sha256": "90095e7d58b99104e88a1184004bb6fd9a4d2f787fe5af1209a886878868e0f9",
+            "url": "https://downloads.sifli.com/sifli_demo_test/%E5%BD%95%E9%9F%B3%E5%8D%A1demo/audio-recorder-starter.zip"
+          }
+        }
+      }
+    ]
   }
 }

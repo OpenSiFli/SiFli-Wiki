@@ -1,6 +1,8 @@
 # SF32LB52x Power Consumption Test
 
-Compare current draw across operating modes on the same [SF32LB52-DevKit-Core-3p3](../board/sf32lb52x/SF32LB52-DevKit-Core-3p3.md). One Bluetooth firmware image covers advertising, connections and scanning. Switch to the CoreMark firmware to test processor workloads, shutdown and wake-up.
+**Goal**　Compare current draw across operating modes on the same [SF32LB52-DevKit-Core-3p3](../board/sf32lb52x/SF32LB52-DevKit-Core-3p3.md). One Bluetooth firmware image covers advertising, connections and scanning. Switch to the CoreMark firmware to test processor workloads, shutdown and wake-up.
+
+**Expected results**　With PA24 released, the current peaks move farther apart as the advertising interval increases from 200 ms to 500 ms. Current rises during CoreMark and returns to idle when it finishes.
 
 [Return to the demo list](index.md) · [Full test report](https://docs.sifli.com/projects/rpt5202_sf32lb52x-low-power-measurement-report/latest/en/brief_introduction.html)
 
@@ -34,7 +36,7 @@ See the detailed build instructions for the [Bluetooth project](https://docs.sif
 The N4 and R16N16 variants use different power pins. Disconnect power, then adjust the jumpers according to the [wiring diagram for your board](https://docs.sifli.com/projects/rpt5202_sf32lb52x-low-power-measurement-report/latest/en/test_environment/measurement_method.html). Use the measurement equipment to supply 3.3 V to the pins marked in the diagram. Keep the LDO5V jumper in place and connect TXD and RXD to an external serial adapter.
 ```
 
-Open the HCPU console at `1000000` baud with CRLF line endings. For onboard USB debugging, use the second serial port that appears. Record the board variant, firmware version, supply voltage and test settings so you can reproduce the measurements.
+Open **Serial terminal** in the lower right and connect to the HCPU console at `1000000` baud with CRLF line endings. For onboard USB debugging, use the second serial port that appears. Record the board variant, firmware version, supply voltage and test settings so you can reproduce the measurements.
 
 (bluetooth-test)=
 ## Measure Bluetooth power consumption

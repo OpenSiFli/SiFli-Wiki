@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta
+      name="description"
+      content="思澈 SF32LB 系列芯片选型辅助工具，支持多条件筛选、差异对比、参数导出与官方资料跳转。"
+    />
+    <title>思澈芯片选型工作台 · SiFli</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg class="svg-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <symbol id="i-search" viewBox="0 0 24 24">
+          <circle cx="10.8" cy="10.8" r="6.8" />
+          <path d="m16 16 4 4" />
+        </symbol>
+        <symbol id="i-arrow" viewBox="0 0 24 24">
+          <path d="M5 12h14m-5-5 5 5-5 5" />
+        </symbol>
+        <symbol id="i-ext" viewBox="0 0 24 24">
+          <path d="M13 5h6v6m0-6L9 15m0-10H5v14h14v-4" />
+        </symbol>
+        <symbol id="i-download" viewBox="0 0 24 24">
+          <path d="M12 3v12m-4-4 4 4 4-4M4 16v5h16v-5" />
+        </symbol>
+        <symbol id="i-compare" viewBox="0 0 24 24">
+          <path d="M8 4v16M16 4v16M4 8h4m8 8h4M5 4h6m2 16h6" />
+        </symbol>
+        <symbol id="i-filter" viewBox="0 0 24 24">
+          <path d="M4 6h16M7 12h10m-7 6h4" />
+        </symbol>
+        <symbol id="i-info" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v6m0-11v2" />
+        </symbol>
+        <symbol id="i-chip" viewBox="0 0 24 24">
+          <rect x="6" y="6" width="12" height="12" rx="2" />
+          <path d="M9 1v5m6-5v5M9 18v5m6-5v5M1 9h5m-5 6h5m12-6h5m-5 6h5" />
+        </symbol>
+        <symbol id="i-watch" viewBox="0 0 24 24">
+          <rect x="6" y="6" width="12" height="12" rx="4" />
+          <path d="m9 6 1-5h4l1 5M9 18l1 5h4l1-5m-3-8v3l2 1" />
+        </symbol>
+        <symbol id="i-screen" viewBox="0 0 24 24">
+          <rect x="3" y="4" width="18" height="13" rx="2" />
+          <path d="M8 21h8m-4-4v4" />
+        </symbol>
+        <symbol id="i-book" viewBox="0 0 24 24">
+          <path
+            d="M5 3h14v18H5a2 2 0 0 1 0-4h14M5 3a2 2 0 0 0-2 2v14m5-11h6m-6 4h8"
+          />
+        </symbol>
+        <symbol id="i-link" viewBox="0 0 24 24">
+          <path
+            d="m10 8 3-3a4 4 0 0 1 6 6l-3 3m-2-6-6 8m6 0-3 3a4 4 0 0 1-6-6l3-3"
+          />
+        </symbol>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <path d="m5 12 4 4L19 6" />
+        </symbol>
+        <symbol id="i-close" viewBox="0 0 24 24">
+          <path d="m6 6 12 12M6 18 18 6" />
+        </symbol>
+        <symbol id="i-grid" viewBox="0 0 24 24">
+          <rect x="4" y="4" width="6" height="6" rx="1" />
+          <rect x="14" y="4" width="6" height="6" rx="1" />
+          <rect x="4" y="14" width="6" height="6" rx="1" />
+          <rect x="14" y="14" width="6" height="6" rx="1" />
+        </symbol>
+        <symbol id="i-list" viewBox="0 0 24 24">
+          <path d="M8 5h13M8 12h13M8 19h13M3 5h1m-1 7h1m-1 7h1" />
+        </symbol>
+      </defs>
+    </svg>
+    <a href="#results" class="skip">跳到选型结果</a>
+    <div class="app">
+      <header class="header">
+        <a href="#" class="brand" id="home"
+          ><span class="brand-type">SiFli<span class="brand-dot">.</span></span
+          ><span class="brand-divider"></span
+          ><span class="brand-name"
+            >芯片选型工作台<small>PRODUCT SELECTOR</small></span
+          ></a
+        >
+        <nav aria-label="资料导航">
+          <div
+            class="language-switch"
+            role="group"
+            aria-label="Language / 语言"
+            data-no-translate
+          >
+            <button
+              type="button"
+              data-language="zh"
+              lang="zh-CN"
+              aria-pressed="true"
+            >
+              中文
+            </button>
+            <button
+              type="button"
+              data-language="en"
+              lang="en"
+              aria-pressed="false"
+            >
+              EN
+            </button>
+          </div>
+          <a
+            href="https://www.sifli.com/zh/products/chips"
+            target="_blank"
+            rel="noopener noreferrer"
+            >芯片产品 <svg class="icon"><use href="#i-ext" /></svg></a
+          ><button class="text-btn" id="sourceTop">
+            数据与口径 <svg class="icon"><use href="#i-info" /></svg></button
+          ><span class="prototype">v{{VERSION}}</span>
+        </nav>
+      </header>
+      <section class="hero slogan-hero" aria-labelledby="heroTitle">
+        <div class="hero-copy">
+          <h1 id="heroTitle">SF32LB 芯片选型与对比</h1>
+          <div class="hero-meta">
+            <span><b>{{SERIES_COUNT}}</b> 个 MCU 系列</span><i></i>
+            <span><b>{{PART_COUNT}}</b> 个订购表料号</span>
+          </div>
+        </div>
+        <div class="hero-tools">
+          <button type="button" class="button" data-help="buses">外设与接口说明 <svg class="icon"><use href="#i-info" /></svg></button>
+          <button type="button" class="button" data-help="bluetooth">蓝牙版本说明 <svg class="icon"><use href="#i-info" /></svg></button>
+        </div>
+      </section>
+      <div class="workbench">
+        <aside class="filters" aria-labelledby="filterHeading">
+          <div class="filter-title">
+            <h2 id="filterHeading">
+              <svg class="icon"><use href="#i-filter" /></svg>需求筛选
+            </h2>
+            <button id="filterToggle" class="text-btn" aria-controls="filterBody" aria-expanded="false">筛选条件</button>
+            <button id="reset" class="text-btn">重置</button>
+          </div>
+          <div class="filter-body" id="filterBody">
+            <fieldset class="series-field">
+              <legend>芯片系列</legend>
+              <label class="field"
+                >选择系列<select id="series">
+                  <option value="any">全部 {{SERIES_COUNT}} 个 MCU 系列</option>
+                </select></label
+              >
+              <p class="filter-note">
+                52 / 57 系列中，x 为锂电供电，X 为稳压供电。
+              </p>
+            </fieldset>
+            <fieldset class="bus-field">
+              <legend>常用外设<button id="morePeripherals" type="button" class="text-btn" aria-controls="peripheralSection">更多外设 ↓</button></legend>
+              <p class="count-note">填写所需的最少数量，0 表示不限。</p>
+              <div id="busControls"></div>
+              <p class="count-note">USB 按最高速率计数，HS 兼容 FS。</p>
+              <label class="field">USB 角色<select id="usbRole">
+                <option value="any">不限</option>
+                <option value="host">支持主机 Host</option>
+                <option value="device">仅设备 Device</option>
+              </select></label>
+              <label class="field">I²S 模式<select id="i2sMode">
+                <option value="any">不限</option>
+                <option value="slave">支持从模式</option>
+                <option value="tdm">支持 TDM</option>
+              </select></label>
+            </fieldset>
+            <details id="peripheralSection">
+              <summary>更多外设数量 <span>+</span></summary>
+              <div id="peripheralControls"></div>
+            </details>
+            <fieldset>
+              <legend>连接与算力</legend>
+              <label class="field"
+                >蓝牙连接<select id="bluetooth">
+                  <option value="any">不限协议</option>
+                  <option value="dual">需要经典蓝牙 + BLE</option>
+                  <option value="ble">支持 BLE 即可</option>
+                  <option value="le">仅低功耗蓝牙</option>
+                </select></label
+              >
+              <label class="field">蓝牙版本<select id="btVersion">
+                <option value="any">不限版本</option>
+              </select></label>
+              <div class="field">
+                <label for="coremark">CoreMark 系列公开值 </label
+                ><button
+                  class="help"
+                  data-help="coremark"
+                  aria-label="了解 CoreMark"
+                >
+                  ?</button
+                ><select id="coremark">
+                  <option value="0">不限</option>
+                  <option value="1000">至少 1,000</option>
+                  <option value="1500">至少 1,500</option>
+                  <option value="2000">至少 2,000</option>
+                </select>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>封装与电源</legend>
+              <label class="field"
+                >具体封装<select id="package">
+                  <option value="any">不限封装</option>
+                  <option value="QFN">QFN</option>
+                  <option value="BGA">BGA / WBBGA</option>
+                </select></label
+              ><label class="field"
+                >供电电压<select id="voltage">
+                  <option value="any">不限电压</option>
+                  <option value="1.8">稳压 1.8 V</option>
+                  <option value="3.3">稳压 3.3 V</option>
+                  <option value="lithium">锂电池供电</option>
+                </select></label
+              >
+            </fieldset>
+            <fieldset>
+              <legend>图形与接口</legend>
+              <label class="field"
+                >显示接口<select id="display">
+                  <option value="any">不限接口</option>
+                  <option value="QSPI">SPI / DSPI / QSPI</option>
+                  <option value="QSPI-DDR">QSPI-DDR (SDK)</option>
+                  <option value="8080">8080</option>
+                  <option value="RGB">RGB / DPI</option>
+                  <option value="MIPI">MIPI-DSI</option>
+                  <option value="JDI">JDI</option>
+                  <option value="EPD">电子纸专用接口</option>
+                </select></label
+              >
+              <p class="filter-note">SPI 墨水屏请选择 SPI / DSPI / QSPI。电子纸专用接口指 8 或 16 位并行接口。</p>
+            </fieldset>
+            <fieldset class="memory-field">
+              <legend>Memory · 存储</legend>
+              <label class="field unit-field"
+                >NOR / PSRAM 容量单位<select id="memoryUnit">
+                  <option value="MB">MB</option>
+                  <option value="Mbit">Mbit</option>
+                </select></label
+              >
+              <p class="filter-note">
+                拖动滑块设置最小容量，0 表示不限。SRAM 每档 128 KB，NOR Flash
+                每档 1 MB，PSRAM 每档 4 MB。拖动时按最小步长取整。SRAM
+                为片上容量，NOR Flash、PSRAM 为料号的合封容量。8 Mbit = 1 MB。
+              </p>
+              <div id="memoryControls"></div>
+            </fieldset>
+            <div class="unknown-control">
+              <label
+                ><input type="checkbox" id="includeUnknown" />
+                包含参数未录入的料号</label
+              >
+              <p>结果会标出缺少哪些参数。</p>
+            </div>
+            <p class="filter-note">
+              封装、电压、合封内存与 GPIO
+              在同一料号上联合筛选。
+            </p>
+            <button class="button primary" id="resultsJump">查看结果</button>
+          </div>
+        </aside>
+        <section class="results" id="results" aria-labelledby="resultsHeading">
+          <div class="results-title">
+            <div>
+              <h2 id="resultsHeading">
+                选型结果<span id="resultCount" class="count-badge"
+                  >{{SERIES_COUNT}}</span
+                >
+              </h2>
+              <p id="resultSummary" aria-live="polite"></p>
+            </div>
+            <div class="toolbar-actions">
+              <button class="button small" id="share">
+                <svg class="icon"><use href="#i-link" /></svg>分享条件</button
+              ><button class="button small" id="export">
+                <svg class="icon"><use href="#i-download" /></svg>导出 CSV
+              </button>
+            </div>
+          </div>
+          <div class="search-toolbar">
+            <div class="search">
+              <svg class="icon"><use href="#i-search" /></svg
+              ><input
+                id="search"
+                type="search"
+                aria-label="搜索系列、参数或能力"
+                placeholder="搜索料号、系列或接口，如 SF32LB57、SPI、HS USB"
+              />
+            </div>
+            <label class="sort-label"
+              ><span class="sr-only">结果排序</span
+              ><select id="sort">
+                <option value="series">按系列排序</option>
+                <option value="perf">按 CoreMark 降序</option>
+                <option value="memory">按 SRAM 降序</option>
+              </select></label
+            >
+            <div class="view-switch" role="group" aria-label="结果视图">
+              <button
+                id="cardView"
+                title="切换为卡片视图"
+                aria-label="卡片视图"
+                aria-pressed="false"
+              >
+                <svg class="icon"><use href="#i-grid" /></svg></button
+              ><button
+                id="tableView"
+                title="切换为料号列表"
+                aria-label="列表视图"
+                aria-pressed="true"
+              >
+                <svg class="icon"><use href="#i-list" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="active-filters" id="activeFilters"></div>
+          <div class="combination-note" id="combinationNote" hidden>
+            <svg class="icon"><use href="#i-info" /></svg
+            ><span
+              >外设数量与存储容量按同一料号筛选。</span
+            >
+          </div>
+          <div id="cards" class="cards" hidden></div>
+          <div id="tableResults" class="result-table-wrap"></div>
+          <div id="empty" class="empty" hidden>
+            <div class="empty-icon">
+              <svg class="icon"><use href="#i-search" /></svg>
+            </div>
+            <h3>暂时没有匹配料号</h3>
+            <p>尝试移除一个条件，或允许显示参数未录入的料号。</p>
+            <div id="relaxations"></div>
+            <button class="button primary" id="emptyReset">
+              清除筛选，查看全部
+            </button>
+          </div>
+          <div class="data-banner">
+            <span class="data-icon"
+              ><svg class="icon"><use href="#i-info" /></svg
+            ></span>
+            <div>
+              <b>资料来源与适用范围</b>
+              <p>
+                料号取自规格书订购表，详情中列有规格书版本和对应页码。
+              </p>
+            </div>
+            <button class="text-btn" id="sources">
+              查看数据说明 <span>↗</span>
+            </button>
+          </div>
+          <section
+            id="compareSection"
+            class="compare-section"
+            hidden
+            aria-labelledby="compareTitle"
+          >
+            <div class="compare-header">
+              <div>
+                <div class="eyebrow">SIDE BY SIDE</div>
+                <h2 id="compareTitle">料号参数对比</h2>
+              </div>
+              <button
+                id="closeCompare"
+                class="icon-button"
+                aria-label="收起对比"
+              >
+                <svg class="icon"><use href="#i-close" /></svg>
+              </button>
+            </div>
+            <div class="compare-controls">
+              <label><input type="checkbox" id="diffOnly" /> 只看差异</label
+              ><label
+                >参数分组<select id="category"></select></label
+              >
+              <div class="compare-actions">
+                <button id="compareCsv" class="button small">
+                  导出完整对比</button
+                ><button id="print" class="button small">
+                  打印 / 存为 PDF
+                </button>
+              </div>
+            </div>
+            <p id="compareHint" class="small-note"></p>
+            <div id="compareTable" class="compare-table-wrap"></div>
+            <p class="small-note">
+              封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。
+            </p>
+          </section>
+        </section>
+      </div>
+      <footer>
+        <div>
+          <b>SiFli 芯片选型工作台</b>
+        </div>
+        <div>
+          <span>资料整理于 {{DATE}}</span
+          ><button class="text-btn" id="sourceBottom">
+            数据来源与使用说明 ↗
+          </button>
+        </div>
+      </footer>
+    </div>
+    <div class="compare-tray" id="compareTray" hidden>
+      <div class="tray-copy">
+        <span class="tray-icon"
+          ><svg class="icon"><use href="#i-compare" /></svg
+        ></span>
+        <div>
+          <strong>对比清单 <span id="selectedCount">0 / 8</span></strong>
+          <p id="selectedNames"></p>
+        </div>
+      </div>
+      <div class="tray-actions">
+        <button class="tray-clear" id="clearCompare">清空</button
+        ><button class="button primary" id="compareNow">
+          开始对比 <svg class="icon"><use href="#i-arrow" /></svg>
+        </button>
+      </div>
+    </div>
+    <dialog id="detailDialog" class="dialog">
+      <div class="dialog-top">
+        <span class="eyebrow" id="dialogKicker"></span
+        ><button class="icon-button" id="closeDialog" aria-label="关闭">
+          <svg class="icon"><use href="#i-close" /></svg>
+        </button>
+      </div>
+      <div id="dialogContent"></div>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div id="printReport"></div>
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

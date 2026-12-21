@@ -38,11 +38,9 @@ SF32LB52-OED-6'-EPD是一款基于SF32LB52-MOD-1模组的电子墨水屏开发�
 7.	SD卡
     - 支持采用SPI接口的TF卡，板载Micro SD卡插槽
 
-### 功能框图
+### 系统框图
 
-<img src="assets/SF32LB52_OED-6'-EPD_Block_Diagram.png" width="80%" align="center" /> 
-
-<div align="center"> 开发板功能框图 </div>  <br>  <br>
+![SF32LB52-OED-6'-EPD 开发板系统框图](../../diagrams/sf32lb52-oed-epd.svg)
 
 ### 组件介绍
 
@@ -348,6 +346,6 @@ USB-TypeC的VBUS只是用来充电，不能给板子直接供电运行。
 
 ## 相关文档
 
-- [DS5203-SF32LB52-MOD-1技术规格书](index)
+- [DS5203-SF32LB52-MOD-1技术规格书](https://downloads.sifli.com/user%20manual/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf)
 - [SF32LB52-OED-6'-EPD设计图纸](https://downloads.sifli.com/hardware/files/documentation/ProPrj_SF32-OED-6'-EPD-V120.epro?)
 - [SiFli EPD_Reader开源软件](https://github.com/OpenSiFli/EPD_Reader)

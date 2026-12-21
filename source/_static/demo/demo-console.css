@@ -1,0 +1,44 @@
+/* Shared dock on Demo pages */
+#rec-dock, .rec-open, .rec-pick {font: 14px/1.5 system-ui, "Microsoft YaHei", sans-serif;}
+#rec-dock{--ink:#163948;--paper:#fff;--edge:#ccdce2;--accent:#026d70;--soft:#eff6f7;--sub:#486675;position:fixed;z-index:190;inset:auto 0 0;background:var(--paper);color:var(--ink);border-top:1px solid var(--edge);box-shadow:0 -8px 35px #092f4621;isolation:isolate;}
+html.dark #rec-dock{--ink:#e0ebf3;--paper:#152635;--edge:#3b5264;--accent:#147877;--soft:#203546;--sub:#aac4d4}
+#rec-dock *{box-sizing:border-box}
+#rec-dock [hidden],#rec-dock[hidden],.rec-open[hidden]{display:none!important}
+#rec-dock :is(button,select,input,a),.rec-open,.rec-pick{font:inherit;letter-spacing:normal;line-height:1.4;cursor:pointer;border:1px solid var(--edge,#c9dce1);border-radius:7px;color:inherit;background:var(--paper,#fff);padding:6px 11px;margin:0;min-height:33px;text-decoration:none;}
+#rec-dock :is(button,a):hover:not(:disabled),.rec-pick:hover{border-color:#25a39e;box-shadow:0 0 0 1px #25a39e}
+#rec-dock :is(button,select,input,a):focus-visible,.rec-open:focus-visible,.rec-pick:focus-visible{outline:3px solid #16b6b6;outline-offset:2px}
+#rec-dock :is(button,input,select):disabled{opacity:.52;cursor:default}
+#rec-dock button.rc-main,.rec-open{background:var(--accent,#026d70);color:white;border-color:transparent;font-weight:600}
+.rec-open{position:fixed;bottom:22px;right:24px;box-shadow:0 5px 16px #092f4630;z-index:189;padding:10px 17px;font-size:15px;border-radius:24px}
+.rc-box{max-width:1400px;margin:auto;padding:10px 22px max(13px,env(safe-area-inset-bottom));max-height:55dvh;overflow:auto}
+#rec-dock .rc-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
+.rc-head{padding-bottom:9px}
+.rc-head strong{font-size:16px}
+#rec-state{color:var(--sub);font-size:13px}
+#rec-state::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#90a0aa;margin:0 6px}
+#rec-state[data-online=true]::before{background:#16ab75}
+#rec-dock .rc-space{margin-left:auto}
+.rc-col{min-width:0;display:flex;flex-direction:column;gap:7px}
+#rec-log{background:#102936;color:#d2f1f0;font:13px/1.52 ui-monospace,Consolas,monospace;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;white-space:pre-wrap;overflow:auto;min-height:86px;height:clamp(102px,15vh,174px);margin:0;flex:auto}
+#rec-dock #rec-command{cursor:text;font-family:ui-monospace,Consolas,monospace;flex:1 0 140px;min-width:0}
+#rec-hint{font-size:13px;overflow-wrap:anywhere;margin:0}
+#rec-hint[data-error=true]{color:#bf432d}html.dark #rec-hint[data-error=true]{color:#ffbbaa}
+#rec-keys label{display:inline-flex;gap:6px;align-items:center;color:var(--sub);font-size:13px}
+#rec-dock #rec-baud{cursor:text;width:8.7em;padding-right:3px}
+#rec-keys :is(input,select){color:var(--ink);font-variant-numeric:tabular-nums}
+#rec-hint{padding-top:5px;color:var(--sub)}
+#rec-dock .rc-shell{min-width:0}
+@media(max-width:860px){
+ .rc-box{padding:8px 10px 12px;max-height:56dvh}
+ #rec-dock :is(button,a,select,input){font-size:13px;padding:4px 7px;min-height:30px}
+ #rec-dock .rc-head{gap:5px}#rec-state{font-size:12px}.rc-head strong{font-size:14px}
+ .rec-open{bottom:12px;right:12px;font-size:14px}
+ #rec-dock #rec-state{order:3;width:100%}
+ #rec-log{font-size:12px}
+}
+@media print{#rec-dock,.rec-open,.rec-pick,#rec-spacer{display:none!important}}
+#rec-reset-controls{display:inline-flex;align-items:center;gap:7px;flex-wrap:nowrap}
+#rec-dock #rec-reset-controls label{display:inline-flex;align-items:center;gap:5px;color:var(--sub);font-size:13px;min-height:32px;padding:0 5px;cursor:pointer;font-weight:600}
+#rec-dock #rec-boot{width:16px;height:16px;min-height:0;padding:0;accent-color:var(--accent)}
+#rec-dock #rec-rts{border-color:var(--accent);font-weight:600;white-space:nowrap}
+#rec-dock #rec-reset-controls:has(:checked){background:var(--soft);border-radius:7px}

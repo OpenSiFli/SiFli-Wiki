@@ -1,0 +1,48 @@
+[data-audio-fs][data-fs-ready] {
+    --fs-ink:#18384e; --fs-note:#46657a; --fs-stroke:#d1e1eb; --fs-accent:#076b8d;
+    --fs-wash:#eff7fc; --fs-base:#fff; --fs-warn:#85410e; --fs-amber:#fff5e2;
+    color:var(--fs-ink); margin:1.2rem 0; font-size:15px; line-height:1.55;
+    border:1px solid var(--fs-stroke); border-radius:12px; background:var(--fs-base);
+    overflow-wrap:anywhere; container-type:inline-size;
+}
+html.dark [data-audio-fs][data-fs-ready] {
+    --fs-ink:#e7f2ff; --fs-note:#afc8dc; --fs-stroke:#425465; --fs-accent:#78d8fa;
+    --fs-wash:#123244; --fs-base:#1d2530; --fs-warn:#ffe5af; --fs-amber:#4a331d;
+    color-scheme:dark;
+}
+[data-audio-fs] [hidden] {display:none!important}
+[data-audio-fs] details {margin:0; padding:0; border:none; background:none; box-shadow:none}
+[data-audio-fs] details summary {
+    cursor:pointer; font-weight:650; font-size:16px; color:inherit; background:var(--fs-wash);
+    border-radius:12px; padding:13px 16px; margin:0;
+}
+[data-audio-fs] details[open] summary {border-radius:12px 12px 0 0}
+[data-audio-fs] .afs-body {padding:16px}
+[data-audio-fs] .afs-body p {font-size:14px; margin:.45rem 0 .8rem; color:var(--fs-note)}
+[data-audio-fs] .afs-body > p:first-child {margin-top:0}
+[data-audio-fs] :is(.afs-line,.afs-list > div) {
+    display:flex; align-items:center; flex-wrap:wrap; gap:8px;
+}
+[data-audio-fs] .afs-list > div {margin-top:12px; border-top:1px solid var(--fs-stroke); padding-top:12px}
+[data-audio-fs] :is(.afs-list > div > div,.afs-line > span) {flex:1 1 190px; min-width:0}
+[data-audio-fs] .afs-body :is(span,.afs-message) {display:block; font-size:13px; color:var(--fs-note)}
+[data-audio-fs] .afs-message:not(:empty) {padding:10px; margin-top:12px; border-radius:8px; background:var(--fs-wash)}
+[data-audio-fs] .afs-body button {
+    min-height:36px; max-width:100%; background:var(--fs-base); padding:6px 11px; border:1px solid var(--fs-stroke);
+    border-radius:7px; color:var(--fs-accent); cursor:pointer; font:inherit; font-size:14px; font-weight:550;
+}
+[data-audio-fs] .afs-body :is(.afs-open,.afs-zip) {background:#076b8d; color:#fff; border-color:#076b8d}
+[data-audio-fs] .afs-body button:hover {border-color:var(--fs-accent); text-decoration:underline}
+[data-audio-fs] .afs-body button:disabled {opacity:.6; cursor:wait}
+[data-audio-fs] .afs-body :is(button,summary):focus-visible {outline:2px solid var(--fs-accent); outline-offset:2px}
+[data-audio-fs] .afs-body strong {font-size:15px; color:inherit}
+[data-audio-fs] .afs-body audio {width:100%; max-width:100%; display:block; margin-top:4px; height:42px}
+[data-audio-fs] .afs-player {padding:10px; background:var(--fs-wash); border-radius:9px; margin-top:12px}
+[data-audio-fs] .afs-editor {border-top:1px solid var(--fs-stroke); margin-top:16px; padding-top:14px}
+[data-audio-fs] .afs-body .afs-help {font-size:13px; margin-bottom:0}
+[data-audio-fs] .afs-body .afs-warning {margin-top:.75rem; background:var(--fs-amber); color:var(--fs-warn); border-radius:8px; padding:10px}
+@container (max-width:430px) {
+    [data-audio-fs] .afs-body {padding:12px}
+    [data-audio-fs] :is(.afs-list > div > div,.afs-line > span) {flex-basis:100%}
+}
+

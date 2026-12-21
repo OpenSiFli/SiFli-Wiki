@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title description" xml:lang="zh-CN">
+<title id="title">SF30147   芯片系统框图</title>
+<desc id="description">图中电流为各路最大负载电流。LDO 输出电压可按 50 mV 步长调节。</desc>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<rect x="32" y="27" width="7" height="37" rx="2" fill="#13afcc" stroke="none" stroke-width="1.6"/>
+<text x="56" y="58" font-size="35" font-weight="700" fill="#103558" text-anchor="start">SF30147</text>
+<text x="1248" y="54" font-size="23" font-weight="600" fill="#006f9b" text-anchor="end">芯片系统框图</text>
+<path d="M32 84H1248" fill="none" stroke="#bcd0df" stroke-width="1.5"/>
+<rect x="32" y="110" width="388" height="108" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 6H20V18H2Z M22 10V14 M6 10V14 M11 10V14 M16 10V14" transform="translate(49 148) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="159" font-size="23" font-weight="700" fill="#103558" text-anchor="start">输入电源</text>
+<text x="96" y="187" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">AVDD / PVDD · 2.8–5.5 V</text>
+<path d="M226 218V283" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<circle cx="226" cy="278" r="4.5" fill="#1488aa"/>
+<rect x="446" y="110" width="388" height="108" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 5H22V19H2Z M6 9v1 M10 9v1 M14 9v1 M18 9v1 M6 14v1 M10 14v1 M14 14v1 M18 14v1" transform="translate(463 148) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="510" y="159" font-size="23" font-weight="700" fill="#103558" text-anchor="start">双线控制接口</text>
+<text x="510" y="187" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">TWI_DIO · TWI_CLK</text>
+<path d="M640 218V283" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<circle cx="640" cy="278" r="4.5" fill="#1488aa"/>
+<rect x="860" y="110" width="388" height="108" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M14 2L4 14H11L10 22L20 9H13Z" transform="translate(877 148) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="924" y="159" font-size="23" font-weight="700" fill="#103558" text-anchor="start">降压使能</text>
+<text x="924" y="187" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">EN_BUCK</text>
+<path d="M1054 218V283" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<circle cx="1054" cy="278" r="4.5" fill="#1488aa"/>
+<rect x="32" y="284" width="1216" height="148" rx="10" fill="#103558" stroke="none" stroke-width="1.6"/>
+<path d="M5 5H19V19H5Z M9 9H15V15H9Z M8 2V5 M12 2V5 M16 2V5 M8 19V22 M12 19V22 M16 19V22 M2 8H5 M2 12H5 M2 16H5 M19 8H22 M19 12H22 M19 16H22" transform="translate(344 318) scale(1.75)" stroke="#76dfef" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="663" y="350" font-size="32" font-weight="700" fill="#ffffff" text-anchor="middle">SF30147   ·   电源管理与控制</text>
+<text x="640" y="396" font-size="24" font-weight="600" fill="#c6f4ff" text-anchor="middle">WLCSP25   ·   2.03 × 2.03 mm</text>
+<path d="M176.5 432V517" fill="none" stroke="#c27525" stroke-width="2.4"/>
+<path d="M176.5 524l-7 -14h14Z" fill="#c27525"/>
+<rect x="32" y="525" width="289" height="156" rx="10" fill="#fff8ec" stroke="#e5c090" stroke-width="1.6"/>
+<path d="M14 2L4 14H11L10 22L20 9H13Z" transform="translate(50 542) scale(1.2083333333333333)" stroke="#99520e" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="92" y="565" font-size="23" font-weight="700" fill="#99520e" text-anchor="start">降压转换器</text>
+<path d="M50 585h253" fill="none" stroke="#e5c090" stroke-width="1.3"/>
+<text x="176.5" y="622" font-size="21" font-weight="600" fill="#304e68" text-anchor="middle">1 × Buck · 1.8 V</text>
+<text x="176.5" y="654" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">500 mA</text>
+<path d="M485.5 432V517" fill="none" stroke="#c27525" stroke-width="2.4"/>
+<path d="M485.5 524l-7 -14h14Z" fill="#c27525"/>
+<rect x="341" y="525" width="289" height="156" rx="10" fill="#fff8ec" stroke="#e5c090" stroke-width="1.6"/>
+<path d="M14 2L4 14H11L10 22L20 9H13Z" transform="translate(359 542) scale(1.2083333333333333)" stroke="#99520e" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="401" y="565" font-size="23" font-weight="700" fill="#99520e" text-anchor="start">线性稳压器</text>
+<path d="M359 585h253" fill="none" stroke="#e5c090" stroke-width="1.3"/>
+<text x="485.5" y="622" font-size="21" font-weight="600" fill="#304e68" text-anchor="middle">4 × LDO · 2.65–3.4 V</text>
+<text x="485.5" y="654" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">4 × 100 mA</text>
+<path d="M794.5 432V517" fill="none" stroke="#c27525" stroke-width="2.4"/>
+<path d="M794.5 524l-7 -14h14Z" fill="#c27525"/>
+<rect x="650" y="525" width="289" height="156" rx="10" fill="#fff8ec" stroke="#e5c090" stroke-width="1.6"/>
+<path d="M14 2L4 14H11L10 22L20 9H13Z" transform="translate(668 542) scale(1.2083333333333333)" stroke="#99520e" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="710" y="565" font-size="23" font-weight="700" fill="#99520e" text-anchor="start">高压负载开关</text>
+<path d="M668 585h253" fill="none" stroke="#e5c090" stroke-width="1.3"/>
+<text x="794.5" y="622" font-size="21" font-weight="600" fill="#304e68" text-anchor="middle">2 × HVSW · VIN</text>
+<text x="794.5" y="654" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">2 × 150 mA</text>
+<path d="M1103.5 432V517" fill="none" stroke="#c27525" stroke-width="2.4"/>
+<path d="M1103.5 524l-7 -14h14Z" fill="#c27525"/>
+<rect x="959" y="525" width="289" height="156" rx="10" fill="#fff8ec" stroke="#e5c090" stroke-width="1.6"/>
+<path d="M14 2L4 14H11L10 22L20 9H13Z" transform="translate(977 542) scale(1.2083333333333333)" stroke="#99520e" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1019" y="565" font-size="23" font-weight="700" fill="#99520e" text-anchor="start">低压负载开关</text>
+<path d="M977 585h253" fill="none" stroke="#e5c090" stroke-width="1.3"/>
+<text x="1103.5" y="622" font-size="21" font-weight="600" fill="#304e68" text-anchor="middle">5 × LVSW · 1.8 V</text>
+<text x="1103.5" y="654" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">3 × 150 + 2 × 100 mA</text>
+<path d="M32 749H1248" fill="none" stroke="#bcd0df" stroke-width="1.5"/>
+<path d="M22 12a10 10 0 1 1-20 0a10 10 0 0 1 20 0 M12 7V8 M12 12V17" transform="translate(32 763) scale(0.9166666666666666)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="781" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">图中电流为各路最大负载电流。LDO 输出电压可按 50 mV 步长调节。</text>
+</g>
+</svg>

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800" role="img" aria-labelledby="title description" xml:lang="zh-CN">
+<title id="title">SF32LB52-DevKit-Nano   开发板系统框图</title>
+<desc id="description">N4 使用合封 NOR。R16N16 使用合封 PSRAM 和板载 16 MB NOR。</desc>
+<g font-family="Arial, Helvetica, Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1280" height="800" rx="0" fill="#ffffff" stroke="none" stroke-width="1.6"/>
+<rect x="32" y="27" width="7" height="37" rx="2" fill="#13afcc" stroke="none" stroke-width="1.6"/>
+<text x="56" y="58" font-size="35" font-weight="700" fill="#103558" text-anchor="start">SF32LB52-DevKit-Nano</text>
+<text x="1248" y="54" font-size="23" font-weight="600" fill="#006f9b" text-anchor="end">开发板系统框图</text>
+<path d="M32 84H1248" fill="none" stroke="#bcd0df" stroke-width="1.5"/>
+<rect x="468" y="110" width="344" height="488" rx="12" fill="#e9f6fc" stroke="#1488aa" stroke-width="1.6"/>
+<rect x="468" y="110" width="344" height="100" rx="12" fill="#103558" stroke="#103558" stroke-width="1.6"/>
+<rect x="468" y="196" width="344" height="24" rx="0" fill="#103558" stroke="#103558" stroke-width="1.6"/>
+<text x="640" y="163" font-size="29" font-weight="700" fill="#ffffff" text-anchor="middle">SF32LB52X</text>
+<text x="640" y="195" font-size="21" font-weight="400" fill="#c1f1ff" text-anchor="middle">SF32LB52BU56 / SF32LB52JUD6</text>
+<text x="640" y="260.25" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">N4</text>
+<text x="640" y="289.25" font-size="22" font-weight="600" fill="#103558" text-anchor="middle">合封 4 MB NOR</text>
+<path d="M490 314.5h300" fill="none" stroke="#bdd9e7" stroke-width="1.4"/>
+<text x="640" y="354.75" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">R16N16</text>
+<text x="640" y="383.75" font-size="22" font-weight="600" fill="#103558" text-anchor="middle">合封 16 MB PSRAM</text>
+<path d="M490 409h300" fill="none" stroke="#bdd9e7" stroke-width="1.4"/>
+<text x="640" y="449.25" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">无线</text>
+<text x="640" y="478.25" font-size="22" font-weight="600" fill="#103558" text-anchor="middle">双模蓝牙</text>
+<path d="M490 503.5h300" fill="none" stroke="#bdd9e7" stroke-width="1.4"/>
+<text x="640" y="543.75" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">晶体</text>
+<text x="640" y="572.75" font-size="22" font-weight="600" fill="#103558" text-anchor="middle">48 MHz · 32.768 kHz</text>
+<rect x="32" y="110" width="312" height="84" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 4H22V18H2Z M8 21H16 M12 18V21 M6 13L10 9 M10 13L12 11" transform="translate(49 136) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="147" font-size="23" font-weight="700" fill="#103558" text-anchor="start">显示与触控</text>
+<text x="96" y="175" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">16P FPC · 0.5 mm</text>
+<path d="M345 161H467" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M345 161l12 -6v12Z" fill="#1488aa"/>
+<path d="M467 161l-12 -6v12Z" fill="#1488aa"/>
+<text x="406" y="146" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">QSPI + I²C</text>
+<rect x="32" y="211" width="312" height="84" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 5H22V17H2Z M6 9V13 M10 9V13 M14 9V13 M18 9V13 M5 17V20 M9 17V20 M15 17V20 M19 17V20" transform="translate(49 237) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="248" font-size="23" font-weight="700" fill="#103558" text-anchor="start">板载 Flash</text>
+<text x="96" y="276" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">16 MB NOR · 仅 R 型</text>
+<path d="M345 262H467" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M345 262l12 -6v12Z" fill="#1488aa"/>
+<path d="M467 262l-12 -6v12Z" fill="#1488aa"/>
+<text x="406" y="247" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">QSPI</text>
+<rect x="32" y="312" width="312" height="84" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 5H22V19H2Z M6 9v1 M10 9v1 M14 9v1 M18 9v1 M6 14v1 M10 14v1 M14 14v1 M18 14v1" transform="translate(49 338) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="349" font-size="23" font-weight="700" fill="#103558" text-anchor="start">扩展接口</text>
+<text x="96" y="377" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">LCC 17 路 · LGA 13 路</text>
+<path d="M345 363H467" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M345 363l12 -6v12Z" fill="#1488aa"/>
+<path d="M467 363l-12 -6v12Z" fill="#1488aa"/>
+<text x="406" y="348" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">GPIO</text>
+<rect x="32" y="413" width="312" height="84" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M12 12V22 M14 10a2 2 0 1 1-4 0a2 2 0 0 1 4 0 M8 5a6.4 6.4 0 0 0 0 10 M16 5a6.4 6.4 0 0 1 0 10 M5 2a10.7 10.7 0 0 0 0 16 M19 2a10.7 10.7 0 0 1 0 16" transform="translate(49 439) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="450" font-size="23" font-weight="700" fill="#103558" text-anchor="start">蓝牙天线</text>
+<text x="96" y="478" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">板载 PCB 天线</text>
+<path d="M345 464H467" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M345 464l12 -6v12Z" fill="#1488aa"/>
+<path d="M467 464l-12 -6v12Z" fill="#1488aa"/>
+<text x="406" y="449" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">RF</text>
+<rect x="32" y="514" width="312" height="84" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M6 17V12a6 6 0 0 1 12 0v5 M4 17H20 M9 17V22 M15 17V21 M12 1V3 M3 4L5 6 M21 4L19 6" transform="translate(49 540) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="96" y="551" font-size="23" font-weight="700" fill="#103558" text-anchor="start">双指示灯</text>
+<text x="96" y="579" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">低电平点亮</text>
+<path d="M345 565H467" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M345 565l12 -6v12Z" fill="#1488aa"/>
+<text x="406" y="550" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">PA31 / PA32</text>
+<rect x="936" y="110" width="312" height="84" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 4H22V20H2Z M6 9L9 12L6 15 M12 15H17" transform="translate(953 136) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1000" y="147" font-size="23" font-weight="700" fill="#103558" text-anchor="start">串口调试</text>
+<text x="1000" y="175" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">USB Type-C · CH340N</text>
+<path d="M813 161H935" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M813 161l12 -6v12Z" fill="#1488aa"/>
+<path d="M935 161l-12 -6v12Z" fill="#1488aa"/>
+<text x="874" y="146" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">UART</text>
+<rect x="936" y="211" width="312" height="84" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M7 6H17a6 6 0 1 1 0 12H7a6 6 0 1 1 0-12Z M6 12H18 M8 10V12 M12 10V12 M16 10V12" transform="translate(953 237) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1000" y="248" font-size="23" font-weight="700" fill="#103558" text-anchor="start">原生 USB</text>
+<text x="1000" y="276" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">LCC 半孔 · PA35 / PA36</text>
+<path d="M813 262H935" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M813 262l12 -6v12Z" fill="#1488aa"/>
+<path d="M935 262l-12 -6v12Z" fill="#1488aa"/>
+<text x="874" y="247" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">USB 2.0 FS</text>
+<rect x="936" y="312" width="312" height="84" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M9 5a3 3 0 1 1 6 0v6a3 3 0 1 1-6 0Z M5 10v1a7 7 0 0 0 14 0v-1 M12 18V22 M8 22H16" transform="translate(953 338) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1000" y="349" font-size="23" font-weight="700" fill="#103558" text-anchor="start">外接麦克风</text>
+<text x="1000" y="377" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">模拟或数字输入</text>
+<path d="M813 363H935" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M813 363l12 -6v12Z" fill="#1488aa"/>
+<text x="874" y="348" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">ADC / PDM</text>
+<rect x="936" y="413" width="312" height="84" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 10V14 M6 6V18 M10 2V22 M14 8V16 M18 5V19 M22 10V14" transform="translate(953 439) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1000" y="450" font-size="23" font-weight="700" fill="#103558" text-anchor="start">音频输出</text>
+<text x="1000" y="478" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">需外接差分功放</text>
+<path d="M813 464H935" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M935 464l-12 -6v12Z" fill="#1488aa"/>
+<text x="874" y="449" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">DAC</text>
+<rect x="936" y="514" width="312" height="84" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
+<path d="M2 10H10V19H2Z M14 10H22V19H14Z M4 10V6H8V10 M16 10V6H20V10 M5 15H7 M17 15H19" transform="translate(953 540) scale(1.3333333333333333)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1000" y="551" font-size="23" font-weight="700" fill="#103558" text-anchor="start">双按键</text>
+<text x="1000" y="579" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">KEY1 长按 10 秒复位</text>
+<path d="M813 565H935" fill="none" stroke="#1488aa" stroke-width="2.4"/>
+<path d="M813 565l12 -6v12Z" fill="#1488aa"/>
+<text x="874" y="550" font-size="18" font-weight="600" fill="#006f9b" text-anchor="middle">PA34 / PA33</text>
+<path d="M14 2L4 14H11L10 22L20 9H13Z" transform="translate(32 610) scale(1.0416666666666667)" stroke="#99520e" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="631" font-size="20" font-weight="700" fill="#99520e" text-anchor="start">供电路径</text>
+<rect x="32" y="645" width="344" height="84" rx="10" fill="#fff8ec" stroke="#e5c090" stroke-width="1.6"/>
+<text x="204" y="682" font-size="23" font-weight="700" fill="#99520e" text-anchor="middle">USB Type-C / 5 V</text>
+<text x="204" y="711" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">5 V 输入经 LDO 转 3.3 V</text>
+<rect x="468" y="645" width="344" height="84" rx="10" fill="#fff8ec" stroke="#e5c090" stroke-width="1.6"/>
+<text x="640" y="682" font-size="23" font-weight="700" fill="#99520e" text-anchor="middle">电源开关</text>
+<text x="640" y="711" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">CH340N · RTS# 复位</text>
+<rect x="904" y="645" width="344" height="84" rx="10" fill="#fff8ec" stroke="#e5c090" stroke-width="1.6"/>
+<text x="1076" y="682" font-size="23" font-weight="700" fill="#99520e" text-anchor="middle">3.3 V 引脚</text>
+<text x="1076" y="711" font-size="20" font-weight="400" fill="#304e68" text-anchor="middle">外部稳压输入</text>
+<path d="M377 687H467" fill="none" stroke="#c27525" stroke-width="2.4"/>
+<path d="M467 687l-12 -6v12Z" fill="#c27525"/>
+<path d="M813 687H903" fill="none" stroke="#c27525" stroke-width="2.4"/>
+<path d="M813 687l12 -6v12Z" fill="#c27525"/>
+<path d="M32 749H1248" fill="none" stroke="#bcd0df" stroke-width="1.5"/>
+<path d="M22 12a10 10 0 1 1-20 0a10 10 0 0 1 20 0 M12 7V8 M12 12V17" transform="translate(32 763) scale(0.9166666666666666)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="65" y="781" font-size="19" font-weight="400" fill="#304e68" text-anchor="start">N4 使用合封 NOR。R16N16 使用合封 PSRAM 和板载 16 MB NOR。</text>
+</g>
+</svg>

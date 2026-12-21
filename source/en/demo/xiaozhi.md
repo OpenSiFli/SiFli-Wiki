@@ -1,6 +1,8 @@
 # Xiaozhi AI Voice Assistant
 
-Xiaozhi connects to its voice service through Bluetooth tethering (PAN) on a phone. This test checks the network connection, microphone input and speaker output over two turns of conversation.
+**Goal**　Xiaozhi connects to its voice service through Bluetooth tethering (PAN) on a phone. This test checks the network connection, microphone input and speaker output over two turns of conversation.
+
+**Expected results**　Once online, ask about apples and bananas, then ask “What color is each of them?” Both spoken replies should be clear, and the second should give a color for each fruit.
 
 [Return to the demo list](index.md) to choose your board and firmware version.
 

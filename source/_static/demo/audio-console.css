@@ -1,0 +1,19 @@
+.rec-pick{display:inline-flex;align-items:center;color:#006c70;background:#eef9fa;font-size:13px;padding:4px 10px;margin:0 6px 5px 0;min-height:30px}
+.rc-columns{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(360px,1fr);gap:16px}
+#rec-dock #rec-select{flex:1;min-width:70px;width:120px}
+#rec-dock .rc-pad{background:var(--soft);border-radius:10px;padding:10px;gap:8px}
+#rec-dock .rc-muted{font-size:12px;color:var(--sub)}
+#rec-progress{width:100%;height:6px;accent-color:#009990}
+#rec-dock audio{height:36px;display:block;width:100%}
+#rec-dock #rec-results,#rec-dock #rec-channel{min-width:0;max-width:100%;flex:1;width:8em}
+#rec-dock #rec-channel{max-width:80px}
+#rec-dock .rc-track{margin-top:auto}
+#rec-dock #rec-meta{font-size:12px;color:var(--sub);overflow-wrap:anywhere}
+#rec-dock #rec-tabs{display:none}
+@media(max-width:860px){
+ #rec-dock #rec-tabs{display:flex;margin:0 0 8px}
+ #rec-tabs button[aria-pressed=true]{color:white;background:var(--accent)}
+ .rc-columns{display:block}
+ #rec-dock[data-pane=files] .rc-shell,#rec-dock[data-pane=shell] .rc-pad{display:none}
+ #rec-dock .rc-muted{font-size:11px}
+}
