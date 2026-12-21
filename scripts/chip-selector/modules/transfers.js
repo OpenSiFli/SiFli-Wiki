@@ -64,6 +64,14 @@ function createTransfers(context) {
         "蓝牙版本",
         "蓝牙模式",
         "版本依据",
+        "USB 角色",
+        "UART 波特率",
+        "SPI 时钟",
+        "SPI 数据宽度",
+        "SDMMC 时钟",
+        "接口速率依据",
+        "通用 ADC 分辨率",
+        "调试接口",
         "I²C 模式与速率",
         "I²S 模式与格式",
         "显示接口",
@@ -93,8 +101,16 @@ function createTransfers(context) {
           p.btVersion,
           p.specs.蓝牙.蓝牙模式,
           p.specs.蓝牙.版本依据,
+          p.specs.外设["USB 角色"],
+          p.specs.外设["UART 波特率"],
+          x.spiClock ?? p.specs.外设["SPI 时钟"],
+          p.specs.外设["SPI 数据宽度"],
+          p.specs.外设["SDMMC 时钟"],
+          p.specs.外设["接口速率依据"],
+          p.specs.外设["通用 ADC 分辨率"],
+          p.specs.外设["调试接口"],
           p.specs.外设["I²C 模式与速率"],
-          p.specs.外设["I²S 模式与格式"],
+          x.i2sNote ?? p.specs.外设["I²S 模式与格式"],
           catalog.displayFor(p, x),
           ...peripheralKeys.map((k) => peripheral(p, k, x)),
           x.embedded,
@@ -176,7 +192,10 @@ function createTransfers(context) {
   async function share() {
     const code = "s=" + encodeURIComponent(sharePayload());
     const isFile = location.protocol === "file:";
-    const text = isFile ? code : location.href.split("#")[0] + "#" + code;
+    const url = new URL(location.href);
+    url.searchParams.delete("embed");
+    url.hash = code;
+    const text = isFile ? code : url.href;
     if (!isFile) history.replaceState(null, "", "#" + code);
     try {
       await navigator.clipboard.writeText(text);

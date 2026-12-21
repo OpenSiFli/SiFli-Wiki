@@ -27,8 +27,8 @@ function createResultsView(context) {
   function originBadge(part) {
     return part.wiki ? '<span class="part-source">Wiki 补充</span>' : "";
   }
-  function busCounts(p, part) {
-    return ["I2C", "I2S"].map(key => catalog.peripheral(p, key, part) ?? "待确认").join(" / ");
+  function detailButton(p, x) {
+    return `<button type="button" class="part-detail" data-detail="${p.id}" aria-label="查看 ${esc(x.number)} 详情">详情 ${icon("arrow")}</button>`;
   }
   function partsTable(p, states, showAll = false, focus) {
     return /* HTML */ `<div class="result-table-wrap">
@@ -39,9 +39,7 @@ function createResultsView(context) {
             <th>封装 / 电压</th>
             <th>NOR Flash</th>
             <th>PSRAM</th>
-            <th>GPIO</th>
-            <th>I²C / I²S</th>
-            <th>料号对比</th>
+            <th>操作</th>
             ${showAll ? "<th>当前条件</th>" : ""}
           </tr>
         </thead>
@@ -49,7 +47,7 @@ function createResultsView(context) {
           ${states
             .map(
               ({ part: x, visible, unknown }) =>
-                `<tr class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${originBadge(x)}${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td>${x.gpio}</td><td>${busCounts(p, x)}</td><td>${selectedHtml(p, x)}</td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 待确认 " + unknown.map((k) => esc(labels[k] || k)).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
+                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${originBadge(x)}${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 待确认 " + unknown.map((k) => esc(labels[k] || k)).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
             )
             .join("")}
         </tbody>
@@ -98,7 +96,6 @@ function createResultsView(context) {
       </div>
       <dl class="product-specs">
         <dt>蓝牙</dt><dd>${esc(catalog.protocol(p))}</dd>
-        <dt>I²C / I²S</dt><dd>${[...new Set(matches.map(x => busCounts(p, x.part)))].join(" · ")}</dd>
         <dt>NOR Flash</dt>
         <dd>
           ${[...new Set(matches.map((x) => x.part.norFlashMbit))]
@@ -165,6 +162,7 @@ function createResultsView(context) {
       else if (el.value !== String(store.state.filters[key]))
         el.value = store.state.filters[key];
     }
+    for (const id of peripheralFilterKeys) $(id).classList.toggle("active-input", +store.state.filters[id] > 0);
     $("sort").value = store.state.sort;
     $("diffOnly").checked = store.state.diffOnly;
     $("category").value = store.state.category;
@@ -176,7 +174,7 @@ function createResultsView(context) {
       "aria-pressed",
       String(store.state.view === "table"),
     );
-    if (peripheralFilterKeys.some((k) => !["i2cMin","i2sMin"].includes(k) && +store.state.filters[k] > 0))
+    if (peripheralFilterKeys.some((k) => !config.quickKeys.includes(k) && +store.state.filters[k] > 0))
       $("peripheralSection").open = true;
     for (const key of memoryKeys) {
       const el = $(key),
@@ -202,7 +200,7 @@ function createResultsView(context) {
   function resultTable(list) {
     return /* HTML */ `<div class="list-intro">
         <span>匹配料号列表</span
-        ><small>点击料号查看详情。Wiki 补充型号需核实订购信息。</small>
+        ><small>点击详情查看外设与接口。Wiki 补充型号需核实订购信息。</small>
       </div>
       <table class="data-table sku-results">
         <caption class="sr-only">
@@ -219,10 +217,8 @@ function createResultsView(context) {
             <th scope="col">
               PSRAM<small>${esc(store.state.filters.memoryUnit)}</small>
             </th>
-            <th scope="col">GPIO<small>个</small></th>
-            <th scope="col">I²C / I²S<small>控制器数量</small></th>
             <th scope="col">蓝牙<small>版本与模式</small></th>
-            <th scope="col">料号对比</th>
+            <th scope="col">操作</th>
           </tr>
         </thead>
         <tbody>
@@ -233,7 +229,7 @@ function createResultsView(context) {
                   `<tr data-part="${esc(x.number)}" data-series="${esc(p.id)}"
                        class="${i === 0 ? "series-start " : ""}${store.state.selected.includes(x.number) ? "row-selected" : ""}">
                     <td data-label="完整料号 / 系列">
-                      <button class="detail-button sku-number" data-detail="${p.id}">${esc(x.number)} ${icon("arrow")}</button>
+                      <button class="detail-button sku-number" data-detail="${p.id}">${esc(x.number)}</button>
                       <span class="sku-family">${esc(p.name)}${originBadge(x)}</span>
                       ${unknown.length ? `<span class="sku-warning">待确认 · ${unknown.map(k => esc(labels[k] || k)).join("、")}</span>` : ""}
                     </td>
@@ -245,10 +241,8 @@ function createResultsView(context) {
                     <td class="sku-numeric" data-label="SRAM / KB">${format(memory(p))}</td>
                     <td class="sku-numeric" data-label="NOR Flash / ${esc(store.state.filters.memoryUnit)}">${format(x.norFlashMbit / (store.state.filters.memoryUnit === "MB" ? 8 : 1))}</td>
                     <td class="sku-numeric" data-label="PSRAM / ${esc(store.state.filters.memoryUnit)}">${format(x.psramMbit / (store.state.filters.memoryUnit === "MB" ? 8 : 1))}</td>
-                    <td class="sku-numeric" data-label="GPIO">${x.gpio ?? "待确认"}</td>
-                    <td class="sku-numeric" data-label="I²C / I²S">${busCounts(p, x)}</td>
                     <td data-label="蓝牙">${esc(p.btVersion)}<span class="source-line">${p.btMode === "le" ? "BLE" : "BR/EDR + BLE"}</span></td>
-                    <td data-label="料号对比">${selectedHtml(p, x)}</td>
+                    <td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>
                   </tr>`,
               ),
             )

@@ -1,6 +1,6 @@
 # SiFli Selection Guide
 
-Use the <a href="../_static/芯片选型对比.html?lang=en">Chip Selection and Comparison Tool</a> to filter **40 SF32LB parts** by family, supply, Bluetooth version, interface counts and memory. Compare differences and export your results as CSV.
+Use the [Chip Selector](chip-selector.md) to filter **40 SF32LB parts** by family, supply, Bluetooth version, interface counts and memory. Compare differences and export your results as CSV.
 
 ## Choosing a chip
 
@@ -13,6 +13,7 @@ See the [module model guide](模组型号指南.md) for modules with integrated 
 ```{toctree}
 :hidden:
 
+chip-selector
 芯片型号指南
 模组型号指南
 ```

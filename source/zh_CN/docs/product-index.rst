@@ -6,7 +6,7 @@
 
 .. tip::
 
-   使用 `芯片选型对比工具 <../_static/芯片选型对比.html?lang=zh>`__ 按料号、供电和接口筛选，或查看 :doc:`芯片型号指南 <../silicon/芯片型号指南>` 中的蓝牙版本和接口对比表。
+   使用 :doc:`芯片选型工具 <../silicon/chip-selector>` 按料号、供电和接口筛选，或查看 :doc:`芯片型号指南 <../silicon/芯片型号指南>` 中的蓝牙版本和接口对比表。
 
 .. rst-class:: product-index
 

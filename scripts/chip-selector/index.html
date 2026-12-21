@@ -130,7 +130,7 @@
           </div>
         </div>
         <div class="hero-tools">
-          <button type="button" class="button" data-help="buses">I²C / I²S 选型说明 <svg class="icon"><use href="#i-info" /></svg></button>
+          <button type="button" class="button" data-help="buses">外设与接口说明 <svg class="icon"><use href="#i-info" /></svg></button>
           <button type="button" class="button" data-help="bluetooth">蓝牙版本说明 <svg class="icon"><use href="#i-info" /></svg></button>
         </div>
       </section>
@@ -160,15 +160,26 @@
                 <option value="wiki">Wiki 补充</option>
               </select></label>
             </fieldset>
-            <fieldset>
-              <legend>常用接口下限</legend>
+            <fieldset class="bus-field">
+              <legend>常用外设<button id="morePeripherals" type="button" class="text-btn" aria-controls="peripheralSection">更多外设 ↓</button></legend>
+              <p class="count-note">填写所需的最少数量，0 表示不限。</p>
               <div id="busControls"></div>
+              <p class="count-note">USB 按最高速率计数，HS 兼容 FS。</p>
+              <label class="field">USB 角色<select id="usbRole">
+                <option value="any">不限</option>
+                <option value="host">支持主机 Host</option>
+                <option value="device">仅设备 Device</option>
+              </select></label>
               <label class="field">I²S 模式<select id="i2sMode">
                 <option value="any">不限</option>
                 <option value="slave">支持从模式</option>
                 <option value="tdm">支持 TDM</option>
               </select></label>
             </fieldset>
+            <details id="peripheralSection">
+              <summary>更多外设数量 <span>+</span></summary>
+              <div id="peripheralControls"></div>
+            </details>
             <fieldset>
               <legend>连接与算力</legend>
               <label class="field"
@@ -230,13 +241,6 @@
                 </select></label
               >
               <p class="filter-note">SPI 墨水屏请选择 SPI / DSPI / QSPI。电子纸专用接口指 8 或 16 位并行接口。</p>
-              <label class="field"
-                >USB<select id="usb">
-                  <option value="any">不限</option>
-                  <option value="FS">至少 USB 2.0 FS</option>
-                  <option value="HS">USB 2.0 HS</option>
-                </select></label
-              >
             </fieldset>
             <fieldset class="memory-field">
               <legend>Memory · 存储</legend>
@@ -253,16 +257,6 @@
               </p>
               <div id="memoryControls"></div>
             </fieldset>
-            <details id="peripheralSection">
-              <summary>Peripherals · 外设数量 <span>+</span></summary>
-              <div class="advanced-body">
-                <p class="filter-note">
-                  每项仅设置数量下限，0
-                  表示不限。设置后显示数量至少达到该值的料号。
-                </p>
-                <div id="peripheralControls"></div>
-              </div>
-            </details>
             <div class="unknown-control">
               <label
                 ><input type="checkbox" id="includeUnknown" />
@@ -302,7 +296,7 @@
                 id="search"
                 type="search"
                 aria-label="搜索系列、参数或能力"
-                placeholder="搜索料号、系列或接口，如 SF32LB57GVD776、I2S"
+                placeholder="搜索料号、系列或接口，如 SF32LB57、SPI、HS USB"
               />
             </div>
             <label class="sort-label"

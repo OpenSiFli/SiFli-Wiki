@@ -62,6 +62,7 @@ function createI18n(storage) {
           `${f} MCU families and ${n} part numbers, with datasheet versions and ordering-table page references.`,
       ],
       [/^展开 (\d+) 个匹配料号$/, (_, n) => `Show ${count(n, "matching part")}`],
+      [/^查看 (.+) 详情$/, (_, part) => `View details for ${part}`],
       [/^将 (.+) 加入对比$/, (_, part) => `Add ${part} to comparison`],
       [/^移除 (.+) 筛选$/, (_, label) => `Remove ${t(label)} filter`],
       [

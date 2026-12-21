@@ -51,6 +51,49 @@ async function exercise(browser, lang) {
   assert.equal(parts.filter(part => !wiki.includes(part)).length, 33);
   assert.equal(await page.locator("#cards .product").count(), 7);
   await widths();
+  const english = lang === "en";
+  const headings = await page.innerText("#tableResults thead");
+  assert.doesNotMatch(headings, /GPIO|I²[CS]|USB|SPI|UART|控制器/);
+  assert.match(headings, /蓝牙|Bluetooth/);
+  assert.equal(await rows.locator(".part-detail").count(), 40);
+  assert.equal(await page.locator(".filters input[type=number]").count(),31);
+  await page.click('[data-help="buses"]');
+  assert.match(await page.innerText("#dialogContent"), /CAN FD/);
+  if (english) assert.doesNotMatch(await page.innerText("#dialogContent"), /[\u4e00-\u9fff]/);
+  await page.click("#closeDialog");
+  for (const [key, n, family, fs, hs] of [["usbhsMin",6,"58","0","1"],["usbfsMin",34,"52","1","0"]]) {
+    await page.fill("#" + key, "1");
+    assert.equal(await rows.count(),n);
+    if (family === "58") assert.equal(await count(family),6);
+    else assert.equal(await count("58"),0);
+    await rows.first().locator(".part-detail").click();
+    const details = page.locator("#dialogContent");
+    assert.equal(await details.locator("[data-count]").count(),31);
+    assert.equal(await details.locator("[data-count=USBFS] dd").innerText(), fs);
+    assert.equal(await details.locator("[data-count=USBHS] dd").innerText(), hs);
+    assert.equal(await details.locator("[data-count=USB] dd").innerText(), "1");
+    assert.match(await details.innerText(),/SWD/);
+    if (english) assert.doesNotMatch(await details.innerText(), /[\u4e00-\u9fff]/);
+    await page.click("#closeDialog");
+    await page.click("#reset");
+  }
+  await page.selectOption("#usbRole","device");
+  assert.equal(await rows.count(),4);
+  await page.fill("#spiMin","4");
+  assert.equal(await rows.count(),3);
+  await page.fill("#i2sMin","2");
+  assert.equal(await rows.count(),1);
+  await rows.first().locator(".part-detail").click();
+  assert.equal(await page.innerText("#dialogContent h2"), "SF32LB557VD3A6");
+  assert.equal(await page.innerText("#dialogContent [data-count=GPIO] dd"), "113");
+  assert.match(await page.innerText("#dialogContent"),/仅设备 Device|Device only/);
+  await page.click("#closeDialog");
+  await page.click("#reset");
+  await page.click("#morePeripherals");
+  assert(await page.isVisible("#adcchMin"));
+  await page.fill("#adcchMin","12");
+  assert.equal(await rows.count(),13);
+  await page.click("#reset");
   await page.fill("#search", "SF32LB573UB766");
   assert.equal(await rows.count(), 1);
   if (lang === "en") assert.match(await page.innerText("#resultSummary"), /1 matching part · 1 active filter ·/);
@@ -58,6 +101,10 @@ async function exercise(browser, lang) {
   const source = await page.innerText("#cards .product-alert");
   assert.match(source, /Wiki/);
   assert.doesNotMatch(source, /订购表第|ordering table p\./);
+  await page.click("#cards .part-list summary");
+  await page.click("#cards .part-detail");
+  assert.equal(await page.innerText("#dialogContent h2"), "SF32LB573UB766");
+  await page.click("#closeDialog");
   await page.click("#tableView");
   await page.click("#reset");
   for (const [id, n] of [["57", 7], ["57X", 6], ["58", 6]]) {
@@ -84,11 +131,12 @@ async function exercise(browser, lang) {
   assert(!results.includes("SF32LB551U4O5"));
   assert.match(results, /I[²2]C/);
   assert.match(results, /I[²2]S/);
+  for (const label of ["FS USB","HS USB","UART","SPI","GPIO","CAN","PDM","SWD"]) assert(results.includes(label));
   for (const part of pair) await select(part).check();
   await page.click("#compareNow");
   await page.selectOption("#category", "蓝牙与接口");
   const radios = await page.innerText("#compareTable");
-  for (const value of ["6.3", "I²C", "I²S", "TDM", "AT", "BR/EDR", "3.4 Mbit/s"])
+  for (const value of ["6.3", "I²C", "I²S", "TDM", "AT", "BR/EDR", "3.4 Mbit/s","FS USB","HS USB","Host","SPI","SDMMC","SWD"])
     assert(radios.includes(value), value);
   await page.selectOption("#category", "重点参数");
   await page.check("#diffOnly");

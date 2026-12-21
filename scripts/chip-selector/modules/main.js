@@ -13,6 +13,8 @@ let storage;
 try { storage = window.localStorage; } catch {}
 const i18n = createI18n(storage);
 const DATA = window.SIFLI_DATA;
+if (window.self !== window.top && new URL(location.href).searchParams.get("embed") === "1")
+  document.documentElement.classList.add("wiki-embed");
 const $ = (id) => document.getElementById(id);
 const config = createConfig(DATA),
   ui = {};
@@ -183,13 +185,17 @@ function initializeControls() {
       "beforeend",
       `<div class="memory-slider"><div class="slider-heading"><label for="${key}Min">${label}</label><output id="${key}MinValue" for="${key}Min">0 · 不限</output></div><input id="${key}Min" type="range" min="0" max="${memoryLimit(key + "Min", "MB")}" step="${sliderStep(key + "Min", "MB")}" value="0" aria-label="${label}最小容量"><div class="slider-scale"><span>0 · 不限</span><span id="${key}MinStepLabel"></span><span id="${key}MinMaxLabel"></span></div></div>`,
     );
-  for (const { key, label, note } of DATA.peripherals) {
-    const k = key.toLowerCase();
-    const quick = ["I2C", "I2S"].includes(key);
-    $(quick ? "busControls" : "peripheralControls").insertAdjacentHTML(
-      "beforeend",
-      `<div class="peripheral-minimum"><label for="${k}Min"><strong>${esc(label)}</strong><small>${esc(note)}</small></label><input id="${k}Min" aria-label="${esc(label)}数量下限" type="number" min="0" max="1024" step="1" value="0"></div>`,
-    );
+  for (const [index, group] of config.peripheralGroups.entries()) {
+    const inputs = group.items.map(({key, label, note}) => {
+      const id = key.toLowerCase() + "Min";
+      const text = key === "SDIO" ? "SDIO" : label;
+      return `<div class="peripheral-minimum">
+        <label for="${id}" title="${esc(note)}"><strong>${esc(text)}</strong>${index ? `<small>${esc(note)}</small>` : ""}</label>
+        <input id="${id}" type="number" inputmode="numeric" min="0" max="1024" step="1" value="0" aria-label="${esc(label)}数量下限" title="${esc(note)}">
+      </div>`;
+    }).join("");
+    if (!index) $("busControls").innerHTML = inputs;
+    else $("peripheralControls").insertAdjacentHTML("beforeend", `<h3>${esc(group.title)}</h3>${inputs}`);
   }
 }
 function bindEvents() {
@@ -275,6 +281,7 @@ function bindEvents() {
       toggleSelect(target.dataset.removeSelected, false);
     if (target.dataset.help) {
       event.preventDefault();
+      if (target.dataset.help === "buses") return ui.peripheralGuide();
       const [title, text] = helpTexts[target.dataset.help];
       showDialog(
         "PARAMETER GUIDE",
@@ -307,6 +314,12 @@ function bindEvents() {
     render();
   };
   $("reset").onclick = resetFilters;
+  $("morePeripherals").onclick = () => {
+    const section = $("peripheralSection");
+    section.open = true;
+    section.querySelector("summary").focus({ preventScroll: true });
+    section.scrollIntoView({ block: "start" });
+  };
   $("resultsJump").onclick = () => {
     $("filterToggle").setAttribute("aria-expanded", "false");
     $("filterBody").classList.remove("mobile-open");

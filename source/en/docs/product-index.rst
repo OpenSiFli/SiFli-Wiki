@@ -6,7 +6,7 @@ Product Documentation Summary
 
 .. tip::
 
-   Use the `Chip Selection and Comparison Tool <../_static/芯片选型对比.html?lang=en>`__ to filter by part, supply and interfaces, or see the :doc:`chip model guide <../silicon/芯片型号指南>` for Bluetooth versions and interface counts.
+   Use the :doc:`Chip Selector <../silicon/chip-selector>` to filter by part, supply and interfaces, or see the :doc:`chip model guide <../silicon/芯片型号指南>` for Bluetooth versions and interface counts.
 
 .. rst-class:: product-index
 

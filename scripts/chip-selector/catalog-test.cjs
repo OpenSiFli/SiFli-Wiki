@@ -90,3 +90,44 @@ test("v2.8 state gets defaults for new filters, the layout and valid selections 
   assert.deepEqual(state.selected,["SF32LB57GVD776"]);
   assert.equal(state.view,"card");
 });
+
+test("All peripheral filters are grouped once and respect the selected part", () => {
+  const keys = config.peripheralGroups.flatMap(g => g.items.map(x => x.key));
+  assert.deepEqual(keys.sort(),[...config.peripheralKeys].sort());
+  assert.equal(keys.length, 31);
+  for (const key of keys) {
+    const field = key.toLowerCase() + "Min";
+    const expected = data.products.flatMap(p => p.orderingParts
+      .filter(x => catalog.peripheral(p,key,x) >= 1).map(x => x.number));
+    assert.deepEqual(ids({[field]:1}),expected.sort(),key);
+  }
+  assert.equal(ids({adcchMin:12}).length,13);
+  assert.equal(ids({iso7816Min:1}).length,6);
+  assert.equal(ids({search:"SWD"}).length,40);
+  assert.equal(ids({search:"CAN-FD"}).length,0);
+  assert.equal(ids({search:"LIN"}).length,0);
+  assert.equal(ids({search:"I3C"}).length,0);
+  assert.equal(ids({spiMin:4, uartMin:6, canMin:2}).length,6);
+  assert.deepEqual(ids({sdioMin:2,series:"55"}),["SF32LB557VD3A6"]);
+});
+
+test("FS and HS count distinct controllers, with legacy speed and role filtering", () => {
+  const fs = ids({usbfsMin:1}), hs = ids({usbhsMin:1});
+  assert.equal(fs.length,34);
+  assert.deepEqual(hs,ids({series:"58"}));
+  assert.deepEqual(ids({usbhsMin:1,usbfsMin:1}),[]);
+  assert.equal(ids({usbMin:1}).length,40);
+  assert.equal(ids({usbMin:2}).length,0);
+  assert.deepEqual(ids({usbRole:"device"}),ids({series:"55"}));
+  assert.equal(ids({usbRole:"host"}).length,36);
+  assert.equal(ids({usbRole:"host", usbfsMin:1}).length,30);
+  for (const p of data.products) {
+    assert.equal(p.peripheralCounts.USBFS + p.peripheralCounts.USBHS, p.peripheralCounts.USB);
+    assert(p.resources.some(([,url]) => url.endsWith("#page=" + p.usbPage)));
+  }
+  for(const query of ["USB HS","hs usb","USBHS","USB 2.0 HS"]) assert.deepEqual(ids({search:query}),hs);
+  assert.deepEqual(ids({search:"FS USB"}),fs);
+  const store = createStore(data,config,catalog,{},()=>{});
+  assert.deepEqual(ids(store.sanitize({filters:{usb:"HS"}}).filters),hs);
+  assert.deepEqual(ids(store.sanitize({filters:{usb:"FS"}}).filters),ids({}));
+});

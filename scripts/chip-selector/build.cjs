@@ -10,7 +10,7 @@ function compile() {
   const data = JSON.parse(read("catalog.json"));
   const parts = new Set(), packages = new Set(), families = new Set();
   const roles = {
-    master: "仅主模式，全双工，PCM 最高 24 位",
+    master: "仅主模式，PCM 最高 24 位",
     both: "主从模式，全双工，PCM 最高 24 位",
     tdm: "主从模式，全双工，PCM 最高 24 位，支持 TDM",
   };
@@ -34,12 +34,24 @@ function compile() {
       x.packageDetail = `${x.package} · ${x.packageDimensionsMM} mm · P${x.packagePitchMM}`;
       packages.add(x.packageDetail);
     }
+    assert(["HS", "FS"].includes(p.usb) && ["device", "both"].includes(p.usbRole));
+    // Count each controller once at its highest bus speed.
+    p.peripheralCounts.USBFS = p.usb === "FS" ? p.peripheralCounts.USB : 0;
+    p.peripheralCounts.USBHS = p.usb === "HS" ? p.peripheralCounts.USB : 0;
+    specs.外设["USB 角色"] = p.usbRole === "device" ? "仅设备 Device" : "主机 / 设备 Host / Device";
+    specs.外设["接口速率依据"] = `${ds.code} · PDF ${p.ratePage}`;
     p.partDataNote = `${ds.code} V${ds.version}，订购表第 ${ds.page} 页（PDF 第 ${ds.pdfPage} 页）。`;
     data.sources.push({id: ds.code, name: p.name + " · " + ds.code + " V" + ds.version,
       url: ds.url + "#page=" + ds.pdfPage, scope: p.partDataNote + " " + ds.status});
     const edition = ds.url.includes("-Datasheet") ? "EN" : "CN";
     p.resources.splice(2, 0, [`I²C / I²S · ${edition} PDF ${p.interfacePages}`,
       ds.url + "#page=" + p.interfacePages.split("–")[0]]);
+    p.resources.splice(3, 0,
+      [`USB · ${ds.code} PDF ${p.usbPage}`, ds.url + "#page=" + p.usbPage],
+      [`UART / SPI / SDMMC · ${ds.code} PDF ${p.ratePage}`, ds.url + "#page=" + p.ratePage],
+      [`USB · ${p.manual.code} CN PDF ${p.manual.usbPage}`, p.manual.url + "#page=" + p.manual.usbPage],
+      [`I²S · ${p.manual.code} CN PDF ${p.manual.i2sPage}`, p.manual.url + "#page=" + p.manual.i2sPage],
+      [`SWD · ${ds.code} PDF ${p.debugPage}`, ds.url + "#page=" + p.debugPage]);
     if (items.some(x => x.wiki)) p.resources.push(["思澈芯片型号指南", data.sources.find(s => s.id === "guide").url]);
     for (const [,url] of p.resources) assert.equal(new URL(url).protocol, "https:");
     specs.封装 = {封装: distinct("packageDetail").join("\n")};
@@ -50,7 +62,7 @@ function compile() {
     specs.蓝牙.协议 = (p.btMode === "le" ? "BLE " : "双模蓝牙 ") + p.btVersion;
     specs.蓝牙.蓝牙模式 = p.btMode === "le" ? "仅低功耗蓝牙" : "BR/EDR + BLE · LE Audio";
     specs.外设["I²C 模式与速率"] = "主从、多主、DMA，最高 3.4 Mbit/s" + (p.i2cAutoTask ? "，支持自动任务模式（AT）" : "");
-    specs.外设["I²S 模式与格式"] = roles[p.i2sMode];
+    specs.外设["I²S 模式与格式"] = [roles[p.i2sMode], p.i2sRestriction].filter(Boolean).join(" · ");
     for (const { name } of data.categories.find(g => g.name === "外设").specs) {
       if (name in specs.外设) continue;
       const counts = items.map(x => name === "GPIO" ? x.gpio :

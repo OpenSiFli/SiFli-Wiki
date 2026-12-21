@@ -2853,7 +2853,7 @@ footer .text-btn {
 }
 
 .sku-results {
-  min-width: 760px;
+  min-width: 0;
   width: 100%;
   table-layout: auto;
 }
@@ -2900,7 +2900,7 @@ footer .text-btn {
   max-width: 190px;
 }
 
-.sku-results td:nth-child(n + 3):nth-child(-n + 6) {
+.sku-results td.sku-numeric {
   font-variant-numeric: tabular-nums;
   font-size: 12px;
   color: var(--ink);
@@ -3318,11 +3318,6 @@ html[lang="en"] .field {
 .hero-meta b { font-size:14px; color:var(--primary); }
 .hero-tools { display:flex; flex-wrap:wrap; gap:8px; }
 .hero-tools .button { background:var(--paper); color:var(--primary-hover); font-size:13px; }
-#busControls { clear:both; margin-bottom:14px; }
-#busControls .peripheral-minimum { grid-template-columns: minmax(0,1fr) 62px; }
-#busControls .peripheral-minimum strong { font-size:14px; }
-#busControls .peripheral-minimum small { font-size:11px; }
-#busControls input { height:36px; width:100%; font-size:14px; }
 #filterToggle,#resultsJump { display:none; }
 .series-field .filter-note { margin:0 0 12px; }
 .field, .filter-note, .field > select, .filter-title .text-btn,
@@ -3347,20 +3342,6 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
   font-weight:600;
   font-size:11px;
 }
-.dialog .bus-summary {
-  display:grid;
-  grid-template-columns:auto 1fr;
-  gap:10px 20px;
-  background:var(--tint);
-  color:var(--navy);
-  margin:16px 0;
-  padding:18px;
-  font-size:14px;
-  line-height:1.55;
-  border-radius:8px;
-}
-.bus-summary dt { font-weight:650; }
-.bus-summary dd { margin:0; }
 .dialog p, .dialog li, .dialog .data-table td, .dialog .resource-link { font-size:13px; }
 .dialog .notice { margin-top:16px; }
 .parts-table .focused-part td { background:var(--selected); }
@@ -3403,8 +3384,6 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
   .hero-meta span:first-child { display:none; }
   .hero-tools .button { font-size:11px; gap:3px; }
   .hero-tools .icon { display:none; }
-  .dialog .bus-summary { grid-template-columns:1fr; gap:4px; padding:12px; font-size:13px; }
-  .bus-summary dd { margin-bottom:7px; }
 }
 
 /* Keep the part table readable in a family dialog. */
@@ -3415,13 +3394,165 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
 }
 .dialog .parts-table td:first-child { min-width: 156px; }
 .dialog .parts-table td:nth-child(2) { min-width: 140px; }
-.dialog .parts-table td:nth-child(7) { min-width: 98px; }
-.dialog .parts-table td:nth-child(8) { min-width: 92px; }
-.dialog .parts-table .source-line, .dialog .bus-summary .source-line { font-size: 11px; }
+.dialog .parts-table td:nth-child(5) { min-width: 98px; }
+.dialog .parts-table td:nth-child(6) { min-width: 92px; }
+.dialog .parts-table .source-line { font-size: 11px; }
 .dialog .notice { color:#755114; font-size:12px; }
 .sku-results thead, .sku-results tbody tr { scroll-margin-top: 68px; }
 @media (max-width:620px) {
   .sku-results tbody td { padding-block: 0; }
+}
+
+/* Keep the most common requirements visible without extending the part list. */
+@media (min-width: 901px) {
+  .workbench { grid-template-columns: 262px minmax(0, 1fr); gap: 20px; }
+  .filter-title { padding: 14px 15px; }
+  .filter-body { padding-inline: 14px; }
+  .series-field legend { display: none; }
+  .series-field .field { margin-bottom: 9px; }
+  .series-field .filter-note { padding: 0; border: 0; font-size: 11px; }
+}
+#morePeripherals { float: right; font-size: 12px; }
+#peripheralSection { scroll-margin-top: 56px; }
+.count-note { clear: both; color: var(--muted); font-size: 12px; line-height: 1.5; margin: 0 0 10px; }
+#busControls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+#busControls .peripheral-minimum {
+  grid-template-columns: 1fr 47px;
+  border: none;
+  padding: 0;
+  gap: 3px;
+}
+#busControls label { cursor: help; white-space: nowrap; color: var(--navy); }
+#busControls strong { font-size: 12px; font-weight: 600; }
+#busControls input { height: 32px; padding: 2px; font-size: 13px; }
+.peripheral-minimum:has(input.active-input) strong { color: var(--primary); }
+.peripheral-minimum input.active-input { border-color: var(--primary); color: var(--primary-hover); background: var(--tint); }
+#peripheralSection summary { color: var(--primary-hover); font-size: 13px; }
+#peripheralControls h3 { color: var(--navy); font-size: 13px; padding: 8px; background: var(--tint); }
+#peripheralControls .peripheral-minimum { padding-block: 9px; }
+#peripheralControls small { font-size: 11px; }
+.row-actions { display: flex; gap: 12px; align-items: center; }
+.part-detail {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 31px;
+  padding: 4px 8px;
+  border: 1px solid var(--primary-border);
+  color: var(--primary-hover);
+  background: #fff;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.part-detail:hover, .part-detail:focus-visible { background: var(--selected); border-color: var(--primary); }
+.part-detail .icon { width: 12px; height: 12px; }
+.dialog { padding-top: 0; overscroll-behavior: contain; }
+.dialog-top { position: sticky; top: 0; z-index: 5; padding: 13px 0 8px; background: var(--paper); }
+.detail-heading { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; margin-bottom: 6px; }
+.detail-heading h2 { margin: 0; overflow-wrap: anywhere; }
+.detail-heading .select-product { color: var(--primary-hover); font-weight: 600; font-size: 13px; }
+.detail-heading input { height: 16px; width: 16px; }
+.dialog h3 { font-size: 15px; color: var(--navy); margin-top: 18px; }
+.count-grid, .interface-facts {
+  display: grid;
+  padding: 0;
+  margin: 0;
+  background: var(--line);
+  gap: 1px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.count-grid > div, .interface-facts > div {
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  color: var(--navy);
+  gap: 6px;
+  font-size: 13px;
+}
+.count-grid dt { font-weight: 550; }
+.count-grid dd { color: var(--primary-hover); font-size: 15px; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
+.count-grid .unconfirmed dd { color: var(--muted); font-size: 12px; font-weight: 400; }
+.interface-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.interface-facts > div { background: var(--paper); justify-content: flex-start; }
+.interface-facts dt { min-width: 76px; font-weight: 650; }
+.interface-facts dd { margin: 0; line-height: 1.55; color: var(--text); }
+.guide-facts { grid-template-columns: 1fr; margin-top: 18px; }
+.guide-facts dt { min-width: 140px; }
+.dialog p.detail-reference { margin: 9px 0 14px; font-size: 12px; }
+.dialog details summary { font-size: 14px; }
+@media (min-width: 621px) and (max-width: 1230px) {
+  .sku-results th, .sku-results td { padding-inline: 6px; font-size: 11px; }
+  .sku-results th:first-child, .sku-results td:first-child { padding-left: 9px; min-width: 134px; }
+  .sku-results th:nth-child(2), .sku-results td:nth-child(2) { min-width: 102px; }
+  .sku-results .sku-dimensions { display: none; }
+  .sku-results .sku-number, .sku-results .source-line, .sku-results .sku-family { font-size: 11px; }
+  .sku-results th:last-child, .sku-results td:last-child { padding-right: 8px; }
+  .sku-results .row-actions { gap: 7px; }
+  .sku-results .part-detail .icon { display: none; }
+  .sku-results .select-product { font-size: 11px; }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  .app { padding-inline: 14px; }
+  .workbench { grid-template-columns: 235px minmax(0,1fr); gap: 12px; }
+  .filter-body { padding-inline: 10px; }
+  #busControls { column-gap: 8px; }
+  .sku-results .row-actions { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 900px) {
+  .interface-facts { grid-template-columns: 1fr; }
+  #busControls { grid-template-columns: repeat(auto-fit,minmax(105px,1fr)); }
+  .bus-field .field { margin-bottom: 10px; }
+  #resultsJump { position: sticky; bottom: 10px; z-index: 2; }
+  .has-tray #resultsJump { bottom: 110px; }
+  .mobile-open .peripheral-minimum { scroll-margin: 48px 0 100px; }
+}
+@media (max-width: 620px) {
+  .sku-results .row-actions { justify-content: space-between; }
+  .count-grid > div, .interface-facts > div { font-size: 12px; padding: 9px; }
+  .interface-facts dt { min-width: 62px; }
+  .guide-facts > div { display: block; }
+  .dialog { padding-inline: 14px; }
+  .dialog h2 { font-size: 19px; }
+  .dialog .resource-grid { grid-template-columns: 1fr; }
+  .dialog-top { padding-block: 5px; }
+}
+@media (max-width: 365px) {
+  #busControls { column-gap: 6px; }
+  #busControls .peripheral-minimum { grid-template-columns: minmax(0,1fr) 43px; }
+  #busControls strong { font-size: 11px; }
+}
+
+.count-grid { display: flex; flex-wrap: wrap; }
+.count-grid > div { flex: 1 1 calc(20% - 1px); min-width: 154px; }
+@media (max-width: 620px) {
+  .count-grid > div { min-width: 0; flex-basis: calc(50% - 1px); }
+  .count-grid dt, .count-grid dd { overflow-wrap: anywhere; }
+}
+.wiki-embed body { border: none; }
+.wiki-embed .app { padding: 0 12px; }
+.wiki-embed .header { display: none; }
+.wiki-embed .dialog { max-height: calc(100dvh - 24px); }
+.wiki-embed .hero.slogan-hero { margin: 0 -12px 14px; padding: 10px 12px; gap: 8px; border: 0; border-radius: 0; }
+.wiki-embed .hero-copy h1 { display: none; }
+.wiki-embed .hero-meta { margin: 0; font-size: 12px; }
+.wiki-embed .hero-tools .button { font-size: 12px; padding: 6px 9px; }
+.wiki-embed .workbench { gap: 14px; }
+@media (max-width: 900px) {
+  .wiki-embed .results-title { margin-top: 0; }
+  .wiki-embed .hero-tools .button { font-size: 11px; }
+  .wiki-embed .app { padding-inline: 8px; }
+  .wiki-embed .hero.slogan-hero { margin-inline: -8px; }
 }
 
 </style>
@@ -3532,7 +3663,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
             >芯片产品 <svg class="icon"><use href="#i-ext" /></svg></a
           ><button class="text-btn" id="sourceTop">
             数据与口径 <svg class="icon"><use href="#i-info" /></svg></button
-          ><span class="prototype">v2.9</span>
+          ><span class="prototype">v2.10</span>
         </nav>
       </header>
       <section class="hero slogan-hero" aria-labelledby="heroTitle">
@@ -3545,7 +3676,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
           </div>
         </div>
         <div class="hero-tools">
-          <button type="button" class="button" data-help="buses">I²C / I²S 选型说明 <svg class="icon"><use href="#i-info" /></svg></button>
+          <button type="button" class="button" data-help="buses">外设与接口说明 <svg class="icon"><use href="#i-info" /></svg></button>
           <button type="button" class="button" data-help="bluetooth">蓝牙版本说明 <svg class="icon"><use href="#i-info" /></svg></button>
         </div>
       </section>
@@ -3575,15 +3706,26 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
                 <option value="wiki">Wiki 补充</option>
               </select></label>
             </fieldset>
-            <fieldset>
-              <legend>常用接口下限</legend>
+            <fieldset class="bus-field">
+              <legend>常用外设<button id="morePeripherals" type="button" class="text-btn" aria-controls="peripheralSection">更多外设 ↓</button></legend>
+              <p class="count-note">填写所需的最少数量，0 表示不限。</p>
               <div id="busControls"></div>
+              <p class="count-note">USB 按最高速率计数，HS 兼容 FS。</p>
+              <label class="field">USB 角色<select id="usbRole">
+                <option value="any">不限</option>
+                <option value="host">支持主机 Host</option>
+                <option value="device">仅设备 Device</option>
+              </select></label>
               <label class="field">I²S 模式<select id="i2sMode">
                 <option value="any">不限</option>
                 <option value="slave">支持从模式</option>
                 <option value="tdm">支持 TDM</option>
               </select></label>
             </fieldset>
+            <details id="peripheralSection">
+              <summary>更多外设数量 <span>+</span></summary>
+              <div id="peripheralControls"></div>
+            </details>
             <fieldset>
               <legend>连接与算力</legend>
               <label class="field"
@@ -3645,13 +3787,6 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
                 </select></label
               >
               <p class="filter-note">SPI 墨水屏请选择 SPI / DSPI / QSPI。电子纸专用接口指 8 或 16 位并行接口。</p>
-              <label class="field"
-                >USB<select id="usb">
-                  <option value="any">不限</option>
-                  <option value="FS">至少 USB 2.0 FS</option>
-                  <option value="HS">USB 2.0 HS</option>
-                </select></label
-              >
             </fieldset>
             <fieldset class="memory-field">
               <legend>Memory · 存储</legend>
@@ -3668,16 +3803,6 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
               </p>
               <div id="memoryControls"></div>
             </fieldset>
-            <details id="peripheralSection">
-              <summary>Peripherals · 外设数量 <span>+</span></summary>
-              <div class="advanced-body">
-                <p class="filter-note">
-                  每项仅设置数量下限，0
-                  表示不限。设置后显示数量至少达到该值的料号。
-                </p>
-                <div id="peripheralControls"></div>
-              </div>
-            </details>
             <div class="unknown-control">
               <label
                 ><input type="checkbox" id="includeUnknown" />
@@ -3717,7 +3842,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
                 id="search"
                 type="search"
                 aria-label="搜索系列、参数或能力"
-                placeholder="搜索料号、系列或接口，如 SF32LB57GVD776、I2S"
+                placeholder="搜索料号、系列或接口，如 SF32LB57、SPI、HS USB"
               />
             </div>
             <label class="sort-label"
@@ -3940,6 +4065,14 @@ window.SIFLI_DATA = {
           "PWM": "定时器输出，专用模块数待确认",
           "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
           "Free IO": "-",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "48 MHz",
+          "SPI 数据宽度": "8–32 bit",
+          "SDMMC 时钟": "48 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD",
+          "USB 角色": "主机 / 设备 Host / Device",
+          "接口速率依据": "DS5201 · PDF 40",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
           "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
           "GPIO": "44",
@@ -4065,7 +4198,12 @@ window.SIFLI_DATA = {
         "LPTIM": 2,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 8,
+        "TEMP": 1,
+        "ISO7816": null,
+        "USBFS": 1,
+        "USBHS": 0
       },
       "tags": [
         "紧凑封装",
@@ -4090,6 +4228,26 @@ window.SIFLI_DATA = {
         [
           "I²C / I²S · EN PDF 29–30",
           "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf#page=29"
+        ],
+        [
+          "USB · DS5201 PDF 33",
+          "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf#page=33"
+        ],
+        [
+          "UART / SPI / SDMMC · DS5201 PDF 40",
+          "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf#page=40"
+        ],
+        [
+          "USB · UM5201 CN PDF 174",
+          "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf#page=174"
+        ],
+        [
+          "I²S · UM5201 CN PDF 283",
+          "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf#page=283"
+        ],
+        [
+          "SWD · DS5201 PDF 54",
+          "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf#page=54"
         ],
         [
           "官方产品页",
@@ -4124,6 +4282,16 @@ window.SIFLI_DATA = {
       "i2sMode": "both",
       "interfacePages": "29–30",
       "supplyType": "battery",
+      "usbRole": "both",
+      "usbPage": 33,
+      "ratePage": 40,
+      "debugPage": 54,
+      "manual": {
+        "code": "UM5201",
+        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf",
+        "usbPage": 174,
+        "i2sPage": 283
+      },
       "partDataNote": "DS5201 V2.5.7，订购表第 51 页（PDF 第 62 页）。"
     },
     {
@@ -4198,6 +4366,14 @@ window.SIFLI_DATA = {
           "PWM": "定时器输出，专用模块数待确认",
           "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
           "Free IO": "-",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "48 MHz",
+          "SPI 数据宽度": "8–32 bit",
+          "SDMMC 时钟": "48 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD",
+          "USB 角色": "主机 / 设备 Host / Device",
+          "接口速率依据": "DS5202 · PDF 38",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
           "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
           "GPIO": "45",
@@ -4339,7 +4515,12 @@ window.SIFLI_DATA = {
         "LPTIM": 2,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 8,
+        "TEMP": 1,
+        "ISO7816": null,
+        "USBFS": 1,
+        "USBHS": 0
       },
       "tags": [
         "紧凑封装",
@@ -4367,6 +4548,26 @@ window.SIFLI_DATA = {
           "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf#page=26"
         ],
         [
+          "USB · DS5202 PDF 30",
+          "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf#page=30"
+        ],
+        [
+          "UART / SPI / SDMMC · DS5202 PDF 38",
+          "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf#page=38"
+        ],
+        [
+          "USB · UM5201 CN PDF 174",
+          "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf#page=174"
+        ],
+        [
+          "I²S · UM5201 CN PDF 283",
+          "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf#page=283"
+        ],
+        [
+          "SWD · DS5202 PDF 52",
+          "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf#page=52"
+        ],
+        [
           "硬件设计指南",
           "https://wiki.sifli.com/hardware/SF32LB52B-E-G-J-HW-Application.html"
         ],
@@ -4392,6 +4593,16 @@ window.SIFLI_DATA = {
       "i2sMode": "both",
       "interfacePages": "26–27",
       "supplyType": "regulated",
+      "usbRole": "both",
+      "usbPage": 30,
+      "ratePage": 38,
+      "debugPage": 52,
+      "manual": {
+        "code": "UM5201",
+        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf",
+        "usbPage": 174,
+        "i2sPage": 283
+      },
       "partDataNote": "DS5202 V0.2.7，订购表第 50 页（PDF 第 60 页）。"
     },
     {
@@ -4468,8 +4679,16 @@ window.SIFLI_DATA = {
           "PWM": "定时器输出，专用模块数待确认",
           "DCMI": "-",
           "Free IO": "-",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 8 MHz",
+          "SPI 数据宽度": "8–32 bit",
+          "SDMMC 时钟": "48 MHz",
+          "通用 ADC 分辨率": "10 bit",
+          "调试接口": "SWD",
+          "USB 角色": "仅设备 Device",
+          "接口速率依据": "DS5501 · PDF 43",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "仅主模式，全双工，PCM 最高 24 位",
+          "I²S 模式与格式": "仅主模式，PCM 最高 24 位 · I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
           "GPIO": "49 / 95 / 113",
           "UART": "2 / 5",
           "I2C": "3 / 5 / 6",
@@ -4510,6 +4729,8 @@ window.SIFLI_DATA = {
             "SDADC": null
           },
           "display": "SPI / DSPI / QSPI / 8080",
+          "spiClock": "HPSYS · 48 MHz / LPSYS · 8 MHz",
+          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚",
           "packageDetail": "QFN68L · 7×7×0.75 mm · P0.35"
         },
         {
@@ -4532,6 +4753,7 @@ window.SIFLI_DATA = {
             "PDM": 1,
             "SDIO": 1
           },
+          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚",
           "packageDetail": "BGA145 · 7×7×0.94 mm · P0.5"
         },
         {
@@ -4554,6 +4776,7 @@ window.SIFLI_DATA = {
             "PDM": 1,
             "SDIO": 1
           },
+          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚",
           "packageDetail": "BGA145 · 7×7×0.94 mm · P0.5"
         },
         {
@@ -4599,7 +4822,12 @@ window.SIFLI_DATA = {
         "LPTIM": 3,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 8,
+        "TEMP": 1,
+        "ISO7816": null,
+        "USBFS": 1,
+        "USBHS": 0
       },
       "tags": [
         "BLE 5.2",
@@ -4608,6 +4836,8 @@ window.SIFLI_DATA = {
       ],
       "notes": [
         "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
+        "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
+        "DS5501 概览与 USB 专章的角色标注不同。按 USB 专章及 UM5501 第 7.5 节，仅支持设备模式。",
         "DS5501 表 0-1 按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。",
         "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量待确认。",
         "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。",
@@ -4625,6 +4855,26 @@ window.SIFLI_DATA = {
         [
           "I²C / I²S · CN PDF 33–34",
           "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=33"
+        ],
+        [
+          "USB · DS5501 PDF 37",
+          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=37"
+        ],
+        [
+          "UART / SPI / SDMMC · DS5501 PDF 43",
+          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=43"
+        ],
+        [
+          "USB · UM5501 CN PDF 199",
+          "https://downloads.sifli.com/docs/user%20manual/SF32LB55x/UM5501-SF32LB55x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p3p4.pdf#page=199"
+        ],
+        [
+          "I²S · UM5501 CN PDF 276",
+          "https://downloads.sifli.com/docs/user%20manual/SF32LB55x/UM5501-SF32LB55x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p3p4.pdf#page=276"
+        ],
+        [
+          "SWD · DS5501 PDF 74",
+          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=74"
         ],
         [
           "DS5501 · PDF 8 (0-1)",
@@ -4654,6 +4904,17 @@ window.SIFLI_DATA = {
       "i2sMode": "master",
       "interfacePages": "33–34",
       "supplyType": "regulated",
+      "usbRole": "device",
+      "usbPage": 37,
+      "ratePage": 43,
+      "debugPage": 74,
+      "manual": {
+        "code": "UM5501",
+        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB55x/UM5501-SF32LB55x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p3p4.pdf",
+        "usbPage": 199,
+        "i2sPage": 276
+      },
+      "i2sRestriction": "I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
       "partDataNote": "DS5501 V1.7.2，订购表第 66 页（PDF 第 78 页）。"
     },
     {
@@ -4729,6 +4990,14 @@ window.SIFLI_DATA = {
           "PWM": "定时器输出，专用模块数待确认",
           "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
           "Free IO": "-",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 8 MHz",
+          "SPI 数据宽度": "8–32 bit",
+          "SDMMC 时钟": "96 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD",
+          "USB 角色": "主机 / 设备 Host / Device",
+          "接口速率依据": "DS5601 · PDF 45",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
           "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
           "GPIO": "120 / 44",
@@ -4874,7 +5143,12 @@ window.SIFLI_DATA = {
         "LPTIM": 3,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 8,
+        "TEMP": 1,
+        "ISO7816": 1,
+        "USBFS": 1,
+        "USBHS": 0
       },
       "tags": [
         "双核架构",
@@ -4883,6 +5157,7 @@ window.SIFLI_DATA = {
       ],
       "notes": [
         "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
+        "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
         "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
         "SF32LB566VCB36 的 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。",
         "QFN68L 按型号指南仅筛选 QSPI，DPI、8080 和 JDI 请选 WBBGA175 并核对引脚。",
@@ -4901,6 +5176,26 @@ window.SIFLI_DATA = {
         [
           "I²C / I²S · CN PDF 33–34",
           "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf#page=33"
+        ],
+        [
+          "USB · DS5601 PDF 37",
+          "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf#page=37"
+        ],
+        [
+          "UART / SPI / SDMMC · DS5601 PDF 45",
+          "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf#page=45"
+        ],
+        [
+          "USB · UM5601 CN PDF 221",
+          "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V1p0p5.pdf#page=221"
+        ],
+        [
+          "I²S · UM5601 CN PDF 332",
+          "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V1p0p5.pdf#page=332"
+        ],
+        [
+          "SWD · DS5601 PDF 62",
+          "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf#page=62"
         ],
         [
           "官方产品页",
@@ -4936,6 +5231,16 @@ window.SIFLI_DATA = {
       "i2sMode": "both",
       "interfacePages": "33–34",
       "supplyType": "regulated",
+      "usbRole": "both",
+      "usbPage": 37,
+      "ratePage": 45,
+      "debugPage": 62,
+      "manual": {
+        "code": "UM5601",
+        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V1p0p5.pdf",
+        "usbPage": 221,
+        "i2sPage": 332
+      },
       "partDataNote": "DS5601 V1.9.4，订购表第 71 页（PDF 第 81 页）。"
     },
     {
@@ -4993,8 +5298,16 @@ window.SIFLI_DATA = {
         "外设": {
           "DCMI": "DVP / SPI",
           "USB": "USB 2.0 FS",
-          "PWM": "1 个专用 PWM 模块，另有定时器 PWM",
+          "PWM": "1 个模块，4 路通用 PWM 和 1 路呼吸灯 PWM",
           "Free IO": "支持",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "48 MHz",
+          "SPI 数据宽度": "4–32 bit",
+          "SDMMC 时钟": "48 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD",
+          "USB 角色": "主机 / 设备 Host / Device",
+          "接口速率依据": "DS5701 · PDF 37",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）",
           "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位，支持 TDM",
           "GPIO": "46 / 58",
@@ -5162,7 +5475,12 @@ window.SIFLI_DATA = {
         "LPTIM": 2,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 12,
+        "TEMP": 1,
+        "ISO7816": null,
+        "USBFS": 1,
+        "USBHS": 0
       },
       "tags": [
         "电子纸接口",
@@ -5188,6 +5506,26 @@ window.SIFLI_DATA = {
         [
           "I²C / I²S · CN PDF 26–27",
           "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf#page=26"
+        ],
+        [
+          "USB · DS5701 PDF 30",
+          "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf#page=30"
+        ],
+        [
+          "UART / SPI / SDMMC · DS5701 PDF 37",
+          "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf#page=37"
+        ],
+        [
+          "USB · UM5701 CN PDF 198",
+          "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf#page=198"
+        ],
+        [
+          "I²S · UM5701 CN PDF 334",
+          "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf#page=334"
+        ],
+        [
+          "SWD · DS5701 PDF 56",
+          "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf#page=56"
         ],
         [
           "电子纸开发板",
@@ -5226,6 +5564,16 @@ window.SIFLI_DATA = {
       "i2sMode": "tdm",
       "interfacePages": "26–27",
       "supplyType": "battery",
+      "usbRole": "both",
+      "usbPage": 30,
+      "ratePage": 37,
+      "debugPage": 56,
+      "manual": {
+        "code": "UM5701",
+        "url": "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf",
+        "usbPage": 198,
+        "i2sPage": 334
+      },
       "partDataNote": "DS5701 V0.2.3，订购表第 73 页（PDF 第 83 页）。"
     },
     {
@@ -5283,8 +5631,16 @@ window.SIFLI_DATA = {
         "外设": {
           "DCMI": "DVP / SPI",
           "USB": "USB 2.0 FS",
-          "PWM": "1 个专用 PWM 模块，另有定时器 PWM",
+          "PWM": "1 个模块，4 路通用 PWM 和 1 路呼吸灯 PWM",
           "Free IO": "支持",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "48 MHz",
+          "SPI 数据宽度": "4–32 bit",
+          "SDMMC 时钟": "48 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD",
+          "USB 角色": "主机 / 设备 Host / Device",
+          "接口速率依据": "DS5702 · PDF 36",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）",
           "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位，支持 TDM",
           "GPIO": "47 / 58",
@@ -5435,7 +5791,12 @@ window.SIFLI_DATA = {
         "LPTIM": 2,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 12,
+        "TEMP": 1,
+        "ISO7816": null,
+        "USBFS": 1,
+        "USBHS": 0
       },
       "tags": [
         "电子纸接口",
@@ -5462,6 +5823,26 @@ window.SIFLI_DATA = {
         [
           "I²C / I²S · CN PDF 25–26",
           "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf#page=25"
+        ],
+        [
+          "USB · DS5702 PDF 29",
+          "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf#page=29"
+        ],
+        [
+          "UART / SPI / SDMMC · DS5702 PDF 36",
+          "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf#page=36"
+        ],
+        [
+          "USB · UM5701 CN PDF 198",
+          "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf#page=198"
+        ],
+        [
+          "I²S · UM5701 CN PDF 334",
+          "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf#page=334"
+        ],
+        [
+          "SWD · DS5702 PDF 55",
+          "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf#page=55"
         ],
         [
           "SF32LB57X 硬件设计指南",
@@ -5493,6 +5874,16 @@ window.SIFLI_DATA = {
       "i2sMode": "tdm",
       "interfacePages": "25–26",
       "supplyType": "regulated",
+      "usbRole": "both",
+      "usbPage": 29,
+      "ratePage": 36,
+      "debugPage": 55,
+      "manual": {
+        "code": "UM5701",
+        "url": "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf",
+        "usbPage": 198,
+        "i2sPage": 334
+      },
       "partDataNote": "DS5702 V0.2.3，订购表第 73 页（PDF 第 83 页）。"
     },
     {
@@ -5568,8 +5959,16 @@ window.SIFLI_DATA = {
           "PWM": "定时器输出，专用模块数待确认",
           "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
           "Free IO": "-",
+          "UART 波特率": "6 Mbaud",
+          "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 24 MHz",
+          "SPI 数据宽度": "8–32 bit",
+          "SDMMC 时钟": "96 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD",
+          "USB 角色": "主机 / 设备 Host / Device",
+          "接口速率依据": "DS5801 · PDF 50",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "仅主模式，全双工，PCM 最高 24 位",
+          "I²S 模式与格式": "仅主模式，PCM 最高 24 位 · I²S1 仅接收，I²S2/3 支持收发",
           "GPIO": "154",
           "UART": "6",
           "I2C": "7",
@@ -5711,7 +6110,12 @@ window.SIFLI_DATA = {
         "LPTIM": 3,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 8,
+        "TEMP": 1,
+        "ISO7816": null,
+        "USBFS": 0,
+        "USBHS": 1
       },
       "tags": [
         "双图形引擎",
@@ -5720,6 +6124,7 @@ window.SIFLI_DATA = {
       ],
       "notes": [
         "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
+        "单路 HS USB 也支持全速模式，按最高速率计为 1 路 HS USB。",
         "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
         "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。",
         "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
@@ -5736,6 +6141,26 @@ window.SIFLI_DATA = {
         [
           "I²C / I²S · CN PDF 39–40",
           "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf#page=39"
+        ],
+        [
+          "USB · DS5801 PDF 42",
+          "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf#page=42"
+        ],
+        [
+          "UART / SPI / SDMMC · DS5801 PDF 50",
+          "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf#page=50"
+        ],
+        [
+          "USB · UM5801 CN PDF 233",
+          "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p4p6.pdf#page=233"
+        ],
+        [
+          "I²S · UM5801 CN PDF 370",
+          "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p4p6.pdf#page=370"
+        ],
+        [
+          "SWD · DS5801 PDF 70",
+          "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf#page=70"
         ],
         [
           "官方产品页",
@@ -5774,6 +6199,17 @@ window.SIFLI_DATA = {
       "i2sMode": "master",
       "interfacePages": "39–40",
       "supplyType": "regulated",
+      "usbRole": "both",
+      "usbPage": 42,
+      "ratePage": 50,
+      "debugPage": 70,
+      "manual": {
+        "code": "UM5801",
+        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p4p6.pdf",
+        "usbPage": 233,
+        "i2sPage": 370
+      },
+      "i2sRestriction": "I²S1 仅接收，I²S2/3 支持收发",
       "partDataNote": "DS5801 V1.8.9，订购表第 78 页（PDF 第 88 页）。"
     }
   ],
@@ -5979,12 +6415,36 @@ window.SIFLI_DATA = {
         },
         {
           "name": "I²S 模式与格式"
+        },
+        {
+          "name": "USB 角色"
+        },
+        {
+          "name": "UART 波特率"
+        },
+        {
+          "name": "SPI 时钟"
+        },
+        {
+          "name": "SPI 数据宽度"
+        },
+        {
+          "name": "SDMMC 时钟"
+        },
+        {
+          "name": "通用 ADC 分辨率"
+        },
+        {
+          "name": "调试接口"
+        },
+        {
+          "name": "接口速率依据"
         }
       ]
     }
   ],
   "date": "2026-12-21",
-  "version": "2.9",
+  "version": "2.10",
   "sources": [
     {
       "id": "index",
@@ -6051,7 +6511,7 @@ window.SIFLI_DATA = {
     {
       "key": "GPIO",
       "label": "GPIO",
-      "note": "双向通用 IO，按封装数量"
+      "note": "双向通用 I/O，不含仅输出的 GPO"
     },
     {
       "key": "UART",
@@ -6081,17 +6541,17 @@ window.SIFLI_DATA = {
     {
       "key": "CAN",
       "label": "CAN",
-      "note": "车载或工业通信控制器"
+      "note": "经典 CAN 2.0B，不含 CAN FD"
     },
     {
       "key": "USB",
-      "label": "USB",
-      "note": "控制器实例，速度可另选"
+      "label": "USB 总数",
+      "note": "FS USB 与 HS USB 的合计"
     },
     {
       "key": "SDIO",
       "label": "SD / SDIO / eMMC",
-      "note": "复用控制器实例"
+      "note": "SD、SDIO 和 eMMC 共用控制器"
     },
     {
       "key": "ADC",
@@ -6177,6 +6637,31 @@ window.SIFLI_DATA = {
       "key": "IWDT",
       "label": "IWDT",
       "note": "独立看门狗实例"
+    },
+    {
+      "key": "USBFS",
+      "label": "FS USB",
+      "note": "最高速率为全速的控制器，12 Mbit/s"
+    },
+    {
+      "key": "USBHS",
+      "label": "HS USB",
+      "note": "最高速率为高速的控制器，480 Mbit/s，兼容全速"
+    },
+    {
+      "key": "ADCCH",
+      "label": "SAR ADC 通道",
+      "note": "含内部通道，外部引脚数需另查"
+    },
+    {
+      "key": "TEMP",
+      "label": "温度传感器",
+      "note": "片上温度传感器"
+    },
+    {
+      "key": "ISO7816",
+      "label": "ISO 7816",
+      "note": "智能卡接口，按规格书列出的实例计"
     }
   ],
   "packageOptions": [
@@ -6286,7 +6771,10 @@ function createCatalog(DATA, config, getState) {
       // Keep suffix case only when both supply variants exist.
       const family = /^(?:SF32LB)?(5\d)([xX])$/i.exec(query);
       const q = query.toLowerCase();
-      const peripheralKey = peripheralKeys.find(key => key.toLowerCase() === q);
+      const compact = q.replace(/[\s_-]/g, "");
+      const peripheralKey = {__proto__:null,fsusb:"USBFS", hsusb:"USBHS", usb20fs:"USBFS", usb20hs:"USBHS",
+        sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}[compact] ||
+        peripheralKeys.find(key => key.toLowerCase() === compact);
       if (family) {
         const suffix = config.allowed.series.includes(family[1] + "X") ? family[2] : "x";
         test("search", p.name === "SF32LB" + family[1] + suffix);
@@ -6294,6 +6782,8 @@ function createCatalog(DATA, config, getState) {
         test("search", p.name.slice(6,8) === query.slice(-2));
       else if (/^(mipi|mipi-dsi|jdi|dpi|rgb|8080|dspi|qspi|qspi-ddr|epd)$/i.test(query))
         test("search", supportsDisplay(query.toUpperCase()));
+      else if (["i3c","canfd","lin","jlink"].includes(compact))
+        test("search", compact === "canfd" && p.peripheralCounts.CAN ? false : null);
       else if (peripheralKey)
         test("search", lowerBound(peripheral(p, peripheralKey, part), 1));
       else {
@@ -6350,15 +6840,8 @@ function createCatalog(DATA, config, getState) {
       test("i2sMode", f.i2sMode === "tdm" ? p.i2sMode === "tdm" : ["both","tdm"].includes(p.i2sMode));
     if (+f.coremark)
       test("coremark", p.coremark == null ? null : p.coremark >= +f.coremark);
-    if (f.usb !== "any")
-      test(
-        "usb",
-        p.usb == null
-          ? null
-          : f.usb === "FS"
-            ? ["FS", "HS"].includes(p.usb)
-            : p.usb === "HS",
-      );
+    if (f.usbRole !== "any")
+      test("usbRole", p.usbRole === (f.usbRole === "host" ? "both" : "device"));
     if (+f.sramMin > 0) test("sram", lowerBound(memory(p), f.sramMin));
     const partStates = p.orderingParts.map((part) =>
       partEvaluation(p, part, f, fail, unknown),
@@ -6442,6 +6925,8 @@ function createComparison(context) {
         return capacity(p.part.psramMbit);
       if (g === "存储" && k === "合封Flash容量")
         return capacity(p.part.norFlashMbit);
+      if (g === "外设" && k === "I²S 模式与格式" && p.part.i2sNote) return p.part.i2sNote;
+      if (g === "外设" && k === "SPI 时钟" && p.part.spiClock) return p.part.spiClock;
       if (g === "图形" && k === "显示接口") return catalog.displayFor(p, p.part);
       if (g === "外设" && configurableCount(k)) {
         const n = peripheral(p, k, p.part);
@@ -6551,7 +7036,9 @@ function createComparison(context) {
     ["外设数量", "I²C"], ["外设", "I²C 模式与速率"],
     ["外设数量", "I²S"], ["外设", "I²S 模式与格式"],
     ...["UART", "SPI", "PDM", "CAN", "SD / SDIO / eMMC"].map(name => ["外设数量", name]),
-    ["外设", "USB"], ["图形", "显示接口"],
+    ["外设数量", "FS USB"], ["外设数量", "HS USB"], ["外设", "USB 角色"],
+    ["外设", "UART 波特率"], ["外设", "SPI 时钟"], ["外设", "SPI 数据宽度"],
+    ["外设", "SDMMC 时钟"], ["外设", "接口速率依据"], ["外设", "调试接口"], ["图形", "显示接口"],
   ];
   function visibleRows() {
     let rows = allRows();
@@ -6621,6 +7108,14 @@ module.exports = { createComparison };
 function createConfig(DATA) {
   const MAX_COMPARE = 8;
   const peripheralKeys = DATA.peripherals.map((x) => x.key);
+  // The same groups drive the sidebar and part details.
+  const peripheralGroups = [
+    ["常用外设", ["SPI", "UART", "I2C", "I2S", "USBFS", "USBHS", "CAN", "GPIO", "PDM", "SDIO"]],
+    ["通信与显示", ["USB", "ISO7816", "LCD", "DCMI"]],
+    ["模拟与音频", ["ADC", "ADCCH", "SDADC", "COMP", "TEMP", "AUDIOADC", "AUDIODAC"]],
+    ["定时器与任务控制", ["PWM", "GPTIM", "BTIM", "ATIM", "LPTIM", "RTC", "WDT", "IWDT", "PTM", "PTC"]],
+  ].map(([title, keys]) => ({title, items: keys.map(key => DATA.peripherals.find(x => x.key === key))}));
+  const quickKeys = peripheralGroups[0].items.map(x => x.key.toLowerCase() + "Min");
   const memoryKeys = ["sramMin", "norMin", "psramMin"];
   const peripheralFilterKeys = peripheralKeys.map(
     (k) => k.toLowerCase() + "Min",
@@ -6638,7 +7133,7 @@ function createConfig(DATA) {
     package: "any",
     voltage: "any",
     display: "any",
-    usb: "any",
+    usbRole: "any",
     ...Object.fromEntries(numericKeys.map((k) => [k, "0"])),
     includeUnknown: false,
   };
@@ -6655,7 +7150,7 @@ function createConfig(DATA) {
     package: "封装",
     voltage: "供电",
     display: "显示接口",
-    usb: "USB",
+    usbRole: "USB 角色",
     sramMin: "SRAM 最小容量",
     norMin: "NOR Flash 最小容量",
     psramMin: "PSRAM 最小容量",
@@ -6676,7 +7171,7 @@ function createConfig(DATA) {
     package: ["any", "QFN", "BGA", ...DATA.packageOptions],
     voltage: ["any", "1.8", "3.3", "lithium"],
     display: ["any", "QSPI", "QSPI-DDR", "8080", "RGB", "MIPI", "JDI", "EPD"],
-    usb: ["any", "FS", "HS"],
+    usbRole: ["any", "host", "device"],
   };
   const activeKeys = (filters) =>
     filterKeys.filter(
@@ -6687,6 +7182,8 @@ function createConfig(DATA) {
 
   return {
     MAX_COMPARE,
+    peripheralGroups,
+    quickKeys,
     comparisonGroups: ["重点参数", "全部参数", "蓝牙与接口", "料号与存储", "系列概览", "外设数量",
       ...DATA.categories.map(g => g.name), "资料与核对"],
     peripheralKeys,
@@ -6708,9 +7205,9 @@ module.exports = { createConfig };
 /** Product details, source methodology, and notices. */
 function createDialogs(context) {
   const $ = context.$;
-  const { DATA, catalog, store, formatters, ui } = context;
+  const { DATA, catalog, formatters, ui } = context;
 
-  const { raw, peripheral, evaluate } = catalog;
+  const { peripheral, evaluate } = catalog;
   const { esc, icon } = formatters;
   const partsTable = (...args) => ui.partsTable(...args);
   let timer;
@@ -6752,43 +7249,62 @@ function createDialogs(context) {
             .join("")}`,
       )
       .join("");
-    const peripheralRows = DATA.peripherals
-      .map(({ key, label, note }) => {
-        const n = peripheral(p, key, part);
-        return /* HTML */ `<tr>
-          <td>${esc(label)}<span class="source-line">${esc(note)}</span></td>
-          <td>
-            ${Array.isArray(n)
-              ? n.map((x) => x ?? "待确认").join(" / ")
-              : (n ?? "待确认")}
-          </td>
-        </tr>`;
-      })
-      .join("");
+    const [common, ...extra] = context.config.peripheralGroups;
+    function counts({ title, items }) {
+      return `<h3>${esc(title)}</h3><dl class="count-grid">${items.map(({key,label,note}) => {
+        const value = [].concat(peripheral(p,key,part)).map(n => n ?? "待确认").join(" / ");
+        return `<div data-count="${key}" class="${value.includes("待确认") ? "unconfirmed" : ""}" title="${esc(note)}"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
+      }).join("")}</dl>`;
+    }
+    const io = p.specs.外设;
+    const facts = [
+      ["USB 2.0", (p.usb === "HS" ? "HS · 480 Mbit/s · 兼容 FS" : "FS · 12 Mbit/s") + " · " + io["USB 角色"]],
+      ["蓝牙", [catalog.protocol(p), p.specs.蓝牙.蓝牙模式].join(" · ")],
+      ["SPI", [ui.comparisonRaw(target,"外设","SPI 时钟"), io["SPI 数据宽度"]].join(" · ")],
+      ["UART", io["UART 波特率"]],
+      ["I²C", io["I²C 模式与速率"]],
+      ["I²S", ui.comparisonRaw(target, "外设", "I²S 模式与格式")],
+      ["SDMMC", io["SDMMC 时钟"] + " · SDIO 3.0 / eMMC 4.51"],
+      ["CAN", peripheral(p,"CAN",part) ? "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD" : "待确认"],
+      ["SAR ADC", io["通用 ADC 分辨率"]],
+      ["调试接口", io.调试接口],
+    ];
+    const resources = p.resources.map(([label, url]) =>
+      `<a class="resource-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("ext")}</a>`
+    ).join("");
     showDialog(
-      "PRODUCT FAMILY & PART NUMBERS",
-      `<h2>${esc(number || p.name)}</h2>
-       <p>${esc(p.name)} · ${esc(p.summary)}</p>
-       <dl class="bus-summary">
-         <dt>蓝牙</dt><dd>${esc(catalog.protocol(p))} · ${esc(p.specs.蓝牙.蓝牙模式)}<span class="source-line">${esc(p.specs.蓝牙.版本依据)}</span></dd>
-         ${["I2C", "I2S"].map((key,i) => {
-           const label = i ? "I²S" : "I²C";
-           const count = peripheral(p, key, part);
-           return `<dt>${label} × ${[].concat(count).join(" / ")}</dt><dd>${esc(p.specs.外设[i ? "I²S 模式与格式" : "I²C 模式与速率"])}</dd>`;
-         }).join("")}
-       </dl>
+      part ? "PART DETAILS" : "PRODUCT FAMILY",
+      `<div class="detail-heading"><h2>${esc(number || p.name)}</h2>${part ? ui.selectedHtml(p,part) : ""}</div>
+       <p>${part ? esc([p.name,part.packageDetail,formatters.voltageLabel(part),part.embedded].join(" · ")) : esc(p.summary)}</p>
        <p>${esc(part?.wiki ? "Wiki 补充，订购信息待确认" : p.partDataNote)}${!part && p.orderingParts.some(x => x.wiki) ? " Wiki 补充料号需另行核实订购信息。" : ""}</p>
-       <div class="resource-grid">${p.resources.map(([label, url]) => `<a class="resource-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("ext")}</a>`).join("")}</div>
-       <h3>完整料号 · ${evaluated.matches.length} / ${p.orderingParts.length} 个匹配</h3>
-       ${partsTable(p, evaluated.partStates, true, number)}
-       <div class="notice">${p.notes.map(esc).join("<br>")}</div>
-       <h3>外设数量</h3>
+       ${counts(common)}
+       <h3>接口模式与速率</h3>
+       <dl class="interface-facts">${facts.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
+       <p class="detail-reference">接口速率依据 · ${esc(io["接口速率依据"])}<br>蓝牙版本 · ${esc(p.specs.蓝牙.版本依据)}</p>
+       ${extra.map(counts).join("")}
        <p>数量为实例或标明的通道数。GPIO 按封装分别列值。未知数量未换算为 0。</p>
-       <div class="result-table-wrap"><table class="data-table"><thead><tr><th>外设 / 统计口径</th><th>数量 / 封装选项</th></tr></thead><tbody>${peripheralRows}</tbody></table></div>
-       <h3>扩展参数</h3>
+       <div class="notice">${p.notes.map(esc).join("<br>")}</div>
+       <h3>官方资料与开发资源</h3><div class="resource-grid">${resources}</div>
+       <details ${part ? "" : "open"}><summary>完整料号 · ${evaluated.matches.length} / ${p.orderingParts.length} 个匹配 <span>+</span></summary>
+       ${partsTable(p, evaluated.partStates, true, number)}</details>
+       <details><summary>扩展参数 <span>+</span></summary>
        <p>推屏帧率和部分功耗沿用旧版选型资料，请核对测试条件。</p>
-       <div class="result-table-wrap"><table class="data-table"><tbody>${rows}</tbody></table></div>`,
+       <div class="result-table-wrap"><table class="data-table"><tbody>${rows}</tbody></table></div></details>`,
     );
+  }
+  function peripheralGuide() {
+    const notes = [
+      ["USB", "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。"],
+      ["SPI / UART", "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。"],
+      ["I²C / I²S / PDM", "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。"],
+      ["CAN / CAN FD", "56x、57x/X 和 58x 的 CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。当前资料未列独立的 I3C、LIN 控制器。"],
+      ["SD / SDIO / eMMC", "SD、SDIO 和 eMMC 共用控制器，按控制器计数。"],
+      ["GPIO / SWD", "GPIO 按封装列出，不含仅输出的 GPO。SWD 是芯片调试接口，J-Link 是外部调试器。"],
+      ["ADC / PWM", "SAR ADC 的通道数包含内部通道。专用 PWM 模块与定时器的 PWM 输出分开统计。"],
+    ];
+    showDialog("PERIPHERALS", `<h2>外设与接口说明</h2>
+      <dl class="interface-facts guide-facts">${notes.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <p>外设数量表示硬件能力。引脚复用、合封占用、板级连接以及并发使用约束仍需验证。</p>`);
   }
   function sources() {
     showDialog(
@@ -6797,10 +7313,6 @@ function createDialogs(context) {
     );
   }
   const helpTexts = {
-    buses: [
-      "I²C / I²S 选型说明",
-      "I²C 是双线控制总线，用于连接传感器等器件。不同地址的设备可以共用一个控制器。各系列支持主从模式、DMA 和最高 3.4 Mbit/s。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。各系列支持全双工和最高 24 位 PCM。55x 和 58x 仅支持主模式，57x/X 另支持 TDM。数量按控制器统计，使用前请核对引脚复用。",
-    ],
     bluetooth: [
       "蓝牙版本说明",
       "双模支持经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。55x 仅支持 BLE 5.2。其余系列的规格书标称双模 6.3，列有 LE Audio。52x/X 采用较新的英文 DS5201 V2.5.7 和 DS5202 V0.2.7，较早的中文 V2.5.5 和 V0.2.6 标为 5.3。请按 SDK、协议栈和对端设备核对具体功能，版本号不代表整机认证。",
@@ -6819,7 +7331,7 @@ function createDialogs(context) {
     ],
   };
 
-  return { toast, showDialog, details, sources, helpTexts };
+  return { toast, showDialog, details, sources, peripheralGuide, helpTexts };
 }
 module.exports = { createDialogs };
 
@@ -6928,6 +7440,7 @@ function createI18n(storage) {
           `${f} MCU families and ${n} part numbers, with datasheet versions and ordering-table page references.`,
       ],
       [/^展开 (\d+) 个匹配料号$/, (_, n) => `Show ${count(n, "matching part")}`],
+      [/^查看 (.+) 详情$/, (_, part) => `View details for ${part}`],
       [/^将 (.+) 加入对比$/, (_, part) => `Add ${part} to comparison`],
       [/^移除 (.+) 筛选$/, (_, label) => `Remove ${t(label)} filter`],
       [
@@ -7029,6 +7542,59 @@ module.exports = { createI18n };
 "use strict";
 // English display translations. Catalog values and filter IDs stay unchanged.
 module.exports = {
+  "更多外设 ↓": "More ↓",
+  "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚": "Master only, up to 24-bit PCM. Verify TX and RX against the pinout.",
+  "常用外设": "Common peripherals",
+  "填写所需的最少数量，0 表示不限。": "Set minimum counts. Zero means any.",
+  "USB 按最高速率计数，HS 兼容 FS。": "Count USB ports by top speed. HS also supports FS.",
+  "USB 角色": "USB role",
+  "支持主机 Host": "Host support",
+  "仅设备 Device": "Device only",
+  "主机 / 设备 Host / Device": "Host / Device",
+  "更多外设数量": "More peripherals",
+  "通信与显示": "Connectivity & display",
+  "模拟与音频": "Analog & audio",
+  "定时器与任务控制": "Timers & task control",
+  "USB 总数": "Total USB",
+  "最高速率为全速的控制器，12 Mbit/s": "Full-speed controllers, 12 Mbit/s",
+  "最高速率为高速的控制器，480 Mbit/s，兼容全速": "High-speed controllers, 480 Mbit/s, FS compatible",
+  "FS USB 与 HS USB 的合计": "Sum of FS USB and HS USB",
+  "双向通用 I/O，不含仅输出的 GPO": "Bidirectional I/O pins, excluding output-only GPOs",
+  "经典 CAN 2.0B，不含 CAN FD": "Classic CAN 2.0B, excluding CAN FD",
+  "SD、SDIO 和 eMMC 共用控制器": "SD, SDIO and eMMC share controllers",
+  "SAR ADC 通道": "SAR ADC channels",
+  "含内部通道，外部引脚数需另查": "Includes internal channels. Check external pins separately.",
+  "温度传感器": "Temperature sensor",
+  "片上温度传感器": "On-chip temperature sensor",
+  "智能卡接口，按规格书列出的实例计": "Smart card interfaces listed in the datasheet",
+  "SPI 时钟": "SPI clock",
+  "SPI 数据宽度": "SPI data width",
+  "SDMMC 时钟": "SDMMC clock",
+  "UART 波特率": "UART baud rate",
+  "通用 ADC 分辨率": "General ADC resolution",
+  "调试接口": "Debug interface",
+  "接口速率依据": "Interface rate reference",
+  "仅主模式，PCM 最高 24 位": "Master only, up to 24-bit PCM",
+  "I²S1 仅接收，I²S2/3 支持收发": "I²S1 is receive-only. I²S2/3 can transmit and receive.",
+  "I²S1 仅接收，I²S2 支持收发，需核对具体型号引出": "I²S1 is receive-only. I²S2 can transmit and receive. Check pins for the selected part.",
+  "单路 HS USB 也支持全速模式，按最高速率计为 1 路 HS USB。": "The single HS USB controller also supports full speed. It counts as one HS USB controller.",
+  "1 个模块，4 路通用 PWM 和 1 路呼吸灯 PWM": "1 module, 4 general PWM channels and 1 breathing-light channel",
+  "DS5501 概览与 USB 专章的角色标注不同。按 USB 专章及 UM5501 第 7.5 节，仅支持设备模式。": "The DS5501 overview and USB chapter differ. The USB chapter and UM5501 section 7.5 specify device mode only.",
+  "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。": "The interface rates table lists 8 MHz for SPI3/4. The SPI chapter lists 24 MHz. Check clock and operating conditions.",
+  "操作": "Actions",
+  "详情": "Details",
+  "接口模式与速率": "Interface modes and rates",
+  "外设与接口说明": "Peripheral guide",
+  "点击详情查看外设与接口。Wiki 补充型号需核实订购信息。": "Open Details for peripherals and interfaces. Confirm availability for Wiki supplements.",
+  "HS · 480 Mbit/s · 兼容 FS": "HS · 480 Mbit/s · FS compatible",
+  "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD": "CAN 2.0B · 1 Mbit/s · no CAN FD",
+  "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。": "FS USB runs at 12 Mbit/s and HS USB at 480 Mbit/s. Count each controller at its highest speed. The single 58x HS controller also supports FS. The 55x supports device mode only.",
+  "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。": "SPI supports master and slave modes and full duplex. Only general SPI controllers count. UART handles asynchronous serial communication. Clock and baud rates follow the datasheet interface rates table.",
+  "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。": "I²C controls peripherals with distinct addresses on a shared bus. I²S carries digital audio. The master supplies the clocks and the slave receives them. PDM is a separate microphone interface.",
+  "56x、57x/X 和 58x 的 CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。当前资料未列独立的 I3C、LIN 控制器。": "The 56x, 57x/X and 58x support CAN 2.0B at up to 1 Mbit/s and exclude CAN FD. The cited documents list no dedicated I3C or LIN controllers.",
+  "SD、SDIO 和 eMMC 共用控制器，按控制器计数。": "SD, SDIO and eMMC share controllers. Each controller counts once.",
+  "GPIO 按封装列出，不含仅输出的 GPO。SWD 是芯片调试接口，J-Link 是外部调试器。": "GPIO counts are package-specific and exclude output-only GPOs. SWD is the debug interface. J-Link is an external probe.",
+  "SAR ADC 的通道数包含内部通道。专用 PWM 模块与定时器的 PWM 输出分开统计。": "SAR ADC totals include internal channels. Dedicated PWM modules are counted separately from timer PWM outputs.",
   "旧版列出 SPI / DVP，独立 DCMI 数量待确认": "Earlier data lists SPI / DVP. Dedicated DCMI count unconfirmed.",
   "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量待确认。": "Chinese and English versions of Table 0-1 disagree on the 551 Sigma-Delta ADC count. Check before use.",
   "接收峰值电流按产品特性的 BR 条目填写。草稿框图另标 2.0 mA。": "Peak receive current follows the BR entry in Features. The draft block diagram lists 2.0 mA.",
@@ -7045,11 +7611,9 @@ module.exports = {
   "SF32LB 芯片选型与对比": "SF32LB chip selection and comparison",
   "个订购表料号": "parts in ordering tables",
   "个 Wiki 补充料号": "additional parts from the Wiki",
-  "I²C / I²S 选型说明": "I²C / I²S guide",
   "蓝牙版本说明": "Bluetooth versions",
   "查看结果": "Show results",
   "选型结果": "Results",
-  "常用接口下限": "Minimum bus counts",
   "支持从模式": "Slave mode supported",
   "支持 TDM": "TDM supported",
   "52 / 57 系列中，x 为锂电供电，X 为稳压供电。": "For the 52 and 57 series, x indicates a Li-ion battery and X a regulated supply.",
@@ -7071,13 +7635,11 @@ module.exports = {
   "I²S 模式": "I²S mode",
   "I²C 模式与速率": "I²C modes and speed",
   "I²S 模式与格式": "I²S modes and format",
-  "仅主模式，全双工，PCM 最高 24 位": "Master only, full duplex, up to 24-bit PCM",
   "主从模式，全双工，PCM 最高 24 位": "Master and slave, full duplex, up to 24-bit PCM",
   "主从模式，全双工，PCM 最高 24 位，支持 TDM": "Master and slave, full duplex, up to 24-bit PCM, TDM",
   "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）": "Controller and target, multi-controller, DMA, up to 3.4 Mbit/s, autonomous task mode (AT)",
   "稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。": "Regulated supply filters use the system input voltage and exclude battery variants. Even when the operating range includes 3.3 V, check the startup voltage and other power domains separately.",
   "主从、多主、DMA，最高 3.4 Mbit/s": "Controller and target, multi-controller, DMA, up to 3.4 Mbit/s",
-  "点击料号查看详情。Wiki 补充型号需核实订购信息。": "Select a part number for details. Confirm ordering information for Wiki supplements.",
   "双线控制总线，按控制器计": "Two-wire control buses",
   "数字音频总线，按控制器计": "Digital audio buses",
   "数字麦克风接口，按控制器计": "Digital microphone interfaces",
@@ -7087,7 +7649,7 @@ module.exports = {
   "芯片规格书、产品简介及用户手册。": "Datasheets, product briefs and user manuals.",
   "标有“Wiki 补充”的料号见型号指南，未列入对应版本订购表，订货前请核实。": "Parts marked “Wiki supplement” come from the chip model guide and are absent from the cited ordering tables. Confirm before ordering.",
   "资料来源与适用范围": "Sources and scope",
-  "搜索料号、系列或接口，如 SF32LB57GVD776、I2S": "Search parts, families or interfaces, e.g. SF32LB57GVD776 or I2S",
+  "搜索料号、系列或接口，如 SF32LB57、SPI、HS USB": "Search parts, families or interfaces, e.g. SF32LB57, SPI or HS USB",
   "选型结果供初筛使用，设计前请核对最新规格书和引脚复用表。": "Verify the latest datasheet and pin assignments before finalizing a design.",
   "蓝牙版本按较新的英文规格书修订记录取 6.3，较早的中文版本标为 5.3。": "The newer English datasheet specifies Bluetooth 6.3. The earlier Chinese edition lists 5.3. ",
   "QFN68L 按 44 个 GPIO 统计。": "The QFN68L has 44 GPIOs.",
@@ -7099,7 +7661,6 @@ module.exports = {
   "订购表标称供电 3.3 V，PVDD 工作范围见 DS5702 表 4-1。": "The nominal supply is 3.3 V. See DS5702 Table 4-1 for the PVDD operating range.",
   "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。": "In Table 4-6, Δ is the increase in current over deep sleep. CAN 2.0B supports up to 1 Mbit/s. CAN FD is unsupported.",
   "推屏帧率和部分功耗沿用旧版选型资料，请核对测试条件。": "Display frame rates and some power figures come from earlier selection data. Check test conditions.",
-  "I²C 是双线控制总线，用于连接传感器等器件。不同地址的设备可以共用一个控制器。各系列支持主从模式、DMA 和最高 3.4 Mbit/s。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。各系列支持全双工和最高 24 位 PCM。55x 和 58x 仅支持主模式，57x/X 另支持 TDM。数量按控制器统计，使用前请核对引脚复用。": "I²C is a two-wire control bus for devices such as sensors. Devices with different addresses can share a controller. All families support controller and target roles, DMA and up to 3.4 Mbit/s. I²S carries digital audio. The master supplies the clocks and the slave receives them. All families support full duplex and up to 24-bit PCM. The 55x and 58x support master mode only. The 57x/X also supports TDM. Counts refer to controllers. Check pin multiplexing.",
   "双模支持经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。55x 仅支持 BLE 5.2。其余系列的规格书标称双模 6.3，列有 LE Audio。52x/X 采用较新的英文 DS5201 V2.5.7 和 DS5202 V0.2.7，较早的中文 V2.5.5 和 V0.2.6 标为 5.3。请按 SDK、协议栈和对端设备核对具体功能，版本号不代表整机认证。": "Dual mode includes Classic Bluetooth (BR/EDR) and BLE. The 55x supports BLE 5.2 only. The other datasheets list dual-mode Bluetooth 6.3 and LE Audio. For the 52x/X, the newer English editions DS5201 V2.5.7 and DS5202 V0.2.7 take precedence over the earlier Chinese V2.5.5 and V0.2.6 editions listing 5.3. Check SDK, stack and peer support. A version number does not establish end-product certification.",
 
   芯片选型工作台: "Chip Selector",
@@ -7522,6 +8083,8 @@ let storage;
 try { storage = window.localStorage; } catch {}
 const i18n = createI18n(storage);
 const DATA = window.SIFLI_DATA;
+if (window.self !== window.top && new URL(location.href).searchParams.get("embed") === "1")
+  document.documentElement.classList.add("wiki-embed");
 const $ = (id) => document.getElementById(id);
 const config = createConfig(DATA),
   ui = {};
@@ -7692,13 +8255,17 @@ function initializeControls() {
       "beforeend",
       `<div class="memory-slider"><div class="slider-heading"><label for="${key}Min">${label}</label><output id="${key}MinValue" for="${key}Min">0 · 不限</output></div><input id="${key}Min" type="range" min="0" max="${memoryLimit(key + "Min", "MB")}" step="${sliderStep(key + "Min", "MB")}" value="0" aria-label="${label}最小容量"><div class="slider-scale"><span>0 · 不限</span><span id="${key}MinStepLabel"></span><span id="${key}MinMaxLabel"></span></div></div>`,
     );
-  for (const { key, label, note } of DATA.peripherals) {
-    const k = key.toLowerCase();
-    const quick = ["I2C", "I2S"].includes(key);
-    $(quick ? "busControls" : "peripheralControls").insertAdjacentHTML(
-      "beforeend",
-      `<div class="peripheral-minimum"><label for="${k}Min"><strong>${esc(label)}</strong><small>${esc(note)}</small></label><input id="${k}Min" aria-label="${esc(label)}数量下限" type="number" min="0" max="1024" step="1" value="0"></div>`,
-    );
+  for (const [index, group] of config.peripheralGroups.entries()) {
+    const inputs = group.items.map(({key, label, note}) => {
+      const id = key.toLowerCase() + "Min";
+      const text = key === "SDIO" ? "SDIO" : label;
+      return `<div class="peripheral-minimum">
+        <label for="${id}" title="${esc(note)}"><strong>${esc(text)}</strong>${index ? `<small>${esc(note)}</small>` : ""}</label>
+        <input id="${id}" type="number" inputmode="numeric" min="0" max="1024" step="1" value="0" aria-label="${esc(label)}数量下限" title="${esc(note)}">
+      </div>`;
+    }).join("");
+    if (!index) $("busControls").innerHTML = inputs;
+    else $("peripheralControls").insertAdjacentHTML("beforeend", `<h3>${esc(group.title)}</h3>${inputs}`);
   }
 }
 function bindEvents() {
@@ -7784,6 +8351,7 @@ function bindEvents() {
       toggleSelect(target.dataset.removeSelected, false);
     if (target.dataset.help) {
       event.preventDefault();
+      if (target.dataset.help === "buses") return ui.peripheralGuide();
       const [title, text] = helpTexts[target.dataset.help];
       showDialog(
         "PARAMETER GUIDE",
@@ -7816,6 +8384,12 @@ function bindEvents() {
     render();
   };
   $("reset").onclick = resetFilters;
+  $("morePeripherals").onclick = () => {
+    const section = $("peripheralSection");
+    section.open = true;
+    section.querySelector("summary").focus({ preventScroll: true });
+    section.scrollIntoView({ block: "start" });
+  };
   $("resultsJump").onclick = () => {
     $("filterToggle").setAttribute("aria-expanded", "false");
     $("filterBody").classList.remove("mobile-open");
@@ -7918,8 +8492,8 @@ function createResultsView(context) {
   function originBadge(part) {
     return part.wiki ? '<span class="part-source">Wiki 补充</span>' : "";
   }
-  function busCounts(p, part) {
-    return ["I2C", "I2S"].map(key => catalog.peripheral(p, key, part) ?? "待确认").join(" / ");
+  function detailButton(p, x) {
+    return `<button type="button" class="part-detail" data-detail="${p.id}" aria-label="查看 ${esc(x.number)} 详情">详情 ${icon("arrow")}</button>`;
   }
   function partsTable(p, states, showAll = false, focus) {
     return /* HTML */ `<div class="result-table-wrap">
@@ -7930,9 +8504,7 @@ function createResultsView(context) {
             <th>封装 / 电压</th>
             <th>NOR Flash</th>
             <th>PSRAM</th>
-            <th>GPIO</th>
-            <th>I²C / I²S</th>
-            <th>料号对比</th>
+            <th>操作</th>
             ${showAll ? "<th>当前条件</th>" : ""}
           </tr>
         </thead>
@@ -7940,7 +8512,7 @@ function createResultsView(context) {
           ${states
             .map(
               ({ part: x, visible, unknown }) =>
-                `<tr class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${originBadge(x)}${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td>${x.gpio}</td><td>${busCounts(p, x)}</td><td>${selectedHtml(p, x)}</td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 待确认 " + unknown.map((k) => esc(labels[k] || k)).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
+                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${originBadge(x)}${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 待确认 " + unknown.map((k) => esc(labels[k] || k)).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
             )
             .join("")}
         </tbody>
@@ -7989,7 +8561,6 @@ function createResultsView(context) {
       </div>
       <dl class="product-specs">
         <dt>蓝牙</dt><dd>${esc(catalog.protocol(p))}</dd>
-        <dt>I²C / I²S</dt><dd>${[...new Set(matches.map(x => busCounts(p, x.part)))].join(" · ")}</dd>
         <dt>NOR Flash</dt>
         <dd>
           ${[...new Set(matches.map((x) => x.part.norFlashMbit))]
@@ -8056,6 +8627,7 @@ function createResultsView(context) {
       else if (el.value !== String(store.state.filters[key]))
         el.value = store.state.filters[key];
     }
+    for (const id of peripheralFilterKeys) $(id).classList.toggle("active-input", +store.state.filters[id] > 0);
     $("sort").value = store.state.sort;
     $("diffOnly").checked = store.state.diffOnly;
     $("category").value = store.state.category;
@@ -8067,7 +8639,7 @@ function createResultsView(context) {
       "aria-pressed",
       String(store.state.view === "table"),
     );
-    if (peripheralFilterKeys.some((k) => !["i2cMin","i2sMin"].includes(k) && +store.state.filters[k] > 0))
+    if (peripheralFilterKeys.some((k) => !config.quickKeys.includes(k) && +store.state.filters[k] > 0))
       $("peripheralSection").open = true;
     for (const key of memoryKeys) {
       const el = $(key),
@@ -8093,7 +8665,7 @@ function createResultsView(context) {
   function resultTable(list) {
     return /* HTML */ `<div class="list-intro">
         <span>匹配料号列表</span
-        ><small>点击料号查看详情。Wiki 补充型号需核实订购信息。</small>
+        ><small>点击详情查看外设与接口。Wiki 补充型号需核实订购信息。</small>
       </div>
       <table class="data-table sku-results">
         <caption class="sr-only">
@@ -8110,10 +8682,8 @@ function createResultsView(context) {
             <th scope="col">
               PSRAM<small>${esc(store.state.filters.memoryUnit)}</small>
             </th>
-            <th scope="col">GPIO<small>个</small></th>
-            <th scope="col">I²C / I²S<small>控制器数量</small></th>
             <th scope="col">蓝牙<small>版本与模式</small></th>
-            <th scope="col">料号对比</th>
+            <th scope="col">操作</th>
           </tr>
         </thead>
         <tbody>
@@ -8124,7 +8694,7 @@ function createResultsView(context) {
                   `<tr data-part="${esc(x.number)}" data-series="${esc(p.id)}"
                        class="${i === 0 ? "series-start " : ""}${store.state.selected.includes(x.number) ? "row-selected" : ""}">
                     <td data-label="完整料号 / 系列">
-                      <button class="detail-button sku-number" data-detail="${p.id}">${esc(x.number)} ${icon("arrow")}</button>
+                      <button class="detail-button sku-number" data-detail="${p.id}">${esc(x.number)}</button>
                       <span class="sku-family">${esc(p.name)}${originBadge(x)}</span>
                       ${unknown.length ? `<span class="sku-warning">待确认 · ${unknown.map(k => esc(labels[k] || k)).join("、")}</span>` : ""}
                     </td>
@@ -8136,10 +8706,8 @@ function createResultsView(context) {
                     <td class="sku-numeric" data-label="SRAM / KB">${format(memory(p))}</td>
                     <td class="sku-numeric" data-label="NOR Flash / ${esc(store.state.filters.memoryUnit)}">${format(x.norFlashMbit / (store.state.filters.memoryUnit === "MB" ? 8 : 1))}</td>
                     <td class="sku-numeric" data-label="PSRAM / ${esc(store.state.filters.memoryUnit)}">${format(x.psramMbit / (store.state.filters.memoryUnit === "MB" ? 8 : 1))}</td>
-                    <td class="sku-numeric" data-label="GPIO">${x.gpio ?? "待确认"}</td>
-                    <td class="sku-numeric" data-label="I²C / I²S">${busCounts(p, x)}</td>
                     <td data-label="蓝牙">${esc(p.btVersion)}<span class="source-line">${p.btMode === "le" ? "BLE" : "BR/EDR + BLE"}</span></td>
-                    <td data-label="料号对比">${selectedHtml(p, x)}</td>
+                    <td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>
                   </tr>`,
               ),
             )
@@ -8226,6 +8794,9 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
       } else if (allowed[k]?.includes(String(f[k])))
         out.filters[k] = String(f[k]);
     }
+    // Earlier versions used a minimum speed. All current parts support FS.
+    if (f.usb === "HS" && !+out.filters.usbhsMin) out.filters.usbhsMin = "1";
+    if (f.usb === "FS" && !+out.filters.usbMin) out.filters.usbMin = "1";
     out.selected = Array.isArray(input.selected)
       ? [...new Set(input.selected)]
           .filter((id) =>
@@ -8368,6 +8939,14 @@ function createTransfers(context) {
         "蓝牙版本",
         "蓝牙模式",
         "版本依据",
+        "USB 角色",
+        "UART 波特率",
+        "SPI 时钟",
+        "SPI 数据宽度",
+        "SDMMC 时钟",
+        "接口速率依据",
+        "通用 ADC 分辨率",
+        "调试接口",
         "I²C 模式与速率",
         "I²S 模式与格式",
         "显示接口",
@@ -8397,8 +8976,16 @@ function createTransfers(context) {
           p.btVersion,
           p.specs.蓝牙.蓝牙模式,
           p.specs.蓝牙.版本依据,
+          p.specs.外设["USB 角色"],
+          p.specs.外设["UART 波特率"],
+          x.spiClock ?? p.specs.外设["SPI 时钟"],
+          p.specs.外设["SPI 数据宽度"],
+          p.specs.外设["SDMMC 时钟"],
+          p.specs.外设["接口速率依据"],
+          p.specs.外设["通用 ADC 分辨率"],
+          p.specs.外设["调试接口"],
           p.specs.外设["I²C 模式与速率"],
-          p.specs.外设["I²S 模式与格式"],
+          x.i2sNote ?? p.specs.外设["I²S 模式与格式"],
           catalog.displayFor(p, x),
           ...peripheralKeys.map((k) => peripheral(p, k, x)),
           x.embedded,
@@ -8480,7 +9067,10 @@ function createTransfers(context) {
   async function share() {
     const code = "s=" + encodeURIComponent(sharePayload());
     const isFile = location.protocol === "file:";
-    const text = isFile ? code : location.href.split("#")[0] + "#" + code;
+    const url = new URL(location.href);
+    url.searchParams.delete("embed");
+    url.hash = code;
+    const text = isFile ? code : url.href;
     if (!isFile) history.replaceState(null, "", "#" + code);
     try {
       await navigator.clipboard.writeText(text);

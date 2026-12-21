@@ -87,7 +87,10 @@ function createCatalog(DATA, config, getState) {
       // Keep suffix case only when both supply variants exist.
       const family = /^(?:SF32LB)?(5\d)([xX])$/i.exec(query);
       const q = query.toLowerCase();
-      const peripheralKey = peripheralKeys.find(key => key.toLowerCase() === q);
+      const compact = q.replace(/[\s_-]/g, "");
+      const peripheralKey = {__proto__:null,fsusb:"USBFS", hsusb:"USBHS", usb20fs:"USBFS", usb20hs:"USBHS",
+        sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}[compact] ||
+        peripheralKeys.find(key => key.toLowerCase() === compact);
       if (family) {
         const suffix = config.allowed.series.includes(family[1] + "X") ? family[2] : "x";
         test("search", p.name === "SF32LB" + family[1] + suffix);
@@ -95,6 +98,8 @@ function createCatalog(DATA, config, getState) {
         test("search", p.name.slice(6,8) === query.slice(-2));
       else if (/^(mipi|mipi-dsi|jdi|dpi|rgb|8080|dspi|qspi|qspi-ddr|epd)$/i.test(query))
         test("search", supportsDisplay(query.toUpperCase()));
+      else if (["i3c","canfd","lin","jlink"].includes(compact))
+        test("search", compact === "canfd" && p.peripheralCounts.CAN ? false : null);
       else if (peripheralKey)
         test("search", lowerBound(peripheral(p, peripheralKey, part), 1));
       else {
@@ -151,15 +156,8 @@ function createCatalog(DATA, config, getState) {
       test("i2sMode", f.i2sMode === "tdm" ? p.i2sMode === "tdm" : ["both","tdm"].includes(p.i2sMode));
     if (+f.coremark)
       test("coremark", p.coremark == null ? null : p.coremark >= +f.coremark);
-    if (f.usb !== "any")
-      test(
-        "usb",
-        p.usb == null
-          ? null
-          : f.usb === "FS"
-            ? ["FS", "HS"].includes(p.usb)
-            : p.usb === "HS",
-      );
+    if (f.usbRole !== "any")
+      test("usbRole", p.usbRole === (f.usbRole === "host" ? "both" : "device"));
     if (+f.sramMin > 0) test("sram", lowerBound(memory(p), f.sramMin));
     const partStates = p.orderingParts.map((part) =>
       partEvaluation(p, part, f, fail, unknown),

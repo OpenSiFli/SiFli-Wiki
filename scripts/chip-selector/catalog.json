@@ -69,7 +69,13 @@
           "USB": "USB 2.0 FS",
           "PWM": "定时器输出，专用模块数待确认",
           "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
-          "Free IO": "-"
+          "Free IO": "-",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "48 MHz",
+          "SPI 数据宽度": "8–32 bit",
+          "SDMMC 时钟": "48 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD"
         }
       },
       "orderingParts": [
@@ -175,7 +181,10 @@
         "LPTIM": 2,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 8,
+        "TEMP": 1,
+        "ISO7816": null
       },
       "tags": [
         "紧凑封装",
@@ -229,7 +238,17 @@
       "btMode": "dual",
       "i2sMode": "both",
       "interfacePages": "29–30",
-      "supplyType": "battery"
+      "supplyType": "battery",
+      "usbRole": "both",
+      "usbPage": 33,
+      "ratePage": 40,
+      "debugPage": 54,
+      "manual": {
+        "code": "UM5201",
+        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf",
+        "usbPage": 174,
+        "i2sPage": 283
+      }
     },
     {
       "id": "52X",
@@ -298,7 +317,13 @@
           "USB": "USB 2.0 FS",
           "PWM": "定时器输出，专用模块数待确认",
           "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
-          "Free IO": "-"
+          "Free IO": "-",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "48 MHz",
+          "SPI 数据宽度": "8–32 bit",
+          "SDMMC 时钟": "48 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD"
         }
       },
       "orderingParts": [
@@ -419,7 +444,10 @@
         "LPTIM": 2,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 8,
+        "TEMP": 1,
+        "ISO7816": null
       },
       "tags": [
         "紧凑封装",
@@ -467,7 +495,17 @@
       "btMode": "dual",
       "i2sMode": "both",
       "interfacePages": "26–27",
-      "supplyType": "regulated"
+      "supplyType": "regulated",
+      "usbRole": "both",
+      "usbPage": 30,
+      "ratePage": 38,
+      "debugPage": 52,
+      "manual": {
+        "code": "UM5201",
+        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf",
+        "usbPage": 174,
+        "i2sPage": 283
+      }
     },
     {
       "id": "55",
@@ -538,7 +576,13 @@
           "USB": "USB 2.0 FS",
           "PWM": "定时器输出，专用模块数待确认",
           "DCMI": "-",
-          "Free IO": "-"
+          "Free IO": "-",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 8 MHz",
+          "SPI 数据宽度": "8–32 bit",
+          "SDMMC 时钟": "48 MHz",
+          "通用 ADC 分辨率": "10 bit",
+          "调试接口": "SWD"
         }
       },
       "orderingParts": [
@@ -565,7 +609,9 @@
             "SDIO": 1,
             "SDADC": null
           },
-          "display": "SPI / DSPI / QSPI / 8080"
+          "display": "SPI / DSPI / QSPI / 8080",
+          "spiClock": "HPSYS · 48 MHz / LPSYS · 8 MHz",
+          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚"
         },
         {
           "number": "SF32LB555V4O6",
@@ -586,7 +632,8 @@
             "I2S": 1,
             "PDM": 1,
             "SDIO": 1
-          }
+          },
+          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚"
         },
         {
           "number": "SF32LB555V436",
@@ -607,7 +654,8 @@
             "I2S": 1,
             "PDM": 1,
             "SDIO": 1
-          }
+          },
+          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚"
         },
         {
           "number": "SF32LB557VD3A6",
@@ -651,7 +699,10 @@
         "LPTIM": 3,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 8,
+        "TEMP": 1,
+        "ISO7816": null
       },
       "tags": [
         "BLE 5.2",
@@ -660,6 +711,8 @@
       ],
       "notes": [
         "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
+        "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
+        "DS5501 概览与 USB 专章的角色标注不同。按 USB 专章及 UM5501 第 7.5 节，仅支持设备模式。",
         "DS5501 表 0-1 按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。",
         "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量待确认。",
         "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。",
@@ -701,7 +754,18 @@
       "btMode": "le",
       "i2sMode": "master",
       "interfacePages": "33–34",
-      "supplyType": "regulated"
+      "supplyType": "regulated",
+      "usbRole": "device",
+      "usbPage": 37,
+      "ratePage": 43,
+      "debugPage": 74,
+      "manual": {
+        "code": "UM5501",
+        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB55x/UM5501-SF32LB55x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p3p4.pdf",
+        "usbPage": 199,
+        "i2sPage": 276
+      },
+      "i2sRestriction": "I²S1 仅接收，I²S2 支持收发，需核对具体型号引出"
     },
     {
       "id": "56",
@@ -771,7 +835,13 @@
           "USB": "USB 2.0 FS",
           "PWM": "定时器输出，专用模块数待确认",
           "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
-          "Free IO": "-"
+          "Free IO": "-",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 8 MHz",
+          "SPI 数据宽度": "8–32 bit",
+          "SDMMC 时钟": "96 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD"
         }
       },
       "orderingParts": [
@@ -896,7 +966,10 @@
         "LPTIM": 3,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 8,
+        "TEMP": 1,
+        "ISO7816": 1
       },
       "tags": [
         "双核架构",
@@ -905,6 +978,7 @@
       ],
       "notes": [
         "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
+        "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
         "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
         "SF32LB566VCB36 的 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。",
         "QFN68L 按型号指南仅筛选 QSPI，DPI、8080 和 JDI 请选 WBBGA175 并核对引脚。",
@@ -953,7 +1027,17 @@
       "btMode": "dual",
       "i2sMode": "both",
       "interfacePages": "33–34",
-      "supplyType": "regulated"
+      "supplyType": "regulated",
+      "usbRole": "both",
+      "usbPage": 37,
+      "ratePage": 45,
+      "debugPage": 62,
+      "manual": {
+        "code": "UM5601",
+        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V1p0p5.pdf",
+        "usbPage": 221,
+        "i2sPage": 332
+      }
     },
     {
       "id": "57",
@@ -1006,8 +1090,14 @@
         "外设": {
           "DCMI": "DVP / SPI",
           "USB": "USB 2.0 FS",
-          "PWM": "1 个专用 PWM 模块，另有定时器 PWM",
-          "Free IO": "支持"
+          "PWM": "1 个模块，4 路通用 PWM 和 1 路呼吸灯 PWM",
+          "Free IO": "支持",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "48 MHz",
+          "SPI 数据宽度": "4–32 bit",
+          "SDMMC 时钟": "48 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD"
         },
         "功耗": {
           "大核（While Loop）": "8.184 mA @ 240 MHz, 3.8 V",
@@ -1153,7 +1243,10 @@
         "LPTIM": 2,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 12,
+        "TEMP": 1,
+        "ISO7816": null
       },
       "tags": [
         "电子纸接口",
@@ -1208,7 +1301,17 @@
       "btMode": "dual",
       "i2sMode": "tdm",
       "interfacePages": "26–27",
-      "supplyType": "battery"
+      "supplyType": "battery",
+      "usbRole": "both",
+      "usbPage": 30,
+      "ratePage": 37,
+      "debugPage": 56,
+      "manual": {
+        "code": "UM5701",
+        "url": "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf",
+        "usbPage": 198,
+        "i2sPage": 334
+      }
     },
     {
       "id": "57X",
@@ -1261,8 +1364,14 @@
         "外设": {
           "DCMI": "DVP / SPI",
           "USB": "USB 2.0 FS",
-          "PWM": "1 个专用 PWM 模块，另有定时器 PWM",
-          "Free IO": "支持"
+          "PWM": "1 个模块，4 路通用 PWM 和 1 路呼吸灯 PWM",
+          "Free IO": "支持",
+          "UART 波特率": "3 Mbaud",
+          "SPI 时钟": "48 MHz",
+          "SPI 数据宽度": "4–32 bit",
+          "SDMMC 时钟": "48 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD"
         },
         "功耗": {
           "大核（While Loop）": "9.483 mA @ 240 MHz, 3.3 V",
@@ -1392,7 +1501,10 @@
         "LPTIM": 2,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 12,
+        "TEMP": 1,
+        "ISO7816": null
       },
       "tags": [
         "电子纸接口",
@@ -1441,7 +1553,17 @@
       "btMode": "dual",
       "i2sMode": "tdm",
       "interfacePages": "25–26",
-      "supplyType": "regulated"
+      "supplyType": "regulated",
+      "usbRole": "both",
+      "usbPage": 29,
+      "ratePage": 36,
+      "debugPage": 55,
+      "manual": {
+        "code": "UM5701",
+        "url": "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf",
+        "usbPage": 198,
+        "i2sPage": 334
+      }
     },
     {
       "id": "58",
@@ -1511,7 +1633,13 @@
           "USB": "USB 2.0 HS",
           "PWM": "定时器输出，专用模块数待确认",
           "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
-          "Free IO": "-"
+          "Free IO": "-",
+          "UART 波特率": "6 Mbaud",
+          "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 24 MHz",
+          "SPI 数据宽度": "8–32 bit",
+          "SDMMC 时钟": "96 MHz",
+          "通用 ADC 分辨率": "12 bit",
+          "调试接口": "SWD"
         }
       },
       "orderingParts": [
@@ -1634,7 +1762,10 @@
         "LPTIM": 3,
         "RTC": 1,
         "WDT": 2,
-        "IWDT": 1
+        "IWDT": 1,
+        "ADCCH": 8,
+        "TEMP": 1,
+        "ISO7816": null
       },
       "tags": [
         "双图形引擎",
@@ -1643,6 +1774,7 @@
       ],
       "notes": [
         "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
+        "单路 HS USB 也支持全速模式，按最高速率计为 1 路 HS USB。",
         "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
         "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。",
         "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
@@ -1688,7 +1820,18 @@
       "btMode": "dual",
       "i2sMode": "master",
       "interfacePages": "39–40",
-      "supplyType": "regulated"
+      "supplyType": "regulated",
+      "usbRole": "both",
+      "usbPage": 42,
+      "ratePage": 50,
+      "debugPage": 70,
+      "manual": {
+        "code": "UM5801",
+        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p4p6.pdf",
+        "usbPage": 233,
+        "i2sPage": 370
+      },
+      "i2sRestriction": "I²S1 仅接收，I²S2/3 支持收发"
     }
   ],
   "categories": [
@@ -1893,12 +2036,36 @@
         },
         {
           "name": "I²S 模式与格式"
+        },
+        {
+          "name": "USB 角色"
+        },
+        {
+          "name": "UART 波特率"
+        },
+        {
+          "name": "SPI 时钟"
+        },
+        {
+          "name": "SPI 数据宽度"
+        },
+        {
+          "name": "SDMMC 时钟"
+        },
+        {
+          "name": "通用 ADC 分辨率"
+        },
+        {
+          "name": "调试接口"
+        },
+        {
+          "name": "接口速率依据"
         }
       ]
     }
   ],
   "date": "2026-12-21",
-  "version": "2.9",
+  "version": "2.10",
   "sources": [
     {
       "id": "index",
@@ -1923,7 +2090,7 @@
     {
       "key": "GPIO",
       "label": "GPIO",
-      "note": "双向通用 IO，按封装数量"
+      "note": "双向通用 I/O，不含仅输出的 GPO"
     },
     {
       "key": "UART",
@@ -1953,17 +2120,17 @@
     {
       "key": "CAN",
       "label": "CAN",
-      "note": "车载或工业通信控制器"
+      "note": "经典 CAN 2.0B，不含 CAN FD"
     },
     {
       "key": "USB",
-      "label": "USB",
-      "note": "控制器实例，速度可另选"
+      "label": "USB 总数",
+      "note": "FS USB 与 HS USB 的合计"
     },
     {
       "key": "SDIO",
       "label": "SD / SDIO / eMMC",
-      "note": "复用控制器实例"
+      "note": "SD、SDIO 和 eMMC 共用控制器"
     },
     {
       "key": "ADC",
@@ -2049,6 +2216,31 @@
       "key": "IWDT",
       "label": "IWDT",
       "note": "独立看门狗实例"
+    },
+    {
+      "key": "USBFS",
+      "label": "FS USB",
+      "note": "最高速率为全速的控制器，12 Mbit/s"
+    },
+    {
+      "key": "USBHS",
+      "label": "HS USB",
+      "note": "最高速率为高速的控制器，480 Mbit/s，兼容全速"
+    },
+    {
+      "key": "ADCCH",
+      "label": "SAR ADC 通道",
+      "note": "含内部通道，外部引脚数需另查"
+    },
+    {
+      "key": "TEMP",
+      "label": "温度传感器",
+      "note": "片上温度传感器"
+    },
+    {
+      "key": "ISO7816",
+      "label": "ISO 7816",
+      "note": "智能卡接口，按规格书列出的实例计"
     }
   ]
 }

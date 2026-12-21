@@ -14,6 +14,8 @@ function createComparison(context) {
         return capacity(p.part.psramMbit);
       if (g === "存储" && k === "合封Flash容量")
         return capacity(p.part.norFlashMbit);
+      if (g === "外设" && k === "I²S 模式与格式" && p.part.i2sNote) return p.part.i2sNote;
+      if (g === "外设" && k === "SPI 时钟" && p.part.spiClock) return p.part.spiClock;
       if (g === "图形" && k === "显示接口") return catalog.displayFor(p, p.part);
       if (g === "外设" && configurableCount(k)) {
         const n = peripheral(p, k, p.part);
@@ -123,7 +125,9 @@ function createComparison(context) {
     ["外设数量", "I²C"], ["外设", "I²C 模式与速率"],
     ["外设数量", "I²S"], ["外设", "I²S 模式与格式"],
     ...["UART", "SPI", "PDM", "CAN", "SD / SDIO / eMMC"].map(name => ["外设数量", name]),
-    ["外设", "USB"], ["图形", "显示接口"],
+    ["外设数量", "FS USB"], ["外设数量", "HS USB"], ["外设", "USB 角色"],
+    ["外设", "UART 波特率"], ["外设", "SPI 时钟"], ["外设", "SPI 数据宽度"],
+    ["外设", "SDMMC 时钟"], ["外设", "接口速率依据"], ["外设", "调试接口"], ["图形", "显示接口"],
   ];
   function visibleRows() {
     let rows = allRows();

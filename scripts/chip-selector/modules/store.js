@@ -50,6 +50,9 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
       } else if (allowed[k]?.includes(String(f[k])))
         out.filters[k] = String(f[k]);
     }
+    // Earlier versions used a minimum speed. All current parts support FS.
+    if (f.usb === "HS" && !+out.filters.usbhsMin) out.filters.usbhsMin = "1";
+    if (f.usb === "FS" && !+out.filters.usbMin) out.filters.usbMin = "1";
     out.selected = Array.isArray(input.selected)
       ? [...new Set(input.selected)]
           .filter((id) =>

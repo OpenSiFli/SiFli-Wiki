@@ -628,3 +628,63 @@ table.devkit-model-table td:nth-child(3) {
         display: none !important;
     }
 }
+
+/* Chip selector page and its entry in the selection guide. */
+.sy-lside a[href$="chip-selector.html"],
+.sy-page:has(.chip-selector-view) .sy-lside a.current[href="#"] {
+    color: var(--sy-c-link);
+    font-weight: 650;
+}
+.sy-lside a[href$="chip-selector.html"]::before,
+.sy-page:has(.chip-selector-view) .sy-lside a.current[href="#"]::before {
+    display: inline-block;
+    content: "";
+    width: 1em;
+    height: 1em;
+    margin-right: 0.36em;
+    vertical-align: -0.13em;
+    background: currentColor;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' stroke='black' stroke-width='2' fill='none'%3E%3Crect x='5' y='5' width='14' height='14' rx='2'/%3E%3Cpath d='M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.sy-page:has(.chip-selector-view) { max-width: 112rem; }
+.sy-page:has(.chip-selector-view) .sy-rside,
+.sy-main:has(.chip-selector-view) .copy-page-wrapper,
+.sy-main:has(.chip-selector-view) .sy-breadcrumbs button[aria-controls="rside"] { display: none; }
+.sy-page .sy-main:has(.chip-selector-view) { flex: 1; min-width: 0; max-width: none; }
+.sy-main:has(.chip-selector-view) .max-w-6xl { max-width: none; padding: 1rem; }
+.yue section:has(> .chip-selector-view) { position: relative; }
+.yue section:has(> .chip-selector-view) > h1 { font-size: 1.55rem; margin: 0 0 0.85rem; }
+.chip-selector-view .selector-standalone { position: absolute; top: 0.5rem; right: 0; font-size: 0.9rem; }
+.yue section > .chip-selector-view { margin: 0; }
+.chip-selector-view iframe {
+    display: block;
+    width: 100%;
+    height: calc(100dvh - var(--sy-s-offset-top, 106px) - 5rem);
+    border: 1px solid var(--sy-c-divider);
+    border-radius: 8px;
+}
+/* Keep all scrolling inside the tool so sticky site headers never cover a dialog. */
+@media screen {
+    body:has(.chip-selector-view) .sy-foot,
+    .sy-main:has(.chip-selector-view) .navigation { display: none; }
+    .sy-main:has(.chip-selector-view) .max-w-6xl { padding-block: 0.8rem 0; }
+    .sy-main:has(.chip-selector-view) .sy-breadcrumbs { position: static; }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+    .sy-main:has(.chip-selector-view) .sy-breadcrumbs { display: none; }
+}
+@media (min-width: 768px) and (max-width: 900px) {
+    body:has(.chip-selector-view) .sy-head-nav { min-width: 0; overflow-x: auto; }
+}
+@media (max-width: 767px) {
+    .sy-main:has(.chip-selector-view) .max-w-6xl { padding: 0.6rem 0.45rem 0; }
+    .yue section:has(> .chip-selector-view) > h1 { font-size: 1.1rem; }
+    .chip-selector-view .selector-standalone { font-size: 0.77rem; top: 0.1rem; }
+    .chip-selector-view iframe { height: calc(100dvh - var(--sy-s-offset-top, 106px) - 6.5rem); }
+}
+@media (max-height: 540px) {
+    body:has(.chip-selector-view) .announcement,
+    body:has(.chip-selector-view) .sy-head,
+    .sy-main:has(.chip-selector-view) .sy-breadcrumbs { position: static; }
+    .chip-selector-view iframe { height: 95dvh; }
+}

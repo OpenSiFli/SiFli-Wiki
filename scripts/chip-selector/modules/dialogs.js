@@ -2,9 +2,9 @@
 /** Product details, source methodology, and notices. */
 function createDialogs(context) {
   const $ = context.$;
-  const { DATA, catalog, store, formatters, ui } = context;
+  const { DATA, catalog, formatters, ui } = context;
 
-  const { raw, peripheral, evaluate } = catalog;
+  const { peripheral, evaluate } = catalog;
   const { esc, icon } = formatters;
   const partsTable = (...args) => ui.partsTable(...args);
   let timer;
@@ -46,43 +46,62 @@ function createDialogs(context) {
             .join("")}`,
       )
       .join("");
-    const peripheralRows = DATA.peripherals
-      .map(({ key, label, note }) => {
-        const n = peripheral(p, key, part);
-        return /* HTML */ `<tr>
-          <td>${esc(label)}<span class="source-line">${esc(note)}</span></td>
-          <td>
-            ${Array.isArray(n)
-              ? n.map((x) => x ?? "待确认").join(" / ")
-              : (n ?? "待确认")}
-          </td>
-        </tr>`;
-      })
-      .join("");
+    const [common, ...extra] = context.config.peripheralGroups;
+    function counts({ title, items }) {
+      return `<h3>${esc(title)}</h3><dl class="count-grid">${items.map(({key,label,note}) => {
+        const value = [].concat(peripheral(p,key,part)).map(n => n ?? "待确认").join(" / ");
+        return `<div data-count="${key}" class="${value.includes("待确认") ? "unconfirmed" : ""}" title="${esc(note)}"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
+      }).join("")}</dl>`;
+    }
+    const io = p.specs.外设;
+    const facts = [
+      ["USB 2.0", (p.usb === "HS" ? "HS · 480 Mbit/s · 兼容 FS" : "FS · 12 Mbit/s") + " · " + io["USB 角色"]],
+      ["蓝牙", [catalog.protocol(p), p.specs.蓝牙.蓝牙模式].join(" · ")],
+      ["SPI", [ui.comparisonRaw(target,"外设","SPI 时钟"), io["SPI 数据宽度"]].join(" · ")],
+      ["UART", io["UART 波特率"]],
+      ["I²C", io["I²C 模式与速率"]],
+      ["I²S", ui.comparisonRaw(target, "外设", "I²S 模式与格式")],
+      ["SDMMC", io["SDMMC 时钟"] + " · SDIO 3.0 / eMMC 4.51"],
+      ["CAN", peripheral(p,"CAN",part) ? "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD" : "待确认"],
+      ["SAR ADC", io["通用 ADC 分辨率"]],
+      ["调试接口", io.调试接口],
+    ];
+    const resources = p.resources.map(([label, url]) =>
+      `<a class="resource-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("ext")}</a>`
+    ).join("");
     showDialog(
-      "PRODUCT FAMILY & PART NUMBERS",
-      `<h2>${esc(number || p.name)}</h2>
-       <p>${esc(p.name)} · ${esc(p.summary)}</p>
-       <dl class="bus-summary">
-         <dt>蓝牙</dt><dd>${esc(catalog.protocol(p))} · ${esc(p.specs.蓝牙.蓝牙模式)}<span class="source-line">${esc(p.specs.蓝牙.版本依据)}</span></dd>
-         ${["I2C", "I2S"].map((key,i) => {
-           const label = i ? "I²S" : "I²C";
-           const count = peripheral(p, key, part);
-           return `<dt>${label} × ${[].concat(count).join(" / ")}</dt><dd>${esc(p.specs.外设[i ? "I²S 模式与格式" : "I²C 模式与速率"])}</dd>`;
-         }).join("")}
-       </dl>
+      part ? "PART DETAILS" : "PRODUCT FAMILY",
+      `<div class="detail-heading"><h2>${esc(number || p.name)}</h2>${part ? ui.selectedHtml(p,part) : ""}</div>
+       <p>${part ? esc([p.name,part.packageDetail,formatters.voltageLabel(part),part.embedded].join(" · ")) : esc(p.summary)}</p>
        <p>${esc(part?.wiki ? "Wiki 补充，订购信息待确认" : p.partDataNote)}${!part && p.orderingParts.some(x => x.wiki) ? " Wiki 补充料号需另行核实订购信息。" : ""}</p>
-       <div class="resource-grid">${p.resources.map(([label, url]) => `<a class="resource-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("ext")}</a>`).join("")}</div>
-       <h3>完整料号 · ${evaluated.matches.length} / ${p.orderingParts.length} 个匹配</h3>
-       ${partsTable(p, evaluated.partStates, true, number)}
-       <div class="notice">${p.notes.map(esc).join("<br>")}</div>
-       <h3>外设数量</h3>
+       ${counts(common)}
+       <h3>接口模式与速率</h3>
+       <dl class="interface-facts">${facts.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
+       <p class="detail-reference">接口速率依据 · ${esc(io["接口速率依据"])}<br>蓝牙版本 · ${esc(p.specs.蓝牙.版本依据)}</p>
+       ${extra.map(counts).join("")}
        <p>数量为实例或标明的通道数。GPIO 按封装分别列值。未知数量未换算为 0。</p>
-       <div class="result-table-wrap"><table class="data-table"><thead><tr><th>外设 / 统计口径</th><th>数量 / 封装选项</th></tr></thead><tbody>${peripheralRows}</tbody></table></div>
-       <h3>扩展参数</h3>
+       <div class="notice">${p.notes.map(esc).join("<br>")}</div>
+       <h3>官方资料与开发资源</h3><div class="resource-grid">${resources}</div>
+       <details ${part ? "" : "open"}><summary>完整料号 · ${evaluated.matches.length} / ${p.orderingParts.length} 个匹配 <span>+</span></summary>
+       ${partsTable(p, evaluated.partStates, true, number)}</details>
+       <details><summary>扩展参数 <span>+</span></summary>
        <p>推屏帧率和部分功耗沿用旧版选型资料，请核对测试条件。</p>
-       <div class="result-table-wrap"><table class="data-table"><tbody>${rows}</tbody></table></div>`,
+       <div class="result-table-wrap"><table class="data-table"><tbody>${rows}</tbody></table></div></details>`,
     );
+  }
+  function peripheralGuide() {
+    const notes = [
+      ["USB", "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。"],
+      ["SPI / UART", "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。"],
+      ["I²C / I²S / PDM", "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。"],
+      ["CAN / CAN FD", "56x、57x/X 和 58x 的 CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。当前资料未列独立的 I3C、LIN 控制器。"],
+      ["SD / SDIO / eMMC", "SD、SDIO 和 eMMC 共用控制器，按控制器计数。"],
+      ["GPIO / SWD", "GPIO 按封装列出，不含仅输出的 GPO。SWD 是芯片调试接口，J-Link 是外部调试器。"],
+      ["ADC / PWM", "SAR ADC 的通道数包含内部通道。专用 PWM 模块与定时器的 PWM 输出分开统计。"],
+    ];
+    showDialog("PERIPHERALS", `<h2>外设与接口说明</h2>
+      <dl class="interface-facts guide-facts">${notes.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+      <p>外设数量表示硬件能力。引脚复用、合封占用、板级连接以及并发使用约束仍需验证。</p>`);
   }
   function sources() {
     showDialog(
@@ -91,10 +110,6 @@ function createDialogs(context) {
     );
   }
   const helpTexts = {
-    buses: [
-      "I²C / I²S 选型说明",
-      "I²C 是双线控制总线，用于连接传感器等器件。不同地址的设备可以共用一个控制器。各系列支持主从模式、DMA 和最高 3.4 Mbit/s。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。各系列支持全双工和最高 24 位 PCM。55x 和 58x 仅支持主模式，57x/X 另支持 TDM。数量按控制器统计，使用前请核对引脚复用。",
-    ],
     bluetooth: [
       "蓝牙版本说明",
       "双模支持经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。55x 仅支持 BLE 5.2。其余系列的规格书标称双模 6.3，列有 LE Audio。52x/X 采用较新的英文 DS5201 V2.5.7 和 DS5202 V0.2.7，较早的中文 V2.5.5 和 V0.2.6 标为 5.3。请按 SDK、协议栈和对端设备核对具体功能，版本号不代表整机认证。",
@@ -113,6 +128,6 @@ function createDialogs(context) {
     ],
   };
 
-  return { toast, showDialog, details, sources, helpTexts };
+  return { toast, showDialog, details, sources, peripheralGuide, helpTexts };
 }
 module.exports = { createDialogs };
