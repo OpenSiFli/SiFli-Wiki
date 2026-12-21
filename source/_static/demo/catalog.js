@@ -106,14 +106,13 @@ function selectDemo(item, target, firmware, tag) {
 }
 
 function selectBoard(firmware, tag) {
-    const {family, image, model, chip, zhGuideOnly} = boards[board.value];
+    const {family, image, model, chip} = boards[board.value];
     const picture = el("image");
     picture.classList.toggle("demo-illustration", !image);
     picture.replaceChildren();
     picture.style.backgroundImage = image ? `url("${new URL(image + ".webp", import.meta.url)}")` : "";
     if (image) {
-        const base = zhGuideOnly ? t("..", "../..") : "..";
-        el("photo").href = `${base}/board/${family.toLowerCase()}x/${family}-DevKit-${model}.html`;
+        el("photo").href = `../board/${family.toLowerCase()}x/${family}-DevKit-${model}.html`;
     } else {
         picture.innerHTML = icon(demo.icon);
     }

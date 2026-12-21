@@ -33,7 +33,8 @@ SF32LB57x - Lithium Battery-Powered Version
     
       **Development Board Documentation**
 
-      * SF32LB57-DevKit-LCD (`User Guide <https://wiki.sifli.com/en/board/sf32lb57x/SF32LB57-DevKit-LCD.html>`__)
+      * SF32LB57-DevKit-Core-V (bat, :doc:`User Guide <../board/sf32lb57x/SF32LB57-DevKit-Core-V>`)
+      * SF32LB57-DevKit-LCD (:doc:`User Guide <../board/sf32lb57x/SF32LB57-DevKit-LCD>`)
 
    .. grid-item-card:: Software Documentation
       :class-card: software-docs
@@ -64,7 +65,9 @@ SF32LB57X - 3.3 V Supply Version
       **Development Board Documentation**
 
 
-      * SF32LB57-DevKit-LCD (`User Guide <https://wiki.sifli.com/en/board/sf32lb57x/SF32LB57-DevKit-LCD.html>`__ )
+      * SF32LB57-DevKit-Core-3p3 (:doc:`User Guide <../board/sf32lb57x/SF32LB57-DevKit-Core-3p3>`)
+      * SF32LB57-DevKit-Core-V (3p3, :doc:`User Guide <../board/sf32lb57x/SF32LB57-DevKit-Core-V>`)
+      * SF32LB57-DevKit-LCD (:doc:`User Guide <../board/sf32lb57x/SF32LB57-DevKit-LCD>`)
 
    .. grid-item-card:: Software Documentation
       :class-card: software-docs

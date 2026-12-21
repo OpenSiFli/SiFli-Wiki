@@ -33,7 +33,8 @@ SF32LB57x - 锂电池供电版本
     
       **开发板文档**
 
-      * SF32LB57-DevKit-LCD（`使用指南 <https://wiki.sifli.com/board/sf32lb57x/SF32LB57-DevKit-LCD.html>`__）
+      * SF32LB57-DevKit-Core-V（bat，:doc:`使用指南 <../board/sf32lb57x/SF32LB57-DevKit-Core-V>`）
+      * SF32LB57-DevKit-LCD（:doc:`使用指南 <../board/sf32lb57x/SF32LB57-DevKit-LCD>`）
 
    .. grid-item-card:: 软件文档
       :class-card: software-docs
@@ -64,7 +65,9 @@ SF32LB57X - 3.3V供电版本
       **开发板文档**
 
 
-      * SF32LB57-DevKit-LCD (`使用指南 <https://wiki.sifli.com/board/sf32lb57x/SF32LB57-DevKit-LCD.html>`__ ）
+      * SF32LB57-DevKit-Core-3p3（:doc:`使用指南 <../board/sf32lb57x/SF32LB57-DevKit-Core-3p3>`）
+      * SF32LB57-DevKit-Core-V（3p3，:doc:`使用指南 <../board/sf32lb57x/SF32LB57-DevKit-Core-V>`）
+      * SF32LB57-DevKit-LCD（:doc:`使用指南 <../board/sf32lb57x/SF32LB57-DevKit-LCD>`）
 
    .. grid-item-card:: 软件文档
       :class-card: software-docs

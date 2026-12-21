@@ -364,5 +364,5 @@ H4 接通 CH343P 供电，H7、H8 分别接通 MCU 的 PA19（TXD）和 PA18（R
 - [SF32LB57x 芯片技术规格书（锂电池供电）](https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf)
 - [SF32LB57X用户手册](https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf)
 - [SF32LB57-DevKit-Core-V设计图纸](https://downloads.sifli.com/hardware/files/documentation/SF32LB57-DevKit-Core-V-V100_2026-12-03.zip)
-- [显示屏转接板制作指南](SF-DevKit-LCM-Adapter)
+- [显示屏转接板制作指南](../sf32lb52x/SF-DevKit-LCM-Adapter.md)（制作方法参考，接线请以本页的 J2 排针定义为准）
 - [硬件知识库-查询信息和原理图审图](https://github.com/OpenSiFli/SiFli-HKB)

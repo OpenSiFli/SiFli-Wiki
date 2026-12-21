@@ -5,7 +5,7 @@ export const boards = {
     "sf32lb52-core_n4": { family: "SF32LB52", model: "Core-3p3", variant: "N4", chip: "SF32LB52BU56", image: "core" },
     "sf32lb52-lcd_n16r8": { family: "SF32LB52", model: "LCD", variant: "N16R8", chip: "SF32LB525UC6", image: "lcd" },
     "sf32lb52-nano_52j": { family: "SF32LB52", model: "Nano", variant: "R16N16 / 52J", chip: "SF32LB52JUD6", image: "nano" },
-    "sf32lb57-core_n1": { family: "SF32LB57", model: "Core-3p3", variant: "N1", chip: "SF32LB57ZUN3N6", image: "core57", zhGuideOnly: true },
+    "sf32lb57-core_n1": { family: "SF32LB57", model: "Core-3p3", variant: "N1", chip: "SF32LB57ZUN3N6", image: "core57" },
 };
 
 export const demos = [

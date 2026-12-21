@@ -130,16 +130,52 @@ Next-generation development board based on the SF32LB58 chip
 ````{grid} 1 2 2 3
 :gutter: 3
 
-```{grid-item-card} SF32LB57-DevKit-LCD
+```{grid-item-card} SF32LB57-DevKit-Core-3p3
+:img-top: sf32lb57x/assets/SF32LB57-DevKit-Core-3p3-Front_look.png
+:link: sf32lb57x/SF32LB57-DevKit-Core-3p3.html
 :class-card: board-card
 
-High-performance LCD development board based on the SF32LB57 module
+Use this compact board for display prototypes and power measurements.
 
-**Key Features:**
-- ✓ Higher performance
-- ✓ More features
-- ✓ More optimized design
-- ✓ Broader applications
+**Key Features**
+- N1 and N16 variants
+- 37 GPIOs
+- 16-pin QSPI display connector
+- Separate MCU and whole-board power measurements
+
++++
+[View Details →](sf32lb57x/SF32LB57-DevKit-Core-3p3.md)
+```
+
+```{grid-item-card} SF32LB57-DevKit-Core-V
+:img-top: sf32lb57x/assets/SF32LB57-DevKit-Core-V-Front_look.png
+:link: sf32lb57x/SF32LB57-DevKit-Core-V.html
+:class-card: board-card
+
+Evaluate SF32LB57 BGA112 MCUs and connect peripherals through two 24-pin headers.
+
+**Key Features**
+- 3.3 V and battery-supply MCU variants
+- 37 GPIOs and 11 analog inputs
+- Display and touch signals on J2
+- Six-axis motion sensor
+
++++
+[View Details →](sf32lb57x/SF32LB57-DevKit-Core-V.md)
+```
+
+```{grid-item-card} SF32LB57-DevKit-LCD
+:img-top: sf32lb57x/assets/57DEVKIT_LCD_T_Look.png
+:link: sf32lb57x/SF32LB57-DevKit-LCD.html
+:class-card: board-card
+
+Build multimedia applications with the SF32LB57-MOD-WD module.
+
+**Key Features**
+- DPI-RGB display interface
+- DCMI camera connector
+- Onboard Wi-Fi and Bluetooth
+- Dual PDM microphones and a speaker connector
 
 +++
 [View Details →](sf32lb57x/SF32LB57-DevKit-LCD)

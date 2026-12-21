@@ -69,7 +69,7 @@ The PPK2 supplies **PVDD, VDDIO and AVDD33** on the 57 Core N1. Click **Enter BO
 
 | Item | Configuration |
 | --- | --- |
-| Board | <a href="../../board/sf32lb57x/SF32LB57-DevKit-Core-3p3.html">SF32LB57-DevKit-Core-3p3 N1</a> (Chinese guide), SF32LB57ZUN3N6, 1 MB NOR |
+| Board | [SF32LB57-DevKit-Core-3p3 N1](../board/sf32lb57x/SF32LB57-DevKit-Core-3p3.md), SF32LB57ZUN3N6, 1 MB NOR |
 | Firmware | Standby (2026-12-14) and DeepSleep (2026-12-16), dated by `main.bin`. External low-frequency crystal disabled. One GPIO read per second |
 | Flashing | External USB-to-UART adapter with 3.3 V logic, jumper wires and desktop Chrome or Edge |
 | Power and sampling | Nordic Power Profiler Kit II (PPK2) and Power Profiler in nRF Connect for Desktop. Source meter, 3300 mV, 100 kSa/s, continuous sampling |
