@@ -601,11 +601,10 @@ SF32LB57-DevKit-EPD 支持 **8 位并行 EPD（电子墨水）显示接口**：
 ## 相关文档
 
 - [SF32LB57x 芯片规格书](https://wiki.sifli.com/docs/product-index.html)
-- [SF32LB57x 用户手册](https://downloads.sifli.com/user%20manual/)（待发布）
-- [SF32LB57x 硬件设计指南](https://wiki.sifli.com/hardware/SF32LB57x-HW-Application.html)（待发布）
+- [SF32LB57x 用户手册](https://downloads.sifli.com/user%20manual/)
+- [SF32LB57x 硬件设计指南](https://wiki.sifli.com/hardware/SF32LB57x-HW-Application.html)
 - [SF32LB57x 芯片简介](https://wiki.sifli.com/silicon/product-index.html#sf32lb57x)
-- [SF32LB57-DevKit-LCD 使用指南（参考）](SF32LB57-DevKit-LCD.md)
-
+- [SF32LB57-DevKit-EPD 开发板硬件资料](https://downloads.sifli.com/hardware/files/documentation/ProPrj_SF32LB57-DevKit-EPD_2026-12-21.epro2)
 
 ---
 
