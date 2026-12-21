@@ -6,8 +6,7 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
 
 const target = process.argv[2] || pathToFileURL(resolve(__dirname, "../../source/_static/芯片选型对比.html"));
-const wiki = ["573UB766", "573UB776", "575UC7N6", "57ZVN3N6", "57ZVN7N6", "580VNN36", "581VCN36"]
-  .map(suffix => "SF32LB" + suffix);
+const publicParts = require("./catalog.json").products.flatMap(p => p.orderingParts.map(x => x.number)).sort();
 const pair = ["SF32LB573UB7N6", "SF32LB57GVD776"];
 
 async function exercise(browser, lang) {
@@ -46,25 +45,39 @@ async function exercise(browser, lang) {
   assert.equal(await page.getAttribute("html", "lang"), lang === "en" ? "en" : "zh-CN");
   if (lang === "en") assert.doesNotMatch((await page.innerText("body")).replace(/^中文$/m, ""), /[\u4e00-\u9fff]/);
   const parts = await rows.evaluateAll(items => items.map(row => row.dataset.part));
-  assert.equal(parts.length, 40);
-  assert.equal(new Set(parts).size, 40);
-  assert.equal(parts.filter(part => !wiki.includes(part)).length, 33);
+  assert.equal(parts.length, 33);
+  assert.equal(new Set(parts).size, 33);
+  assert.deepEqual([...parts].sort(), publicParts);
+  assert.equal(await page.locator("#origin, .part-source").count(), 0);
+  await page.selectOption("#display", "EPD");
+  assert.equal(await rows.count(), 8);
+  await page.check("#includeUnknown");
+  assert.equal(await rows.count(), 33);
+  assert.equal(await rows.locator(".sku-warning").count(), 25);
+  assert.match(await rows.locator(".sku-warning").first().innerText(), lang === "en" ? /Not recorded/ : /未录入/);
+  await page.click("#reset");
+  await page.click('[data-help="bluetooth"]');
+  const bluetooth = await page.innerText("#dialogContent");
+  assert.match(bluetooth, /BLE 5\.2/);
+  assert.match(bluetooth, /6\.3/);
+  assert.doesNotMatch(bluetooth, /5\.3/);
+  await page.click("#closeDialog");
   assert.equal(await page.locator("#cards .product").count(), 7);
   await widths();
   const english = lang === "en";
   const headings = await page.innerText("#tableResults thead");
   assert.doesNotMatch(headings, /GPIO|I²[CS]|USB|SPI|UART|控制器/);
   assert.match(headings, /蓝牙|Bluetooth/);
-  assert.equal(await rows.locator(".part-detail").count(), 40);
+  assert.equal(await rows.locator(".part-detail").count(), 33);
   assert.equal(await page.locator(".filters input[type=number]").count(),31);
   await page.click('[data-help="buses"]');
   assert.match(await page.innerText("#dialogContent"), /CAN FD/);
   if (english) assert.doesNotMatch(await page.innerText("#dialogContent"), /[\u4e00-\u9fff]/);
   await page.click("#closeDialog");
-  for (const [key, n, family, fs, hs] of [["usbhsMin",6,"58","0","1"],["usbfsMin",34,"52","1","0"]]) {
+  for (const [key, n, family, fs, hs] of [["usbhsMin",4,"58","0","1"],["usbfsMin",29,"52","1","0"]]) {
     await page.fill("#" + key, "1");
     assert.equal(await rows.count(),n);
-    if (family === "58") assert.equal(await count(family),6);
+    if (family === "58") assert.equal(await count(family),4);
     else assert.equal(await count("58"),0);
     await rows.first().locator(".part-detail").click();
     const details = page.locator("#dialogContent");
@@ -73,6 +86,12 @@ async function exercise(browser, lang) {
     assert.equal(await details.locator("[data-count=USBHS] dd").innerText(), hs);
     assert.equal(await details.locator("[data-count=USB] dd").innerText(), "1");
     assert.match(await details.innerText(),/SWD/);
+    assert.doesNotMatch(await details.textContent(), /待确认|较早|旧版|5\.3|Wiki 补充|TBC/i);
+    await details.locator("details").last().locator("summary").click();
+    const cell = details.locator("details").last().locator("tr").filter({
+      has: page.locator("td:first-child", {hasText:/^DCMI$/}),
+    });
+    assert.equal((await cell.locator("td").last().innerText()).trim(), english ? "Not recorded" : "未录入");
     if (english) assert.doesNotMatch(await details.innerText(), /[\u4e00-\u9fff]/);
     await page.click("#closeDialog");
     await page.click("#reset");
@@ -92,42 +111,43 @@ async function exercise(browser, lang) {
   await page.click("#morePeripherals");
   assert(await page.isVisible("#adcchMin"));
   await page.fill("#adcchMin","12");
-  assert.equal(await rows.count(),13);
+  assert.equal(await rows.count(),8);
   await page.click("#reset");
-  await page.fill("#search", "SF32LB573UB766");
+  await page.fill("#search", pair[0]);
   assert.equal(await rows.count(), 1);
   if (lang === "en") assert.match(await page.innerText("#resultSummary"), /1 matching part · 1 active filter ·/);
   await page.click("#cardView");
   const source = await page.innerText("#cards .product-alert");
-  assert.match(source, /Wiki/);
-  assert.doesNotMatch(source, /订购表第|ordering table p\./);
+  assert.match(source, /DS5701/);
+  assert.match(source, /订购表第|ordering table p\./);
   await page.click("#cards .part-list summary");
   await page.click("#cards .part-detail");
-  assert.equal(await page.innerText("#dialogContent h2"), "SF32LB573UB766");
+  assert.equal(await page.innerText("#dialogContent h2"), pair[0]);
   await page.click("#closeDialog");
   await page.click("#tableView");
   await page.click("#reset");
-  for (const [id, n] of [["57", 7], ["57X", 6], ["58", 6]]) {
+  for (const [id, n] of [["57", 4], ["57X", 4], ["58", 4]]) {
     await page.selectOption("#series", id);
     assert.equal(await rows.count(), n);
     assert.equal(await count(id), n);
   }
   await page.click("#reset");
   await page.selectOption("#btVersion", "5.2");
-  assert((await count("55")) > 0);
+  assert.equal(await count("55"), 4);
   assert.equal(await rows.count(), await count("55"));
   await page.selectOption("#btVersion", "6.3");
   assert.equal(await count("55"), 0);
+  assert.equal(await rows.count(), 29);
   if (!await page.isVisible("#i2cMin")) await page.click("#peripheralSection summary");
   for (const [input, minimum] of [["#i2cMin", 4], ["#i2sMin", 2]]) {
     await page.fill(input, String(minimum + 1));
     assert.equal((await count("57")) + (await count("57X")), 0);
     await page.fill(input, String(minimum));
-    assert.equal(await count("57"), 7);
-    assert.equal(await count("57X"), 6);
+    assert.equal(await count("57"), 4);
+    assert.equal(await count("57X"), 4);
   }
   const results = await csv("#export");
-  for (const part of [...pair, ...wiki.slice(0, 5)]) assert(results.includes(part), part);
+  for (const part of pair) assert(results.includes(part), part);
   assert(!results.includes("SF32LB551U4O5"));
   assert.match(results, /I[²2]C/);
   assert.match(results, /I[²2]S/);
@@ -178,7 +198,7 @@ async function exercise(browser, lang) {
   await widths();
   assert.deepEqual(errors, []);
   await page.close();
-  console.log("PASS", lang, "40 parts, filters, comparison, CSV, print preview, sharing, 5 widths");
+  console.log("PASS", lang, "33 public parts, filters, comparison, CSV, print preview, sharing, 5 widths");
 }
 
 (async () => {

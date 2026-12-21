@@ -125,8 +125,7 @@
           <h1 id="heroTitle">SF32LB 芯片选型与对比</h1>
           <div class="hero-meta">
             <span><b>{{SERIES_COUNT}}</b> 个 MCU 系列</span><i></i>
-            <span><b>{{DS_COUNT}}</b> 个订购表料号</span><i></i>
-            <span><b>{{WIKI_COUNT}}</b> 个 Wiki 补充料号</span>
+            <span><b>{{PART_COUNT}}</b> 个订购表料号</span>
           </div>
         </div>
         <div class="hero-tools">
@@ -154,11 +153,6 @@
               <p class="filter-note">
                 52 / 57 系列中，x 为锂电供电，X 为稳压供电。
               </p>
-              <label class="field">料号来源<select id="origin">
-                <option value="any">全部来源</option>
-                <option value="datasheet">规格书订购表</option>
-                <option value="wiki">Wiki 补充</option>
-              </select></label>
             </fieldset>
             <fieldset class="bus-field">
               <legend>常用外设<button id="morePeripherals" type="button" class="text-btn" aria-controls="peripheralSection">更多外设 ↓</button></legend>
@@ -260,13 +254,13 @@
             <div class="unknown-control">
               <label
                 ><input type="checkbox" id="includeUnknown" />
-                包含参数待确认的候选</label
+                包含参数未录入的料号</label
               >
-              <p>存在未知字段时单独提示，不视为已满足需求。</p>
+              <p>结果会标出缺少哪些参数。</p>
             </div>
             <p class="filter-note">
               封装、电压、合封内存与 GPIO
-              在同一料号上联合筛选。外设引脚复用仍需结合设计复核。
+              在同一料号上联合筛选。
             </p>
             <button class="button primary" id="resultsJump">查看结果</button>
           </div>
@@ -329,7 +323,7 @@
           <div class="combination-note" id="combinationNote" hidden>
             <svg class="icon"><use href="#i-info" /></svg
             ><span
-              >所有数量与存储条件共同匹配具体料号。引脚复用、时钟与板级连接需在设计阶段确认。</span
+              >外设数量与存储容量按同一料号筛选。</span
             >
           </div>
           <div id="cards" class="cards" hidden></div>
@@ -339,7 +333,7 @@
               <svg class="icon"><use href="#i-search" /></svg>
             </div>
             <h3>暂时没有匹配料号</h3>
-            <p>尝试移除一个条件，或允许显示参数待确认的候选。</p>
+            <p>尝试移除一个条件，或允许显示参数未录入的料号。</p>
             <div id="relaxations"></div>
             <button class="button primary" id="emptyReset">
               清除筛选，查看全部
@@ -352,7 +346,7 @@
             <div>
               <b>资料来源与适用范围</b>
               <p>
-                标有“Wiki 补充”的料号见型号指南，未列入对应版本订购表，订货前请核实。
+                料号取自规格书订购表，详情中列有规格书版本和对应页码。
               </p>
             </div>
             <button class="text-btn" id="sources">
@@ -394,7 +388,7 @@
             <p id="compareHint" class="small-note"></p>
             <div id="compareTable" class="compare-table-wrap"></div>
             <p class="small-note">
-              封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。功耗需结合测试条件核对。
+              封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。
             </p>
           </section>
         </section>
@@ -402,9 +396,6 @@
       <footer>
         <div>
           <b>SiFli 芯片选型工作台</b>
-          <p>
-            选型结果供初筛使用，设计前请核对最新规格书和引脚复用表。
-          </p>
         </div>
         <div>
           <span>资料整理于 {{DATE}}</span

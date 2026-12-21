@@ -3332,16 +3332,6 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
 .sku-results tbody td { padding-block:10px; }
 .sku-results th:first-child, .sku-results td:first-child { min-width:180px; }
 .sku-results th:nth-child(2), .sku-results td:nth-child(2) { min-width:140px; }
-.part-source {
-  display:inline-block;
-  margin-left:6px;
-  padding:1px 5px;
-  border-radius:4px;
-  background:var(--amber);
-  color:#80520d;
-  font-weight:600;
-  font-size:11px;
-}
 .dialog p, .dialog li, .dialog .data-table td, .dialog .resource-link { font-size:13px; }
 .dialog .notice { margin-top:16px; }
 .parts-table .focused-part td { background:var(--selected); }
@@ -3663,7 +3653,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
             >芯片产品 <svg class="icon"><use href="#i-ext" /></svg></a
           ><button class="text-btn" id="sourceTop">
             数据与口径 <svg class="icon"><use href="#i-info" /></svg></button
-          ><span class="prototype">v2.10</span>
+          ><span class="prototype">v2.11</span>
         </nav>
       </header>
       <section class="hero slogan-hero" aria-labelledby="heroTitle">
@@ -3671,8 +3661,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
           <h1 id="heroTitle">SF32LB 芯片选型与对比</h1>
           <div class="hero-meta">
             <span><b>7</b> 个 MCU 系列</span><i></i>
-            <span><b>33</b> 个订购表料号</span><i></i>
-            <span><b>7</b> 个 Wiki 补充料号</span>
+            <span><b>33</b> 个订购表料号</span>
           </div>
         </div>
         <div class="hero-tools">
@@ -3700,11 +3689,6 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
               <p class="filter-note">
                 52 / 57 系列中，x 为锂电供电，X 为稳压供电。
               </p>
-              <label class="field">料号来源<select id="origin">
-                <option value="any">全部来源</option>
-                <option value="datasheet">规格书订购表</option>
-                <option value="wiki">Wiki 补充</option>
-              </select></label>
             </fieldset>
             <fieldset class="bus-field">
               <legend>常用外设<button id="morePeripherals" type="button" class="text-btn" aria-controls="peripheralSection">更多外设 ↓</button></legend>
@@ -3806,13 +3790,13 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
             <div class="unknown-control">
               <label
                 ><input type="checkbox" id="includeUnknown" />
-                包含参数待确认的候选</label
+                包含参数未录入的料号</label
               >
-              <p>存在未知字段时单独提示，不视为已满足需求。</p>
+              <p>结果会标出缺少哪些参数。</p>
             </div>
             <p class="filter-note">
               封装、电压、合封内存与 GPIO
-              在同一料号上联合筛选。外设引脚复用仍需结合设计复核。
+              在同一料号上联合筛选。
             </p>
             <button class="button primary" id="resultsJump">查看结果</button>
           </div>
@@ -3875,7 +3859,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
           <div class="combination-note" id="combinationNote" hidden>
             <svg class="icon"><use href="#i-info" /></svg
             ><span
-              >所有数量与存储条件共同匹配具体料号。引脚复用、时钟与板级连接需在设计阶段确认。</span
+              >外设数量与存储容量按同一料号筛选。</span
             >
           </div>
           <div id="cards" class="cards" hidden></div>
@@ -3885,7 +3869,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
               <svg class="icon"><use href="#i-search" /></svg>
             </div>
             <h3>暂时没有匹配料号</h3>
-            <p>尝试移除一个条件，或允许显示参数待确认的候选。</p>
+            <p>尝试移除一个条件，或允许显示参数未录入的料号。</p>
             <div id="relaxations"></div>
             <button class="button primary" id="emptyReset">
               清除筛选，查看全部
@@ -3898,7 +3882,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
             <div>
               <b>资料来源与适用范围</b>
               <p>
-                标有“Wiki 补充”的料号见型号指南，未列入对应版本订购表，订货前请核实。
+                料号取自规格书订购表，详情中列有规格书版本和对应页码。
               </p>
             </div>
             <button class="text-btn" id="sources">
@@ -3940,7 +3924,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
             <p id="compareHint" class="small-note"></p>
             <div id="compareTable" class="compare-table-wrap"></div>
             <p class="small-note">
-              封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。功耗需结合测试条件核对。
+              封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。
             </p>
           </section>
         </section>
@@ -3948,9 +3932,6 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
       <footer>
         <div>
           <b>SiFli 芯片选型工作台</b>
-          <p>
-            选型结果供初筛使用，设计前请核对最新规格书和引脚复用表。
-          </p>
         </div>
         <div>
           <span>资料整理于 2026-12-21</span
@@ -4031,7 +4012,7 @@ window.SIFLI_DATA = {
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "19 dBm",
           "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5201 EN V2.5.7 · PDF 4–5 (6.3) / CN V2.5.5 · PDF 4 (5.3)",
+          "版本依据": "DS5201 EN V2.5.7 · PDF 4–5",
           "协议": "双模蓝牙 6.3",
           "蓝牙模式": "BR/EDR + BLE · LE Audio"
         },
@@ -4062,8 +4043,8 @@ window.SIFLI_DATA = {
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "定时器输出，专用模块数待确认",
-          "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
+          "PWM": "未录入",
+          "DCMI": "未录入",
           "Free IO": "-",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "48 MHz",
@@ -4081,10 +4062,10 @@ window.SIFLI_DATA = {
           "SPI": "2",
           "I2S": "1",
           "PDM": "1",
-          "CAN": "待确认",
+          "CAN": "未录入",
           "ADC": "1",
           "SDIO": "1",
-          "PTM": "待确认"
+          "PTM": "未录入"
         },
         "封装": {
           "封装": "QFN68L · 7×7×0.85 mm · P0.35"
@@ -4105,6 +4086,14 @@ window.SIFLI_DATA = {
             3.2,
             4.7
           ],
+          "ioVoltage": "3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "NOR",
+              "mb": 1
+            }
+          ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
         },
         {
@@ -4120,6 +4109,14 @@ window.SIFLI_DATA = {
           "voltage": [
             3.2,
             4.7
+          ],
+          "ioVoltage": "3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            }
           ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
         },
@@ -4137,6 +4134,14 @@ window.SIFLI_DATA = {
             3.2,
             4.7
           ],
+          "ioVoltage": "3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            }
+          ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
         },
         {
@@ -4153,6 +4158,14 @@ window.SIFLI_DATA = {
             3.2,
             4.7
           ],
+          "ioVoltage": "3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 16
+            }
+          ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
         },
         {
@@ -4168,6 +4181,14 @@ window.SIFLI_DATA = {
           "voltage": [
             3.2,
             4.7
+          ],
+          "ioVoltage": "3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            }
           ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
         }
@@ -4211,10 +4232,8 @@ window.SIFLI_DATA = {
         "图形加速"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
-        "蓝牙版本按较新的英文规格书修订记录取 6.3，较早的中文版本标为 5.3。QFN68L 按 44 个 GPIO 统计。",
-        "Δ 为相对 Sleep 的电流增量。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "QFN68L 按 44 个 GPIO 统计。",
+        "Δ 为相对 Sleep 的电流增量。"
       ],
       "resources": [
         [
@@ -4266,17 +4285,6 @@ window.SIFLI_DATA = {
           "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        0,
-        8
-      ],
-      "psramOptionsMbit": [
-        0,
-        32,
-        64,
-        128
-      ],
-      "psram": 128,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
@@ -4334,7 +4342,7 @@ window.SIFLI_DATA = {
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "19 dBm",
           "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5202 EN V0.2.7 · PDF 4–5 (6.3) / CN V0.2.6 · PDF 4 (5.3)",
+          "版本依据": "DS5202 EN V0.2.7 · PDF 4–5",
           "协议": "双模蓝牙 6.3",
           "蓝牙模式": "BR/EDR + BLE · LE Audio"
         },
@@ -4363,8 +4371,8 @@ window.SIFLI_DATA = {
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "定时器输出，专用模块数待确认",
-          "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
+          "PWM": "未录入",
+          "DCMI": "未录入",
           "Free IO": "-",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "48 MHz",
@@ -4382,10 +4390,10 @@ window.SIFLI_DATA = {
           "SPI": "2",
           "I2S": "1",
           "PDM": "1",
-          "CAN": "待确认",
+          "CAN": "未录入",
           "ADC": "1",
           "SDIO": "1",
-          "PTM": "待确认"
+          "PTM": "未录入"
         },
         "封装": {
           "封装": "QFN68L · 7×7×0.85 mm · P0.35"
@@ -4406,6 +4414,14 @@ window.SIFLI_DATA = {
             3.3,
             3.3
           ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "NOR",
+              "mb": 1
+            }
+          ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
         },
         {
@@ -4421,6 +4437,14 @@ window.SIFLI_DATA = {
           "voltage": [
             3.3,
             3.3
+          ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "NOR",
+              "mb": 4
+            }
           ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
         },
@@ -4438,6 +4462,14 @@ window.SIFLI_DATA = {
             1.8,
             1.8
           ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            }
+          ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
         },
         {
@@ -4453,6 +4485,14 @@ window.SIFLI_DATA = {
           "voltage": [
             3.3,
             3.3
+          ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            }
           ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
         },
@@ -4470,6 +4510,14 @@ window.SIFLI_DATA = {
             3.3,
             3.3
           ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            }
+          ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
         },
         {
@@ -4485,6 +4533,14 @@ window.SIFLI_DATA = {
           "voltage": [
             3.3,
             3.3
+          ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 16
+            }
           ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
         }
@@ -4528,10 +4584,8 @@ window.SIFLI_DATA = {
         "图形加速"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
-        "蓝牙版本按较新的英文规格书修订记录取 6.3，较早的中文版本标为 5.3。请按订购表区分 1.8 V 和 3.3 V 型号。",
+        "请按订购表区分 1.8 V 和 3.3 V 型号。",
         "Δ 为相对 Sleep 的电流增量。52D 使用 1.8 V 系统供电，模拟、音频和射频供电需单独核对。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。",
         "DS5202 表 4-6 的测试电压标注不一致，未沿用锂电版的处理器电流。"
       ],
       "resources": [
@@ -4576,18 +4630,6 @@ window.SIFLI_DATA = {
           "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        0,
-        8,
-        32
-      ],
-      "psramOptionsMbit": [
-        0,
-        32,
-        64,
-        128
-      ],
-      "psram": 128,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
@@ -4676,7 +4718,7 @@ window.SIFLI_DATA = {
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "定时器输出，专用模块数待确认",
+          "PWM": "未录入",
           "DCMI": "-",
           "Free IO": "-",
           "UART 波特率": "3 Mbaud",
@@ -4695,10 +4737,10 @@ window.SIFLI_DATA = {
           "SPI": "2 / 4",
           "I2S": "1 / 2",
           "PDM": "1 / 2",
-          "CAN": "待确认",
+          "CAN": "未录入",
           "ADC": "1",
           "SDIO": "1 / 2",
-          "PTM": "待确认"
+          "PTM": "未录入"
         },
         "封装": {
           "封装": "QFN68L · 7×7×0.75 mm · P0.35\nBGA145 · 7×7×0.94 mm · P0.5\nBGA169 · 7×7×0.94 mm · P0.5"
@@ -4731,6 +4773,29 @@ window.SIFLI_DATA = {
           "display": "SPI / DSPI / QSPI / 8080",
           "spiClock": "HPSYS · 48 MHz / LPSYS · 8 MHz",
           "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚",
+          "hcpuGpio": 28,
+          "slots": [
+            {
+              "name": "QSPI1-L",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "QSPI1-H",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "PSRAM",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "QSPI4",
+              "type": "",
+              "mb": 0
+            }
+          ],
           "packageDetail": "QFN68L · 7×7×0.75 mm · P0.35"
         },
         {
@@ -4754,6 +4819,29 @@ window.SIFLI_DATA = {
             "SDIO": 1
           },
           "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚",
+          "hcpuGpio": 55,
+          "slots": [
+            {
+              "name": "QSPI1-L",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "QSPI1-H",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "PSRAM",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "QSPI4",
+              "type": "",
+              "mb": 0
+            }
+          ],
           "packageDetail": "BGA145 · 7×7×0.94 mm · P0.5"
         },
         {
@@ -4777,6 +4865,29 @@ window.SIFLI_DATA = {
             "SDIO": 1
           },
           "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚",
+          "hcpuGpio": 55,
+          "slots": [
+            {
+              "name": "QSPI1-L",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "QSPI1-H",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "PSRAM",
+              "type": "OPI-P",
+              "mb": 8
+            },
+            {
+              "name": "QSPI4",
+              "type": "",
+              "mb": 0
+            }
+          ],
           "packageDetail": "BGA145 · 7×7×0.94 mm · P0.5"
         },
         {
@@ -4792,6 +4903,29 @@ window.SIFLI_DATA = {
           "voltage": [
             1.7,
             3.6
+          ],
+          "hcpuGpio": 71,
+          "slots": [
+            {
+              "name": "QSPI1-L",
+              "type": "NOR",
+              "mb": 1
+            },
+            {
+              "name": "QSPI1-H",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "PSRAM",
+              "type": "OPI-P",
+              "mb": 16
+            },
+            {
+              "name": "QSPI4",
+              "type": "QPI-P",
+              "mb": 2
+            }
           ],
           "packageDetail": "BGA169 · 7×7×0.94 mm · P0.5"
         }
@@ -4835,13 +4969,11 @@ window.SIFLI_DATA = {
         "MIPI / RGB"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
         "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
         "DS5501 概览与 USB 专章的角色标注不同。按 USB 专章及 UM5501 第 7.5 节，仅支持设备模式。",
         "DS5501 表 0-1 按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。",
-        "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量待确认。",
-        "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量未录入。",
+        "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。"
       ],
       "resources": [
         [
@@ -4889,16 +5021,6 @@ window.SIFLI_DATA = {
           "https://docs.sifli.com/projects/sdk/latest/sf32lb55x/index.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        8,
-        32
-      ],
-      "psramOptionsMbit": [
-        32,
-        64,
-        144
-      ],
-      "psram": 144,
       "btVersion": "5.2",
       "btMode": "le",
       "i2sMode": "master",
@@ -4987,8 +5109,8 @@ window.SIFLI_DATA = {
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "定时器输出，专用模块数待确认",
-          "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
+          "PWM": "未录入",
+          "DCMI": "未录入",
           "Free IO": "-",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 8 MHz",
@@ -5009,7 +5131,7 @@ window.SIFLI_DATA = {
           "CAN": "1",
           "ADC": "1",
           "SDIO": "2",
-          "PTM": "待确认"
+          "PTM": "未录入"
         },
         "封装": {
           "封装": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4\nQFN68L · 7×7×0.75 mm · P0.35"
@@ -5030,6 +5152,24 @@ window.SIFLI_DATA = {
             1.7,
             3.6
           ],
+          "hcpuGpio": 79,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 1
+            },
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "OPI-P",
+              "mb": 16
+            }
+          ],
           "packageDetail": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4"
         },
         {
@@ -5045,6 +5185,24 @@ window.SIFLI_DATA = {
           "voltage": [
             1.7,
             3.6
+          ],
+          "hcpuGpio": 79,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 0.5
+            },
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            },
+            {
+              "name": "MPI2",
+              "type": "OPI-P",
+              "mb": 4
+            }
           ],
           "packageDetail": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4"
         },
@@ -5063,6 +5221,24 @@ window.SIFLI_DATA = {
             3.6
           ],
           "display": "SPI / DSPI / QSPI-DDR",
+          "hcpuGpio": 24,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 0.5
+            },
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "OPI-P",
+              "mb": 16
+            }
+          ],
           "packageDetail": "QFN68L · 7×7×0.75 mm · P0.35"
         },
         {
@@ -5080,6 +5256,24 @@ window.SIFLI_DATA = {
             3.6
           ],
           "display": "SPI / DSPI / QSPI-DDR",
+          "hcpuGpio": 24,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 0.5
+            },
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            },
+            {
+              "name": "MPI2",
+              "type": "",
+              "mb": 0
+            }
+          ],
           "packageDetail": "QFN68L · 7×7×0.75 mm · P0.35"
         },
         {
@@ -5097,6 +5291,24 @@ window.SIFLI_DATA = {
             3.6
           ],
           "display": "SPI / DSPI / QSPI-DDR",
+          "hcpuGpio": 24,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 0.5
+            },
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "MPI2",
+              "type": "",
+              "mb": 0
+            }
+          ],
           "packageDetail": "QFN68L · 7×7×0.75 mm · P0.35"
         },
         {
@@ -5114,6 +5326,24 @@ window.SIFLI_DATA = {
             3.6
           ],
           "display": "SPI / DSPI / QSPI-DDR",
+          "hcpuGpio": 24,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 0.5
+            },
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "",
+              "mb": 0
+            }
+          ],
           "packageDetail": "QFN68L · 7×7×0.75 mm · P0.35"
         }
       ],
@@ -5156,13 +5386,11 @@ window.SIFLI_DATA = {
         "CAN"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
         "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
         "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "SF32LB566VCB36 的 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。",
+        "566 子系列的启动 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。",
         "QFN68L 按型号指南仅筛选 QSPI，DPI、8080 和 JDI 请选 WBBGA175 并核对引脚。",
-        "CAN1 已由规格书内存映射与中断表确认。GPIO 随 QFN68L 与 WBBGA175 封装变化。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "CAN1 已由规格书内存映射与中断表确认。GPIO 随 QFN68L 与 WBBGA175 封装变化。"
       ],
       "resources": [
         [
@@ -5214,18 +5442,6 @@ window.SIFLI_DATA = {
           "https://docs.sifli.com/projects/sdk/latest/sf32lb56x/index.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        4,
-        8
-      ],
-      "psramOptionsMbit": [
-        0,
-        32,
-        64,
-        96,
-        128
-      ],
-      "psram": 128,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
@@ -5275,7 +5491,7 @@ window.SIFLI_DATA = {
         "存储": {
           "SRAM": "512KB + 80KB",
           "合封PSRAM容量": "0 / 32 / 64 / 128 Mbit，按料号",
-          "合封Flash容量": "0 / 128 / 192 / 256 Mbit，按料号"
+          "合封Flash容量": "0 / 128 Mbit，按料号"
         },
         "蓝牙": {
           "版本依据": "DS5701 V0.2.3 · PDF 4–5",
@@ -5329,7 +5545,7 @@ window.SIFLI_DATA = {
           "蓝牙接收峰值电流": "BR 2.0 mA @ 3.8 V"
         },
         "封装": {
-          "封装": "QFN68 · 7×7×0.9 mm · P0.35\nBGA112 · 5.4×4.4×0.98 mm · P0.4\nQFN68 · 7×7×1.1 mm · P0.35"
+          "封装": "QFN68 · 7×7×0.9 mm · P0.35\nBGA112 · 5.4×4.4×0.98 mm · P0.4"
         }
       },
       "orderingParts": [
@@ -5347,6 +5563,23 @@ window.SIFLI_DATA = {
             3,
             4.7
           ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 16
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
+          ],
           "packageDetail": "QFN68 · 7×7×0.9 mm · P0.35"
         },
         {
@@ -5362,6 +5595,23 @@ window.SIFLI_DATA = {
           "voltage": [
             3,
             4.7
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            },
+            {
+              "name": "MPI2",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
           ],
           "packageDetail": "QFN68 · 7×7×0.9 mm · P0.35"
         },
@@ -5379,6 +5629,23 @@ window.SIFLI_DATA = {
             3,
             4.7
           ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 16
+            },
+            {
+              "name": "MPI2",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
+          ],
           "packageDetail": "QFN68 · 7×7×0.9 mm · P0.35"
         },
         {
@@ -5395,58 +5662,24 @@ window.SIFLI_DATA = {
             3,
             4.7
           ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 16
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
+          ],
           "packageDetail": "BGA112 · 5.4×4.4×0.98 mm · P0.4"
-        },
-        {
-          "number": "SF32LB573UB766",
-          "package": "QFN68",
-          "packageDimensionsMM": "7×7×0.9",
-          "packagePitchMM": 0.35,
-          "embedded": "OPI-PSRAM 32 Mbit + NOR (128 + 64) Mbit",
-          "norFlashMbit": 192,
-          "psramMbit": 32,
-          "gpio": 46,
-          "gpo": null,
-          "voltage": [
-            3,
-            4.7
-          ],
-          "wiki": true,
-          "packageDetail": "QFN68 · 7×7×0.9 mm · P0.35"
-        },
-        {
-          "number": "SF32LB573UB776",
-          "package": "QFN68",
-          "packageDimensionsMM": "7×7×1.1",
-          "packagePitchMM": 0.35,
-          "embedded": "OPI-PSRAM 32 Mbit + NOR (128 + 128) Mbit",
-          "norFlashMbit": 256,
-          "psramMbit": 32,
-          "gpio": 46,
-          "gpo": null,
-          "voltage": [
-            3,
-            4.7
-          ],
-          "wiki": true,
-          "packageDetail": "QFN68 · 7×7×1.1 mm · P0.35"
-        },
-        {
-          "number": "SF32LB575UC7N6",
-          "package": "QFN68",
-          "packageDimensionsMM": "7×7×0.9",
-          "packagePitchMM": 0.35,
-          "embedded": "OPI-PSRAM 64 Mbit + NOR (128) Mbit",
-          "norFlashMbit": 128,
-          "psramMbit": 64,
-          "gpio": 46,
-          "gpo": null,
-          "voltage": [
-            3,
-            4.7
-          ],
-          "wiki": true,
-          "packageDetail": "QFN68 · 7×7×0.9 mm · P0.35"
         }
       ],
       "peripheralCounts": {
@@ -5488,11 +5721,9 @@ window.SIFLI_DATA = {
         "图形加速"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
         "VCC 系统输入范围为 3.0–4.7 V，开机电压为 3.5 V ±10%。",
         "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
-        "DS5701 / DS5702 V0.2.3 为草稿，参数可能调整。BGA112 的 6 个仅输出引脚不计入 GPIO 数。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
       ],
       "resources": [
         [
@@ -5542,23 +5773,8 @@ window.SIFLI_DATA = {
         [
           "硬件设计指南",
           "https://wiki.sifli.com/hardware/SF32LB57x-HW-Application.html"
-        ],
-        [
-          "思澈芯片型号指南",
-          "https://wiki.sifli.com/silicon/%E8%8A%AF%E7%89%87%E5%9E%8B%E5%8F%B7%E6%8C%87%E5%8D%97.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        0,
-        128
-      ],
-      "psramOptionsMbit": [
-        0,
-        32,
-        64,
-        128
-      ],
-      "psram": 128,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "tdm",
@@ -5662,7 +5878,7 @@ window.SIFLI_DATA = {
           "蓝牙接收峰值电流": "BR 3.0 mA @ 3.3 V"
         },
         "封装": {
-          "封装": "QFN68 · 7×7×0.9 mm · P0.35\nQFN80 · 8×8×0.9 mm · P0.35\nBGA112 · 5.4×4.4×1.03 mm · P0.4\nBGA112 · 5.4×4.4×0.98 mm · P0.4"
+          "封装": "QFN68 · 7×7×0.9 mm · P0.35\nQFN80 · 8×8×0.9 mm · P0.35\nBGA112 · 5.4×4.4×1.03 mm · P0.4"
         }
       },
       "orderingParts": [
@@ -5680,6 +5896,23 @@ window.SIFLI_DATA = {
             2.97,
             3.63
           ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 1
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
+          ],
           "packageDetail": "QFN68 · 7×7×0.9 mm · P0.35"
         },
         {
@@ -5695,6 +5928,23 @@ window.SIFLI_DATA = {
           "voltage": [
             2.97,
             3.63
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "MPI2",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
           ],
           "packageDetail": "QFN80 · 8×8×0.9 mm · P0.35"
         },
@@ -5712,6 +5962,23 @@ window.SIFLI_DATA = {
             2.97,
             3.63
           ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 16
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 16
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
+          ],
           "packageDetail": "QFN80 · 8×8×0.9 mm · P0.35"
         },
         {
@@ -5728,41 +5995,24 @@ window.SIFLI_DATA = {
             2.97,
             3.63
           ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 16
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 16
+            },
+            {
+              "name": "MPI3",
+              "type": "NOR",
+              "mb": 16
+            }
+          ],
           "packageDetail": "BGA112 · 5.4×4.4×1.03 mm · P0.4"
-        },
-        {
-          "number": "SF32LB57ZVN3N6",
-          "package": "BGA112",
-          "packageDimensionsMM": "5.4×4.4×0.98",
-          "packagePitchMM": 0.4,
-          "embedded": "NOR 8 Mbit",
-          "norFlashMbit": 8,
-          "psramMbit": 0,
-          "gpio": 58,
-          "gpo": 6,
-          "voltage": [
-            2.97,
-            3.63
-          ],
-          "wiki": true,
-          "packageDetail": "BGA112 · 5.4×4.4×0.98 mm · P0.4"
-        },
-        {
-          "number": "SF32LB57ZVN7N6",
-          "package": "BGA112",
-          "packageDimensionsMM": "5.4×4.4×0.98",
-          "packagePitchMM": 0.4,
-          "embedded": "NOR 128 Mbit",
-          "norFlashMbit": 128,
-          "psramMbit": 0,
-          "gpio": 58,
-          "gpo": 6,
-          "voltage": [
-            2.97,
-            3.63
-          ],
-          "wiki": true,
-          "packageDetail": "BGA112 · 5.4×4.4×0.98 mm · P0.4"
         }
       ],
       "peripheralCounts": {
@@ -5804,12 +6054,10 @@ window.SIFLI_DATA = {
         "图形加速"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
         "订购表标称供电 3.3 V，PVDD 工作范围见 DS5702 表 4-1。",
         "接收峰值电流按产品特性的 BR 条目填写。草稿框图另标 2.0 mA。",
         "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
-        "DS5701 / DS5702 V0.2.3 为草稿，参数可能调整。BGA112 的 6 个仅输出引脚不计入 GPIO 数。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
       ],
       "resources": [
         [
@@ -5851,24 +6099,8 @@ window.SIFLI_DATA = {
         [
           "SDK 与示例",
           "https://docs.sifli.com/projects/sdk/latest/sf32lb57x/index.html"
-        ],
-        [
-          "思澈芯片型号指南",
-          "https://wiki.sifli.com/silicon/%E8%8A%AF%E7%89%87%E5%9E%8B%E5%8F%B7%E6%8C%87%E5%8D%97.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        0,
-        8,
-        128,
-        256
-      ],
-      "psramOptionsMbit": [
-        0,
-        64,
-        128
-      ],
-      "psram": 128,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "tdm",
@@ -5918,7 +6150,7 @@ window.SIFLI_DATA = {
         "存储": {
           "SRAM": "2176KB + 512KB + 1056KB",
           "合封PSRAM最大带宽": "1152MB/s",
-          "合封PSRAM容量": "0 / 64 / 128 / 256 / 512 Mbit，按料号",
+          "合封PSRAM容量": "128 / 256 / 512 Mbit，按料号",
           "合封Flash容量": "8 / 32 / 64 Mbit，按料号"
         },
         "蓝牙": {
@@ -5956,8 +6188,8 @@ window.SIFLI_DATA = {
         },
         "外设": {
           "USB": "USB 2.0 HS",
-          "PWM": "定时器输出，专用模块数待确认",
-          "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
+          "PWM": "未录入",
+          "DCMI": "未录入",
           "Free IO": "-",
           "UART 波特率": "6 Mbaud",
           "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 24 MHz",
@@ -5978,7 +6210,7 @@ window.SIFLI_DATA = {
           "CAN": "2",
           "ADC": "1",
           "SDIO": "2",
-          "PTM": "待确认"
+          "PTM": "未录入"
         },
         "封装": {
           "封装": "BGA256 · 8.5×6.5×0.94 mm · P0.4"
@@ -5999,6 +6231,23 @@ window.SIFLI_DATA = {
             1.7,
             3.6
           ],
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 1
+            },
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            },
+            {
+              "name": "MPI2",
+              "type": "OPI-P",
+              "mb": 8
+            }
+          ],
           "packageDetail": "BGA256 · 8.5×6.5×0.94 mm · P0.4"
         },
         {
@@ -6014,6 +6263,23 @@ window.SIFLI_DATA = {
           "voltage": [
             1.7,
             3.6
+          ],
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "MPI1",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "MPI2",
+              "type": "HPI-P",
+              "mb": 32
+            }
           ],
           "packageDetail": "BGA256 · 8.5×6.5×0.94 mm · P0.4"
         },
@@ -6031,6 +6297,23 @@ window.SIFLI_DATA = {
             1.7,
             3.6
           ],
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 1
+            },
+            {
+              "name": "MPI1",
+              "type": "HPI-P",
+              "mb": 16
+            },
+            {
+              "name": "MPI2",
+              "type": "HPI-P",
+              "mb": 16
+            }
+          ],
           "packageDetail": "BGA256 · 8.5×6.5×0.94 mm · P0.4"
         },
         {
@@ -6047,40 +6330,23 @@ window.SIFLI_DATA = {
             1.7,
             3.6
           ],
-          "packageDetail": "BGA256 · 8.5×6.5×0.94 mm · P0.4"
-        },
-        {
-          "number": "SF32LB580VNN36",
-          "package": "BGA256",
-          "packageDimensionsMM": "8.5×6.5×0.94",
-          "packagePitchMM": 0.4,
-          "embedded": "NOR 8 Mbit",
-          "norFlashMbit": 8,
-          "psramMbit": 0,
-          "gpio": 154,
-          "gpo": 6,
-          "voltage": [
-            1.7,
-            3.6
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "MPI1",
+              "type": "HPI-P",
+              "mb": 32
+            },
+            {
+              "name": "MPI2",
+              "type": "HPI-P",
+              "mb": 32
+            }
           ],
-          "wiki": true,
-          "packageDetail": "BGA256 · 8.5×6.5×0.94 mm · P0.4"
-        },
-        {
-          "number": "SF32LB581VCN36",
-          "package": "BGA256",
-          "packageDimensionsMM": "8.5×6.5×0.94",
-          "packagePitchMM": 0.4,
-          "embedded": "OPI-PSRAM 64 Mbit + NOR 8 Mbit",
-          "norFlashMbit": 8,
-          "psramMbit": 64,
-          "gpio": 154,
-          "gpo": 6,
-          "voltage": [
-            1.7,
-            3.6
-          ],
-          "wiki": true,
           "packageDetail": "BGA256 · 8.5×6.5×0.94 mm · P0.4"
         }
       ],
@@ -6123,11 +6389,9 @@ window.SIFLI_DATA = {
         "MIPI 显示"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
         "单路 HS USB 也支持全速模式，按最高速率计为 1 路 HS USB。",
         "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。"
       ],
       "resources": [
         [
@@ -6177,23 +6441,8 @@ window.SIFLI_DATA = {
         [
           "SDK 与示例",
           "https://docs.sifli.com/projects/sdk/latest/sf32lb58x/index.html"
-        ],
-        [
-          "思澈芯片型号指南",
-          "https://wiki.sifli.com/silicon/%E8%8A%AF%E7%89%87%E5%9E%8B%E5%8F%B7%E6%8C%87%E5%8D%97.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        8,
-        32,
-        64
-      ],
-      "psramOptionsMbit": [
-        128,
-        256,
-        512
-      ],
-      "psram": 512,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "master",
@@ -6444,19 +6693,13 @@ window.SIFLI_DATA = {
     }
   ],
   "date": "2026-12-21",
-  "version": "2.10",
+  "version": "2.11",
   "sources": [
     {
       "id": "index",
       "name": "思澈官方产品资料汇总",
       "url": "https://wiki.sifli.com/docs/product-index.html",
       "scope": "芯片规格书、产品简介及用户手册。"
-    },
-    {
-      "id": "guide",
-      "name": "思澈芯片型号指南",
-      "url": "https://wiki.sifli.com/silicon/%E8%8A%AF%E7%89%87%E5%9E%8B%E5%8F%B7%E6%8C%87%E5%8D%97.html",
-      "scope": "标有“Wiki 补充”的料号见型号指南，未列入对应版本订购表，订货前请核实。"
     },
     {
       "id": "lcdc",
@@ -6671,7 +6914,6 @@ window.SIFLI_DATA = {
     "BGA169 · 7×7×0.94 mm · P0.5",
     "BGA256 · 8.5×6.5×0.94 mm · P0.4",
     "QFN68 · 7×7×0.9 mm · P0.35",
-    "QFN68 · 7×7×1.1 mm · P0.35",
     "QFN68L · 7×7×0.75 mm · P0.35",
     "QFN68L · 7×7×0.85 mm · P0.35",
     "QFN80 · 8×8×0.9 mm · P0.35",
@@ -6757,8 +6999,6 @@ function createCatalog(DATA, config, getState) {
       if (v === null) unknown.push(key);
       else if (!v) fail.push(key);
     };
-    if (f.origin !== "any")
-      test("origin", f.origin === (part.wiki ? "wiki" : "datasheet"));
     const display = displayFor(p, part);
     function supportsDisplay(key) {
       if (key === "EPD") return p.epaper;
@@ -6928,7 +7168,7 @@ function createComparison(context) {
       if (g === "外设" && k === "I²S 模式与格式" && p.part.i2sNote) return p.part.i2sNote;
       if (g === "外设" && k === "SPI 时钟" && p.part.spiClock) return p.part.spiClock;
       if (g === "图形" && k === "显示接口") return catalog.displayFor(p, p.part);
-      if (g === "外设" && configurableCount(k)) {
+      if (g === "外设" && (configurableCount(k) || Object.hasOwn(p.part.peripheralCounts ?? {}, k))) {
         const n = peripheral(p, k, p.part);
         return n == null ? null : String(n);
       }
@@ -6994,7 +7234,7 @@ function createComparison(context) {
       {
         group: "系列概览",
         name: "料号来源",
-        get: (p) => p.part?.wiki ? "Wiki 补充，订购信息待确认" : p.partDataNote,
+        get: (p) => p.partDataNote,
       },
       {
         group: "系列概览",
@@ -7007,9 +7247,9 @@ function createComparison(context) {
         get: (p) => {
           const n = peripheral(p, x.key, p.part);
           return Array.isArray(n)
-            ? n.map((v) => v ?? "待确认").join(" / ")
+            ? n.map((v) => v ?? "未录入").join(" / ")
             : n == null
-              ? "待确认"
+              ? "未录入"
               : String(n);
         },
       })),
@@ -7022,11 +7262,10 @@ function createComparison(context) {
       ),
       {
         group: "资料与核对",
-        name: "需要核对的信息",
+        name: "参数说明",
         get: (p) => p.notes.join("\n"),
       },
-      { group: "资料与核对", name: "产品资料", get: (p) => p.part?.wiki
-        ? DATA.sources.find(s => s.id === "guide").url : p.datasheet.url + "#page=" + p.datasheet.pdfPage },
+      { group: "资料与核对", name: "产品资料", get: (p) => p.datasheet.url + "#page=" + p.datasheet.pdfPage },
     ];
   }
 
@@ -7062,17 +7301,17 @@ function createComparison(context) {
     const ps = selection();
     if (store.state.diffOnly)
       rows = rows.filter(
-        (r) => new Set(ps.map((p) => normal(r.get(p) ?? "待确认"))).size > 1,
+        (r) => new Set(ps.map((p) => normal(r.get(p) ?? "未录入"))).size > 1,
       );
     return rows;
   }
   function cellContent(row, p) {
     const value = row.get(p);
     if (row.name === "产品资料") {
-      const label = p.part?.wiki ? "思澈芯片型号指南" : p.datasheet.code + " · PDF " + p.datasheet.pdfPage;
+      const label = p.datasheet.code + " · PDF " + p.datasheet.pdfPage;
       return `<a href="${esc(value)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
     }
-    return value == null ? "待确认 · 未录入该字段" : esc(value);
+    return value == null ? "未录入" : esc(value);
   }
   function renderCompare() {
     const ps = selection();
@@ -7081,7 +7320,7 @@ function createComparison(context) {
     const body = rows
       .map((row) => {
         const values = ps.map((p) => row.get(p));
-        const diff = new Set(values.map((v) => normal(v ?? "待确认"))).size > 1;
+        const diff = new Set(values.map((v) => normal(v ?? "未录入"))).size > 1;
         let heading = "";
         if (group !== row.group) {
           group = row.group;
@@ -7091,7 +7330,7 @@ function createComparison(context) {
       })
       .join("");
     $("compareHint").textContent =
-      `${ps.length} 个料号 · 当前显示 ${rows.length} 项 · 浅蓝色标出差异 · “-”保留原资料含义，缺失字段显示为待确认`;
+      `${ps.length} 个料号 · 当前显示 ${rows.length} 项 · 浅蓝色标出差异 · 缺失字段显示为“未录入”`;
     $("compareTable").innerHTML =
       `<table class="data-table compare-table"><thead><tr><th>参数 / 条件</th>${ps.map((p) => `<th>${esc(p.name)}<span class="source-line">${esc(p.seriesName)} · ${esc(sourceName(p))}</span><button class="remove-compare" data-remove-selected="${p.id}">从对比移除 ×</button></th>`).join("")}</tr></thead><tbody>${body || `<tr><td colspan="${ps.length + 1}">当前分组没有可显示的差异项。</td></tr>`}</tbody></table>`;
     context.i18n?.apply();
@@ -7127,7 +7366,6 @@ function createConfig(DATA) {
     search: "",
     bluetooth: "any",
     btVersion: "any",
-    origin: "any",
     i2sMode: "any",
     coremark: "0",
     package: "any",
@@ -7144,7 +7382,6 @@ function createConfig(DATA) {
     search: "搜索",
     bluetooth: "蓝牙",
     btVersion: "蓝牙版本",
-    origin: "料号来源",
     i2sMode: "I²S 模式",
     coremark: "CoreMark",
     package: "封装",
@@ -7154,7 +7391,7 @@ function createConfig(DATA) {
     sramMin: "SRAM 最小容量",
     norMin: "NOR Flash 最小容量",
     psramMin: "PSRAM 最小容量",
-    includeUnknown: "包含待确认",
+    includeUnknown: "包含未录入参数",
   };
   for (const p of DATA.peripherals) {
     labels[p.key] = p.label;
@@ -7166,7 +7403,6 @@ function createConfig(DATA) {
     bluetooth: ["any", "dual", "ble", "le"],
     btVersion: ["any", ...new Set(DATA.products.map(p => p.btVersion))],
     i2sMode: ["any", "slave", "tdm"],
-    origin: ["any", "datasheet", "wiki"],
     coremark: ["0", "1000", "1500", "2000"],
     package: ["any", "QFN", "BGA", ...DATA.packageOptions],
     voltage: ["any", "1.8", "3.3", "lithium"],
@@ -7241,7 +7477,7 @@ function createDialogs(context) {
                 <td>${esc(s.name)}</td>
                 <td>
                   ${v === null
-                    ? '<span class="unknown-cell">待确认 · 未录入</span>'
+                    ? '<span class="unknown-cell">未录入</span>'
                     : esc(v)}
                 </td>
               </tr>`;
@@ -7252,8 +7488,8 @@ function createDialogs(context) {
     const [common, ...extra] = context.config.peripheralGroups;
     function counts({ title, items }) {
       return `<h3>${esc(title)}</h3><dl class="count-grid">${items.map(({key,label,note}) => {
-        const value = [].concat(peripheral(p,key,part)).map(n => n ?? "待确认").join(" / ");
-        return `<div data-count="${key}" class="${value.includes("待确认") ? "unconfirmed" : ""}" title="${esc(note)}"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
+        const value = [].concat(peripheral(p,key,part)).map(n => n ?? "未录入").join(" / ");
+        return `<div data-count="${key}" class="${value.includes("未录入") ? "unconfirmed" : ""}" title="${esc(note)}"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
       }).join("")}</dl>`;
     }
     const io = p.specs.外设;
@@ -7265,7 +7501,7 @@ function createDialogs(context) {
       ["I²C", io["I²C 模式与速率"]],
       ["I²S", ui.comparisonRaw(target, "外设", "I²S 模式与格式")],
       ["SDMMC", io["SDMMC 时钟"] + " · SDIO 3.0 / eMMC 4.51"],
-      ["CAN", peripheral(p,"CAN",part) ? "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD" : "待确认"],
+      ["CAN", peripheral(p,"CAN",part) ? "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD" : "未录入"],
       ["SAR ADC", io["通用 ADC 分辨率"]],
       ["调试接口", io.调试接口],
     ];
@@ -7276,19 +7512,18 @@ function createDialogs(context) {
       part ? "PART DETAILS" : "PRODUCT FAMILY",
       `<div class="detail-heading"><h2>${esc(number || p.name)}</h2>${part ? ui.selectedHtml(p,part) : ""}</div>
        <p>${part ? esc([p.name,part.packageDetail,formatters.voltageLabel(part),part.embedded].join(" · ")) : esc(p.summary)}</p>
-       <p>${esc(part?.wiki ? "Wiki 补充，订购信息待确认" : p.partDataNote)}${!part && p.orderingParts.some(x => x.wiki) ? " Wiki 补充料号需另行核实订购信息。" : ""}</p>
+       <p>${esc(p.partDataNote)}</p>
        ${counts(common)}
        <h3>接口模式与速率</h3>
        <dl class="interface-facts">${facts.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
        <p class="detail-reference">接口速率依据 · ${esc(io["接口速率依据"])}<br>蓝牙版本 · ${esc(p.specs.蓝牙.版本依据)}</p>
        ${extra.map(counts).join("")}
-       <p>数量为实例或标明的通道数。GPIO 按封装分别列值。未知数量未换算为 0。</p>
+       <p>数量为实例或标明的通道数。GPIO 按封装分别列值。未录入与 0 分开显示。</p>
        <div class="notice">${p.notes.map(esc).join("<br>")}</div>
        <h3>官方资料与开发资源</h3><div class="resource-grid">${resources}</div>
        <details ${part ? "" : "open"}><summary>完整料号 · ${evaluated.matches.length} / ${p.orderingParts.length} 个匹配 <span>+</span></summary>
        ${partsTable(p, evaluated.partStates, true, number)}</details>
        <details><summary>扩展参数 <span>+</span></summary>
-       <p>推屏帧率和部分功耗沿用旧版选型资料，请核对测试条件。</p>
        <div class="result-table-wrap"><table class="data-table"><tbody>${rows}</tbody></table></div></details>`,
     );
   }
@@ -7304,18 +7539,18 @@ function createDialogs(context) {
     ];
     showDialog("PERIPHERALS", `<h2>外设与接口说明</h2>
       <dl class="interface-facts guide-facts">${notes.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-      <p>外设数量表示硬件能力。引脚复用、合封占用、板级连接以及并发使用约束仍需验证。</p>`);
+      <p>引脚复用、合封存储和板级连接会影响可同时使用的接口数量。</p>`);
   }
   function sources() {
     showDialog(
       "DATA & METHODOLOGY",
-      `<h2>数据与口径</h2><p>资料整理于 ${DATA.date}</p><p>标有“Wiki 补充”的料号见型号指南，未列入对应版本订购表，订货前请核实。</p><h3>筛选口径</h3><ul><li>系列筛选可区分 SF32LB52x / 52X、57x / 57X，订购表中完整料号逐行保留。</li><li>稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。</li><li>存储通过滑块仅设置最小容量，达到下限的料号会显示，0 表示不限。SRAM 单位 KB，NOR Flash 和 PSRAM 默认 MB，可切换 Mbit，8 Mbit = 1 MB。筛选容量仅统计合封存储，0 表示该订购行未列合封该类存储，不表示无法外接。</li><li>封装、供电、NOR Flash、PSRAM、GPIO 和外设数量在同一料号上联合判断。GPIO 采用离散封装数量，部分封装还含仅输出引脚，这些引脚不计入 GPIO 数量，也不作为筛选项。</li><li>具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。未知数量保留为空。勾选包含待确认后会单独标记，不能作为已经满足的配置。</li><li>外设数量表示硬件能力。引脚复用、合封占用、板级连接以及并发使用约束仍需验证。</li><li>SRAM 为不同系统分项总和，未重复计算共享 TCM。55x 的 1312 KB SRAM 与另列的 96 KB 专用 TCM 分开。</li><li>DS5202、DS5701 和 DS5702 为草稿版。存储及外设以外的扩展参数仍保留原选型资料口径，资料冲突在系列详情单独提示。</li></ul><h3>官方资料与开发资源</h3>${DATA.sources.map((s) => `<div class="source-card"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a><p>${esc(s.scope)}</p></div>`).join("")}<h3>本地保存与分享</h3><p>筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量与规格书页码。</p><h3>导入选型条件</h3><textarea id="importValue" aria-label="粘贴分享链接或条件码" placeholder="粘贴链接、s= 开头的条件码或 JSON"></textarea><button class="button primary" id="importState">恢复这组选型条件</button>`,
+      `<h2>数据与口径</h2><p>资料整理于 ${DATA.date}</p><h3>筛选口径</h3><ul><li>系列筛选可区分 SF32LB52x / 52X、57x / 57X，订购表中完整料号逐行保留。</li><li>稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。</li><li>存储通过滑块仅设置最小容量，达到下限的料号会显示，0 表示不限。SRAM 单位 KB，NOR Flash 和 PSRAM 默认 MB，可切换 Mbit，8 Mbit = 1 MB。筛选容量仅统计合封存储，0 表示该订购行未列合封该类存储，不表示无法外接。</li><li>封装、供电、NOR Flash、PSRAM、GPIO 和外设数量在同一料号上联合判断。GPIO 采用离散封装数量，部分封装还含仅输出引脚，这些引脚不计入 GPIO 数量，也不作为筛选项。</li><li>具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。默认排除缺少所筛参数的料号，勾选后可一并查看。</li><li>引脚复用、合封存储和板级连接会影响可同时使用的接口数量。</li><li>SRAM 为不同系统分项总和，未重复计算共享 TCM。55x 的 1312 KB SRAM 与另列的 96 KB 专用 TCM 分开。</li></ul><h3>官方资料与开发资源</h3>${DATA.sources.map((s) => `<div class="source-card"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a><p>${esc(s.scope)}</p></div>`).join("")}<h3>本地保存与分享</h3><p>筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量与规格书页码。</p><h3>导入选型条件</h3><textarea id="importValue" aria-label="粘贴分享链接或条件码" placeholder="粘贴链接、s= 开头的条件码或 JSON"></textarea><button class="button primary" id="importState">恢复这组选型条件</button>`,
     );
   }
   const helpTexts = {
     bluetooth: [
       "蓝牙版本说明",
-      "双模支持经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。55x 仅支持 BLE 5.2。其余系列的规格书标称双模 6.3，列有 LE Audio。52x/X 采用较新的英文 DS5201 V2.5.7 和 DS5202 V0.2.7，较早的中文 V2.5.5 和 V0.2.6 标为 5.3。请按 SDK、协议栈和对端设备核对具体功能，版本号不代表整机认证。",
+      "55x 仅支持 BLE 5.2。其余系列支持双模蓝牙 6.3，包含经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。双模系列的规格书列有 LE Audio，实际功能取决于 SDK、协议栈配置和对端设备。",
     ],
     coremark: [
       "CoreMark 公开值",
@@ -7354,17 +7589,15 @@ function createFormat(getState) {
   const icon = (name) =>
     `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const format = (n) => Number(n).toLocaleString("en-US");
-  const sourceName = (p) => p.part?.wiki
-    ? "Wiki 补充"
-    : `${p.datasheet.code} V${p.datasheet.version} · ${p.datasheet.status}`;
+  const sourceName = (p) => `${p.datasheet.code} V${p.datasheet.version} · ${p.datasheet.status}`;
   function capacity(n, unit = getState().filters.memoryUnit) {
     return n == null
-      ? "待确认"
+      ? "未录入"
       : format(n / (unit === "MB" ? 8 : 1)) + " " + unit;
   }
   function voltageLabel(part) {
     return !part.voltage
-      ? "待确认"
+      ? "未录入"
       : part.voltage[0] === part.voltage[1]
         ? part.voltage[0] + " V"
         : part.voltage.join("–") + " V";
@@ -7406,12 +7639,12 @@ function createI18n(storage) {
       [
         /^(\d+) 个料号匹配 · (\d+) 项筛选条件(.*?) · 最多对比 (\d+) 个料号$/,
         (_, n, f, u, max) =>
-          `${count(n, "matching part")} · ${count(f, "active filter")}${u.replace(/ · (\d+) 个系列含待确认项/, (_, k) => ` · ${count(k, "family", "families")} with unknown values`)} · Compare up to ${max} parts`,
+          `${count(n, "matching part")} · ${count(f, "active filter")}${u.replace(/ · (\d+) 个系列含未录入参数/, (_, k) => ` · ${count(k, "family", "families")} with missing data`)} · Compare up to ${max} parts`,
       ],
       [
         /^(\d+) 个料号 · 当前显示 (\d+) 项 · 浅蓝色标出差异.*$/,
         (_, n, r) =>
-          `${count(n, "part")} · ${count(r, "parameter")} shown · Differences highlighted in light blue · A dash retains its source meaning. Missing fields are marked Unknown.`,
+          `${count(n, "part")} · ${count(r, "parameter")} shown · Differences highlighted in light blue · Missing fields are marked “Not recorded”.`,
       ],
       [
         /^最多对比 (\d+) 个料号，请先移除一个候选$/,
@@ -7542,6 +7775,25 @@ module.exports = { createI18n };
 "use strict";
 // English display translations. Catalog values and filter IDs stay unchanged.
 module.exports = {
+  "料号取自规格书订购表，详情中列有规格书版本和对应页码。": "Part numbers come from datasheet ordering tables. Open Details for the datasheet version and page number.",
+  "点击详情查看外设与接口。": "Open Details to view interfaces and peripherals.",
+  "参数说明": "Specification notes",
+  "包含参数未录入的料号": "Include parts with missing data",
+  "结果会标出缺少哪些参数。": "Results identify any missing parameters.",
+  "尝试移除一个条件，或允许显示参数未录入的料号。": "Remove a filter or include parts with missing data.",
+  "包含未录入参数": "Include missing data",
+  "含未录入参数": "Missing data",
+  "未录入参数": "Missing parameters",
+  "候选 · 未录入": "Candidate · Not recorded",
+  "容量为合封存储，各类外设为实例或指定通道数": "Capacities refer to in-package memory. Peripherals are counted by instance or specified channel.",
+  "数量为实例或标明的通道数。GPIO 按封装分别列值。未录入与 0 分开显示。": "Counts refer to instances or specified channels. GPIO counts vary by package. Missing counts appear as “Not recorded”.",
+  "外设数量与存储容量按同一料号筛选。": "Peripheral counts and memory capacities must match the same part.",
+  "引脚复用、合封存储和板级连接会影响可同时使用的接口数量。": "Pin multiplexing, in-package memory and board connections affect how many interfaces can operate at once.",
+  "具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。默认排除缺少所筛参数的料号，勾选后可一并查看。": "Packages are listed by name, dimensions, thickness and pitch. Enter 0 for no limit or 2 for at least two instances. Peripheral controllers, ADCs and audio paths are counted separately. Select “Include parts with missing data” to see parts missing a filtered value.",
+  "封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。": "Package, in-package memory, supply and GPIO are part-specific. Peripheral and display values use family specifications when part-specific data is unavailable.",
+  "55x 仅支持 BLE 5.2。其余系列支持双模蓝牙 6.3，包含经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。双模系列的规格书列有 LE Audio，实际功能取决于 SDK、协议栈配置和对端设备。": "The 55x supports BLE 5.2 only. Other families support dual-mode Bluetooth 6.3, including Classic Bluetooth (BR/EDR) and BLE. Their datasheets list LE Audio. Available features depend on the SDK, stack configuration and peer device.",
+  "BGA112 的 6 个仅输出引脚不计入 GPIO 数。": "The six output-only pins on BGA112 are excluded from GPIO counts.",
+  "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量未录入。": "The Chinese and English editions of Table 0-1 differ for the 551 Sigma-Delta ADC. Its count is not recorded.",
   "更多外设 ↓": "More ↓",
   "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚": "Master only, up to 24-bit PCM. Verify TX and RX against the pinout.",
   "常用外设": "Common peripherals",
@@ -7585,7 +7837,6 @@ module.exports = {
   "详情": "Details",
   "接口模式与速率": "Interface modes and rates",
   "外设与接口说明": "Peripheral guide",
-  "点击详情查看外设与接口。Wiki 补充型号需核实订购信息。": "Open Details for peripherals and interfaces. Confirm availability for Wiki supplements.",
   "HS · 480 Mbit/s · 兼容 FS": "HS · 480 Mbit/s · FS compatible",
   "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD": "CAN 2.0B · 1 Mbit/s · no CAN FD",
   "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。": "FS USB runs at 12 Mbit/s and HS USB at 480 Mbit/s. Count each controller at its highest speed. The single 58x HS controller also supports FS. The 55x supports device mode only.",
@@ -7595,11 +7846,8 @@ module.exports = {
   "SD、SDIO 和 eMMC 共用控制器，按控制器计数。": "SD, SDIO and eMMC share controllers. Each controller counts once.",
   "GPIO 按封装列出，不含仅输出的 GPO。SWD 是芯片调试接口，J-Link 是外部调试器。": "GPIO counts are package-specific and exclude output-only GPOs. SWD is the debug interface. J-Link is an external probe.",
   "SAR ADC 的通道数包含内部通道。专用 PWM 模块与定时器的 PWM 输出分开统计。": "SAR ADC totals include internal channels. Dedicated PWM modules are counted separately from timer PWM outputs.",
-  "旧版列出 SPI / DVP，独立 DCMI 数量待确认": "Earlier data lists SPI / DVP. Dedicated DCMI count unconfirmed.",
-  "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量待确认。": "Chinese and English versions of Table 0-1 disagree on the 551 Sigma-Delta ADC count. Check before use.",
   "接收峰值电流按产品特性的 BR 条目填写。草稿框图另标 2.0 mA。": "Peak receive current follows the BR entry in Features. The draft block diagram lists 2.0 mA.",
-  "SF32LB566VCB36 的 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。": "Ordering Table 5-8 lists 512 KB of NOR for SF32LB566VCB36. Verify individual module configurations.",
-  "封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。功耗需结合测试条件核对。": "Package, in-package memory, supply and GPIO are part-specific. Peripheral and display values follow the part where available, otherwise the family. Check power measurement conditions.",
+  "566 子系列的启动 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。": "Ordering Table 5-8 lists 512 KB of boot NOR for the 566 subfamily. Verify individual module configurations.",
   "稳压 1.8 V": "Regulated 1.8 V",
   "稳压 3.3 V": "Regulated 3.3 V",
   "锂电池供电": "Li-ion battery",
@@ -7610,7 +7858,6 @@ module.exports = {
 
   "SF32LB 芯片选型与对比": "SF32LB chip selection and comparison",
   "个订购表料号": "parts in ordering tables",
-  "个 Wiki 补充料号": "additional parts from the Wiki",
   "蓝牙版本说明": "Bluetooth versions",
   "查看结果": "Show results",
   "选型结果": "Results",
@@ -7619,11 +7866,7 @@ module.exports = {
   "52 / 57 系列中，x 为锂电供电，X 为稳压供电。": "For the 52 and 57 series, x indicates a Li-ion battery and X a regulated supply.",
   "料号来源": "Part source",
   "料号来源链接": "Part source URL",
-  "全部来源": "All sources",
   "规格书订购表": "Datasheet ordering table",
-  "Wiki 补充": "Wiki supplement",
-  "Wiki 补充料号需另行核实订购信息。": "Confirm ordering details separately for Wiki supplements.",
-  "Wiki 补充，订购信息待确认": "Wiki supplement. Confirm ordering details.",
   "系列规格书": "Family datasheet",
   "蓝牙版本": "Bluetooth version",
   "蓝牙模式": "Bluetooth mode",
@@ -7645,13 +7888,9 @@ module.exports = {
   "数字麦克风接口，按控制器计": "Digital microphone interfaces",
   "异步串行通信控制器": "Asynchronous serial controllers",
   "车载或工业通信控制器": "Automotive or industrial bus controllers",
-  "思澈芯片型号指南": "SiFli chip model guide",
   "芯片规格书、产品简介及用户手册。": "Datasheets, product briefs and user manuals.",
-  "标有“Wiki 补充”的料号见型号指南，未列入对应版本订购表，订货前请核实。": "Parts marked “Wiki supplement” come from the chip model guide and are absent from the cited ordering tables. Confirm before ordering.",
   "资料来源与适用范围": "Sources and scope",
   "搜索料号、系列或接口，如 SF32LB57、SPI、HS USB": "Search parts, families or interfaces, e.g. SF32LB57, SPI or HS USB",
-  "选型结果供初筛使用，设计前请核对最新规格书和引脚复用表。": "Verify the latest datasheet and pin assignments before finalizing a design.",
-  "蓝牙版本按较新的英文规格书修订记录取 6.3，较早的中文版本标为 5.3。": "The newer English datasheet specifies Bluetooth 6.3. The earlier Chinese edition lists 5.3. ",
   "QFN68L 按 44 个 GPIO 统计。": "The QFN68L has 44 GPIOs.",
   "请按订购表区分 1.8 V 和 3.3 V 型号。": "Use the ordering table to distinguish 1.8 V and 3.3 V parts.",
   "DS5202 表 4-6 的测试电压标注不一致，未沿用锂电版的处理器电流。": "DS5202 Table 4-6 has conflicting test voltage labels. CPU current from the battery version is excluded.",
@@ -7660,8 +7899,6 @@ module.exports = {
   "VCC 系统输入范围为 3.0–4.7 V，开机电压为 3.5 V ±10%。": "The VCC input range is 3.0–4.7 V. The power-on voltage is 3.5 V ±10%.",
   "订购表标称供电 3.3 V，PVDD 工作范围见 DS5702 表 4-1。": "The nominal supply is 3.3 V. See DS5702 Table 4-1 for the PVDD operating range.",
   "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。": "In Table 4-6, Δ is the increase in current over deep sleep. CAN 2.0B supports up to 1 Mbit/s. CAN FD is unsupported.",
-  "推屏帧率和部分功耗沿用旧版选型资料，请核对测试条件。": "Display frame rates and some power figures come from earlier selection data. Check test conditions.",
-  "双模支持经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。55x 仅支持 BLE 5.2。其余系列的规格书标称双模 6.3，列有 LE Audio。52x/X 采用较新的英文 DS5201 V2.5.7 和 DS5202 V0.2.7，较早的中文 V2.5.5 和 V0.2.6 标为 5.3。请按 SDK、协议栈和对端设备核对具体功能，版本号不代表整机认证。": "Dual mode includes Classic Bluetooth (BR/EDR) and BLE. The 55x supports BLE 5.2 only. The other datasheets list dual-mode Bluetooth 6.3 and LE Audio. For the 52x/X, the newer English editions DS5201 V2.5.7 and DS5202 V0.2.7 take precedence over the earlier Chinese V2.5.5 and V0.2.6 editions listing 5.3. Check SDK, stack and peer support. A version number does not establish end-product certification.",
 
   芯片选型工作台: "Chip Selector",
   "思澈芯片选型工作台 · SiFli": "SiFli Chip Selector",
@@ -7713,17 +7950,12 @@ module.exports = {
   "Peripherals · 外设数量": "Peripherals · Minimum count",
   "每项仅设置数量下限，0 表示不限。设置后显示数量至少达到该值的料号。":
     "Set a minimum count for each peripheral. Zero means no limit. Parts with at least the specified count are shown.",
-  包含参数待确认的候选: "Include candidates with unknown values",
-  "存在未知字段时单独提示，不视为已满足需求。":
-    "Unknown values are flagged and do not confirm that a requirement is met.",
-  "封装、电压、合封内存与 GPIO 在同一料号上联合筛选。外设引脚复用仍需结合设计复核。":
-    "Package, voltage, in-package memory and GPIO must match on the same part. Check pin multiplexing against your design.",
+  "封装、电压、合封内存与 GPIO 在同一料号上联合筛选。":
+    "Package, voltage, in-package memory and GPIO must match on the same part.",
   寻找合适的芯片: "Find the right chip",
   分享条件: "Share selection",
   "导出 CSV": "Export CSV",
   "搜索系列、参数或能力": "Search families, parameters or features",
-  "搜索系列或完整料号，如 SF32LB57GVD776":
-    "Search family or part number, e.g. SF32LB57GVD776",
   结果排序: "Sort results",
   按系列排序: "Sort by family",
   "按 CoreMark 降序": "CoreMark, high to low",
@@ -7733,13 +7965,8 @@ module.exports = {
   切换为料号列表: "Switch to part list",
   卡片视图: "Card view",
   列表视图: "List view",
-  "所有数量与存储条件共同匹配具体料号。引脚复用、时钟与板级连接需在设计阶段确认。":
-    "All count and memory requirements must match the same part. Verify pin multiplexing, clocks and board connections during design.",
   暂时没有匹配料号: "No matching parts",
-  "尝试移除一个条件，或允许显示参数待确认的候选。":
-    "Try removing a filter or including candidates with unknown values.",
   "清除筛选，查看全部": "Clear filters and show all",
-  "透明的数据，可靠的起点": "Transparent data for informed decisions",
   "个 MCU 系列、": "MCU families and",
   "个完整料号，逐项保留规格书版本与订购表页码。":
     "part numbers, with datasheet versions and ordering-table page references.",
@@ -7781,13 +8008,7 @@ module.exports = {
   最小容量: "Minimum capacity",
   不限容量: "Any capacity",
   每档: "Step",
-  待确认: "Unknown",
   未匹配: "Not matched",
-  "候选 · 待确认": "Candidate · Unknown",
-  含待确认条件: "Includes unknown conditions",
-  含待确认: "Includes unknown values",
-  "待确认 · 未录入该字段": "Unknown · Field not recorded",
-  "待确认 · 未录入": "Unknown · Not recorded",
   "至少选择 2 款后开始对比": "Select at least 2 parts to compare",
   开始对比所选料号: "Compare selected parts",
   "请选择至少 2 个料号": "Select at least 2 parts",
@@ -7815,11 +8036,8 @@ module.exports = {
   筛选条件: "Filters",
   整理日期: "Data compiled",
   说明: "Notes",
-  "容量为合封存储，各类外设为实例或指定通道数，未知值需复核":
-    "Capacities are in-package memory. Peripheral counts are instances or specified channels. Verify unknown values.",
   系列: "Family",
   状态: "Status",
-  待确认条件: "Unknown conditions",
   封装: "Package",
   电压_V: "Voltage_V",
   合封描述: "In-package description",
@@ -7851,12 +8069,8 @@ module.exports = {
     "Invalid selection code. Copy the full content and try again.",
   "外设 / 统计口径": "Peripheral / Counting basis",
   "数量 / 封装选项": "Count / Package options",
-  "数量为实例或标明的通道数。GPIO 按封装分别列值。未知数量未换算为 0。":
-    "Counts represent instances or stated channels. GPIO values vary by package. Unknown counts are not converted to zero.",
   官方资料与开发资源: "Official documentation & development resources",
   扩展参数: "Additional parameters",
-  "存储、供电、协议与外设数量已按规格书更新。其余参数沿用原选型资料或产品概述，使用前请复核版本与测试条件。":
-    "Memory, supply voltage, protocols and peripheral counts follow the datasheets. Other parameters come from the original selection data or product summaries. Verify versions and test conditions before use.",
   官方资料与交互参考: "Official sources & interface references",
   本地保存与分享: "Local storage & sharing",
   "筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量与规格书页码。":
@@ -7873,14 +8087,8 @@ module.exports = {
     "Memory sliders set minimum capacities. Parts meeting or exceeding the minimum are shown. Zero means no limit. SRAM uses KB. NOR Flash and PSRAM default to MB and can switch to Mbit, with 8 Mbit = 1 MB. Filters count in-package memory only. A zero capacity means no such memory is listed for that part, and does not rule out external memory.",
   "封装、供电、NOR Flash、PSRAM、GPIO 和外设数量在同一料号上联合判断。GPIO 采用离散封装数量，部分封装还含仅输出引脚，这些引脚不计入 GPIO 数量，也不作为筛选项。":
     "Package, supply voltage, NOR Flash, PSRAM, GPIO and peripheral counts must match on the same part. GPIO counts are package-specific. Output-only pins in some packages are excluded from GPIO counts and filters.",
-  "具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。未知数量保留为空。勾选包含待确认后会单独标记，不能作为已经满足的配置。":
-    "Package variants distinguish name, dimensions, thickness and pin pitch. Peripheral filters set minimum counts. Zero means no limit, and 2 shows parts with counts of at least 2. Peripheral controllers, ADC instances and audio paths are listed separately. Unknown counts remain blank. Including unknown candidates flags them separately and does not confirm the requirement is met.",
-  "外设数量表示硬件能力。引脚复用、合封占用、板级连接以及并发使用约束仍需验证。":
-    "Peripheral counts describe hardware capabilities. Verify pin multiplexing, in-package connections, board wiring and concurrent-use constraints.",
   "SRAM 为不同系统分项总和，未重复计算共享 TCM。55x 的 1312 KB SRAM 与另列的 96 KB 专用 TCM 分开。":
     "SRAM is the sum of subsystem components without double-counting shared TCM. The 55x family lists 1312 KB SRAM separately from its additional 96 KB dedicated TCM.",
-  "DS5202、DS5701 和 DS5702 为草稿版。存储及外设以外的扩展参数仍保留原选型资料口径，资料冲突在系列详情单独提示。":
-    "DS5202, DS5701 and DS5702 are drafts. Additional parameters outside memory and peripherals retain the original selection data definitions. Conflicting sources are flagged in family details.",
   "采用官网系列概述值，55x 按规格书双核 965 + 193 合计。不同处理器、频率、编译选项与测试条件会影响分数，该数值用于系列初筛，不能替代目标应用测试。":
     "Uses published family overview values. The 55x value adds 965 + 193 for its two cores as listed in the datasheet. Processor, frequency, compiler options and test conditions affect results. Use these figures for initial screening and evaluate your target application.",
   "SRAM 的合计口径": "How SRAM is totaled",
@@ -7892,8 +8100,6 @@ module.exports = {
   "。原始合封描述随料号保留。":
     ". The source in-package memory description is retained for each part.",
   容量单位为: "Capacity unit is",
-  "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。":
-    "Counts represent controllers or signal paths. Pin multiplexing, in-package connections and board wiring may limit simultaneous use. Check pin tables before design. Unknown counts remain blank.",
   低功耗交互: "Low-power interaction",
   "大小核架构，面向紧凑型图形与蓝牙交互。":
     "High-performance and low-power cores for compact graphics and Bluetooth interaction.",
@@ -7932,16 +8138,10 @@ module.exports = {
   思澈官方产品资料汇总: "Official SiFli product documentation index",
   乐鑫官方选型工具: "Official Espressif selector",
   泰凌官方选型工具: "Official Telink selector",
-  "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。":
-    "Other parameters follow the original selection data or official product summaries. Source versions may differ. Check power figures against their test conditions.",
-  "其余图形、射频、功耗等扩展参数保留原文，需结合对应版本复核。":
-    "Additional graphics, RF and power parameters retain their source values. Verify them against the relevant document version.",
   "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。":
     "SRAM is 1088 + 224 = 1312 KB, plus 96 KB dedicated TCM for a combined 1408 KB. Shared TCM is already included in SRAM and is counted once. Published dual-core CoreMark is 965 + 193.",
   "CAN1 已由规格书内存映射与中断表确认。GPIO 随 QFN68L 与 WBBGA175 封装变化。":
     "CAN1 is confirmed by the datasheet memory map and interrupt table. GPIO counts differ between QFN68L and WBBGA175.",
-  "DS5701 / DS5702 V0.2.3 为草稿，参数可能调整。BGA112 的 6 个仅输出引脚不计入 GPIO 数。":
-    "DS5701 / DS5702 V0.2.3 are drafts and specifications may change. The 6 output-only pins on BGA112 are excluded from GPIO counts.",
   "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。":
     "There are 154 GPIOs plus 6 output-only GPOs. The ordering-table suffixes x8 / x16 after MB indicate bus width. Total memory across dies is not necessarily one contiguous address space for a single core.",
   中文规格书: "Chinese datasheet",
@@ -7955,7 +8155,6 @@ module.exports = {
   配套开发板: "Development board",
   配套模组: "Module",
   发布版: "Released",
-  "草稿版，参数可能调整。": "Draft, specifications may change.",
   草稿: "Draft",
   电源管理: "Power management",
   充电: "Charging",
@@ -8028,8 +8227,6 @@ module.exports = {
   "专用 PWM 模块": "Dedicated PWM module",
   转换器实例: "Converter instances",
   比较器实例: "Comparator instances",
-  "定时器输出，专用模块数待确认":
-    "Timer output, dedicated module count unknown",
   "1 个专用 PWM 模块，另有定时器 PWM": "1 dedicated PWM module plus timer PWM",
   "1 路 24 位音频 DAC": "1 channel, 24-bit audio DAC",
   "2 路 24 位音频 ADC": "2 channels, 24-bit audio ADC",
@@ -8058,7 +8255,6 @@ module.exports = {
   "SRAM 最小容量": "Minimum SRAM",
   "NOR Flash 最小容量": "Minimum NOR Flash",
   "PSRAM 最小容量": "Minimum PSRAM",
-  包含待确认: "Include unknown values",
   匹配: "Matched",
   全部系列: "All families",
   展开: "Show",
@@ -8153,7 +8349,7 @@ function render() {
   const unknownCount = list.filter((v) => v.unknown.length).length;
   const active = activeKeys();
   $("resultSummary").textContent =
-    `${list.reduce((sum, x) => sum + x.matches.length, 0)} 个料号匹配 · ${active.length} 项筛选条件${unknownCount ? " · " + unknownCount + " 个系列含待确认项" : ""} · 最多对比 ${MAX_COMPARE} 个料号`;
+    `${list.reduce((sum, x) => sum + x.matches.length, 0)} 个料号匹配 · ${active.length} 项筛选条件${unknownCount ? " · " + unknownCount + " 个系列含未录入参数" : ""} · 最多对比 ${MAX_COMPARE} 个料号`;
   $("activeFilters").innerHTML = active
     .map(
       (k) =>
@@ -8489,9 +8685,6 @@ function createResultsView(context) {
       />加入对比</label
     >`;
   }
-  function originBadge(part) {
-    return part.wiki ? '<span class="part-source">Wiki 补充</span>' : "";
-  }
   function detailButton(p, x) {
     return `<button type="button" class="part-detail" data-detail="${p.id}" aria-label="查看 ${esc(x.number)} 详情">详情 ${icon("arrow")}</button>`;
   }
@@ -8512,7 +8705,7 @@ function createResultsView(context) {
           ${states
             .map(
               ({ part: x, visible, unknown }) =>
-                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${originBadge(x)}${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 待确认 " + unknown.map((k) => esc(labels[k] || k)).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
+                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 未录入 " + unknown.map((k) => esc(labels[k] || k)).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
             )
             .join("")}
         </tbody>
@@ -8540,7 +8733,7 @@ function createResultsView(context) {
       </div>
       <p class="product-desc">${esc(p.summary)}</p>
       ${unknown.length
-        ? `<div class="status-warning">含待确认条件 · ${unknown.map((k) => esc(labels[k] || k)).join("、")}</div>`
+        ? `<div class="status-warning">未录入参数 · ${unknown.map((k) => esc(labels[k] || k)).join("、")}</div>`
         : ""}
       <div class="metric-grid">
         <div>
@@ -8585,13 +8778,7 @@ function createResultsView(context) {
         ${partsTable(p, matches)}
       </details>
       <div class="product-alert">
-        ${icon("info")}<span
-          >${matches.some(x => !x.part.wiki) ? esc(p.partDataNote) : ""}${matches.some(x => x.part.wiki)
-            ? " Wiki 补充料号需另行核实订购信息。"
-            : ""}${p.datasheet.status === "草稿"
-            ? " 草稿版，参数可能调整。"
-            : ""}</span
-        >
+        ${icon("info")}<span>${esc(p.partDataNote)}</span>
       </div>
       <div class="product-bottom">
         <button class="detail-button" data-detail="${p.id}">
@@ -8665,7 +8852,7 @@ function createResultsView(context) {
   function resultTable(list) {
     return /* HTML */ `<div class="list-intro">
         <span>匹配料号列表</span
-        ><small>点击详情查看外设与接口。Wiki 补充型号需核实订购信息。</small>
+        ><small>点击详情查看外设与接口。</small>
       </div>
       <table class="data-table sku-results">
         <caption class="sr-only">
@@ -8695,8 +8882,8 @@ function createResultsView(context) {
                        class="${i === 0 ? "series-start " : ""}${store.state.selected.includes(x.number) ? "row-selected" : ""}">
                     <td data-label="完整料号 / 系列">
                       <button class="detail-button sku-number" data-detail="${p.id}">${esc(x.number)}</button>
-                      <span class="sku-family">${esc(p.name)}${originBadge(x)}</span>
-                      ${unknown.length ? `<span class="sku-warning">待确认 · ${unknown.map(k => esc(labels[k] || k)).join("、")}</span>` : ""}
+                      <span class="sku-family">${esc(p.name)}</span>
+                      ${unknown.length ? `<span class="sku-warning">未录入 · ${unknown.map(k => esc(labels[k] || k)).join("、")}</span>` : ""}
                     </td>
                     <td data-label="封装 / 供电">
                       <span class="sku-package">${esc(x.package)}</span>
@@ -8900,7 +9087,7 @@ function createTransfers(context) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   function csvValue(value) {
-    let s = context.i18n?.t(value ?? "待确认") ?? String(value ?? "待确认");
+    let s = context.i18n?.t(value ?? "未录入") ?? String(value ?? "未录入");
     if (/^[=+@-]/.test(s)) s = "'" + s;
     return '"' + s.replace(/"/g, '""') + '"';
   }
@@ -8922,13 +9109,13 @@ function createTransfers(context) {
     const rows = [
       ["思澈芯片逐料号筛选结果", "整理日期", DATA.date],
       ["筛选条件", filterDescription()],
-      ["说明", "容量为合封存储，各类外设为实例或指定通道数，未知值需复核"],
+      ["说明", "容量为合封存储，各类外设为实例或指定通道数"],
       [
         "系列",
         "完整料号",
         "料号来源",
         "状态",
-        "待确认条件",
+        "未录入参数",
         "封装",
         "电压_V",
         "SRAM_KB",
@@ -8963,8 +9150,8 @@ function createTransfers(context) {
         matches.map(({ part: x, unknown }) => [
           p.name,
           x.number,
-          x.wiki ? "Wiki 补充，订购信息待确认" : "规格书订购表",
-          unknown.length ? "含待确认" : "匹配",
+          "规格书订购表",
+          unknown.length ? "含未录入参数" : "匹配",
           unknown.map((k) => labels[k] || k).join("、"),
           x.packageDetail,
           voltageLabel(x),
@@ -8991,10 +9178,10 @@ function createTransfers(context) {
           x.embedded,
           p.datasheet.code,
           p.datasheet.version,
-          x.wiki ? "" : p.datasheet.page,
-          x.wiki ? "" : p.datasheet.pdfPage,
+          p.datasheet.page,
+          p.datasheet.pdfPage,
           p.datasheet.url,
-          x.wiki ? DATA.sources.find(s => s.id === "guide").url : p.datasheet.url + "#page=" + p.datasheet.pdfPage,
+          p.datasheet.url + "#page=" + p.datasheet.pdfPage,
         ]),
       ),
     ];
@@ -9008,10 +9195,10 @@ function createTransfers(context) {
       ["思澈料号完整对比", ...ps.map((p) => p.name)],
       ["数据整理日期", ...ps.map(() => DATA.date)],
       [
-        "注意",
+        "说明",
         ...ps.map(
           () =>
-            "封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。功耗需结合测试条件核对。",
+            "封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。",
         ),
       ],
       ["分组 / 参数", ...ps.map((p) => p.name)],
@@ -9032,7 +9219,7 @@ function createTransfers(context) {
       `<th><strong>${esc(p.name)}</strong><br>${esc(p.seriesName)} · ${esc(voltageLabel(p.part))}<br>${esc(sourceName(p))}</th>`
     ).join("");
     $("printReport").innerHTML =
-      `<h1>思澈芯片选型比较</h1><p>资料整理日期 ${DATA.date} · ${esc(store.state.category)}${store.state.diffOnly ? " · 只看差异" : ""}</p><p>封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。功耗需结合测试条件核对。</p><table><thead><tr><th>参数 / 条件</th>${headers}</tr></thead><tbody>${visibleRows()
+      `<h1>思澈芯片选型比较</h1><p>资料整理日期 ${DATA.date} · ${esc(store.state.category)}${store.state.diffOnly ? " · 只看差异" : ""}</p><p>封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。</p><table><thead><tr><th>参数 / 条件</th>${headers}</tr></thead><tbody>${visibleRows()
         .map((row) => {
           let title = "";
           if (group !== row.group) {

@@ -1,6 +1,25 @@
 "use strict";
 // English display translations. Catalog values and filter IDs stay unchanged.
 module.exports = {
+  "料号取自规格书订购表，详情中列有规格书版本和对应页码。": "Part numbers come from datasheet ordering tables. Open Details for the datasheet version and page number.",
+  "点击详情查看外设与接口。": "Open Details to view interfaces and peripherals.",
+  "参数说明": "Specification notes",
+  "包含参数未录入的料号": "Include parts with missing data",
+  "结果会标出缺少哪些参数。": "Results identify any missing parameters.",
+  "尝试移除一个条件，或允许显示参数未录入的料号。": "Remove a filter or include parts with missing data.",
+  "包含未录入参数": "Include missing data",
+  "含未录入参数": "Missing data",
+  "未录入参数": "Missing parameters",
+  "候选 · 未录入": "Candidate · Not recorded",
+  "容量为合封存储，各类外设为实例或指定通道数": "Capacities refer to in-package memory. Peripherals are counted by instance or specified channel.",
+  "数量为实例或标明的通道数。GPIO 按封装分别列值。未录入与 0 分开显示。": "Counts refer to instances or specified channels. GPIO counts vary by package. Missing counts appear as “Not recorded”.",
+  "外设数量与存储容量按同一料号筛选。": "Peripheral counts and memory capacities must match the same part.",
+  "引脚复用、合封存储和板级连接会影响可同时使用的接口数量。": "Pin multiplexing, in-package memory and board connections affect how many interfaces can operate at once.",
+  "具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。默认排除缺少所筛参数的料号，勾选后可一并查看。": "Packages are listed by name, dimensions, thickness and pitch. Enter 0 for no limit or 2 for at least two instances. Peripheral controllers, ADCs and audio paths are counted separately. Select “Include parts with missing data” to see parts missing a filtered value.",
+  "封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。": "Package, in-package memory, supply and GPIO are part-specific. Peripheral and display values use family specifications when part-specific data is unavailable.",
+  "55x 仅支持 BLE 5.2。其余系列支持双模蓝牙 6.3，包含经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。双模系列的规格书列有 LE Audio，实际功能取决于 SDK、协议栈配置和对端设备。": "The 55x supports BLE 5.2 only. Other families support dual-mode Bluetooth 6.3, including Classic Bluetooth (BR/EDR) and BLE. Their datasheets list LE Audio. Available features depend on the SDK, stack configuration and peer device.",
+  "BGA112 的 6 个仅输出引脚不计入 GPIO 数。": "The six output-only pins on BGA112 are excluded from GPIO counts.",
+  "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量未录入。": "The Chinese and English editions of Table 0-1 differ for the 551 Sigma-Delta ADC. Its count is not recorded.",
   "更多外设 ↓": "More ↓",
   "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚": "Master only, up to 24-bit PCM. Verify TX and RX against the pinout.",
   "常用外设": "Common peripherals",
@@ -44,7 +63,6 @@ module.exports = {
   "详情": "Details",
   "接口模式与速率": "Interface modes and rates",
   "外设与接口说明": "Peripheral guide",
-  "点击详情查看外设与接口。Wiki 补充型号需核实订购信息。": "Open Details for peripherals and interfaces. Confirm availability for Wiki supplements.",
   "HS · 480 Mbit/s · 兼容 FS": "HS · 480 Mbit/s · FS compatible",
   "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD": "CAN 2.0B · 1 Mbit/s · no CAN FD",
   "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。": "FS USB runs at 12 Mbit/s and HS USB at 480 Mbit/s. Count each controller at its highest speed. The single 58x HS controller also supports FS. The 55x supports device mode only.",
@@ -54,11 +72,8 @@ module.exports = {
   "SD、SDIO 和 eMMC 共用控制器，按控制器计数。": "SD, SDIO and eMMC share controllers. Each controller counts once.",
   "GPIO 按封装列出，不含仅输出的 GPO。SWD 是芯片调试接口，J-Link 是外部调试器。": "GPIO counts are package-specific and exclude output-only GPOs. SWD is the debug interface. J-Link is an external probe.",
   "SAR ADC 的通道数包含内部通道。专用 PWM 模块与定时器的 PWM 输出分开统计。": "SAR ADC totals include internal channels. Dedicated PWM modules are counted separately from timer PWM outputs.",
-  "旧版列出 SPI / DVP，独立 DCMI 数量待确认": "Earlier data lists SPI / DVP. Dedicated DCMI count unconfirmed.",
-  "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量待确认。": "Chinese and English versions of Table 0-1 disagree on the 551 Sigma-Delta ADC count. Check before use.",
   "接收峰值电流按产品特性的 BR 条目填写。草稿框图另标 2.0 mA。": "Peak receive current follows the BR entry in Features. The draft block diagram lists 2.0 mA.",
-  "SF32LB566VCB36 的 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。": "Ordering Table 5-8 lists 512 KB of NOR for SF32LB566VCB36. Verify individual module configurations.",
-  "封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。功耗需结合测试条件核对。": "Package, in-package memory, supply and GPIO are part-specific. Peripheral and display values follow the part where available, otherwise the family. Check power measurement conditions.",
+  "566 子系列的启动 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。": "Ordering Table 5-8 lists 512 KB of boot NOR for the 566 subfamily. Verify individual module configurations.",
   "稳压 1.8 V": "Regulated 1.8 V",
   "稳压 3.3 V": "Regulated 3.3 V",
   "锂电池供电": "Li-ion battery",
@@ -69,7 +84,6 @@ module.exports = {
 
   "SF32LB 芯片选型与对比": "SF32LB chip selection and comparison",
   "个订购表料号": "parts in ordering tables",
-  "个 Wiki 补充料号": "additional parts from the Wiki",
   "蓝牙版本说明": "Bluetooth versions",
   "查看结果": "Show results",
   "选型结果": "Results",
@@ -78,11 +92,7 @@ module.exports = {
   "52 / 57 系列中，x 为锂电供电，X 为稳压供电。": "For the 52 and 57 series, x indicates a Li-ion battery and X a regulated supply.",
   "料号来源": "Part source",
   "料号来源链接": "Part source URL",
-  "全部来源": "All sources",
   "规格书订购表": "Datasheet ordering table",
-  "Wiki 补充": "Wiki supplement",
-  "Wiki 补充料号需另行核实订购信息。": "Confirm ordering details separately for Wiki supplements.",
-  "Wiki 补充，订购信息待确认": "Wiki supplement. Confirm ordering details.",
   "系列规格书": "Family datasheet",
   "蓝牙版本": "Bluetooth version",
   "蓝牙模式": "Bluetooth mode",
@@ -104,13 +114,9 @@ module.exports = {
   "数字麦克风接口，按控制器计": "Digital microphone interfaces",
   "异步串行通信控制器": "Asynchronous serial controllers",
   "车载或工业通信控制器": "Automotive or industrial bus controllers",
-  "思澈芯片型号指南": "SiFli chip model guide",
   "芯片规格书、产品简介及用户手册。": "Datasheets, product briefs and user manuals.",
-  "标有“Wiki 补充”的料号见型号指南，未列入对应版本订购表，订货前请核实。": "Parts marked “Wiki supplement” come from the chip model guide and are absent from the cited ordering tables. Confirm before ordering.",
   "资料来源与适用范围": "Sources and scope",
   "搜索料号、系列或接口，如 SF32LB57、SPI、HS USB": "Search parts, families or interfaces, e.g. SF32LB57, SPI or HS USB",
-  "选型结果供初筛使用，设计前请核对最新规格书和引脚复用表。": "Verify the latest datasheet and pin assignments before finalizing a design.",
-  "蓝牙版本按较新的英文规格书修订记录取 6.3，较早的中文版本标为 5.3。": "The newer English datasheet specifies Bluetooth 6.3. The earlier Chinese edition lists 5.3. ",
   "QFN68L 按 44 个 GPIO 统计。": "The QFN68L has 44 GPIOs.",
   "请按订购表区分 1.8 V 和 3.3 V 型号。": "Use the ordering table to distinguish 1.8 V and 3.3 V parts.",
   "DS5202 表 4-6 的测试电压标注不一致，未沿用锂电版的处理器电流。": "DS5202 Table 4-6 has conflicting test voltage labels. CPU current from the battery version is excluded.",
@@ -119,8 +125,6 @@ module.exports = {
   "VCC 系统输入范围为 3.0–4.7 V，开机电压为 3.5 V ±10%。": "The VCC input range is 3.0–4.7 V. The power-on voltage is 3.5 V ±10%.",
   "订购表标称供电 3.3 V，PVDD 工作范围见 DS5702 表 4-1。": "The nominal supply is 3.3 V. See DS5702 Table 4-1 for the PVDD operating range.",
   "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。": "In Table 4-6, Δ is the increase in current over deep sleep. CAN 2.0B supports up to 1 Mbit/s. CAN FD is unsupported.",
-  "推屏帧率和部分功耗沿用旧版选型资料，请核对测试条件。": "Display frame rates and some power figures come from earlier selection data. Check test conditions.",
-  "双模支持经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。55x 仅支持 BLE 5.2。其余系列的规格书标称双模 6.3，列有 LE Audio。52x/X 采用较新的英文 DS5201 V2.5.7 和 DS5202 V0.2.7，较早的中文 V2.5.5 和 V0.2.6 标为 5.3。请按 SDK、协议栈和对端设备核对具体功能，版本号不代表整机认证。": "Dual mode includes Classic Bluetooth (BR/EDR) and BLE. The 55x supports BLE 5.2 only. The other datasheets list dual-mode Bluetooth 6.3 and LE Audio. For the 52x/X, the newer English editions DS5201 V2.5.7 and DS5202 V0.2.7 take precedence over the earlier Chinese V2.5.5 and V0.2.6 editions listing 5.3. Check SDK, stack and peer support. A version number does not establish end-product certification.",
 
   芯片选型工作台: "Chip Selector",
   "思澈芯片选型工作台 · SiFli": "SiFli Chip Selector",
@@ -172,17 +176,12 @@ module.exports = {
   "Peripherals · 外设数量": "Peripherals · Minimum count",
   "每项仅设置数量下限，0 表示不限。设置后显示数量至少达到该值的料号。":
     "Set a minimum count for each peripheral. Zero means no limit. Parts with at least the specified count are shown.",
-  包含参数待确认的候选: "Include candidates with unknown values",
-  "存在未知字段时单独提示，不视为已满足需求。":
-    "Unknown values are flagged and do not confirm that a requirement is met.",
-  "封装、电压、合封内存与 GPIO 在同一料号上联合筛选。外设引脚复用仍需结合设计复核。":
-    "Package, voltage, in-package memory and GPIO must match on the same part. Check pin multiplexing against your design.",
+  "封装、电压、合封内存与 GPIO 在同一料号上联合筛选。":
+    "Package, voltage, in-package memory and GPIO must match on the same part.",
   寻找合适的芯片: "Find the right chip",
   分享条件: "Share selection",
   "导出 CSV": "Export CSV",
   "搜索系列、参数或能力": "Search families, parameters or features",
-  "搜索系列或完整料号，如 SF32LB57GVD776":
-    "Search family or part number, e.g. SF32LB57GVD776",
   结果排序: "Sort results",
   按系列排序: "Sort by family",
   "按 CoreMark 降序": "CoreMark, high to low",
@@ -192,13 +191,8 @@ module.exports = {
   切换为料号列表: "Switch to part list",
   卡片视图: "Card view",
   列表视图: "List view",
-  "所有数量与存储条件共同匹配具体料号。引脚复用、时钟与板级连接需在设计阶段确认。":
-    "All count and memory requirements must match the same part. Verify pin multiplexing, clocks and board connections during design.",
   暂时没有匹配料号: "No matching parts",
-  "尝试移除一个条件，或允许显示参数待确认的候选。":
-    "Try removing a filter or including candidates with unknown values.",
   "清除筛选，查看全部": "Clear filters and show all",
-  "透明的数据，可靠的起点": "Transparent data for informed decisions",
   "个 MCU 系列、": "MCU families and",
   "个完整料号，逐项保留规格书版本与订购表页码。":
     "part numbers, with datasheet versions and ordering-table page references.",
@@ -240,13 +234,7 @@ module.exports = {
   最小容量: "Minimum capacity",
   不限容量: "Any capacity",
   每档: "Step",
-  待确认: "Unknown",
   未匹配: "Not matched",
-  "候选 · 待确认": "Candidate · Unknown",
-  含待确认条件: "Includes unknown conditions",
-  含待确认: "Includes unknown values",
-  "待确认 · 未录入该字段": "Unknown · Field not recorded",
-  "待确认 · 未录入": "Unknown · Not recorded",
   "至少选择 2 款后开始对比": "Select at least 2 parts to compare",
   开始对比所选料号: "Compare selected parts",
   "请选择至少 2 个料号": "Select at least 2 parts",
@@ -274,11 +262,8 @@ module.exports = {
   筛选条件: "Filters",
   整理日期: "Data compiled",
   说明: "Notes",
-  "容量为合封存储，各类外设为实例或指定通道数，未知值需复核":
-    "Capacities are in-package memory. Peripheral counts are instances or specified channels. Verify unknown values.",
   系列: "Family",
   状态: "Status",
-  待确认条件: "Unknown conditions",
   封装: "Package",
   电压_V: "Voltage_V",
   合封描述: "In-package description",
@@ -310,12 +295,8 @@ module.exports = {
     "Invalid selection code. Copy the full content and try again.",
   "外设 / 统计口径": "Peripheral / Counting basis",
   "数量 / 封装选项": "Count / Package options",
-  "数量为实例或标明的通道数。GPIO 按封装分别列值。未知数量未换算为 0。":
-    "Counts represent instances or stated channels. GPIO values vary by package. Unknown counts are not converted to zero.",
   官方资料与开发资源: "Official documentation & development resources",
   扩展参数: "Additional parameters",
-  "存储、供电、协议与外设数量已按规格书更新。其余参数沿用原选型资料或产品概述，使用前请复核版本与测试条件。":
-    "Memory, supply voltage, protocols and peripheral counts follow the datasheets. Other parameters come from the original selection data or product summaries. Verify versions and test conditions before use.",
   官方资料与交互参考: "Official sources & interface references",
   本地保存与分享: "Local storage & sharing",
   "筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量与规格书页码。":
@@ -332,14 +313,8 @@ module.exports = {
     "Memory sliders set minimum capacities. Parts meeting or exceeding the minimum are shown. Zero means no limit. SRAM uses KB. NOR Flash and PSRAM default to MB and can switch to Mbit, with 8 Mbit = 1 MB. Filters count in-package memory only. A zero capacity means no such memory is listed for that part, and does not rule out external memory.",
   "封装、供电、NOR Flash、PSRAM、GPIO 和外设数量在同一料号上联合判断。GPIO 采用离散封装数量，部分封装还含仅输出引脚，这些引脚不计入 GPIO 数量，也不作为筛选项。":
     "Package, supply voltage, NOR Flash, PSRAM, GPIO and peripheral counts must match on the same part. GPIO counts are package-specific. Output-only pins in some packages are excluded from GPIO counts and filters.",
-  "具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。未知数量保留为空。勾选包含待确认后会单独标记，不能作为已经满足的配置。":
-    "Package variants distinguish name, dimensions, thickness and pin pitch. Peripheral filters set minimum counts. Zero means no limit, and 2 shows parts with counts of at least 2. Peripheral controllers, ADC instances and audio paths are listed separately. Unknown counts remain blank. Including unknown candidates flags them separately and does not confirm the requirement is met.",
-  "外设数量表示硬件能力。引脚复用、合封占用、板级连接以及并发使用约束仍需验证。":
-    "Peripheral counts describe hardware capabilities. Verify pin multiplexing, in-package connections, board wiring and concurrent-use constraints.",
   "SRAM 为不同系统分项总和，未重复计算共享 TCM。55x 的 1312 KB SRAM 与另列的 96 KB 专用 TCM 分开。":
     "SRAM is the sum of subsystem components without double-counting shared TCM. The 55x family lists 1312 KB SRAM separately from its additional 96 KB dedicated TCM.",
-  "DS5202、DS5701 和 DS5702 为草稿版。存储及外设以外的扩展参数仍保留原选型资料口径，资料冲突在系列详情单独提示。":
-    "DS5202, DS5701 and DS5702 are drafts. Additional parameters outside memory and peripherals retain the original selection data definitions. Conflicting sources are flagged in family details.",
   "采用官网系列概述值，55x 按规格书双核 965 + 193 合计。不同处理器、频率、编译选项与测试条件会影响分数，该数值用于系列初筛，不能替代目标应用测试。":
     "Uses published family overview values. The 55x value adds 965 + 193 for its two cores as listed in the datasheet. Processor, frequency, compiler options and test conditions affect results. Use these figures for initial screening and evaluate your target application.",
   "SRAM 的合计口径": "How SRAM is totaled",
@@ -351,8 +326,6 @@ module.exports = {
   "。原始合封描述随料号保留。":
     ". The source in-package memory description is retained for each part.",
   容量单位为: "Capacity unit is",
-  "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。":
-    "Counts represent controllers or signal paths. Pin multiplexing, in-package connections and board wiring may limit simultaneous use. Check pin tables before design. Unknown counts remain blank.",
   低功耗交互: "Low-power interaction",
   "大小核架构，面向紧凑型图形与蓝牙交互。":
     "High-performance and low-power cores for compact graphics and Bluetooth interaction.",
@@ -391,16 +364,10 @@ module.exports = {
   思澈官方产品资料汇总: "Official SiFli product documentation index",
   乐鑫官方选型工具: "Official Espressif selector",
   泰凌官方选型工具: "Official Telink selector",
-  "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。":
-    "Other parameters follow the original selection data or official product summaries. Source versions may differ. Check power figures against their test conditions.",
-  "其余图形、射频、功耗等扩展参数保留原文，需结合对应版本复核。":
-    "Additional graphics, RF and power parameters retain their source values. Verify them against the relevant document version.",
   "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。":
     "SRAM is 1088 + 224 = 1312 KB, plus 96 KB dedicated TCM for a combined 1408 KB. Shared TCM is already included in SRAM and is counted once. Published dual-core CoreMark is 965 + 193.",
   "CAN1 已由规格书内存映射与中断表确认。GPIO 随 QFN68L 与 WBBGA175 封装变化。":
     "CAN1 is confirmed by the datasheet memory map and interrupt table. GPIO counts differ between QFN68L and WBBGA175.",
-  "DS5701 / DS5702 V0.2.3 为草稿，参数可能调整。BGA112 的 6 个仅输出引脚不计入 GPIO 数。":
-    "DS5701 / DS5702 V0.2.3 are drafts and specifications may change. The 6 output-only pins on BGA112 are excluded from GPIO counts.",
   "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。":
     "There are 154 GPIOs plus 6 output-only GPOs. The ordering-table suffixes x8 / x16 after MB indicate bus width. Total memory across dies is not necessarily one contiguous address space for a single core.",
   中文规格书: "Chinese datasheet",
@@ -414,7 +381,6 @@ module.exports = {
   配套开发板: "Development board",
   配套模组: "Module",
   发布版: "Released",
-  "草稿版，参数可能调整。": "Draft, specifications may change.",
   草稿: "Draft",
   电源管理: "Power management",
   充电: "Charging",
@@ -487,8 +453,6 @@ module.exports = {
   "专用 PWM 模块": "Dedicated PWM module",
   转换器实例: "Converter instances",
   比较器实例: "Comparator instances",
-  "定时器输出，专用模块数待确认":
-    "Timer output, dedicated module count unknown",
   "1 个专用 PWM 模块，另有定时器 PWM": "1 dedicated PWM module plus timer PWM",
   "1 路 24 位音频 DAC": "1 channel, 24-bit audio DAC",
   "2 路 24 位音频 ADC": "2 channels, 24-bit audio ADC",
@@ -517,7 +481,6 @@ module.exports = {
   "SRAM 最小容量": "Minimum SRAM",
   "NOR Flash 最小容量": "Minimum NOR Flash",
   "PSRAM 最小容量": "Minimum PSRAM",
-  包含待确认: "Include unknown values",
   匹配: "Matched",
   全部系列: "All families",
   展开: "Show",

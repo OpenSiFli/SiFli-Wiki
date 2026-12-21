@@ -73,8 +73,6 @@ function createCatalog(DATA, config, getState) {
       if (v === null) unknown.push(key);
       else if (!v) fail.push(key);
     };
-    if (f.origin !== "any")
-      test("origin", f.origin === (part.wiki ? "wiki" : "datasheet"));
     const display = displayFor(p, part);
     function supportsDisplay(key) {
       if (key === "EPD") return p.epaper;

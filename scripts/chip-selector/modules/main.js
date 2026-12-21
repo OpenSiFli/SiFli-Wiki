@@ -83,7 +83,7 @@ function render() {
   const unknownCount = list.filter((v) => v.unknown.length).length;
   const active = activeKeys();
   $("resultSummary").textContent =
-    `${list.reduce((sum, x) => sum + x.matches.length, 0)} 个料号匹配 · ${active.length} 项筛选条件${unknownCount ? " · " + unknownCount + " 个系列含待确认项" : ""} · 最多对比 ${MAX_COMPARE} 个料号`;
+    `${list.reduce((sum, x) => sum + x.matches.length, 0)} 个料号匹配 · ${active.length} 项筛选条件${unknownCount ? " · " + unknownCount + " 个系列含未录入参数" : ""} · 最多对比 ${MAX_COMPARE} 个料号`;
   $("activeFilters").innerHTML = active
     .map(
       (k) =>

@@ -25,7 +25,7 @@ function createTransfers(context) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   function csvValue(value) {
-    let s = context.i18n?.t(value ?? "待确认") ?? String(value ?? "待确认");
+    let s = context.i18n?.t(value ?? "未录入") ?? String(value ?? "未录入");
     if (/^[=+@-]/.test(s)) s = "'" + s;
     return '"' + s.replace(/"/g, '""') + '"';
   }
@@ -47,13 +47,13 @@ function createTransfers(context) {
     const rows = [
       ["思澈芯片逐料号筛选结果", "整理日期", DATA.date],
       ["筛选条件", filterDescription()],
-      ["说明", "容量为合封存储，各类外设为实例或指定通道数，未知值需复核"],
+      ["说明", "容量为合封存储，各类外设为实例或指定通道数"],
       [
         "系列",
         "完整料号",
         "料号来源",
         "状态",
-        "待确认条件",
+        "未录入参数",
         "封装",
         "电压_V",
         "SRAM_KB",
@@ -88,8 +88,8 @@ function createTransfers(context) {
         matches.map(({ part: x, unknown }) => [
           p.name,
           x.number,
-          x.wiki ? "Wiki 补充，订购信息待确认" : "规格书订购表",
-          unknown.length ? "含待确认" : "匹配",
+          "规格书订购表",
+          unknown.length ? "含未录入参数" : "匹配",
           unknown.map((k) => labels[k] || k).join("、"),
           x.packageDetail,
           voltageLabel(x),
@@ -116,10 +116,10 @@ function createTransfers(context) {
           x.embedded,
           p.datasheet.code,
           p.datasheet.version,
-          x.wiki ? "" : p.datasheet.page,
-          x.wiki ? "" : p.datasheet.pdfPage,
+          p.datasheet.page,
+          p.datasheet.pdfPage,
           p.datasheet.url,
-          x.wiki ? DATA.sources.find(s => s.id === "guide").url : p.datasheet.url + "#page=" + p.datasheet.pdfPage,
+          p.datasheet.url + "#page=" + p.datasheet.pdfPage,
         ]),
       ),
     ];
@@ -133,10 +133,10 @@ function createTransfers(context) {
       ["思澈料号完整对比", ...ps.map((p) => p.name)],
       ["数据整理日期", ...ps.map(() => DATA.date)],
       [
-        "注意",
+        "说明",
         ...ps.map(
           () =>
-            "封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。功耗需结合测试条件核对。",
+            "封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。",
         ),
       ],
       ["分组 / 参数", ...ps.map((p) => p.name)],
@@ -157,7 +157,7 @@ function createTransfers(context) {
       `<th><strong>${esc(p.name)}</strong><br>${esc(p.seriesName)} · ${esc(voltageLabel(p.part))}<br>${esc(sourceName(p))}</th>`
     ).join("");
     $("printReport").innerHTML =
-      `<h1>思澈芯片选型比较</h1><p>资料整理日期 ${DATA.date} · ${esc(store.state.category)}${store.state.diffOnly ? " · 只看差异" : ""}</p><p>封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。功耗需结合测试条件核对。</p><table><thead><tr><th>参数 / 条件</th>${headers}</tr></thead><tbody>${visibleRows()
+      `<h1>思澈芯片选型比较</h1><p>资料整理日期 ${DATA.date} · ${esc(store.state.category)}${store.state.diffOnly ? " · 只看差异" : ""}</p><p>封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。</p><table><thead><tr><th>参数 / 条件</th>${headers}</tr></thead><tbody>${visibleRows()
         .map((row) => {
           let title = "";
           if (group !== row.group) {

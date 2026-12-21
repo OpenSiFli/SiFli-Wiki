@@ -16,42 +16,31 @@ const ids = filters => find(filters).map(r => r.part.number).sort();
 
 test("Both guides and the selector agree on full SF32LB part numbers and ordering sources", () => {
   const all = ids({});
-  assert.equal(all.length, 40);
-  assert.equal(ids({origin:"datasheet"}).length, 33);
+  const source = require("./catalog.json");
+  const {verifyGuide} = require("./guides.cjs");
+  const parts = source.products.flatMap(p => p.orderingParts);
+  assert(parts.every(x => !x.wiki));
+  assert.deepEqual(all,parts.map(x => x.number).sort());
   for (const lang of ["zh_CN", "en"]) {
     const guide = readFileSync(resolve(__dirname, "../../source", lang, "silicon/芯片型号指南.md"), "utf8");
-    const rows = [...guide.matchAll(/^\| (SF32LB\w{6,}) († )?\|/gm)];
-    assert.deepEqual(rows.map(r => r[1]).sort(), all);
-    assert.deepEqual(rows.filter(r => r[2]).map(r => r[1]).sort(), ids({origin:"wiki"}));
-    const summary = [...guide.matchAll(/^\| (SF32LB\w{3}) \| ([^|]+) \| (\d+) \| (\d+) \| [^|]+ \| (\d+) \| (\d+) \| (\d+) \| (\w+) \|/gm)];
-    assert.equal(summary.length, 9);
-    for (const [,name,bt,i2c,i2s,uart,spi,pdm,usb] of summary) {
-      const p = data.products.find(p => p.name === name || p.orderingParts.some(x => x.number.startsWith(name)));
-      assert.equal(p.usb,usb);
-      assert(bt.endsWith(p.btVersion));
-      for (const x of p.orderingParts.filter(x => name === p.name || x.number.startsWith(name))) {
-        const counts = ["I2C","I2S","UART","SPI","PDM"].map(k => catalog.peripheral(p,k,x));
-        assert.deepEqual(counts,[i2c,i2s,uart,spi,pdm].map(Number),x.number);
-      }
-    }
+    verifyGuide(guide, source, lang === "en");
   }
 });
 
 test("57 supply, storage, interface counts and case-sensitive family suffix", () => {
-  assert.equal(ids({search:"57"}).length, 13);
-  assert.equal(ids({search:"57x"}).length, 7);
-  assert.equal(ids({search:"57X"}).length, 6);
+  assert.equal(ids({search:"57"}).length, 8);
+  assert.equal(ids({search:"57x"}).length, 4);
+  assert.equal(ids({search:"57X"}).length, 4);
   assert.equal(ids({search:"55X"}).length, 4);
   assert.equal(ids({search:"52x"}).length, 5);
   assert.equal(ids({search:"52X"}).length, 6);
-  assert.equal(ids({search:"sf32lb57x", voltage:"lithium"}).length, 7);
-  assert.equal(ids({search:"SF32LB57X", voltage:"3.3"}).length, 6);
+  assert.equal(ids({search:"sf32lb57x", voltage:"lithium"}).length, 4);
+  assert.equal(ids({search:"SF32LB57X", voltage:"3.3"}).length, 4);
   assert.deepEqual(ids({series:"57", voltage:"3.3"}), []);
   assert.deepEqual(ids({series:"57X", voltage:"lithium"}), []);
-  assert.equal(ids({i2sMode:"tdm", i2cMin:4, i2sMin:2, btVersion:"6.3"}).length, 13);
+  assert.equal(ids({i2sMode:"tdm", i2cMin:4, i2sMin:2, btVersion:"6.3"}).length, 8);
   assert.deepEqual(ids({series:"57X", norMin:32, psramMin:16}), ["SF32LB57GVD776"]);
   assert.deepEqual(ids({series:"57X", memoryUnit:"Mbit", norMin:256, psramMin:128}), ["SF32LB57GVD776"]);
-  assert.deepEqual(ids({series:"57", norMin:24, origin:"wiki"}), ["SF32LB573UB766","SF32LB573UB776"]);
 });
 
 test("Use exact 55x parts and 56x packages instead of family maximums", () => {
@@ -68,13 +57,13 @@ test("Use exact 55x parts and 56x packages instead of family maximums", () => {
 });
 
 test("Unknown conditions follow each part and cannot override a failed condition", () => {
-  assert.equal(find({display:"QSPI"}).length,40);
-  assert.equal(find({display:"QSPI-DDR"}).length,30);
-  assert.equal(find({series:"57X",display:"QSPI-DDR"}).length,6);
+  assert.equal(find({display:"QSPI"}).length,33);
+  assert.equal(find({display:"QSPI-DDR"}).length,25);
+  assert.equal(find({series:"57X",display:"QSPI-DDR"}).length,4);
   assert.equal(find({series:"58",display:"QSPI-DDR"}).length,0);
-  assert.equal(find({display:"EPD"}).length,13);
+  assert.equal(find({display:"EPD"}).length,8);
   const candidates = find({display:"EPD", includeUnknown:true});
-  assert.equal(candidates.filter(r => r.unknown.includes("display")).length,27);
+  assert.equal(candidates.filter(r => r.unknown.includes("display")).length,25);
   assert.equal(find({series:"55",sdadcMin:1}).length,3);
   assert.equal(find({series:"55",sdadcMin:1,includeUnknown:true}).length,4);
   assert.equal(find({series:"55",i2sMin:3,includeUnknown:true}).length,0);
@@ -85,7 +74,7 @@ test("v2.8 state gets defaults for new filters, the layout and valid selections 
   const state = store.sanitize({filters:{series:"57X",memoryUnit:"Mbit",norMin:"128"},
     selected:["SF32LB57GVD776","SF32LB57GVD776","removed"],view:"card"});
   assert.equal(state.filters.btVersion,"any");
-  assert.equal(state.filters.origin,"any");
+  assert(!("origin" in state.filters));
   assert.equal(state.filters.norMin,"128");
   assert.deepEqual(state.selected,["SF32LB57GVD776"]);
   assert.equal(state.view,"card");
@@ -101,26 +90,26 @@ test("All peripheral filters are grouped once and respect the selected part", ()
       .filter(x => catalog.peripheral(p,key,x) >= 1).map(x => x.number));
     assert.deepEqual(ids({[field]:1}),expected.sort(),key);
   }
-  assert.equal(ids({adcchMin:12}).length,13);
+  assert.equal(ids({adcchMin:12}).length,8);
   assert.equal(ids({iso7816Min:1}).length,6);
-  assert.equal(ids({search:"SWD"}).length,40);
+  assert.equal(ids({search:"SWD"}).length,33);
   assert.equal(ids({search:"CAN-FD"}).length,0);
   assert.equal(ids({search:"LIN"}).length,0);
   assert.equal(ids({search:"I3C"}).length,0);
-  assert.equal(ids({spiMin:4, uartMin:6, canMin:2}).length,6);
+  assert.equal(ids({spiMin:4, uartMin:6, canMin:2}).length,4);
   assert.deepEqual(ids({sdioMin:2,series:"55"}),["SF32LB557VD3A6"]);
 });
 
 test("FS and HS count distinct controllers, with legacy speed and role filtering", () => {
   const fs = ids({usbfsMin:1}), hs = ids({usbhsMin:1});
-  assert.equal(fs.length,34);
+  assert.equal(fs.length,29);
   assert.deepEqual(hs,ids({series:"58"}));
   assert.deepEqual(ids({usbhsMin:1,usbfsMin:1}),[]);
-  assert.equal(ids({usbMin:1}).length,40);
+  assert.equal(ids({usbMin:1}).length,33);
   assert.equal(ids({usbMin:2}).length,0);
   assert.deepEqual(ids({usbRole:"device"}),ids({series:"55"}));
-  assert.equal(ids({usbRole:"host"}).length,36);
-  assert.equal(ids({usbRole:"host", usbfsMin:1}).length,30);
+  assert.equal(ids({usbRole:"host"}).length,29);
+  assert.equal(ids({usbRole:"host", usbfsMin:1}).length,25);
   for (const p of data.products) {
     assert.equal(p.peripheralCounts.USBFS + p.peripheralCounts.USBHS, p.peripheralCounts.USB);
     assert(p.resources.some(([,url]) => url.endsWith("#page=" + p.usbPage)));

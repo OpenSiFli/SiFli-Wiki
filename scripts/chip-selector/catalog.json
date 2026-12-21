@@ -38,7 +38,7 @@
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "19 dBm",
           "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5201 EN V2.5.7 · PDF 4–5 (6.3) / CN V2.5.5 · PDF 4 (5.3)"
+          "版本依据": "DS5201 EN V2.5.7 · PDF 4–5"
         },
         "图形": {
           "GPU": "ePicasso 2.0 Lite，2D/2.5D GPU",
@@ -67,8 +67,8 @@
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "定时器输出，专用模块数待确认",
-          "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
+          "PWM": "未录入",
+          "DCMI": "未录入",
           "Free IO": "-",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "48 MHz",
@@ -92,6 +92,14 @@
           "voltage": [
             3.2,
             4.7
+          ],
+          "ioVoltage": "3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "NOR",
+              "mb": 1
+            }
           ]
         },
         {
@@ -107,6 +115,14 @@
           "voltage": [
             3.2,
             4.7
+          ],
+          "ioVoltage": "3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            }
           ]
         },
         {
@@ -122,6 +138,14 @@
           "voltage": [
             3.2,
             4.7
+          ],
+          "ioVoltage": "3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            }
           ]
         },
         {
@@ -137,6 +161,14 @@
           "voltage": [
             3.2,
             4.7
+          ],
+          "ioVoltage": "3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 16
+            }
           ]
         },
         {
@@ -152,6 +184,14 @@
           "voltage": [
             3.2,
             4.7
+          ],
+          "ioVoltage": "3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            }
           ]
         }
       ],
@@ -192,10 +232,8 @@
         "图形加速"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
-        "蓝牙版本按较新的英文规格书修订记录取 6.3，较早的中文版本标为 5.3。QFN68L 按 44 个 GPIO 统计。",
-        "Δ 为相对 Sleep 的电流增量。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "QFN68L 按 44 个 GPIO 统计。",
+        "Δ 为相对 Sleep 的电流增量。"
       ],
       "resources": [
         [
@@ -223,17 +261,6 @@
           "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        0,
-        8
-      ],
-      "psramOptionsMbit": [
-        0,
-        32,
-        64,
-        128
-      ],
-      "psram": 128,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
@@ -288,7 +315,7 @@
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "19 dBm",
           "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5202 EN V0.2.7 · PDF 4–5 (6.3) / CN V0.2.6 · PDF 4 (5.3)"
+          "版本依据": "DS5202 EN V0.2.7 · PDF 4–5"
         },
         "图形": {
           "GPU": "ePicasso 2.0 Lite，2D/2.5D GPU",
@@ -315,8 +342,8 @@
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "定时器输出，专用模块数待确认",
-          "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
+          "PWM": "未录入",
+          "DCMI": "未录入",
           "Free IO": "-",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "48 MHz",
@@ -340,6 +367,14 @@
           "voltage": [
             3.3,
             3.3
+          ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "NOR",
+              "mb": 1
+            }
           ]
         },
         {
@@ -355,6 +390,14 @@
           "voltage": [
             3.3,
             3.3
+          ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "NOR",
+              "mb": 4
+            }
           ]
         },
         {
@@ -370,6 +413,14 @@
           "voltage": [
             1.8,
             1.8
+          ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            }
           ]
         },
         {
@@ -385,6 +436,14 @@
           "voltage": [
             3.3,
             3.3
+          ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            }
           ]
         },
         {
@@ -400,6 +459,14 @@
           "voltage": [
             3.3,
             3.3
+          ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            }
           ]
         },
         {
@@ -415,6 +482,14 @@
           "voltage": [
             3.3,
             3.3
+          ],
+          "ioVoltage": "1.8 / 3.3",
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 16
+            }
           ]
         }
       ],
@@ -455,10 +530,8 @@
         "图形加速"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
-        "蓝牙版本按较新的英文规格书修订记录取 6.3，较早的中文版本标为 5.3。请按订购表区分 1.8 V 和 3.3 V 型号。",
+        "请按订购表区分 1.8 V 和 3.3 V 型号。",
         "Δ 为相对 Sleep 的电流增量。52D 使用 1.8 V 系统供电，模拟、音频和射频供电需单独核对。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。",
         "DS5202 表 4-6 的测试电压标注不一致，未沿用锂电版的处理器电流。"
       ],
       "resources": [
@@ -479,18 +552,6 @@
           "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        0,
-        8,
-        32
-      ],
-      "psramOptionsMbit": [
-        0,
-        32,
-        64,
-        128
-      ],
-      "psram": 128,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
@@ -574,7 +635,7 @@
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "定时器输出，专用模块数待确认",
+          "PWM": "未录入",
           "DCMI": "-",
           "Free IO": "-",
           "UART 波特率": "3 Mbaud",
@@ -611,7 +672,30 @@
           },
           "display": "SPI / DSPI / QSPI / 8080",
           "spiClock": "HPSYS · 48 MHz / LPSYS · 8 MHz",
-          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚"
+          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚",
+          "hcpuGpio": 28,
+          "slots": [
+            {
+              "name": "QSPI1-L",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "QSPI1-H",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "PSRAM",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "QSPI4",
+              "type": "",
+              "mb": 0
+            }
+          ]
         },
         {
           "number": "SF32LB555V4O6",
@@ -633,7 +717,30 @@
             "PDM": 1,
             "SDIO": 1
           },
-          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚"
+          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚",
+          "hcpuGpio": 55,
+          "slots": [
+            {
+              "name": "QSPI1-L",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "QSPI1-H",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "PSRAM",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "QSPI4",
+              "type": "",
+              "mb": 0
+            }
+          ]
         },
         {
           "number": "SF32LB555V436",
@@ -655,7 +762,30 @@
             "PDM": 1,
             "SDIO": 1
           },
-          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚"
+          "i2sNote": "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚",
+          "hcpuGpio": 55,
+          "slots": [
+            {
+              "name": "QSPI1-L",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "QSPI1-H",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "PSRAM",
+              "type": "OPI-P",
+              "mb": 8
+            },
+            {
+              "name": "QSPI4",
+              "type": "",
+              "mb": 0
+            }
+          ]
         },
         {
           "number": "SF32LB557VD3A6",
@@ -670,6 +800,29 @@
           "voltage": [
             1.7,
             3.6
+          ],
+          "hcpuGpio": 71,
+          "slots": [
+            {
+              "name": "QSPI1-L",
+              "type": "NOR",
+              "mb": 1
+            },
+            {
+              "name": "QSPI1-H",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "PSRAM",
+              "type": "OPI-P",
+              "mb": 16
+            },
+            {
+              "name": "QSPI4",
+              "type": "QPI-P",
+              "mb": 2
+            }
           ]
         }
       ],
@@ -710,13 +863,11 @@
         "MIPI / RGB"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
         "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
         "DS5501 概览与 USB 专章的角色标注不同。按 USB 专章及 UM5501 第 7.5 节，仅支持设备模式。",
         "DS5501 表 0-1 按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。",
-        "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量待确认。",
-        "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量未录入。",
+        "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。"
       ],
       "resources": [
         [
@@ -740,16 +891,6 @@
           "https://docs.sifli.com/projects/sdk/latest/sf32lb55x/index.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        8,
-        32
-      ],
-      "psramOptionsMbit": [
-        32,
-        64,
-        144
-      ],
-      "psram": 144,
       "btVersion": "5.2",
       "btMode": "le",
       "i2sMode": "master",
@@ -833,8 +974,8 @@
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "定时器输出，专用模块数待确认",
-          "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
+          "PWM": "未录入",
+          "DCMI": "未录入",
           "Free IO": "-",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 8 MHz",
@@ -858,6 +999,24 @@
           "voltage": [
             1.7,
             3.6
+          ],
+          "hcpuGpio": 79,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 1
+            },
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "OPI-P",
+              "mb": 16
+            }
           ]
         },
         {
@@ -873,6 +1032,24 @@
           "voltage": [
             1.7,
             3.6
+          ],
+          "hcpuGpio": 79,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 0.5
+            },
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            },
+            {
+              "name": "MPI2",
+              "type": "OPI-P",
+              "mb": 4
+            }
           ]
         },
         {
@@ -889,7 +1066,25 @@
             1.7,
             3.6
           ],
-          "display": "SPI / DSPI / QSPI-DDR"
+          "display": "SPI / DSPI / QSPI-DDR",
+          "hcpuGpio": 24,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 0.5
+            },
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "OPI-P",
+              "mb": 16
+            }
+          ]
         },
         {
           "number": "SF32LB563UCN26",
@@ -905,7 +1100,25 @@
             1.7,
             3.6
           ],
-          "display": "SPI / DSPI / QSPI-DDR"
+          "display": "SPI / DSPI / QSPI-DDR",
+          "hcpuGpio": 24,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 0.5
+            },
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            },
+            {
+              "name": "MPI2",
+              "type": "",
+              "mb": 0
+            }
+          ]
         },
         {
           "number": "SF32LB561UBN26",
@@ -921,7 +1134,25 @@
             1.7,
             3.6
           ],
-          "display": "SPI / DSPI / QSPI-DDR"
+          "display": "SPI / DSPI / QSPI-DDR",
+          "hcpuGpio": 24,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 0.5
+            },
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "MPI2",
+              "type": "",
+              "mb": 0
+            }
+          ]
         },
         {
           "number": "SF32LB560UNN26",
@@ -937,7 +1168,25 @@
             1.7,
             3.6
           ],
-          "display": "SPI / DSPI / QSPI-DDR"
+          "display": "SPI / DSPI / QSPI-DDR",
+          "hcpuGpio": 24,
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 0.5
+            },
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "",
+              "mb": 0
+            }
+          ]
         }
       ],
       "peripheralCounts": {
@@ -977,13 +1226,11 @@
         "CAN"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
         "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
         "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "SF32LB566VCB36 的 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。",
+        "566 子系列的启动 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。",
         "QFN68L 按型号指南仅筛选 QSPI，DPI、8080 和 JDI 请选 WBBGA175 并核对引脚。",
-        "CAN1 已由规格书内存映射与中断表确认。GPIO 随 QFN68L 与 WBBGA175 封装变化。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "CAN1 已由规格书内存映射与中断表确认。GPIO 随 QFN68L 与 WBBGA175 封装变化。"
       ],
       "resources": [
         [
@@ -1011,18 +1258,6 @@
           "https://docs.sifli.com/projects/sdk/latest/sf32lb56x/index.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        4,
-        8
-      ],
-      "psramOptionsMbit": [
-        0,
-        32,
-        64,
-        96,
-        128
-      ],
-      "psram": 128,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
@@ -1121,6 +1356,23 @@
           "voltage": [
             3,
             4.7
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 16
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
           ]
         },
         {
@@ -1136,6 +1388,23 @@
           "voltage": [
             3,
             4.7
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            },
+            {
+              "name": "MPI2",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
           ]
         },
         {
@@ -1151,6 +1420,23 @@
           "voltage": [
             3,
             4.7
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 16
+            },
+            {
+              "name": "MPI2",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
           ]
         },
         {
@@ -1166,55 +1452,24 @@
           "voltage": [
             3,
             4.7
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 16
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
           ]
-        },
-        {
-          "number": "SF32LB573UB766",
-          "package": "QFN68",
-          "packageDimensionsMM": "7×7×0.9",
-          "packagePitchMM": 0.35,
-          "embedded": "OPI-PSRAM 32 Mbit + NOR (128 + 64) Mbit",
-          "norFlashMbit": 192,
-          "psramMbit": 32,
-          "gpio": 46,
-          "gpo": null,
-          "voltage": [
-            3,
-            4.7
-          ],
-          "wiki": true
-        },
-        {
-          "number": "SF32LB573UB776",
-          "package": "QFN68",
-          "packageDimensionsMM": "7×7×1.1",
-          "packagePitchMM": 0.35,
-          "embedded": "OPI-PSRAM 32 Mbit + NOR (128 + 128) Mbit",
-          "norFlashMbit": 256,
-          "psramMbit": 32,
-          "gpio": 46,
-          "gpo": null,
-          "voltage": [
-            3,
-            4.7
-          ],
-          "wiki": true
-        },
-        {
-          "number": "SF32LB575UC7N6",
-          "package": "QFN68",
-          "packageDimensionsMM": "7×7×0.9",
-          "packagePitchMM": 0.35,
-          "embedded": "OPI-PSRAM 64 Mbit + NOR (128) Mbit",
-          "norFlashMbit": 128,
-          "psramMbit": 64,
-          "gpio": 46,
-          "gpo": null,
-          "voltage": [
-            3,
-            4.7
-          ],
-          "wiki": true
         }
       ],
       "peripheralCounts": {
@@ -1254,11 +1509,9 @@
         "图形加速"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
         "VCC 系统输入范围为 3.0–4.7 V，开机电压为 3.5 V ±10%。",
         "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
-        "DS5701 / DS5702 V0.2.3 为草稿，参数可能调整。BGA112 的 6 个仅输出引脚不计入 GPIO 数。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
       ],
       "resources": [
         [
@@ -1286,17 +1539,6 @@
           "https://wiki.sifli.com/hardware/SF32LB57x-HW-Application.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        0,
-        128
-      ],
-      "psramOptionsMbit": [
-        0,
-        32,
-        64,
-        128
-      ],
-      "psram": 128,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "tdm",
@@ -1395,6 +1637,23 @@
           "voltage": [
             2.97,
             3.63
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 1
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
           ]
         },
         {
@@ -1410,6 +1669,23 @@
           "voltage": [
             2.97,
             3.63
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "MPI2",
+              "type": "OPI-P",
+              "mb": 4
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
           ]
         },
         {
@@ -1425,6 +1701,23 @@
           "voltage": [
             2.97,
             3.63
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 16
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 16
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
           ]
         },
         {
@@ -1440,39 +1733,24 @@
           "voltage": [
             2.97,
             3.63
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 16
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 16
+            },
+            {
+              "name": "MPI3",
+              "type": "NOR",
+              "mb": 16
+            }
           ]
-        },
-        {
-          "number": "SF32LB57ZVN3N6",
-          "package": "BGA112",
-          "packageDimensionsMM": "5.4×4.4×0.98",
-          "packagePitchMM": 0.4,
-          "embedded": "NOR 8 Mbit",
-          "norFlashMbit": 8,
-          "psramMbit": 0,
-          "gpio": 58,
-          "gpo": 6,
-          "voltage": [
-            2.97,
-            3.63
-          ],
-          "wiki": true
-        },
-        {
-          "number": "SF32LB57ZVN7N6",
-          "package": "BGA112",
-          "packageDimensionsMM": "5.4×4.4×0.98",
-          "packagePitchMM": 0.4,
-          "embedded": "NOR 128 Mbit",
-          "norFlashMbit": 128,
-          "psramMbit": 0,
-          "gpio": 58,
-          "gpo": 6,
-          "voltage": [
-            2.97,
-            3.63
-          ],
-          "wiki": true
         }
       ],
       "peripheralCounts": {
@@ -1512,12 +1790,10 @@
         "图形加速"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
         "订购表标称供电 3.3 V，PVDD 工作范围见 DS5702 表 4-1。",
         "接收峰值电流按产品特性的 BR 条目填写。草稿框图另标 2.0 mA。",
         "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
-        "DS5701 / DS5702 V0.2.3 为草稿，参数可能调整。BGA112 的 6 个仅输出引脚不计入 GPIO 数。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
       ],
       "resources": [
         [
@@ -1537,18 +1813,6 @@
           "https://docs.sifli.com/projects/sdk/latest/sf32lb57x/index.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        0,
-        8,
-        128,
-        256
-      ],
-      "psramOptionsMbit": [
-        0,
-        64,
-        128
-      ],
-      "psram": 128,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "tdm",
@@ -1631,8 +1895,8 @@
         },
         "外设": {
           "USB": "USB 2.0 HS",
-          "PWM": "定时器输出，专用模块数待确认",
-          "DCMI": "旧版列出 SPI / DVP，独立 DCMI 数量待确认",
+          "PWM": "未录入",
+          "DCMI": "未录入",
           "Free IO": "-",
           "UART 波特率": "6 Mbaud",
           "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 24 MHz",
@@ -1656,6 +1920,23 @@
           "voltage": [
             1.7,
             3.6
+          ],
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 1
+            },
+            {
+              "name": "MPI1",
+              "type": "OPI-P",
+              "mb": 8
+            },
+            {
+              "name": "MPI2",
+              "type": "OPI-P",
+              "mb": 8
+            }
           ]
         },
         {
@@ -1671,6 +1952,23 @@
           "voltage": [
             1.7,
             3.6
+          ],
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "MPI1",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "MPI2",
+              "type": "HPI-P",
+              "mb": 32
+            }
           ]
         },
         {
@@ -1686,6 +1984,23 @@
           "voltage": [
             1.7,
             3.6
+          ],
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 1
+            },
+            {
+              "name": "MPI1",
+              "type": "HPI-P",
+              "mb": 16
+            },
+            {
+              "name": "MPI2",
+              "type": "HPI-P",
+              "mb": 16
+            }
           ]
         },
         {
@@ -1701,39 +2016,24 @@
           "voltage": [
             1.7,
             3.6
+          ],
+          "slots": [
+            {
+              "name": "MPI5",
+              "type": "NOR",
+              "mb": 4
+            },
+            {
+              "name": "MPI1",
+              "type": "HPI-P",
+              "mb": 32
+            },
+            {
+              "name": "MPI2",
+              "type": "HPI-P",
+              "mb": 32
+            }
           ]
-        },
-        {
-          "number": "SF32LB580VNN36",
-          "package": "BGA256",
-          "packageDimensionsMM": "8.5×6.5×0.94",
-          "packagePitchMM": 0.4,
-          "embedded": "NOR 8 Mbit",
-          "norFlashMbit": 8,
-          "psramMbit": 0,
-          "gpio": 154,
-          "gpo": 6,
-          "voltage": [
-            1.7,
-            3.6
-          ],
-          "wiki": true
-        },
-        {
-          "number": "SF32LB581VCN36",
-          "package": "BGA256",
-          "packageDimensionsMM": "8.5×6.5×0.94",
-          "packagePitchMM": 0.4,
-          "embedded": "OPI-PSRAM 64 Mbit + NOR 8 Mbit",
-          "norFlashMbit": 8,
-          "psramMbit": 64,
-          "gpio": 154,
-          "gpo": 6,
-          "voltage": [
-            1.7,
-            3.6
-          ],
-          "wiki": true
         }
       ],
       "peripheralCounts": {
@@ -1773,11 +2073,9 @@
         "MIPI 显示"
       ],
       "notes": [
-        "外设数量表示控制器或通路实例。引脚复用、合封占用与板级连接可能限制同时使用，设计前需复核引脚表。未确认数量保留为空值。",
         "单路 HS USB 也支持全速模式，按最高速率计为 1 路 HS USB。",
         "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。",
-        "其余扩展参数沿用原选型资料或官网产品概述，来源可能存在版本差异。功耗需按测试条件进一步确认。"
+        "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。"
       ],
       "resources": [
         [
@@ -1805,17 +2103,6 @@
           "https://docs.sifli.com/projects/sdk/latest/sf32lb58x/index.html"
         ]
       ],
-      "norFlashOptionsMbit": [
-        8,
-        32,
-        64
-      ],
-      "psramOptionsMbit": [
-        128,
-        256,
-        512
-      ],
-      "psram": 512,
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "master",
@@ -2065,19 +2352,13 @@
     }
   ],
   "date": "2026-12-21",
-  "version": "2.10",
+  "version": "2.11",
   "sources": [
     {
       "id": "index",
       "name": "思澈官方产品资料汇总",
       "url": "https://wiki.sifli.com/docs/product-index.html",
       "scope": "芯片规格书、产品简介及用户手册。"
-    },
-    {
-      "id": "guide",
-      "name": "思澈芯片型号指南",
-      "url": "https://wiki.sifli.com/silicon/%E8%8A%AF%E7%89%87%E5%9E%8B%E5%8F%B7%E6%8C%87%E5%8D%97.html",
-      "scope": "标有“Wiki 补充”的料号见型号指南，未列入对应版本订购表，订货前请核实。"
     },
     {
       "id": "lcdc",

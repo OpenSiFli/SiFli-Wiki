@@ -17,7 +17,7 @@ function createComparison(context) {
       if (g === "外设" && k === "I²S 模式与格式" && p.part.i2sNote) return p.part.i2sNote;
       if (g === "外设" && k === "SPI 时钟" && p.part.spiClock) return p.part.spiClock;
       if (g === "图形" && k === "显示接口") return catalog.displayFor(p, p.part);
-      if (g === "外设" && configurableCount(k)) {
+      if (g === "外设" && (configurableCount(k) || Object.hasOwn(p.part.peripheralCounts ?? {}, k))) {
         const n = peripheral(p, k, p.part);
         return n == null ? null : String(n);
       }
@@ -83,7 +83,7 @@ function createComparison(context) {
       {
         group: "系列概览",
         name: "料号来源",
-        get: (p) => p.part?.wiki ? "Wiki 补充，订购信息待确认" : p.partDataNote,
+        get: (p) => p.partDataNote,
       },
       {
         group: "系列概览",
@@ -96,9 +96,9 @@ function createComparison(context) {
         get: (p) => {
           const n = peripheral(p, x.key, p.part);
           return Array.isArray(n)
-            ? n.map((v) => v ?? "待确认").join(" / ")
+            ? n.map((v) => v ?? "未录入").join(" / ")
             : n == null
-              ? "待确认"
+              ? "未录入"
               : String(n);
         },
       })),
@@ -111,11 +111,10 @@ function createComparison(context) {
       ),
       {
         group: "资料与核对",
-        name: "需要核对的信息",
+        name: "参数说明",
         get: (p) => p.notes.join("\n"),
       },
-      { group: "资料与核对", name: "产品资料", get: (p) => p.part?.wiki
-        ? DATA.sources.find(s => s.id === "guide").url : p.datasheet.url + "#page=" + p.datasheet.pdfPage },
+      { group: "资料与核对", name: "产品资料", get: (p) => p.datasheet.url + "#page=" + p.datasheet.pdfPage },
     ];
   }
 
@@ -151,17 +150,17 @@ function createComparison(context) {
     const ps = selection();
     if (store.state.diffOnly)
       rows = rows.filter(
-        (r) => new Set(ps.map((p) => normal(r.get(p) ?? "待确认"))).size > 1,
+        (r) => new Set(ps.map((p) => normal(r.get(p) ?? "未录入"))).size > 1,
       );
     return rows;
   }
   function cellContent(row, p) {
     const value = row.get(p);
     if (row.name === "产品资料") {
-      const label = p.part?.wiki ? "思澈芯片型号指南" : p.datasheet.code + " · PDF " + p.datasheet.pdfPage;
+      const label = p.datasheet.code + " · PDF " + p.datasheet.pdfPage;
       return `<a href="${esc(value)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
     }
-    return value == null ? "待确认 · 未录入该字段" : esc(value);
+    return value == null ? "未录入" : esc(value);
   }
   function renderCompare() {
     const ps = selection();
@@ -170,7 +169,7 @@ function createComparison(context) {
     const body = rows
       .map((row) => {
         const values = ps.map((p) => row.get(p));
-        const diff = new Set(values.map((v) => normal(v ?? "待确认"))).size > 1;
+        const diff = new Set(values.map((v) => normal(v ?? "未录入"))).size > 1;
         let heading = "";
         if (group !== row.group) {
           group = row.group;
@@ -180,7 +179,7 @@ function createComparison(context) {
       })
       .join("");
     $("compareHint").textContent =
-      `${ps.length} 个料号 · 当前显示 ${rows.length} 项 · 浅蓝色标出差异 · “-”保留原资料含义，缺失字段显示为待确认`;
+      `${ps.length} 个料号 · 当前显示 ${rows.length} 项 · 浅蓝色标出差异 · 缺失字段显示为“未录入”`;
     $("compareTable").innerHTML =
       `<table class="data-table compare-table"><thead><tr><th>参数 / 条件</th>${ps.map((p) => `<th>${esc(p.name)}<span class="source-line">${esc(p.seriesName)} · ${esc(sourceName(p))}</span><button class="remove-compare" data-remove-selected="${p.id}">从对比移除 ×</button></th>`).join("")}</tr></thead><tbody>${body || `<tr><td colspan="${ps.length + 1}">当前分组没有可显示的差异项。</td></tr>`}</tbody></table>`;
     context.i18n?.apply();

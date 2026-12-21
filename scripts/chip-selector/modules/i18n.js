@@ -28,12 +28,12 @@ function createI18n(storage) {
       [
         /^(\d+) 个料号匹配 · (\d+) 项筛选条件(.*?) · 最多对比 (\d+) 个料号$/,
         (_, n, f, u, max) =>
-          `${count(n, "matching part")} · ${count(f, "active filter")}${u.replace(/ · (\d+) 个系列含待确认项/, (_, k) => ` · ${count(k, "family", "families")} with unknown values`)} · Compare up to ${max} parts`,
+          `${count(n, "matching part")} · ${count(f, "active filter")}${u.replace(/ · (\d+) 个系列含未录入参数/, (_, k) => ` · ${count(k, "family", "families")} with missing data`)} · Compare up to ${max} parts`,
       ],
       [
         /^(\d+) 个料号 · 当前显示 (\d+) 项 · 浅蓝色标出差异.*$/,
         (_, n, r) =>
-          `${count(n, "part")} · ${count(r, "parameter")} shown · Differences highlighted in light blue · A dash retains its source meaning. Missing fields are marked Unknown.`,
+          `${count(n, "part")} · ${count(r, "parameter")} shown · Differences highlighted in light blue · Missing fields are marked “Not recorded”.`,
       ],
       [
         /^最多对比 (\d+) 个料号，请先移除一个候选$/,

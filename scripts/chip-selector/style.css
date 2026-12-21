@@ -3319,16 +3319,6 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
 .sku-results tbody td { padding-block:10px; }
 .sku-results th:first-child, .sku-results td:first-child { min-width:180px; }
 .sku-results th:nth-child(2), .sku-results td:nth-child(2) { min-width:140px; }
-.part-source {
-  display:inline-block;
-  margin-left:6px;
-  padding:1px 5px;
-  border-radius:4px;
-  background:var(--amber);
-  color:#80520d;
-  font-weight:600;
-  font-size:11px;
-}
 .dialog p, .dialog li, .dialog .data-table td, .dialog .resource-link { font-size:13px; }
 .dialog .notice { margin-top:16px; }
 .parts-table .focused-part td { background:var(--selected); }

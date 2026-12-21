@@ -6,8 +6,8 @@ const assert = require("node:assert/strict");
 const read = name => fs.readFileSync(path.join(__dirname, name), "utf8").replace(/\r\n/g, "\n");
 const output = path.resolve(__dirname, "../../source/_static/芯片选型对比.html");
 
-function compile() {
-  const data = JSON.parse(read("catalog.json"));
+function compile(input = JSON.parse(read("catalog.json"))) {
+  const data = structuredClone(input);
   const parts = new Set(), packages = new Set(), families = new Set();
   const roles = {
     master: "仅主模式，PCM 最高 24 位",
@@ -19,11 +19,15 @@ function compile() {
     families.add(p.id);
     const ds = p.datasheet;
     const items = p.orderingParts;
+    assert(items.length && items.every(x => !x.wiki), "公开目录不应包含内部料号。");
     const specs = p.specs;
     const distinct = field => [...new Set(items.map(item => item[field]))];
     for (const x of items) {
       assert(/^SF32LB[A-Z0-9]+$/.test(x.number) && !parts.has(x.number), x.number);
       parts.add(x.number);
+      const total = nor => x.slots.reduce((sum, s) => sum + ((s.type === "NOR") === nor ? s.mb * 8 : 0), 0);
+      assert.equal(total(true), x.norFlashMbit, x.number + " NOR");
+      assert.equal(total(false), x.psramMbit, x.number + " PSRAM");
       assert(x.voltage[0] > 0 && x.voltage[0] <= x.voltage[1], x.number);
       for (const n of [x.norFlashMbit, x.psramMbit, x.gpio])
         assert(Number.isInteger(n) && n >= 0, x.number);
@@ -52,7 +56,6 @@ function compile() {
       [`USB · ${p.manual.code} CN PDF ${p.manual.usbPage}`, p.manual.url + "#page=" + p.manual.usbPage],
       [`I²S · ${p.manual.code} CN PDF ${p.manual.i2sPage}`, p.manual.url + "#page=" + p.manual.i2sPage],
       [`SWD · ${ds.code} PDF ${p.debugPage}`, ds.url + "#page=" + p.debugPage]);
-    if (items.some(x => x.wiki)) p.resources.push(["思澈芯片型号指南", data.sources.find(s => s.id === "guide").url]);
     for (const [,url] of p.resources) assert.equal(new URL(url).protocol, "https:");
     specs.封装 = {封装: distinct("packageDetail").join("\n")};
     for (const [key,name] of [["psramMbit","合封PSRAM容量"], ["norFlashMbit","合封Flash容量"]])
@@ -67,19 +70,18 @@ function compile() {
       if (name in specs.外设) continue;
       const counts = items.map(x => name === "GPIO" ? x.gpio :
         Object.hasOwn(x.peripheralCounts ?? {}, name) ? x.peripheralCounts[name] : p.peripheralCounts[name]);
-      specs.外设[name] = [...new Set(counts.map(n => n ?? "待确认"))].join(" / ");
+      specs.外设[name] = [...new Set(counts.map(n => n ?? "未录入"))].join(" / ");
     }
   }
   data.packageOptions = [...packages].sort((a,b) => a.localeCompare(b, "en", {numeric:true}));
   return data;
 }
 
-function bundle() {
-  const data = compile();
+function bundle(input) {
+  const data = compile(input);
   const items = data.products.flatMap(p => p.orderingParts);
   const replacements = {
     SERIES_COUNT: data.products.length, PART_COUNT: items.length, DATE: data.date,
-    DS_COUNT: items.filter(x => !x.wiki).length, WIKI_COUNT: items.filter(x => x.wiki).length,
     VERSION: data.version,
   };
   const modules = fs.readdirSync(path.join(__dirname, "modules")).filter(n => n.endsWith(".js")).sort();
@@ -117,4 +119,4 @@ if (require.main === module) {
     console.log(output);
   }
 }
-module.exports = {compile};
+module.exports = {compile, bundle};

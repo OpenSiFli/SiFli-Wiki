@@ -24,9 +24,6 @@ function createResultsView(context) {
       />加入对比</label
     >`;
   }
-  function originBadge(part) {
-    return part.wiki ? '<span class="part-source">Wiki 补充</span>' : "";
-  }
   function detailButton(p, x) {
     return `<button type="button" class="part-detail" data-detail="${p.id}" aria-label="查看 ${esc(x.number)} 详情">详情 ${icon("arrow")}</button>`;
   }
@@ -47,7 +44,7 @@ function createResultsView(context) {
           ${states
             .map(
               ({ part: x, visible, unknown }) =>
-                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${originBadge(x)}${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 待确认 " + unknown.map((k) => esc(labels[k] || k)).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
+                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 未录入 " + unknown.map((k) => esc(labels[k] || k)).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
             )
             .join("")}
         </tbody>
@@ -75,7 +72,7 @@ function createResultsView(context) {
       </div>
       <p class="product-desc">${esc(p.summary)}</p>
       ${unknown.length
-        ? `<div class="status-warning">含待确认条件 · ${unknown.map((k) => esc(labels[k] || k)).join("、")}</div>`
+        ? `<div class="status-warning">未录入参数 · ${unknown.map((k) => esc(labels[k] || k)).join("、")}</div>`
         : ""}
       <div class="metric-grid">
         <div>
@@ -120,13 +117,7 @@ function createResultsView(context) {
         ${partsTable(p, matches)}
       </details>
       <div class="product-alert">
-        ${icon("info")}<span
-          >${matches.some(x => !x.part.wiki) ? esc(p.partDataNote) : ""}${matches.some(x => x.part.wiki)
-            ? " Wiki 补充料号需另行核实订购信息。"
-            : ""}${p.datasheet.status === "草稿"
-            ? " 草稿版，参数可能调整。"
-            : ""}</span
-        >
+        ${icon("info")}<span>${esc(p.partDataNote)}</span>
       </div>
       <div class="product-bottom">
         <button class="detail-button" data-detail="${p.id}">
@@ -200,7 +191,7 @@ function createResultsView(context) {
   function resultTable(list) {
     return /* HTML */ `<div class="list-intro">
         <span>匹配料号列表</span
-        ><small>点击详情查看外设与接口。Wiki 补充型号需核实订购信息。</small>
+        ><small>点击详情查看外设与接口。</small>
       </div>
       <table class="data-table sku-results">
         <caption class="sr-only">
@@ -230,8 +221,8 @@ function createResultsView(context) {
                        class="${i === 0 ? "series-start " : ""}${store.state.selected.includes(x.number) ? "row-selected" : ""}">
                     <td data-label="完整料号 / 系列">
                       <button class="detail-button sku-number" data-detail="${p.id}">${esc(x.number)}</button>
-                      <span class="sku-family">${esc(p.name)}${originBadge(x)}</span>
-                      ${unknown.length ? `<span class="sku-warning">待确认 · ${unknown.map(k => esc(labels[k] || k)).join("、")}</span>` : ""}
+                      <span class="sku-family">${esc(p.name)}</span>
+                      ${unknown.length ? `<span class="sku-warning">未录入 · ${unknown.map(k => esc(labels[k] || k)).join("、")}</span>` : ""}
                     </td>
                     <td data-label="封装 / 供电">
                       <span class="sku-package">${esc(x.package)}</span>

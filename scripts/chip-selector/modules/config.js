@@ -22,7 +22,6 @@ function createConfig(DATA) {
     search: "",
     bluetooth: "any",
     btVersion: "any",
-    origin: "any",
     i2sMode: "any",
     coremark: "0",
     package: "any",
@@ -39,7 +38,6 @@ function createConfig(DATA) {
     search: "搜索",
     bluetooth: "蓝牙",
     btVersion: "蓝牙版本",
-    origin: "料号来源",
     i2sMode: "I²S 模式",
     coremark: "CoreMark",
     package: "封装",
@@ -49,7 +47,7 @@ function createConfig(DATA) {
     sramMin: "SRAM 最小容量",
     norMin: "NOR Flash 最小容量",
     psramMin: "PSRAM 最小容量",
-    includeUnknown: "包含待确认",
+    includeUnknown: "包含未录入参数",
   };
   for (const p of DATA.peripherals) {
     labels[p.key] = p.label;
@@ -61,7 +59,6 @@ function createConfig(DATA) {
     bluetooth: ["any", "dual", "ble", "le"],
     btVersion: ["any", ...new Set(DATA.products.map(p => p.btVersion))],
     i2sMode: ["any", "slave", "tdm"],
-    origin: ["any", "datasheet", "wiki"],
     coremark: ["0", "1000", "1500", "2000"],
     package: ["any", "QFN", "BGA", ...DATA.packageOptions],
     voltage: ["any", "1.8", "3.3", "lithium"],
