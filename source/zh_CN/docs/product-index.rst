@@ -6,7 +6,7 @@
 
 .. tip::
 
-   不确定适合的芯片型号？可使用 `芯片选型对比工具 <../_static/芯片选型对比.html>`__，按需求筛选并比较产品规格。
+   使用 `芯片选型对比工具 <../_static/芯片选型对比.html?lang=zh>`__ 按料号、供电和接口筛选，或查看 :doc:`芯片型号指南 <../silicon/芯片型号指南>` 中的蓝牙版本和接口对比表。
 
 .. rst-class:: product-index
 
@@ -40,8 +40,8 @@ SF32LB57x - 锂电池供电版本
 
       **开发资料**
       
-      * SDK文档（`查看 <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html>`__）
-      * API参考（`查看 <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html>`__）
+      * SDK文档（`查看 <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/index.html>`__）
+      * API参考（`查看 <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/api/index.html>`__）
 
 
 SF32LB57X - 3.3V供电版本
@@ -71,8 +71,8 @@ SF32LB57X - 3.3V供电版本
 
       **开发资料**
       
-      * SDK文档（`查看 <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html>`__）
-      * API参考（`查看 <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html>`__）
+      * SDK文档（`查看 <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/index.html>`__）
+      * API参考（`查看 <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/api/index.html>`__）
 
 
 

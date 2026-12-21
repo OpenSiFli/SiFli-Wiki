@@ -1,0 +1,92 @@
+// Check the production catalog, including source attribution and family/part overrides.
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const { readFileSync } = require("node:fs");
+const { resolve } = require("node:path");
+const { compile } = require("./build.cjs");
+const { createConfig } = require("./modules/config");
+const { createCatalog } = require("./modules/catalog");
+const { createStore } = require("./modules/store");
+
+const data = compile();
+const config = createConfig(data);
+const catalog = createCatalog(data, config, () => ({ sort: "series", filters: config.defaultFilters }));
+const find = filters => catalog.results({ ...config.defaultFilters, ...filters }).flatMap(r => r.matches);
+const ids = filters => find(filters).map(r => r.part.number).sort();
+
+test("Both guides and the selector agree on full SF32LB part numbers and ordering sources", () => {
+  const all = ids({});
+  assert.equal(all.length, 40);
+  assert.equal(ids({origin:"datasheet"}).length, 33);
+  for (const lang of ["zh_CN", "en"]) {
+    const guide = readFileSync(resolve(__dirname, "../../source", lang, "silicon/芯片型号指南.md"), "utf8");
+    const rows = [...guide.matchAll(/^\| (SF32LB\w{6,}) († )?\|/gm)];
+    assert.deepEqual(rows.map(r => r[1]).sort(), all);
+    assert.deepEqual(rows.filter(r => r[2]).map(r => r[1]).sort(), ids({origin:"wiki"}));
+    const summary = [...guide.matchAll(/^\| (SF32LB\w{3}) \| ([^|]+) \| (\d+) \| (\d+) \| [^|]+ \| (\d+) \| (\d+) \| (\d+) \| (\w+) \|/gm)];
+    assert.equal(summary.length, 9);
+    for (const [,name,bt,i2c,i2s,uart,spi,pdm,usb] of summary) {
+      const p = data.products.find(p => p.name === name || p.orderingParts.some(x => x.number.startsWith(name)));
+      assert.equal(p.usb,usb);
+      assert(bt.endsWith(p.btVersion));
+      for (const x of p.orderingParts.filter(x => name === p.name || x.number.startsWith(name))) {
+        const counts = ["I2C","I2S","UART","SPI","PDM"].map(k => catalog.peripheral(p,k,x));
+        assert.deepEqual(counts,[i2c,i2s,uart,spi,pdm].map(Number),x.number);
+      }
+    }
+  }
+});
+
+test("57 supply, storage, interface counts and case-sensitive family suffix", () => {
+  assert.equal(ids({search:"57"}).length, 13);
+  assert.equal(ids({search:"57x"}).length, 7);
+  assert.equal(ids({search:"57X"}).length, 6);
+  assert.equal(ids({search:"55X"}).length, 4);
+  assert.equal(ids({search:"52x"}).length, 5);
+  assert.equal(ids({search:"52X"}).length, 6);
+  assert.equal(ids({search:"sf32lb57x", voltage:"lithium"}).length, 7);
+  assert.equal(ids({search:"SF32LB57X", voltage:"3.3"}).length, 6);
+  assert.deepEqual(ids({series:"57", voltage:"3.3"}), []);
+  assert.deepEqual(ids({series:"57X", voltage:"lithium"}), []);
+  assert.equal(ids({i2sMode:"tdm", i2cMin:4, i2sMin:2, btVersion:"6.3"}).length, 13);
+  assert.deepEqual(ids({series:"57X", norMin:32, psramMin:16}), ["SF32LB57GVD776"]);
+  assert.deepEqual(ids({series:"57X", memoryUnit:"Mbit", norMin:256, psramMin:128}), ["SF32LB57GVD776"]);
+  assert.deepEqual(ids({series:"57", norMin:24, origin:"wiki"}), ["SF32LB573UB766","SF32LB573UB776"]);
+});
+
+test("Use exact 55x parts and 56x packages instead of family maximums", () => {
+  assert.deepEqual(ids({series:"55", i2sMin:2}), ["SF32LB557VD3A6"]);
+  assert.equal(ids({series:"55", i2cMin:5}).length, 3);
+  assert.equal(ids({series:"55", gpioMin:114}).length, 0);
+  assert.equal(ids({series:"55", bluetooth:"dual"}).length, 0);
+  assert.equal(ids({series:"55", btVersion:"5.2", bluetooth:"ble"}).length, 4);
+  assert.equal(ids({series:"56", package:"QFN", display:"RGB"}).length, 0);
+  assert.equal(ids({series:"56", search:"RGB"}).length, 2);
+  assert.equal(ids({series:"55", search:"MIPI"}).length, 3);
+  assert.deepEqual(ids({search:"I²S"}),ids({search:"I2S"}));
+  assert.deepEqual(ids({search:"CAN"}),ids({canMin:1}));
+});
+
+test("Unknown conditions follow each part and cannot override a failed condition", () => {
+  assert.equal(find({display:"QSPI"}).length,40);
+  assert.equal(find({display:"QSPI-DDR"}).length,30);
+  assert.equal(find({series:"57X",display:"QSPI-DDR"}).length,6);
+  assert.equal(find({series:"58",display:"QSPI-DDR"}).length,0);
+  assert.equal(find({display:"EPD"}).length,13);
+  const candidates = find({display:"EPD", includeUnknown:true});
+  assert.equal(candidates.filter(r => r.unknown.includes("display")).length,27);
+  assert.equal(find({series:"55",sdadcMin:1}).length,3);
+  assert.equal(find({series:"55",sdadcMin:1,includeUnknown:true}).length,4);
+  assert.equal(find({series:"55",i2sMin:3,includeUnknown:true}).length,0);
+});
+
+test("v2.8 state gets defaults for new filters, the layout and valid selections are preserved", () => {
+  const store = createStore(data,config,catalog,{},()=>{});
+  const state = store.sanitize({filters:{series:"57X",memoryUnit:"Mbit",norMin:"128"},
+    selected:["SF32LB57GVD776","SF32LB57GVD776","removed"],view:"card"});
+  assert.equal(state.filters.btVersion,"any");
+  assert.equal(state.filters.origin,"any");
+  assert.equal(state.filters.norMin,"128");
+  assert.deepEqual(state.selected,["SF32LB57GVD776"]);
+  assert.equal(state.view,"card");
+});

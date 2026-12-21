@@ -1,103 +1,18 @@
 # 思澈选型手册
 
-**[*芯片、模组规格书与用户手册*](https://wiki.sifli.com/docs/product-index.html) **
+<a href="../_static/芯片选型对比.html?lang=zh">芯片选型对比工具</a> 可按系列、供电、蓝牙版本、接口数量和存储容量筛选 **40 个 SF32LB 料号**，支持差异对比和 CSV 导出。
 
+## 如何选择芯片
 
+1. **确定供电方式。** SF32LB57x 面向锂电池供电，SF32LB57X 使用稳压 3.3 V。SF32LB52 系列也区分大小写，其中 SF32LB52D 使用 1.8 V 系统供电。
+2. **核对接口。** 在[芯片型号指南](芯片型号指南.md)中查看各型号的 I²C、I²S、蓝牙和 USB 规格。外接音频器件时先确定由哪一侧提供时钟。
+3. **确认完整料号。** 比较封装和合封存储，再对照[产品资料汇总](../docs/product-index.rst)中的规格书订购表及硬件设计指南核对引脚。标有“Wiki 补充”的料号需另行确认供货状态。
 
-<!-- 
-```{tip}
-不确定适合的芯片型号？可使用[芯片选型对比工具](https://wiki.sifli.com/_static/%E8%8A%AF%E7%89%87%E9%80%89%E5%9E%8B%E5%AF%B9%E6%AF%94.html)，按需求筛选并比较产品规格。
-```
-
-[中文规格书55x]: https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf
-[英文规格书55x]:https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-Datasheet%20V1p7p2.pdf 
-[中文简介55x]: https://downloads.sifli.com/silicon/PB0001-SF32LB55x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V1p3.pdf
-[英文简介55x]: https://downloads.sifli.com/silicon/PB0001-SF32LB55x-Product%20Brief%20V1p3.pdf
-[中文用户手册55x]: https://downloads.sifli.com/docs/user%20manual/SF32LB55x/UM5501-SF32LB55x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p3p4.pdf 
-[英文用户手册55x]: https://downloads.sifli.com/docs/user%20manual/SF32LB55x/UM5501-SF32LB55x-User%20manual%20V0p3p4.pdf 
-
-
-[中文规格书58x]: https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf
-[英文规格书58x]: https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-Datasheet%20V1p8p9.pdf
-[中文简介58x]: https://downloads.sifli.com/docs/Product%20Brief/SF32LB58x/PB5801-SF32LB58x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf
-[英文简介58x]: https://downloads.sifli.com/docs/Product%20Brief/SF32LB58x/PB5801-SF32LB58x-Product%20Brief%20V0p9.pdf
-[中文用户手册58x]: https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p4p6.pdf 
-[英文用户手册58x]: https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-User%20mannual%20V0p4p6.pdf 
-
-
-[中文规格书56x]: https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf
-[英文规格书56x]: https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-Datasheet%20V1p9p4.pdf
-[中文简介56x]: https://downloads.sifli.com/docs/Product%20Brief/SF32LB56x/PB0056-SF32LB56x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V1p2.pdf
-[英文简介56x]: https://downloads.sifli.com/docs/Product%20Brief/SF32LB56x/PB0056-SF32LB56x-Product%20Brief%20V1p2.pdf
-[中文用户手册56x]: https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V1p0p5.pdf 
-[英文用户手册56x]: https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-User%20mannual%20V1p0p5.pdf 
-
-
-[中文规格书52x-vbat]: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V2p5p5.pdf
-[英文规格书52x-vbat]: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf
-[中文简介52x-vbat]: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf
-[英文简介52x-vbat]: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-Product%20Brief%20V0p9.pdf
-[中文用户手册52x]: https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf
-[英文用户手册52x]:https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-User%20Manual%20V0p8p8.pdf
-
-
-[中文规格书52X-3p3]: https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p6.pdf
-[英文规格书52X-3p3]: https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf
-[中文简介52X-3p3]: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p1.pdf
-[英文简介52X-3p3]: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf
-
-
-[中文规格书30147]: https://downloads.sifli.com/docs/Datasheet/sf3017/DS0002-SF30147-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p7.pdf
-[英文规格书30147]: https://downloads.sifli.com/docs/Datasheet/sf3017/DS0002-SF30147-Datasheet%20V0p7.pdf
-[中文简介30147]: https://downloads.sifli.com/silicon/PB0002-SF30147-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf
-[英文简介30147]: https://downloads.sifli.com/silicon/PB0002-SF30147-Product%20Brief%20V0p9.pdf
-
-
-[中文规格书52-MOD-1]: https://downloads.sifli.com/user%20manual/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf
-
-[中文规格书56-MOD]: https://downloads.sifli.com/user%20manual/DS5602-SF32LB56-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf
-
-[中文规格书58-MOD]: https://downloads.sifli.com/user%20manual/DS5802-SF32LB58-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p1.pdf
-
-
-* SF32LB55x系列
-    * 芯片简介（[中文][中文简介55x]，[EN][英文简介55x]）
-    * 芯片规格书（[中文][中文规格书55x]，[EN][英文规格书55x]）
-    * 用户手册（[中文][中文用户手册55x]，[EN][英文用户手册55x]）
-* SF32LB58x系列
-    * 芯片简介（[中文][中文简介58x]，[EN][英文简介58x]）
-    * 芯片规格书（[中文][中文规格书58x]，[EN][英文规格书58x]）
-    * 用户手册（[中文][中文用户手册58x]，[EN][英文用户手册58x]）
-    * SF32LB58-MOD模组规格书（[中文][中文规格书58-MOD]）
-* SF32LB56x系列
-    * 芯片简介（[中文][中文简介56x]，[EN][英文简介56x]）
-    * 芯片规格书（[中文][中文规格书56x]，[EN][英文规格书56x]）
-    * 用户手册（[中文][中文用户手册56x]，[EN][英文用户手册56x]）
-    * SF32LB56-MOD模组规格书（[中文][中文规格书56-MOD]）
-* SF32LB52x-锂电池供电系列
-    * 芯片简介（[中文][中文简介52x-vbat]，[EN][英文简介52x-vbat]）
-    * 芯片规格书（[中文][中文规格书52x-vbat]，[EN][英文规格书52x-vbat]）
-    * 用户手册（[中文][中文用户手册52x]，[EN][英文用户手册52x]）
-    * SF32LB52-MOD-1模组规格书（[中文][中文规格书52-MOD-1]）
-* SF32LB52X-3.3V供电系列
-    * 芯片简介（[中文][中文简介52X-3p3]，[EN][英文简介52X-3p3]）
-    * 芯片规格书（[中文][中文规格书52X-3p3]，[EN][英文规格书52X-3p3]）
-    * 用户手册（[中文][中文用户手册52x]，[EN][英文用户手册52x]）   
-* SF30147
-    * 芯片简介（[中文][中文简介30147]，[EN][英文简介30147]）
-    * 芯片规格书（[中文][中文规格书30147]，[EN][英文规格书30147]）
-
-
-
-零售样品与小批量可直接在[淘宝](https://sifli.taobao.com/)购买，批量客户可发邮件到sales@sifli.com或淘宝找客服获取销售联系方式。
-参与开源可以免费申请样品，可加入QQ群674699679进行交流。
- -->
+需要集成天线、存储等器件的模组时，请查看[模组型号指南](模组型号指南.md)。
 
 ```{toctree}
 :hidden:
 
 芯片型号指南
 模组型号指南
-
-
 ```

@@ -6,7 +6,7 @@ Product Documentation Summary
 
 .. tip::
 
-   Not sure which chip is right for you? Use the `Chip Selection and Comparison Tool <../_static/芯片选型对比.html>`__ to filter products by your requirements and compare their specifications.
+   Use the `Chip Selection and Comparison Tool <../_static/芯片选型对比.html?lang=en>`__ to filter by part, supply and interfaces, or see the :doc:`chip model guide <../silicon/芯片型号指南>` for Bluetooth versions and interface counts.
 
 .. rst-class:: product-index
 
@@ -40,8 +40,8 @@ SF32LB57x - Lithium Battery-Powered Version
 
       **Development Materials**
       
-      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html>`__)
-      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html>`__)
+      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/index.html>`__)
+      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/api/index.html>`__)
 
 
 SF32LB57X - 3.3 V Supply Version
@@ -71,8 +71,8 @@ SF32LB57X - 3.3 V Supply Version
 
       **Development Materials**
       
-      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html>`__)
-      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html>`__)
+      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/index.html>`__)
+      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/api/index.html>`__)
 
 
 
