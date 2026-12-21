@@ -1,6 +1,8 @@
 # 52 平台功耗测试
 
-用同一块 [SF32LB52-DevKit-Core-3p3](../board/sf32lb52x/SF32LB52-DevKit-Core-3p3.md) 对比不同工作状态下的电流。蓝牙广播、连接和扫描共用一份固件，测处理器负载或关机唤醒时需要换用 CoreMark 固件。
+**工程目标**　用同一块 [SF32LB52-DevKit-Core-3p3](../board/sf32lb52x/SF32LB52-DevKit-Core-3p3.md) 对比不同工作状态下的电流。蓝牙广播、连接和扫描共用一份固件，测处理器负载或关机唤醒时需要换用 CoreMark 固件。
+
+**预期结果**　释放 PA24 后，BLE 广播间隔从 200 ms 调到 500 ms 时，电流峰的间距随之增大。运行 CoreMark 时电流升高，任务结束后回到空闲水平。
 
 [返回 Demo 列表](index.md) · [完整测试报告](https://docs.sifli.com/projects/rpt5202_sf32lb52x-low-power-measurement-report/latest/zh_CN/brief_introduction.html)
 
@@ -34,7 +36,7 @@
 N4 和 R16N16 的供电引脚不同。先断电，按[对应板型的接线图](https://docs.sifli.com/projects/rpt5202_sf32lb52x-low-power-measurement-report/latest/zh_CN/test_environment/measurement_method.html)调整跳线，用测量仪器向图中标出的引脚提供 3.3 V。保留 LDO5V 跳线帽，TXD、RXD 接外部串口板。
 ```
 
-打开 HCPU 控制台，波特率设为 `1000000`，行尾选 CRLF。通过板载 USB 调试时，使用枚举出的第二个串口。记录板型、固件版本、供电电压和测试参数，便于复测。
+点击右下角“串口终端”，连接 HCPU 控制台。波特率设为 `1000000`，行尾选 CRLF。通过板载 USB 调试时，使用枚举出的第二个串口。记录板型、固件版本、供电电压和测试参数，便于复测。
 
 (bluetooth-test)=
 ## 蓝牙功耗测试

@@ -179,6 +179,8 @@ Connect **USB DATA/POWER** to the computer. Open Power Profiler in nRF Connect f
 (core52-boot)=
 ### 4. Enter BOOT and flash in the browser
 
+**Optional BOOT check in the serial panel.** This UART wiring does not support RTS reset. Connect at 1000000 baud and check **BOOT** to start waiting for a reset. Hold **KEY1 for about 10 seconds**, release it and wait for all three handshake steps to complete. Clearing the checkbox only cancels the wait. If the board has entered BOOT, clear the checkbox and reset it again with KEY1 to start the application. Click **Disconnect** before switching to the flashing page.
+
 1. **Select the port.** Keep the PPK2 output on and close any other app using this port. In the [demo list](index.md), choose the firmware and click **Download to board**. Once the package passes verification, click **Select port** and choose the external UART adapter’s COM port. The browser uses 1000000 baud.
 2. **Enter BOOT.** Click **Enter BOOT** first. Hold **KEY1 at the bottom left for about 10 seconds**, then release it when the board resets. The browser starts the handshake when it receives `SFBL`.
 3. **Flash the firmware.** Wait for **BOOT confirmed**. Keep the port open and the board powered. Check **SF32LB52 / NOR** and the three BIN files, then click **Start flashing** and confirm. Wait for writing and verification to finish.

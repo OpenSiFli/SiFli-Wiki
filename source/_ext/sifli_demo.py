@@ -3,6 +3,9 @@
 from base64 import b64encode
 from hashlib import sha256
 from pathlib import Path
+from html import escape
+import json
+from urllib.parse import urlsplit
 
 
 def prepare_demo(app, config):
@@ -41,7 +44,39 @@ def embed_video_subtitles(app, pagename, templatename, context, doctree):
         context["body"] = context["body"].replace(src, "data:text/vtt;base64," + subtitles)
 
 
+def demo_resources(app, pagename, templatename, context, doctree):
+    """Resolve the same pinned assets for both languages, including offline previews."""
+    marker = '<div data-demo-resources></div>'
+    if not pagename.startswith("demo/") or marker not in context.get("body", ""):
+        return
+    directory = Path(app.srcdir).parent / "_static" / "demo"
+    key = pagename.split("/")[-1]
+    entry = json.loads((directory / "entries.json").read_text(encoding="utf-8"))[key]
+    firmware = json.loads((directory / "firmware.json").read_text(encoding="utf-8"))[key]
+    lang = "zh" if Path(app.srcdir).name == "zh_CN" else "en"
+    waiting = "待上传" if lang == "zh" else "Upload pending"
+    heading = "资源下载" if lang == "zh" else "Downloads"
+    items = []
+    for row in entry["files"]:
+        item = row
+        if row["kind"] == "firmware":
+            version = next(v for v in firmware[row["id"]] if v["version"] == entry["version"])
+            item = version["files"][entry["board"]["id"]]
+        name, label = escape(row["name"]), escape(row["title"][lang])
+        url = item.get("url", "")
+        if urlsplit(url).scheme == "https" and urlsplit(url).hostname:
+            content = f'<a download href="{escape(url, quote=True)}">{name}</a>'
+        else:
+            content = f'<code>{name}</code> · {waiting}'
+        items.append(f'<li>{label} · {content}</li>')
+    block = f'<div class="demo-resources"><strong>{heading} · {escape(entry["version"])}</strong><ul>{"".join(items)}</ul></div>'
+    if key == "audio-recorder":
+        block += '<div data-audio-fs lang="' + lang + '"></div>'
+    context["body"] = context["body"].replace(marker, block)
+
+
 def setup(app):
+    app.connect("html-page-context", demo_resources)
     app.connect("config-inited", prepare_demo)
     app.connect("html-page-context", embed_video_subtitles)
     return {"parallel_read_safe": True, "parallel_write_safe": True}

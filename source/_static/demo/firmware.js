@@ -63,22 +63,73 @@ export const demos = [
     },
 ];
 
+async function catalogue(name) {
+    const response = await fetch(new URL(name, import.meta.url), {cache: "no-cache"});
+    if (!response.ok) throw new Error(name + ": HTTP " + response.status);
+    return response.json();
+}
+
 // Each release lists only the board targets that can use it. The first is preferred.
-export async function loadReleases() {
-    const response = await fetch(new URL("firmware.json", import.meta.url), {cache: "no-cache"});
-    if (!response.ok) throw new Error("Firmware catalogue: HTTP " + response.status);
-    const manifest = await response.json();
-    for (const demo of demos) {
-        for (const fw of demo.firmware) {
-            fw.releases = manifest[demo.id][fw.id];
-            for (const release of fw.releases) {
-                for (const [target, file] of Object.entries(release.files)) {
-                    if (!Object.hasOwn(boards, target)) throw new Error("Unknown board: " + target);
-                    for (const url of [release.source, release.manual, file.url]) {
-                        if (url && new URL(url).protocol !== "https:") throw new Error("HTTPS required");
-                    }
+function bindReleases(demo, manifest, singleBoard) {
+    for (const fw of demo.firmware) {
+        fw.releases = manifest[demo.id][fw.id];
+        if (!fw.releases?.length) throw new Error("Missing release: " + fw.id);
+        for (const release of fw.releases) {
+            if (singleBoard && !Object.hasOwn(release.files, singleBoard)) throw new Error("Missing board: " + singleBoard);
+            for (const [target, file] of Object.entries(release.files)) {
+                if (singleBoard ? target !== singleBoard : !Object.hasOwn(boards, target)) {
+                    throw new Error("Unknown board: " + target);
+                }
+                for (const url of [release.source, release.manual, file.url]) {
+                    if (url && new URL(url).protocol !== "https:") throw new Error("HTTPS required");
                 }
             }
         }
+    }
+}
+
+// WikiAdmin supplies data only. Keep the existing board images and guide paths local.
+function addEntry(id, entry, manifest) {
+    const valid = value => typeof value === "string" && /^[a-z0-9][a-z0-9_-]*$/.test(value);
+    const label = value => {
+        const text = t(value?.zh, value?.en) || value?.zh;
+        if (typeof text !== "string" || !text.trim()) throw new Error("Missing label");
+        return text;
+    };
+    const board = entry.board;
+    if (!valid(id) || !valid(board.id) || !entry.firmware?.length) throw new Error("Invalid demo or board");
+    if (demos.some(d => d.id === id)) return;
+    const demo = {
+        id, icon: entry.icon, title: label(entry.title), summary: label(entry.summary),
+        firmware: entry.firmware.map(fw => {
+            if (!valid(fw.id)) throw new Error("Invalid firmware ID");
+            return {
+                id: fw.id, title: label(fw.title), summary: label(fw.summary),
+                warning: fw.warning ? label(fw.warning) : "",
+            };
+        }),
+    };
+    bindReleases(demo, manifest, board.id);
+    if (!Object.hasOwn(boards, board.id)) {
+        const {family, model, chip, variant} = board;
+        if (!/^SF32LB\d+$/.test(family) || !model) throw new Error("Missing board details");
+        boards[board.id] = {family, model, chip, variant};
+    }
+    demos.push(demo);
+}
+
+export async function loadReleases() {
+    const [manifest, entries] = await Promise.all([
+        catalogue("firmware.json"),
+        catalogue("entries.json").catch(error => {
+            console.warn("Additional demo catalogue unavailable", error);
+            return {};
+        }),
+    ]);
+    for (const demo of demos) bindReleases(demo, manifest);
+    for (const [id, entry] of Object.entries(entries || {})) {
+        // An incomplete import must not take the other demos offline.
+        try { addEntry(id, entry, manifest); }
+        catch (error) { console.warn("Skipping demo", id, error); }
     }
 }

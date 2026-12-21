@@ -1,3 +1,4 @@
+import {claimPort, releasePort, portOwner} from "./demo-serial.js";
 import {boards, t} from "./firmware.js";
 import {unpack} from "./archive.js";
 import {enterBoot} from "./boot.js";
@@ -52,16 +53,24 @@ export async function getPackage(file, signal, progress) {
 }
 
 // NOR address ranges are half-open. N1 shares the first MiB of the R16N16 range.
-const coreNor = {
+const boardNor = {
     "sf32lb52-core_n4": [0x10000000, 0x10400000],
     "sf32lb52-core_n16r16": [0x12000000, 0x13000000],
     "sf32lb57-core_n1": [0x12000000, 0x12100000],
+    "sf32lb57-devkit-acc": [0x14000000, 0x15000000],
 };
+
+// ACC ptab.json reserves 4 MiB for FAT. Check byte intervals, not archive names
+// or selected firmware labels, since a local import can be a different build.
+function writesAudioFiles(board, images) {
+    return board === "sf32lb57-devkit-acc" &&
+        images?.some(({address, file}) => address < 0x14ce0000 && address + file.size > 0x148e0000);
+}
 
 async function readImages(items, tool, board, manifest, local) {
     const {entries, options} = manifest;
     const {family} = boards[board];
-    const range = coreNor[board];
+    const range = boardNor[board];
     if (!family || (options?.chip && options.chip !== family) || (options?.memory && options.memory !== "nor")) {
         throw new Error(t("包内芯片或存储类型与开发板不匹配。", "The chip or storage type does not match the selected board."));
     }
@@ -79,12 +88,12 @@ async function readImages(items, tool, board, manifest, local) {
             throw new Error(t("地址重叠或越界 ", "Invalid or overlapping image ") + path);
         }
         if (range && (address < range[0] || limit > range[1])) {
-            throw new Error(t("固件地址超出所选 Core 板的 NOR 范围。", "Flash address is outside the selected Core board's NOR range."));
+            throw new Error(t("固件地址超出所选开发板的 NOR 范围。", "Flash address is outside the selected board's NOR range."));
         }
         end = limit;
         images.push({file, address, data: new Uint8Array(await file.arrayBuffer())});
     }
-    const [n1Start, n1End] = coreNor["sf32lb57-core_n1"];
+    const [n1Start, n1End] = boardNor["sf32lb57-core_n1"];
     if (local && !options?.chip && images[0].address >= n1Start && end <= n1End &&
         !manifest.directory.toLowerCase().split("/").includes("build_" + board + "_hcpu")) {
         throw new Error(t("仅凭地址无法区分 52 和 57。请导入原始编译目录或含芯片型号的 sftool_param.json 固件包。",
@@ -104,6 +113,11 @@ export function createPanel(root, panel, official, local) {
             <div class="flash-meter"><span role="status"></span><span class="flash-percent"></span></div>
             <progress max="100" value="0" aria-label="${t("进度","Progress")}"></progress>
             <div class="flash-warning" hidden>${t("连接串口需要桌面版 Chrome 或 Edge，请通过 HTTPS 或本机地址打开。","To connect a serial port, open this page in desktop Chrome or Edge over HTTPS or localhost.")}</div>
+            <label class="demo-caution" hidden>
+                <input id="flash-confirm-data" type="checkbox" autocomplete="off">
+                ${t("此包会写入 0x148E0000 起的文件系统分区。我已备份所需的录音和素材，同意覆盖板上文件。",
+                    "This package writes to the filesystem starting at 0x148E0000. I have backed up any recordings and tracks I need and agree to overwrite the files.")}
+            </label>
             <div class="demo-actions">
                 <button type="button" class="demo-btn" id="port-open"></button>
                 <button type="button" class="demo-btn" id="boot-enter" hidden>${t("进入 BOOT","Enter BOOT")}</button>
@@ -136,6 +150,7 @@ export function createPanel(root, panel, official, local) {
     const portButton = find("#port-open");
     const bootButton = find("#boot-enter");
     const manualBoot = find("#boot-manual");
+    const confirmData = find("#flash-confirm-data");
     const bootHelp = find(".flash-boot");
     const start = find("#flash-start");
     const stop = find("#flash-stop");
@@ -159,10 +174,14 @@ export function createPanel(root, panel, official, local) {
         ui.status.textContent = text;
         ui.status.classList.toggle("failed", error);
     }
+    window.addEventListener("demo-port-change", update);
     function update() {
         const connected = connection?.isOpen();
         const locked = writing || connecting || booting;
         const needsBoot = !!selection?.externalUart;
+        const writesFiles = !!writesAudioFiles(selection?.board, images);
+        confirmData.parentElement.hidden = !writesFiles;
+        confirmData.disabled = locked;
         bootHelp.hidden = bootButton.hidden = !needsBoot;
         bootButton.disabled = !connected || locked || !!task || manualBoot.checked;
         bootButton.textContent = bootReady ? t("重新进入 BOOT", "Re-enter BOOT") : t("进入 BOOT", "Enter BOOT");
@@ -170,24 +189,31 @@ export function createPanel(root, panel, official, local) {
         for (const input of root.querySelectorAll(".demo-list button, select, .demo-config input, #demo-flash, #demo-local, .flash-local button, #flash-retry")) {
             input.disabled = locked;
         }
-        start.disabled = !connected || !images?.length || !!task || locked ||
+        start.disabled = !connected || !images?.length || !!task || locked || (writesFiles && !confirmData.checked) ||
             (needsBoot && !bootReady && !manualBoot.checked);
-        portButton.disabled = !supported || locked || (!connected && !images?.length);
+        portButton.disabled = !supported || locked || (!connected && (!images?.length || !!portOwner));
         portButton.textContent = connected ? t("断开串口", "Disconnect") : t("选择串口", "Select port");
-        find(".demo-port").textContent = connected ? t("串口已连接", "Connected") : t("串口未连接", "Disconnected");
+        find(".demo-port").textContent = portOwner === "terminal"
+            ? t("请先断开串口终端", "Disconnect terminal first")
+            : connected ? t("串口已连接", "Connected") : t("串口未连接", "Disconnected");
         find(".demo-port").classList.toggle("connected", !!connected);
         stop.hidden = !task;
     }
     async function disconnect() {
         const previous = connection;
         connection = null;
+        confirmData.checked = false;
         bootReady = manualBoot.checked = false;
         update();
-        await previous?.close();
+        if (previous) {
+            try { await previous.close(); }
+            finally { releasePort("flasher"); }
+        }
     }
     function clear() {
         task?.abort();
         task = images = null;
+        confirmData.checked = false;
         details.hidden = next.hidden = retry.hidden = find(".flash-log").hidden = true;
         ui.log.textContent = "";
         progress(0);
@@ -265,6 +291,7 @@ export function createPanel(root, panel, official, local) {
             message(t("串口已断开。", "Serial port disconnected."));
             return;
         }
+        if (!claimPort("flasher")) return;
         connecting = true;
         update();
         const port = new tool.SerialConnection();
@@ -279,6 +306,7 @@ export function createPanel(root, panel, official, local) {
             message(error.name === "NotFoundError" ? t("未选择串口。","No port selected.") : error.message, true);
         } finally {
             connecting = false;
+            if (!connection) releasePort("flasher");
             update();
         }
     };
@@ -311,9 +339,15 @@ export function createPanel(root, panel, official, local) {
             update();
         }
     };
+    confirmData.onchange = update;
     start.onclick = async () => {
-        if (start.disabled || !confirm(selection.label + "\n" + find("summary").textContent + "\n\n" +
-            t("将覆盖开发板对应区域的原有固件。确认板型和串口正确，开始烧录？", "This overwrites existing firmware in the listed areas. Confirm the board and serial port and start flashing?"))) return;
+        const writesFiles = writesAudioFiles(selection.board, images);
+        if (start.disabled || (writesFiles && !confirmData.checked)) return;
+        const warning = writesFiles
+            ? t("将覆盖板上文件系统，原有录音和播放素材可能全部丢失。确认已备份并开始烧录？",
+                "The filesystem will be overwritten. All recordings and tracks may be lost. Confirm you have a backup and start flashing?")
+            : t("将覆盖开发板对应区域的原有固件。确认板型和串口正确，开始烧录？", "This overwrites existing firmware in the listed areas. Confirm the board and serial port and start flashing?");
+        if (!confirm(find(".flash-label").textContent + "\n" + find("summary").textContent + "\n\n" + warning)) return;
         writing = true;
         task = new AbortController();
         next.hidden = true;
@@ -380,7 +414,9 @@ export function createPanel(root, panel, official, local) {
         toggle.setAttribute("aria-expanded", "true");
         const isLocal = toggle === local;
         find(".flash-title").textContent = isLocal ? t("自编译固件烧录", "Flash local firmware") : t("下载官方固件到开发板", "Download official firmware to board");
-        find(".flash-label").textContent = selection.label + (isLocal ? "" : " · " + selection.version);
+        find(".flash-label").textContent = isLocal && selection.board === "sf32lb57-devkit-acc"
+            ? "SF32LB57-DevKit-ACC · " + t("本地文件", "Local files")
+            : selection.label + (isLocal ? "" : " · " + selection.version);
         find(".flash-local").hidden = !isLocal;
         if (isLocal) message(t("请选择编译目录或带烧录配置的固件包。", "Select a build folder or an archive containing a flash manifest."));
         else load();

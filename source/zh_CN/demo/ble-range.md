@@ -1,6 +1,8 @@
 # BLE 拉距测试
 
-用两块 SF32LB52-DevKit-Core-3p3 **N4** 测量 BLE 断连距离，并验证回到通信范围后能否自动重连。两块板烧录同一份固件，启动时通过 PA27 选择收发角色。
+**工程目标**　用两块 SF32LB52-DevKit-Core-3p3 **N4** 测量 BLE 断连距离，并验证回到通信范围后能否自动重连。两块板烧录同一份固件，启动时通过 PA27 选择收发角色。
+
+**预期结果**　近距离时两块板的 LED 常亮，拉远至断连时恢复闪烁，靠近后无需复位就能重新常亮。记录三次断连距离。
 
 [返回 Demo 列表](index.md) · [工程源码](https://github.com/OpenSiFli/sifli-sdk-demo/tree/main/ble_range_test) · [完整应用笔记](../appnote/pm/思澈52平台拉距测试.md)
 

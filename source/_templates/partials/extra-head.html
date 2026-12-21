@@ -1,3 +1,12 @@
+{% if pagename.startswith("demo/") %}
+<link rel="stylesheet" href="{{ pathto(demo_static ~ 'demo-console.css', 1) }}">
+{% if pagename != "demo/audio-recorder" %}
+<script type="module">
+  import { mountConsole } from "{{ pathto(demo_static ~ 'demo-console.js', 1) }}";
+  mountConsole({page: {{ pagename.split('/')[-1] | tojson }}});
+</script>
+{% endif %}
+{% endif %}
 {% if pagename == "demo/index" %}
 <link rel="stylesheet" href="{{ pathto(demo_static ~ 'catalog.css', 1) }}">
 <script type="module">
@@ -22,6 +31,14 @@
   }
 </script>
 {% elif pagename.startswith("demo/") %}
+{% if pagename == "demo/audio-recorder" %}
+<link rel="stylesheet" href="{{ pathto(demo_static ~ 'audio-console.css', 1) }}">
+<link rel="stylesheet" href="{{ pathto(demo_static ~ 'audio-fs.css', 1) }}">
+<script type="module" src="{{ pathto(demo_static ~ 'audio-console.js', 1) }}"></script>
+<script type="module" src="{{ pathto(demo_static ~ 'audio-fs.js', 1) }}"></script>
+<link rel="stylesheet" href="{{ pathto(demo_static ~ 'audio-flow.css', 1) }}">
+<script defer src="{{ pathto(demo_static ~ 'audio-flow.js', 1) }}"></script>
+{% endif %}
 {% if pagename in ("demo/core-power", "demo/core-power-52") %}
 <link rel="stylesheet" href="{{ pathto(demo_static ~ 'core-power.css', 1) }}">
 {% endif %}
