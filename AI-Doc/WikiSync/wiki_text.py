@@ -239,21 +239,31 @@ def titles(text, path, cfg):
     return [(r.group,r.dest) for r in parse(text,path,cfg) if r.kind=='toc']
 
 
-def valid(src, dst, from_engine=True):
+def validation_error(src, dst, from_engine=True):
     if not isinstance(dst,str) or not dst.strip() or '\n' in dst or '\r' in dst:
-        return False
-    if CN.search(dst) or MARK.findall(src)!=MARK.findall(dst):
-        return False
+        return '缺失译文或出现换行'
+    if CN.search(dst):
+        return '译文仍含中文'
+    if MARK.findall(src)!=MARK.findall(dst):
+        return '保护标记 @@N@@ 缺失、增加或顺序改变'
     a,b=(MARK.sub(' ',s) for s in (src,dst))
     if CN.search(a) and not re.search('[A-Za-z]',b):
-        return False
-    if Counter(NUMBER.findall(a))!=Counter(NUMBER.findall(b)):
-        return False
-    if Counter(TECH.findall(a))!=Counter(TECH.findall(b)):
-        return False
+        return '译文缺少英文'
+    for pattern,name in ((TECH,'型号或引脚'),(NUMBER,'数字')):
+        before,after=Counter(pattern.findall(a)),Counter(pattern.findall(b))
+        if before!=after:
+            reasons=[]
+            for label,counts in (('缺少',before-after),('多出',after-before)):
+                if counts:
+                    reasons.append(label+' '+'、'.join(counts.elements()))
+            return name+'不一致，'+'，'.join(reasons)
     if from_engine and (re.search(r'https?://|<[/!a-zA-Z]|`|\||\]\(|\*\*|^#{1,6}\s',b)):
-        return False
-    return True
+        return '译文增加了网址或格式标记'
+    return ''
+
+
+def valid(src, dst, from_engine=True):
+    return not validation_error(src,dst,from_engine)
 
 
 def signature(line):
@@ -382,9 +392,32 @@ def unchanged_rows(zh,en,page,cfg,mapper):
     return {k:next(iter(v)) for k,v in found.items() if len(v)==1}
 
 
+def manual_pairs(*indexes):
+    """Use only unambiguous same-code pairs explicitly listed together in the local indexes."""
+    link=re.compile(r'(中文|Chinese|English)\s+<(https://downloads\.sifli\.com/[^<>\s]+/((?:DS|UM|PB)\d{4})-[^<>\s]+\.pdf)>')
+    pairs=defaultdict(set)
+    for text in indexes:
+        for line in text.splitlines():
+            links=link.findall(line)
+            if len(links)!=2:
+                continue
+            (label,cn,code),(target,english,other)=sorted(links,key=lambda item:item[0]=='English')
+            if label!='English' and target=='English' and code==other and cn!=english:
+                pairs[cn].add(english)
+    return {cn:next(iter(values)) for cn,values in pairs.items() if len(values)==1}
+
+
 def render(text, old, en, page, cfg, docs, engine, refresh=False):
     memory,learned=reuse(old,en,page,cfg)
     learned.update(toc_links(old,en,page,cfg))
+    # Only infer the language for new single manual links. Preserve explicit language
+    # choices, bilingual lists, unchanged legacy destinations and page-specific rules.
+    if page.startswith('board/') and page.endswith('.md'):
+        for label,url in re.findall(r'\[([^\]\n]+)\]\((https://downloads\.sifli\.com/[^()\s]+\.pdf)\)',text):
+            english=cfg.get('manual_pairs',{}).get(url)
+            if (english and english not in text and text.count(url)==1 and not (en and url in old)
+                    and not re.search(r'中文|英文|Chinese|English|\b(?:CN|EN)\b',label,re.I)):
+                learned.setdefault(url,english)
     if refresh:
         memory={}
     mapper=lambda dest:map_dest(page,dest,cfg,docs,learned)

@@ -11,7 +11,7 @@ from unittest.mock import patch
 import sync
 from sync import Wiki, HERE, safe
 from translate import Engine, save_json, read_json
-from wiki_text import render, parse, map_dest, valid, titles
+from wiki_text import render, parse, map_dest, valid, titles, manual_pairs
 
 CFG=read_json(HERE/'settings.json')
 ZH='# 使用指南\n\n原有内容。\n\n[资料](https://docs.example/zh/1)\n'
@@ -129,7 +129,7 @@ class SyncTest(unittest.TestCase):
     def test_bad_translation_and_number_change_stop_batch(self):
         self.write(self.z/'guide.md',ZH+'\n使用 PA12，电压 3.3 V。\n')
         self.write(self.z/'asset.png','demo')
-        with self.assertRaises(ValueError):
+        with self.assertRaisesRegex(ValueError,'第 7 行型号或引脚不一致，缺少 PA12，多出 PA21'):
             self.go(backend=lambda page,lines,glossary:['Use PA21 at 1.8 V.'])
         self.assertFalse((self.e/'asset.png').exists())
         self.assertEqual((self.e/'guide.md').read_bytes(),EN.encode())
@@ -327,6 +327,46 @@ class SyncTest(unittest.TestCase):
         configured={**CFG,'links':{'https://example.org/zh/docs':'https://example.org/uk/docs'}}
         output=render(new,old,en,'index.md',configured,{},engine)
         self.assertIn('https://example.org/uk/docs',output)
+
+    def test_epd_fixed_text_preserves_counts_and_markers(self):
+        page='board/sf32lb57x/SF32LB57-DevKit-EPD.md'
+        samples=CFG['page_text'][page]
+        self.assertGreaterEqual(len(samples),3)
+        engine=Engine(self.home,CFG,offline=True)
+        source='\n'.join(s.replace('@@0@@','**').replace('@@1@@','**').replace('@@2@@','**').replace('@@3@@','**')
+                         for s in samples)
+        result=render(source,'','',page,CFG,{},engine)
+        self.assertIn('**SF32LB57GYD7N6**',result)
+        self.assertIn('**FL**',result)
+        self.assertIn('**CH334P**',result)
+        self.assertEqual(engine.sent,0)
+        with self.assertRaisesRegex(ValueError,'第 37 行数字不一致，多出 2'):
+            Engine(self.home,CFG,backend=lambda *args:['2 channels']).translate(page,{'两路':37})
+        self.assertFalse(valid('三轴','3-axis'))
+        self.assertTrue(valid('三轴','three-axis'))
+        self.assertFalse(valid('3 轴','three-axis'))
+
+    def test_board_manual_pairing_from_local_product_index(self):
+        path='board/epd.md'
+        base='https://downloads.sifli.com/docs/57X/DS5702-'
+        cn,en=base+'CN-v1.pdf',base+'EN-v2.pdf'
+        pair=f'Chinese <{cn}> | English <{en}>'
+        self.write(self.z/'docs/product-index.rst',pair.replace('Chinese','中文'))
+        self.write(self.e/'docs/product-index.rst',pair)
+        self.write(self.z/path,f'[Datasheet]({cn})')
+        wiki=self.wiki()
+        engine=Engine(self.home,wiki.cfg,offline=True)
+        updates,_=wiki.prepare([path],engine)
+        self.assertEqual(updates[path].decode(),f'[Datasheet]({en})')
+        self.assertEqual(manual_pairs(pair,pair.replace('EN-v2','EN-v3')),{})
+        self.assertEqual(manual_pairs(pair.replace(en,en.replace('DS5702','DS5701'))),{})
+        self.assertEqual(manual_pairs(f'Chinese <{cn}>'),{})
+        def generate(text,**overrides):
+            return render(text,'','',path,{**wiki.cfg,**overrides},{},engine)
+        for text in [f'[Chinese]({cn})',f'[CN]({cn}) [EN]({en})',f'[Data]({cn}) [More]({en})']:
+            self.assertEqual(generate(text),text)
+        self.assertIn('override.pdf',generate(f'[Datasheet]({cn})',page_links={path:{cn:'override.pdf'}}))
+        self.assertEqual(render(pair,'','','docs/product-index.rst',wiki.cfg,{},engine),pair)
 
     def test_marker_loss(self):
         self.assertFalse(valid('@@0@@引脚@@1@@','Pin'))

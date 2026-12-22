@@ -10,7 +10,7 @@ import sys
 import time
 from pathlib import Path, PurePosixPath
 
-from wiki_text import DOCS, parse, render, remove_ext, local_doc, map_dest, outline, toc_links
+from wiki_text import DOCS, parse, render, remove_ext, local_doc, map_dest, outline, toc_links, manual_pairs
 from translate import Engine, digest, read_json, save_json, save_bytes
 
 HERE=Path(__file__).resolve().parent
@@ -161,6 +161,8 @@ class Wiki:
                     self.nav.append(k)
                 if outline(zh,k,self.cfg,m)!=outline(en,k,self.bare):
                     self.sections.append(k)
+        index='docs/product-index.rst'
+        self.cfg['manual_pairs']=manual_pairs(self.source_text.get(index,''), self.en_text.get(index,''))
         self.deleted=[k for k,v in self.before.items() if k not in self.current
                       and not ignored(k,self.cfg['skip']) and k not in self.protected
                       and not ignored(v['path'],self.cfg['keep_english']) and v['en'] is not None]

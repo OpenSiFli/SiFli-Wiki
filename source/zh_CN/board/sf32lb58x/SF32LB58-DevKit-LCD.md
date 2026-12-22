@@ -655,9 +655,9 @@ SF32LB58-MOD模组内置CAN控制器，开发板引出CAN接口，需要外接CA
 
 ## 相关文档
 
-- [SF32LB58x芯片技术规格书](https://wiki.sifli.com/silicon/index.html)
-- [SF32LB58x用户手册](https://wiki.sifli.com/silicon/index.html)
-- [SF32LB58-MOD技术规格书](https://wiki.sifli.com/silicon/index.html)
+- [SF32LB58x芯片技术规格书](https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf)
+- [SF32LB58x用户手册](https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p4p6.pdf)
+- [SF32LB58-MOD技术规格书](https://downloads.sifli.com/user%20manual/DS5802-SF32LB58-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p1.pdf)
 - [SF32LB58-MOD设计图纸](https://downloads.sifli.com/hardware/files/documentation/SF32LB58-MOD-V1.0.1.zip?)
 - [SF32LB58-DevKit-LCD设计图纸](https://downloads.sifli.com/hardware/files/documentation/SF32LB58-DevKit-LCD-V1.0.1.zip?)
 - [SF32LB58-DevKit-LCD设计图纸-LCEDA工程](https://downloads.sifli.com/hardware/files/documentation/ProPrj_SF32LB58-DevKit-LCD_2025-09-24.epro?)

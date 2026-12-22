@@ -15,6 +15,7 @@ from pathlib import Path
 from links import Catalogue, LANGUAGES, FIRMWARE, TOOLS, MIRRORS
 from demos import CATEGORIES, ENTRIES, DemoStore
 from chips import ChipStore
+from reviews import ReviewStore
 from preview_site import PreviewSite
 
 
@@ -22,15 +23,17 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 HOST = "127.0.0.1"
 PORT = 8765
-PORTS = (PORT, PORT+1, PORT+2)
+PORTS = tuple(range(PORT, PORT+5))
 def build_id():
     return hashlib.sha256(str(ROOT).encode() + b"".join(
-        (HERE / name).read_bytes() for name in ("admin.py", "links.py", "preview_site.py", "demos.py", "chips.py")
+        (HERE / name).read_bytes() for name in ("admin.py", "links.py", "preview_site.py", "demos.py", "chips.py", "reviews.py")
     )).hexdigest()[:24]
 
 
 BUILD_ID = build_id()
 STATIC = {"/": ("index.html", "text/html"), "/admin.css": ("admin.css", "text/css"),
+          "/reviews": ("reviews.html", "text/html"), "/reviews.js": ("reviews.js", "text/javascript"),
+          "/reviews.css": ("reviews.css", "text/css"),
           "/demo-admin.css": ("demo-admin.css", "text/css"),
           "/demo-admin.js": ("demo-admin.js", "text/javascript"),
           "/chip-admin.css": ("chip-admin.css", "text/css"),
@@ -146,6 +149,17 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply((HERE / file).read_bytes(), mime=mime)
         if self.path == "/api/site":
             return self.reply(self.server.preview_site.status())
+        if self.path == "/api/reviews" or self.path.startswith("/api/reviews/"):
+            try:
+                with self.server.lock:
+                    store = self.server.reviews
+                    if self.path == "/api/reviews":
+                        result = dict(reports=store.index(), token=self.server.token)
+                    else:
+                        result = store.get(self.path[len("/api/reviews/"):])
+                return self.reply(result)
+            except (ValueError, KeyError, TypeError, OSError) as exc:
+                return self.reply({"error": f"读取审查清单失败。{exc}"}, 400)
         if self.path not in ("/api/index", "/api/demos", "/api/chips", "/chip-selector"):
             return self.reply({"error": "地址不存在。"}, 404)
         try:
@@ -169,18 +183,22 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply({"error": "连接失效，请刷新页面。"}, 403)
         self.server.last_active = time.monotonic()
         if self.path not in ("/api/preview", "/api/save", "/api/site", "/api/demo-preview", "/api/demo-save",
-                             "/api/chip-preview", "/api/chip-save"):
+                             "/api/chip-preview", "/api/chip-save", "/api/review-add", "/api/review-save"):
             return self.reply({"error": "地址不存在。"}, 404)
         try:
             size = int(self.headers.get("Content-Length", 0))
-            limit = 1500000 if self.path.startswith(("/api/demo-", "/api/chip-")) else 262144
+            limit = 1500000 if self.path.startswith(("/api/demo-", "/api/chip-", "/api/review-")) else 262144
             if not 0 < size <= limit:
                 return self.reply({"error": "表单过大或缺少内容。"}, 413)
             body = json.loads(self.rfile.read(size))
             if self.path == "/api/site":
                 return self.reply(self.server.preview_site.status(launch=True))
             with self.server.lock:
-                if self.path == "/api/chip-preview":
+                if self.path == "/api/review-add":
+                    result = self.server.reviews.add(body)
+                elif self.path == "/api/review-save":
+                    result = self.server.reviews.save(body)
+                elif self.path == "/api/chip-preview":
                     result = self.server.chips.plan(body["operation"])[0]
                 elif self.path == "/api/chip-save":
                     result = self.server.chips.save(body["operation"], body["fingerprint"])
@@ -228,6 +246,7 @@ def make_server(catalogue, port=PORT):
     server.last_active = time.monotonic()
     server.run_id = secrets.token_hex(6)
     server.catalogue = catalogue
+    server.reviews = ReviewStore(catalogue.backups.parent / "reviews")
     server.demos = DemoStore(catalogue)
     server.chips = ChipStore(catalogue)
     server.preview_site = PreviewSite(catalogue.source.parent)
@@ -259,7 +278,7 @@ def start_or_reuse(store):
         except OSError:
             if is_current(port):
                 return None, f"http://{HOST}:{port}"
-    raise SystemExit("本机管理端口 8765 至 8767 均被占用，请检查正在运行的管理窗口。")
+    raise SystemExit(f"本机管理端口 {PORTS[0]} 至 {PORTS[-1]} 均被占用，请检查正在运行的管理窗口。")
 
 
 def main():

@@ -79,6 +79,11 @@
     "appnote/pm/思澈52平台拉距测试.md": {
       "PA27默认未低电平，设备默认未发射模式。": "The table below maps a low level on PA27 to transmit mode. Verify the default setting before use."
     },
+    "board/sf32lb57x/SF32LB57-DevKit-EPD.md": {
+      "SF32LB57-DevKit-EPD 开发板基于 @@0@@SF32LB57GYD7N6@@1@@（SF32LB57X 系列，QFN80 封装），用于开发电子书阅读器、电子标签和低功耗显示终端。主板集成了 @@2@@8 位并行电子墨水屏（EPD）接口@@3@@、TPS65185 屏幕电源管理芯片、前光驱动、触摸屏接口、Wi-Fi / 蓝牙模组、三轴加速度计、双 PDM 麦克风、音频功放和锂电池充电电路。": "The SF32LB57-DevKit-EPD development board uses the @@0@@SF32LB57GYD7N6@@1@@ (SF32LB57X series, QFN80 package) for e-readers, electronic labels, and low-power display terminals. The mainboard integrates an @@2@@8-bit parallel electronic paper display (EPD) interface@@3@@, a TPS65185 display power management IC, a front light driver, a touchscreen interface, a Wi-Fi/Bluetooth module, a three-axis accelerometer, dual PDM microphones, an audio power amplifier, and a lithium battery charging circuit.",
+      "1 个 6P、0.5 mm 间距 FPC 连接器（FPC3，丝印 @@0@@FL@@1@@），引出两路前光 LED 阴极 WLED− 和 CLED−": "1 6P FPC connector with a 0.5 mm pitch (FPC3, labeled @@0@@FL@@1@@ on the silkscreen) exposes the cathodes of the two front light LED channels, WLED− and CLED−",
+      "USB Type-C 接口 ×1（USB1）：提供 5 V 输入，板载 @@0@@CH334P@@1@@（U9）USB 2.0 HUB 引出两路连接：": "USB Type-C port ×1 (USB1) supplies 5 V input. The onboard @@0@@CH334P@@1@@ (U9) USB 2.0 hub provides two connections:"
+    },
     "board/sf32lb57x/SF32LB57-DevKit-Core-V.md": {
       "@@0@@SF32LB57X 芯片技术规格书（3.3 V 供电）@@1@@": "@@0@@SF32LB57X Chip Datasheet (3.3 V supply)@@1@@",
       "@@0@@SF32LB57x 芯片技术规格书（锂电池供电）@@1@@": "@@0@@SF32LB57x Chip Datasheet (lithium battery)@@1@@"

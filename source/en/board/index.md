@@ -180,6 +180,23 @@ Build multimedia applications with the SF32LB57-MOD-WD module.
 +++
 [View Details →](sf32lb57x/SF32LB57-DevKit-LCD)
 ```
+
+```{grid-item-card} SF32LB57-DevKit-EPD
+:img-top: sf32lb57x/assets/57DEVKIT_EPD_T_Look.png
+:link: sf32lb57x/SF32LB57-DevKit-EPD.html
+:class-card: board-card
+
+Develop e-readers and electronic labels with the SF32LB57GYD7N6.
+
+**Key Features**
+- 8-bit parallel electronic paper display interface
+- Touchscreen and dual-channel front light interfaces
+- Onboard Wi-Fi and Bluetooth
+- Lithium battery charging circuit
+
++++
+[View Details →](sf32lb57x/SF32LB57-DevKit-EPD.md)
+```
 ````
 
 ```{toctree}

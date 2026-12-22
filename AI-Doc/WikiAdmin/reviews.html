@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>文档审查清单 · SiFli Wiki 管理工作台</title>
+  <link rel="stylesheet" href="/reviews.css">
+  <script src="/reviews.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap row">
+    <a class="brand" href="/">SiFli Wiki 管理工作台</a>
+    <span>／　文档审查清单</span>
+    <nav class="row end"><a href="/#links" class="btn">链接管理</a><a href="/#demos" class="btn">Demo 管理</a><a href="/#chips" class="btn">芯片选型管理</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="row">
+    <div><h1>文档审查清单</h1><p id="lede" class="lede">正在读取本机清单…</p></div>
+    <div class="row end" id="reportName">
+      <select id="report" aria-label="切换审查清单" hidden></select>
+      <button id="import">导入清单或进度</button><input id="file" type="file" accept=".json" hidden>
+      <button id="export" class="primary" disabled>导出清单与批注</button>
+    </div>
+  </div>
+  <p id="topnote" role="status"></p>
+  <section id="empty" hidden>本机暂无清单。请在右上方导入“审查数据.json”或之前导出的审查进度。</section>
+  <div id="content" hidden>
+    <div class="stats" id="stats" aria-label="按严重程度筛选"></div>
+    <section class="panel">
+      <div class="row tools">
+        <input id="q" type="search" placeholder="搜索编号、板型、文件名、网址或批注" aria-label="搜索记录">
+        <select id="cat" aria-label="分类"></select>
+        <select id="verify" aria-label="验证程度筛选"></select>
+        <select id="state" aria-label="修复状态筛选"></select>
+        <button id="mine">有批注</button><button id="clear">重置筛选</button>
+      </div>
+      <div class="bar row">
+        <span id="total"></span><span id="message" role="status" class="end">批注与状态自动保存在本机，不修改 Wiki 页面。</span>
+        <button id="retry" hidden>重试保存</button>
+      </div>
+      <div class="layout">
+        <aside id="list" class="list" aria-label="问题列表"></aside>
+        <article id="detail" class="detail"></article>
+      </div>
+    </section>
+  </div>
+  <details class="info">
+    <summary>如何核对网页、修改状态和导入旧批注</summary>
+    <p>“网页”打开问题所在的线上页面。“原始目标”指向审查时记录的地址，可能已失效。点“管理本页链接”可核对当前版本的收录情况。行号、摘录和证据来自审查快照，源文件后续可能有变化。</p>
+    <p>严重程度、验证程度、修复状态和批注独立保存，修改状态不会改动站点。导出可携带当前进度。若在旧版独立网页中写过批注，请先在旧页导出，再用这里的导入按钮合并。相同记录有差异时会提醒。</p>
+    <p>本机清单位于 AI-Doc/WikiAdmin/reviews/，不随 Git 提交或站点发布。浏览器访问本地预览需启动本机 Wiki。</p>
+  </details>
+</main>
+</body></html>

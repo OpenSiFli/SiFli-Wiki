@@ -588,9 +588,9 @@ SF32LB57-DevKit-LCD 音频部分包含：
 
 ## 相关文档
 
-- [SF32LB57x 芯片规格书](https://wiki.sifli.com/docs/product-index.html)
-- [SF32LB57x 用户手册](https://wiki.sifli.com/docs/product-index.html)
+- [SF32LB57x 芯片规格书](https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf)
+- [SF32LB57x 用户手册](https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p2.pdf)
 - [SF32LB57x 硬件设计指南](https://wiki.sifli.com/hardware/SF32LB57x-HW-Application.html)
-- [SF32LB57x 芯片简介](https://wiki.sifli.com/docs/product-index.html)
+- [SF32LB57x 芯片简介](https://downloads.sifli.com/docs/Datasheet/%E5%B8%B8%E4%BE%9B%E7%94%B5/PB5702-SF32LB57X-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20v0p4.pdf)
 - [SF32LB57-MOD-WD 核心板硬件资料](https://downloads.sifli.com/hardware/files/documentation/SF32LB57-MOD-WD-HW-Docs.zip)
 - [SF32LB57-DevKit-LCD 开发板硬件资料](https://downloads.sifli.com/hardware/files/documentation/SF32LB57-DevKit-LCD-HW-Docs.zip)

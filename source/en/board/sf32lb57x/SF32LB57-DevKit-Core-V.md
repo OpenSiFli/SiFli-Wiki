@@ -362,7 +362,7 @@ Open-source contributors can apply for free samples. Join QQ group 674699679 to 
 
 - [SF32LB57X datasheet (3.3 V supply)](https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-Datasheet%20V0p2p3.pdf)
 - [SF32LB57x datasheet (lithium battery supply)](https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-Datasheet%20V0p2p3.pdf)
-- [SF32LB57X user manual](https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-User%20Manual%20V0p1p1.pdf)
+- [SF32LB57X user manual](https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-User%20Manual%20V0p1p2.pdf)
 - [SF32LB57-DevKit-Core-V design files](https://downloads.sifli.com/hardware/files/documentation/SF32LB57-DevKit-Core-V-V100_2026-12-03.zip)
 - [Display adapter board design guide](../sf32lb52x/SF-DevKit-LCM-Adapter.md). For wiring, follow the J2 header pinout on this page.
 - [SiFli Hardware Knowledge Base for hardware information and schematic reviews](https://github.com/OpenSiFli/SiFli-HKB)

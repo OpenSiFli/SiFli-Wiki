@@ -327,7 +327,7 @@ Open-source contributors can apply for free samples and join QQ group 674699679 
 ## 6. Related Documents
 
 - [SF32LB57X Datasheet](https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-Datasheet%20V0p2p3.pdf)
-- [SF32LB57X User Manual](https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-User%20Manual%20V0p1p1.pdf)
+- [SF32LB57X User Manual](https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-User%20Manual%20V0p1p2.pdf)
 - [SF32LB57-DevKit-Core-3p3 Design Files](https://downloads.sifli.com/hardware/files/documentation/SF32LB57-DevKit-Core-3p3-V100_2026-10-25.zip)
 - [Display adapter board design guide](../sf32lb52x/SF-DevKit-LCM-Adapter.md). For wiring, follow the 16-pin FPC pinout on this page.
 - [SiFli Hardware Knowledge Base for Hardware Lookup and Schematic Review](https://github.com/OpenSiFli/SiFli-HKB)

@@ -180,6 +180,23 @@
 +++
 [查看详情 →](sf32lb57x/SF32LB57-DevKit-LCD)
 ```
+
+```{grid-item-card} SF32LB57-DevKit-EPD
+:img-top: sf32lb57x/assets/57DEVKIT_EPD_T_Look.png
+:link: sf32lb57x/SF32LB57-DevKit-EPD.html
+:class-card: board-card
+
+基于 SF32LB57GYD7N6，适合开发电子书阅读器和电子标签。
+
+**主要特性**
+- 8 位并行电子墨水屏接口
+- 触摸屏和双路前光接口
+- 板载 Wi-Fi 和蓝牙
+- 锂电池充电电路
+
++++
+[查看详情 →](sf32lb57x/SF32LB57-DevKit-EPD.md)
+```
 ````
 
 ```{toctree}
