@@ -43,6 +43,12 @@ test("An internal record never reaches the public catalog, bundle or bilingual g
   }
 });
 
+test("Both guides contain the same recommended models in the same order", () => {
+  const names = text => text.split(/\r?\n/).filter(row => /^Part #\s*\|/.test(row))
+    .map(row => row.split("|").slice(1).map(n => n.trim()));
+  assert.deepEqual(names(init.en), names(init.zh));
+});
+
 test("An edit changes only its column and a guide-only part can be added without duplication", () => {
   const p = source.products.find(f => f.id === "52");
   const part = p.orderingParts[0];
@@ -51,16 +57,28 @@ test("An edit changes only its column and a guide-only part can be added without
   const edit = {action:"edit",series:p.id,number:part.number,part:{...part, gpio:part.gpio + 1}};
   const edited = apply(init,edit);
   assert(!edited.html.includes(number));
-  assert.throws(() => apply(init,{action:"add",series:p.id,part:{...part,number,wiki:true}}),/内部料号/);
-  const added = apply(edited,{action:"add",series:p.id,part:{...part,number}});
+  // Build a legacy guide fixture from public columns without requiring retired models in the live guide.
+  const legacy = apply(edited,{action:"add",series:p.id,part:{...part,number}});
+  const archived = {...edited,zh:legacy.zh,en:legacy.en};
+  assert.throws(() => apply(archived,{action:"add",series:p.id,part:{...part,number,wiki:true}}),/内部料号/);
+  const added = apply(archived,{action:"add",series:p.id,part:{...part,number}});
   for (const lang of ["zh","en"]) {
     const original = init[lang].split(/\r?\n/);
     const changed = edited[lang].split(/\r?\n/).filter((row,i) => row !== original[i]);
     assert.equal(changed.length,1);
-    assert.match(changed[0], /GPIOs\s*\|\s*44\s*\|\s*45\s*\|/);
-    assert.equal(header(edited[lang]),header(init[lang]));
+    assert.match(changed[0], /GPIOs\s*\|/);
+    const row = original.find(s => /^Part #/.test(s) && s.includes(part.number.slice(6)));
+    const col = row.split("|").findIndex(x => x.trim() === part.number.slice(6));
+    assert(col > 0);
+    const cells = s => s.split("|").map(x => x.trim());
+    const expected = cells(original[edited[lang].split(/\r?\n/).indexOf(changed[0])]);
+    assert.equal(expected[col],String(part.gpio));
+    expected[col] = String(part.gpio+1);
+    assert.deepEqual(cells(changed[0]),expected);
+    assert(edited[lang].includes(row));
     assert.equal(header(added[lang]).match(/520U36/g).length,1);
-    assert.throws(() => apply({...init,[lang]:init[lang].replace("525UC6","520U36")},edit), /型号指南/);
+    const bad = init[lang].replace(row,row.replace("525UC6",part.number.slice(6)));
+    assert.throws(() => apply({...init,[lang]:bad},edit), /型号指南/);
   }
 });
 

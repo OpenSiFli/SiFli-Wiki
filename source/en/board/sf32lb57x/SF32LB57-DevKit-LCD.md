@@ -588,9 +588,9 @@ Retail samples and small batches can be purchased directly on Taobao; batch cust
 
 ## Related Documents
 
-- [SF32LB57x Chip Datasheet](https://wiki.sifli.com/docs/product-index.html)
-- [SF32LB57x User Manual](https://wiki.sifli.com/docs/product-index.html)
-- [SF32LB57x Hardware Design Guide](https://wiki.sifli.com/hardware/SF32LB57x-HW-Application.html)
-- [SF32LB57x Chip Introduction](https://wiki.sifli.com/docs/product-index.html)
+- [SF32LB57x Chip Datasheet](https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-Datasheet%20V0p2p3.pdf)
+- [SF32LB57x User Manual](https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-User%20Manual%20V0p1p2.pdf)
+- [SF32LB57x Hardware Design Guide](https://wiki.sifli.com/en/hardware/SF32LB57x-HW-Application.html)
+- [SF32LB57x Chip Introduction](https://downloads.sifli.com/docs/Datasheet/%E5%B8%B8%E4%BE%9B%E7%94%B5/PB5702-SF32LB57X-Product%20Brief%20v0p4.pdf)
 - [SF32LB57-MOD-WD Core Board Hardware Materials](https://downloads.sifli.com/hardware/files/documentation/SF32LB57-MOD-WD-HW-Docs.zip)
 - [SF32LB57-DevKit-LCD Development Board Hardware Materials](https://downloads.sifli.com/hardware/files/documentation/SF32LB57-DevKit-LCD-HW-Docs.zip)

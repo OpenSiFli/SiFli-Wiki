@@ -13,8 +13,8 @@ Canonical indexes:
 Lithium-battery-powered low-power Bluetooth MCU series for wearable, smartwatch, LVGL GUI, audio, and AIoT applications.
 
 Key documentation:
-- Product brief EN: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-Product%20Brief%20V0p9.pdf
-- Product brief CN: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf
+- Product brief EN: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5201-SF32LB52x-Product%20Brief%20V0p9.pdf
+- Product brief CN: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5201-SF32LB52x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf
 - Datasheet EN: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf
 - Datasheet CN: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V2p5p5.pdf
 - User manual EN: https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-User%20Manual%20V0p8p8.pdf
@@ -34,7 +34,7 @@ Related development boards:
 3.3 V supply member of the SF32LB52 family. Suffixes B, E, G, and J use 3.3 V supply. Suitable for low-power Bluetooth, LVGL GUI, display, smartwatch, wearable, and AIoT products that need 3.3 V operation.
 
 Key documentation:
-- Product brief EN: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf
+- Product brief EN: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52X/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf
 - Product brief CN: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p1.pdf
 - Datasheet EN: https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf
 - Datasheet CN: https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p6.pdf

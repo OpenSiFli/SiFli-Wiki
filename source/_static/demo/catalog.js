@@ -1,8 +1,9 @@
 import { boards, demos, loadReleases, t } from "./firmware.js";
 import { createPanel, getPackage } from "./flasher.js";
+import { boardName, createFilters, loadCategories, targets } from "./categories.js";
 
 const root = document.getElementById("demo-catalog");
-await loadReleases();
+const [categories] = await Promise.all([loadCategories(), loadReleases()]);
 const paths = {
     pulse: "M2 12h5l3-9 4 18 3-9h5",
     battery: "M3 7h16v10H3z M22 10v4 M7 10v4 M10 10v4",
@@ -22,7 +23,10 @@ const icon = name => `<svg aria-hidden="true" width="18" height="18" viewBox="0 
 
 // Insert editable titles and descriptions as text, never as template markup.
 root.innerHTML = `
-    <div class="demo-list" role="group" aria-label="${t("选择 Demo", "Select a demo")}">
+    <div class="demo-list">
+        <div class="demo-filters" ${categories ? "" : "hidden"}></div>
+        <div id="demo-empty" role="status" hidden>${t("没有符合条件的 Demo，请更换分类或重置筛选。", "No matching demos. Choose another category or reset the filters.")}</div>
+        <div class="demo-cards" role="group" aria-label="${t("选择 Demo", "Select a demo")}">
         ${demos.map(item => `
             <button type="button" aria-pressed="false">
                 <span class="demo-symbol">${icon(item.icon)}</span>
@@ -30,6 +34,7 @@ root.innerHTML = `
                 <span class="demo-check">${icon("check")}</span>
                 <span class="demo-about"></span>
             </button>`).join("")}
+        </div>
     </div>
     <div class="demo-setup">
         <div class="demo-header">
@@ -81,7 +86,8 @@ const version = el("version");
 const sdk = el("sdk");
 const save = el("save");
 const variants = el("variants");
-const buttons = root.querySelectorAll(".demo-list button");
+const cards = root.querySelector(".demo-cards");
+const buttons = cards.querySelectorAll("button");
 buttons.forEach((button, i) => {
     const item = demos[i];
     button.dataset.demo = item.id;
@@ -91,17 +97,41 @@ buttons.forEach((button, i) => {
 const params = new URLSearchParams(location.search);
 let demo;
 let firmware, releases, sources, saveTask;
+// All browsing controls live inside .demo-list so the flasher locks them during writes.
+const filters = createFilters(root.querySelector(".demo-filters"), categories, params, applyFilters);
 const panel = createPanel(root, el("panel"), el("flash"), el("local"));
+
+function filterCards() {
+    const matches = demos.filter((item, i) => {
+        buttons[i].hidden = !filters.matches(item);
+        return !buttons[i].hidden;
+    });
+    filters.render(matches.length);
+    cards.hidden = root.querySelector(".demo-setup").hidden = !matches.length;
+    el("empty").hidden = !!matches.length;
+    return matches;
+}
+
+function applyFilters() {
+    const matches = filterCards();
+    const current = matches.includes(demo) ? demo : matches[0];
+    if (!current) {
+        // Release an open serial panel before hiding it behind an empty result.
+        if (!el("panel").hidden) renderRelease();
+        else updateLinks();
+    } else if (current === demo && filters.matchesBoard(board.value)) {
+        updateLinks();
+    } else {
+        selectDemo(current, targets(current).find(filters.matchesBoard), current === demo ? firmware.id : undefined);
+    }
+}
 
 function selectDemo(item, target, firmware, tag) {
     demo = item;
     for (const button of buttons) button.setAttribute("aria-pressed", button.dataset.demo === demo.id);
-    const targets = new Set(demo.firmware.flatMap(fw => fw.releases.flatMap(r => Object.keys(r.files))));
-    board.replaceChildren(...Array.from(targets, id => {
-        const {family, model, variant} = boards[id];
-        return new Option(`${family}-DevKit-${model}` + (variant ? " · " + variant : ""), id);
-    }));
-    if (targets.has(target)) board.value = target;
+    const ids = targets(demo);
+    board.replaceChildren(...ids.map(id => new Option(boardName(id), id)));
+    if (ids.includes(target)) board.value = target;
     selectBoard(firmware, tag);
 }
 
@@ -172,6 +202,7 @@ function updateLinks() {
     else el("source").removeAttribute("href");
     el("build").href = page + "#build-firmware";
     el("build").hidden = demo.id !== "power";
+    filters?.write(state);
     history.replaceState(null, "", "?" + state);
     for (const link of document.querySelectorAll(".nav-languages-choices a")) link.search = state;
 }
@@ -254,12 +285,19 @@ save.addEventListener("click", async event => {
 });
 
 buttons.forEach((button, i) => button.addEventListener("click", () => {
-    if (demo !== demos[i]) selectDemo(demos[i]);
+    if (demo !== demos[i]) selectDemo(demos[i], filters && targets(demos[i]).find(filters.matchesBoard));
 }));
-board.addEventListener("change", () => selectBoard(variants.querySelector(":checked").value));
+board.addEventListener("change", () => {
+    if (filters && !filters.matchesBoard(board.value)) {
+        filters.followBoard(board.value);
+        filterCards();
+    }
+    selectBoard(variants.querySelector(":checked").value);
+});
 variants.addEventListener("change", () => selectFirmware());
 version.addEventListener("change", renderRelease);
 sdk.addEventListener("change", updateLinks);
 selectDemo(demos.find(d => d.id === params.get("demo")) || demos[0],
     params.get("board"), params.get("firmware"), params.get("version"));
+if (filters) applyFilters();
 root.classList.add("ready");

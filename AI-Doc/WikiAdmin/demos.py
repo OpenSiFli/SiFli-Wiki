@@ -15,6 +15,13 @@ import zipfile
 from links import FIRMWARE, atomic_write, ensure, read
 
 ENTRIES = "_static/demo/entries.json"
+CATEGORIES = "_static/demo/categories.json"
+BUILTIN_TITLES = {
+    "power": "52 平台功耗测试",
+    "core-power": "52 / 57 Core 低功耗",
+    "ble-range": "BLE 拉距测试",
+    "xiaozhi": "AI 小智语音助手",
+}
 LANGS = {"zh_CN": "zh", "en": "en"}
 MEMBERS = {"demo.json", "guide.zh.md", "guide.en.md"}
 KEY = r"[a-z0-9][a-z0-9_-]{0,63}"
@@ -46,6 +53,89 @@ def label(value):
 
 def bilingual(obj):
     return {lang: label(obj[lang]) for lang in LANGS.values()}
+
+
+def category_demos(fw, entries):
+    # Board IDs in the release manifest include the family, even for SDK-only versions.
+    result = []
+    for key, variants in fw.items():
+        families = {board.partition("-")[0].upper() for releases in variants.values()
+                    for release in releases for board in release["files"]}
+        title = entries[key]["title"]["zh"] if key in entries else BUILTIN_TITLES.get(key, key)
+        result.append(dict(id=key, title=title, families=sorted(families)))
+    return result
+
+
+def categories(text):
+    return json.loads(text) if text else dict(functions=[], assignments={}, series=[])
+
+
+def checked_categories(data, fw):
+    ensure(isinstance(data, dict) and set(data) == {"functions", "assignments", "series"},
+           "分类配置不完整，请重新打开管理窗口。")
+    function_ids, families = set(), set()
+
+    def groups(items, ids, field=None):
+        ensure(isinstance(items, list), "分类列表格式有误。")
+        names, result = set(), []
+        fields = {"id", "title"} | ({field} if field else set())
+        for item in items:
+            ensure(isinstance(item, dict) and set(item) == fields, "请检查分类层级和字段。")
+            key = identifier(item["id"])
+            ensure(key not in ids, "分类标识重复。")
+            ids.add(key)
+            ensure(isinstance(item["title"], dict) and set(item["title"]) == {"zh", "en"},
+                   "请填写中英文分类名称。")
+            title = bilingual(item["title"])
+            for lang, value in title.items():
+                name = (lang, value.casefold())
+                ensure(name not in names, f"同级分类名称重复：{value}")
+                names.add(name)
+            group = dict(id=key, title=title)
+            if field == "children":
+                group["children"] = groups(item["children"], ids)
+            elif field == "families":
+                values = item["families"]
+                ensure(isinstance(values, list) and values, "每组开发板至少需要一个系列。")
+                for family in values:
+                    ensure(isinstance(family, str) and re.fullmatch(r"SF32LB[0-9]+", family),
+                           "系列应为 SF32LB 加数字，如 SF32LB52。")
+                    ensure(family not in families, f"{family} 不能重复分组。")
+                    families.add(family)
+                group["families"] = values
+            result.append(group)
+        return result
+
+    functions = groups(data["functions"], function_ids, "children")
+    assignments = data["assignments"]
+    ensure(isinstance(assignments, dict) and assignments.keys() <= fw.keys(), "Demo 已变化，请重新打开管理窗口。")
+    for target in assignments.values():
+        ensure(isinstance(target, str) and target in function_ids, "Demo 指向了不存在的功能分类。")
+    return dict(functions=functions, assignments=assignments, series=groups(data["series"], set(), "families"))
+
+
+def restore_assignments(get, after, warnings):
+    """A later category edit must not leave dangling references after an import is undone."""
+    if CATEGORIES not in after and FIRMWARE not in after:
+        return
+    prior = json.loads(get(FIRMWARE) or "{}")
+    fw = json.loads(after[FIRMWARE] or "{}") if FIRMWARE in after else prior
+    if CATEGORIES in after:
+        config = categories(after[CATEGORIES])
+    elif prior.keys() - fw.keys():
+        try:
+            config = checked_categories(categories(get(CATEGORIES)), prior)
+        except (ValueError, RecursionError):
+            warnings.append(f"分类文件异常，已跳过关联清理，请检查 {CATEGORIES}。")
+            return
+    else:
+        return
+    missing = config["assignments"].keys() - fw.keys()
+    if missing:
+        for name in missing:
+            del config["assignments"][name]
+        warnings.append("同步移除已不存在的 Demo 分类关联 · " + "、".join(sorted(missing)))
+        after[CATEGORIES] = dump(config)
 
 
 def url(value):
@@ -160,7 +250,7 @@ class DemoStore:
         self.archive = catalogue.backups / "demos"
 
     def path(self, key):
-        ensure(key in (FIRMWARE, ENTRIES) or re.fullmatch(r"(zh_CN|en)/demo/"+KEY+r"\.md", key),
+        ensure(key in (FIRMWARE, ENTRIES, CATEGORIES) or re.fullmatch(r"(zh_CN|en)/demo/"+KEY+r"\.md", key),
                "只允许修改应用 Demo 的目录、指南和清单。")
         p = self.source / key
         ensure(p.resolve() == p and not p.is_symlink(), "请检查目标文件位置。")
@@ -179,7 +269,13 @@ class DemoStore:
         for p in sorted(self.archive.glob("*.json"), reverse=True):
             if re.fullmatch(BACKUP, p.stem) and not p.is_symlink():
                 history.append(dict(key=p.stem,title=json.loads(read(p))["title"]))
-        return dict(items=items,history=history)
+        result = dict(items=items, history=history, categoryDemos=category_demos(fw, entries))
+        try:
+            result["categories"] = checked_categories(categories(self.current(CATEGORIES)), fw)
+        except (ValueError, RecursionError) as exc:
+            # Invalid navigation data must not disable imports or resource editing.
+            result.update(categories=None, categoryError=f"请检查 {CATEGORIES}。{exc}")
+        return result
 
     def plan(self, op):
         kind = op["kind"]
@@ -197,7 +293,14 @@ class DemoStore:
             for p,old in rec["before"].items():
                 ensure(digest(get(p)) == rec["after"][p], f"{p} 已有后续改动，无法直接撤销。")
                 after[p] = old
+            restore_assignments(get, after, warnings)
             title = "撤销 · " + rec["title"]
+        elif kind == "categories":
+            fw = json.loads(get(FIRMWARE) or "{}")
+            config = checked_categories(op["categories"], fw)
+            if categories(get(CATEGORIES)) != config:
+                after[CATEGORIES] = dump(config)
+            title = "管理 Demo 分类"
         else:
             entries = json.loads(get(ENTRIES) or "{}")
             fw = json.loads(get(FIRMWARE) or "{}")

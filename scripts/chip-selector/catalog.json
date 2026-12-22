@@ -1927,159 +1927,939 @@
   ],
   "peripherals": [
     {
-      "key": "GPIO",
-      "label": "GPIO",
-      "note": "双向通用 I/O，不含仅输出的 GPO"
+      "key": "SPI",
+      "label": "SPI",
+      "en": "",
+      "note": "通用 SPI 实例，不含存储 MPI",
+      "noteEn": "General-purpose SPI instances, excluding memory MPI",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "UART",
       "label": "UART",
-      "note": "异步串行通信控制器"
+      "en": "",
+      "note": "异步串行通信控制器",
+      "noteEn": "Asynchronous serial controllers",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "I2C",
       "label": "I²C",
-      "note": "双线控制总线，按控制器计"
-    },
-    {
-      "key": "SPI",
-      "label": "SPI",
-      "note": "通用 SPI 实例，不含存储 MPI"
+      "en": "",
+      "note": "双线控制总线，按控制器计",
+      "noteEn": "Two-wire control buses",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "I2S",
       "label": "I²S",
-      "note": "数字音频总线，按控制器计"
-    },
-    {
-      "key": "PDM",
-      "label": "PDM",
-      "note": "数字麦克风接口，按控制器计"
-    },
-    {
-      "key": "CAN",
-      "label": "CAN",
-      "note": "经典 CAN 2.0B，不含 CAN FD"
-    },
-    {
-      "key": "USB",
-      "label": "USB 总数",
-      "note": "FS USB 与 HS USB 的合计"
-    },
-    {
-      "key": "SDIO",
-      "label": "SD / SDIO / eMMC",
-      "note": "SD、SDIO 和 eMMC 共用控制器"
-    },
-    {
-      "key": "ADC",
-      "label": "通用 SAR ADC",
-      "note": "转换器实例"
-    },
-    {
-      "key": "SDADC",
-      "label": "Sigma-Delta ADC",
-      "note": "通用 Sigma-Delta 实例"
-    },
-    {
-      "key": "AUDIOADC",
-      "label": "音频 ADC",
-      "note": "音频转换通路，不混入通用 ADC"
-    },
-    {
-      "key": "AUDIODAC",
-      "label": "音频 DAC",
-      "note": "音频转换通路"
-    },
-    {
-      "key": "COMP",
-      "label": "电压比较器",
-      "note": "比较器实例"
-    },
-    {
-      "key": "LCD",
-      "label": "LCD 控制器",
-      "note": "控制器实例"
-    },
-    {
-      "key": "DCMI",
-      "label": "摄像头控制器",
-      "note": "专用 DCMI 实例"
-    },
-    {
-      "key": "PTM",
-      "label": "PTM",
-      "note": "可编程任务模块实例"
-    },
-    {
-      "key": "PTC",
-      "label": "PTC",
-      "note": "可编程任务控制器实例"
-    },
-    {
-      "key": "PWM",
-      "label": "专用 PWM 模块",
-      "note": "独立 PWM 实例，定时器 PWM 不计入"
-    },
-    {
-      "key": "GPTIM",
-      "label": "GPTIM",
-      "note": "通用定时器实例"
-    },
-    {
-      "key": "BTIM",
-      "label": "BTIM",
-      "note": "基本定时器实例"
-    },
-    {
-      "key": "ATIM",
-      "label": "ATIM",
-      "note": "高级定时器实例"
-    },
-    {
-      "key": "LPTIM",
-      "label": "LPTIM",
-      "note": "低功耗定时器实例"
-    },
-    {
-      "key": "RTC",
-      "label": "RTC",
-      "note": "实时时钟实例"
-    },
-    {
-      "key": "WDT",
-      "label": "WDT",
-      "note": "看门狗实例，不含 IWDT"
-    },
-    {
-      "key": "IWDT",
-      "label": "IWDT",
-      "note": "独立看门狗实例"
+      "en": "",
+      "note": "数字音频总线，按控制器计",
+      "noteEn": "Digital audio buses",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "USBFS",
       "label": "FS USB",
-      "note": "最高速率为全速的控制器，12 Mbit/s"
+      "en": "",
+      "note": "最高速率为全速的控制器，12 Mbit/s",
+      "noteEn": "Full-speed controllers, 12 Mbit/s",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "USBHS",
       "label": "HS USB",
-      "note": "最高速率为高速的控制器，480 Mbit/s，兼容全速"
+      "en": "",
+      "note": "最高速率为高速的控制器，480 Mbit/s，兼容全速",
+      "noteEn": "High-speed controllers, 480 Mbit/s, FS compatible",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
-      "key": "ADCCH",
-      "label": "SAR ADC 通道",
-      "note": "含内部通道，外部引脚数需另查"
+      "key": "CAN",
+      "label": "CAN",
+      "en": "",
+      "note": "经典 CAN 2.0B，不含 CAN FD",
+      "noteEn": "Classic CAN 2.0B, excluding CAN FD",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
-      "key": "TEMP",
-      "label": "温度传感器",
-      "note": "片上温度传感器"
+      "key": "GPIO",
+      "label": "GPIO",
+      "en": "",
+      "note": "双向通用 I/O，不含仅输出的 GPO",
+      "noteEn": "Bidirectional I/O pins, excluding output-only GPOs",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "PDM",
+      "label": "PDM",
+      "en": "",
+      "note": "数字麦克风接口，按控制器计",
+      "noteEn": "Digital microphone interfaces",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "SDIO",
+      "label": "SD / SDIO / eMMC",
+      "en": "",
+      "note": "SD、SDIO 和 eMMC 共用控制器",
+      "noteEn": "SD, SDIO and eMMC share controllers",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "USB",
+      "label": "USB 总数",
+      "en": "Total USB",
+      "note": "FS USB 与 HS USB 的合计",
+      "noteEn": "Sum of FS USB and HS USB",
+      "group": "communication",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "ISO7816",
       "label": "ISO 7816",
-      "note": "智能卡接口，按规格书列出的实例计"
+      "en": "",
+      "note": "智能卡接口，按规格书列出的实例计",
+      "noteEn": "Smart card interfaces listed in the datasheet",
+      "group": "communication",
+      "filter": false,
+      "detail": false,
+      "compare": false
+    },
+    {
+      "key": "LCD",
+      "label": "LCD 控制器",
+      "en": "LCD controller",
+      "note": "控制器实例",
+      "noteEn": "Controller instances",
+      "group": "communication",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "DCMI",
+      "label": "摄像头控制器",
+      "en": "Camera controller",
+      "note": "专用 DCMI 实例",
+      "noteEn": "Dedicated DCMI instances",
+      "group": "communication",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "ADC",
+      "label": "通用 SAR ADC",
+      "en": "General-purpose SAR ADC",
+      "note": "转换器实例",
+      "noteEn": "Converter instances",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "ADCCH",
+      "label": "SAR ADC 通道",
+      "en": "SAR ADC channels",
+      "note": "含内部通道，外部引脚数需另查",
+      "noteEn": "Includes internal channels. Check external pins separately.",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "SDADC",
+      "label": "Sigma-Delta ADC",
+      "en": "",
+      "note": "通用 Sigma-Delta 实例",
+      "noteEn": "General-purpose Sigma-Delta instances",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "COMP",
+      "label": "电压比较器",
+      "en": "Voltage comparator",
+      "note": "比较器实例",
+      "noteEn": "Comparator instances",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "TEMP",
+      "label": "温度传感器",
+      "en": "Temperature sensor",
+      "note": "片上温度传感器",
+      "noteEn": "On-chip temperature sensor",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "AUDIOADC",
+      "label": "音频 ADC",
+      "en": "Audio ADC",
+      "note": "音频转换通路，不混入通用 ADC",
+      "noteEn": "Audio conversion paths, separate from general-purpose ADC",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "AUDIODAC",
+      "label": "音频 DAC",
+      "en": "Audio DAC",
+      "note": "音频转换通路",
+      "noteEn": "Audio conversion paths",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "PWM",
+      "label": "专用 PWM 模块",
+      "en": "Dedicated PWM module",
+      "note": "独立 PWM 实例，定时器 PWM 不计入",
+      "noteEn": "Dedicated PWM instances, excluding timer PWM",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "GPTIM",
+      "label": "GPTIM",
+      "en": "",
+      "note": "通用定时器实例",
+      "noteEn": "General-purpose timer instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "BTIM",
+      "label": "BTIM",
+      "en": "",
+      "note": "基本定时器实例",
+      "noteEn": "Basic timer instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "ATIM",
+      "label": "ATIM",
+      "en": "",
+      "note": "高级定时器实例",
+      "noteEn": "Advanced timer instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "LPTIM",
+      "label": "LPTIM",
+      "en": "",
+      "note": "低功耗定时器实例",
+      "noteEn": "Low-power timer instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "RTC",
+      "label": "RTC",
+      "en": "",
+      "note": "实时时钟实例",
+      "noteEn": "Real-time clock instances",
+      "group": "timers",
+      "filter": false,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "WDT",
+      "label": "WDT",
+      "en": "",
+      "note": "看门狗实例，不含 IWDT",
+      "noteEn": "Watchdog instances, excluding IWDT",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "IWDT",
+      "label": "IWDT",
+      "en": "",
+      "note": "独立看门狗实例",
+      "noteEn": "Independent watchdog instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "PTM",
+      "label": "PTM",
+      "en": "",
+      "note": "可编程任务模块实例",
+      "noteEn": "Programmable task module instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "PTC",
+      "label": "PTC",
+      "en": "",
+      "note": "可编程任务控制器实例",
+      "noteEn": "Programmable task controller instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
     }
-  ]
+  ],
+  "help": {
+    "peripherals": [
+      [
+        "USB",
+        "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。"
+      ],
+      [
+        "SPI / UART",
+        "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。"
+      ],
+      [
+        "I²C / I²S / PDM",
+        "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。"
+      ],
+      [
+        "CAN / CAN FD",
+        "56x、57x/X 和 58x 的 CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。当前资料未列独立的 I3C、LIN 控制器。"
+      ],
+      [
+        "SD / SDIO / eMMC",
+        "SD、SDIO 和 eMMC 共用控制器，按控制器计数。"
+      ],
+      [
+        "GPIO / SWD",
+        "GPIO 按封装列出，不含仅输出的 GPO。SWD 是芯片调试接口，J-Link 是外部调试器。"
+      ],
+      [
+        "ADC / PWM",
+        "SAR ADC 的通道数包含内部通道。专用 PWM 模块与定时器的 PWM 输出分开统计。"
+      ]
+    ],
+    "topics": {
+      "bluetooth": [
+        "蓝牙版本说明",
+        "55x 仅支持 BLE 5.2。其余系列支持双模蓝牙 6.3，包含经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。双模系列的规格书列有 LE Audio，实际功能取决于 SDK、协议栈配置和对端设备。"
+      ],
+      "coremark": [
+        "CoreMark 公开值",
+        "采用官网系列概述值，55x 按规格书双核 965 + 193 合计。不同处理器、频率、编译选项与测试条件会影响分数，该数值用于系列初筛，不能替代目标应用测试。"
+      ],
+      "sram": [
+        "SRAM 的合计口径",
+        "显示的是参数表已列 SRAM 分项的算术合计。例如 52 系列为 512 + 64 = 576 KB。不同核的内存不等于单核可连续分配的空间。55 系列为 1088 + 224 = 1312 KB SRAM，另有 96 KB 专用 TCM，共享 TCM 未重复统计。"
+      ],
+      "psram": [
+        "合封 PSRAM 最小容量",
+        "默认 MB，可切换 Mbit，8 Mbit = 1 MB。按同一料号订购表中的合封存储匹配，外接容量未计入。"
+      ]
+    }
+  },
+  "presentation": {
+    "columns": [
+      "package",
+      "sram",
+      "nor",
+      "psram",
+      "bluetooth"
+    ],
+    "sections": [
+      "counts",
+      "facts",
+      "notes",
+      "resources",
+      "parts",
+      "specs"
+    ],
+    "view": "table",
+    "sort": "series",
+    "category": "重点参数",
+    "diffOnly": false
+  },
+  "settings": {
+    "maxCompare": 8,
+    "steps": {
+      "sramMin": 128,
+      "norMin": 1,
+      "psramMin": 4
+    },
+    "groups": [
+      {
+        "key": "common",
+        "label": "常用外设",
+        "en": "Common peripherals",
+        "quick": true
+      },
+      {
+        "key": "communication",
+        "label": "通信与显示",
+        "en": "Connectivity & display",
+        "quick": false
+      },
+      {
+        "key": "analog",
+        "label": "模拟与音频",
+        "en": "Analog & audio",
+        "quick": false
+      },
+      {
+        "key": "timers",
+        "label": "定时器与任务控制",
+        "en": "Timers & task control",
+        "quick": false
+      }
+    ],
+    "filters": [
+      {
+        "key": "series",
+        "label": "选择系列",
+        "en": "Select a family",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "52",
+            "label": "SF32LB52x",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "52X",
+            "label": "SF32LB52X",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "55",
+            "label": "SF32LB55x",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "56",
+            "label": "SF32LB56x",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "57",
+            "label": "SF32LB57x",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "57X",
+            "label": "SF32LB57X",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "58",
+            "label": "SF32LB58x",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          }
+        ]
+      },
+      {
+        "key": "usbRole",
+        "label": "USB 角色",
+        "en": "USB role",
+        "enabled": false,
+        "builtin": true,
+        "options": [
+          {
+            "value": "host",
+            "label": "支持主机 Host",
+            "en": "Host support",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "device",
+            "label": "仅设备 Device",
+            "en": "Device only",
+            "enabled": true,
+            "builtin": true
+          }
+        ]
+      },
+      {
+        "key": "i2sMode",
+        "label": "I²S 模式",
+        "en": "I²S mode",
+        "enabled": false,
+        "builtin": true,
+        "options": [
+          {
+            "value": "slave",
+            "label": "支持从模式",
+            "en": "Slave mode supported",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "tdm",
+            "label": "支持 TDM",
+            "en": "TDM supported",
+            "enabled": true,
+            "builtin": true
+          }
+        ]
+      },
+      {
+        "key": "bluetooth",
+        "label": "蓝牙连接",
+        "en": "Bluetooth connectivity",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "dual",
+            "label": "Classic Bluetooth + BLE",
+            "en": "Classic Bluetooth + BLE",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "le",
+            "label": "BLE only",
+            "en": "BLE only",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "ble",
+            "label": "支持 BLE 即可",
+            "en": "BLE supported",
+            "enabled": false,
+            "builtin": true,
+            "removed": true
+          }
+        ]
+      },
+      {
+        "key": "btVersion",
+        "label": "蓝牙版本",
+        "en": "Bluetooth version",
+        "enabled": false,
+        "builtin": true,
+        "options": [
+          {
+            "value": "5.2",
+            "label": "5.2",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "6.3",
+            "label": "6.3",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          }
+        ]
+      },
+      {
+        "key": "coremark",
+        "label": "CoreMark 系列公开值",
+        "en": "Published family CoreMark",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "1000",
+            "label": "至少 1,000",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "1500",
+            "label": "至少 1,500",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "2000",
+            "label": "至少 2,000",
+            "en": "",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "key": "package",
+        "label": "具体封装",
+        "en": "Package variant",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "QFN",
+            "label": "QFN",
+            "en": "",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "BGA",
+            "label": "BGA / WBBGA",
+            "en": "",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "BGA112 · 5.4×4.4×0.98 mm · P0.4",
+            "label": "BGA112 · 5.4×4.4×0.98 mm · P0.4",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "BGA112 · 5.4×4.4×1.03 mm · P0.4",
+            "label": "BGA112 · 5.4×4.4×1.03 mm · P0.4",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "BGA145 · 7×7×0.94 mm · P0.5",
+            "label": "BGA145 · 7×7×0.94 mm · P0.5",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "BGA169 · 7×7×0.94 mm · P0.5",
+            "label": "BGA169 · 7×7×0.94 mm · P0.5",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "BGA256 · 8.5×6.5×0.94 mm · P0.4",
+            "label": "BGA256 · 8.5×6.5×0.94 mm · P0.4",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "QFN68 · 7×7×0.9 mm · P0.35",
+            "label": "QFN68 · 7×7×0.9 mm · P0.35",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "QFN68L · 7×7×0.75 mm · P0.35",
+            "label": "QFN68L · 7×7×0.75 mm · P0.35",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "QFN68L · 7×7×0.85 mm · P0.35",
+            "label": "QFN68L · 7×7×0.85 mm · P0.35",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "QFN80 · 8×8×0.9 mm · P0.35",
+            "label": "QFN80 · 8×8×0.9 mm · P0.35",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4",
+            "label": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          }
+        ]
+      },
+      {
+        "key": "voltage",
+        "label": "供电电压",
+        "en": "Supply voltage",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "1.8",
+            "label": "稳压 1.8 V",
+            "en": "Regulated 1.8 V",
+            "enabled": true
+          },
+          {
+            "value": "3.3",
+            "label": "稳压 3.3 V",
+            "en": "Regulated 3.3 V",
+            "enabled": true
+          },
+          {
+            "value": "lithium",
+            "label": "锂电池供电",
+            "en": "Li-ion battery",
+            "enabled": true,
+            "builtin": true
+          }
+        ]
+      },
+      {
+        "key": "display",
+        "label": "显示接口",
+        "en": "Display interface",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "QSPI",
+            "label": "SPI / DSPI / QSPI",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "QSPI-DDR",
+            "label": "QSPI-DDR (SDK)",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "8080",
+            "label": "8080",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "RGB",
+            "label": "RGB / DPI",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "MIPI",
+            "label": "MIPI-DSI",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "JDI",
+            "label": "JDI",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "EPD",
+            "label": "电子纸专用接口",
+            "en": "Dedicated e-paper interface",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "key": "memoryUnit",
+        "label": "NOR / PSRAM 容量单位",
+        "en": "NOR / PSRAM capacity unit",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "MB",
+            "label": "MB",
+            "en": "",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "Mbit",
+            "label": "Mbit",
+            "en": "",
+            "enabled": true,
+            "builtin": true
+          }
+        ]
+      },
+      {
+        "key": "sramMin",
+        "label": "SRAM",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "norMin",
+        "label": "NOR Flash",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "psramMin",
+        "label": "PSRAM",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "includeUnknown",
+        "label": "包含参数未录入的料号",
+        "en": "Include parts with missing data",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "search",
+        "label": "搜索料号、系列或接口，如 SF32LB57、SPI、HS USB",
+        "en": "Search parts, families or interfaces, e.g. SF32LB57, SPI or HS USB",
+        "enabled": true,
+        "builtin": true
+      }
+    ],
+    "facts": [
+      {
+        "key": "usb",
+        "label": "USB 2.0",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "bluetooth",
+        "label": "蓝牙",
+        "en": "Bluetooth",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "spi",
+        "label": "SPI",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "uart",
+        "label": "UART",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "i2c",
+        "label": "I²C",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "i2s",
+        "label": "I²S",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "sdmmc",
+        "label": "SDMMC",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "can",
+        "label": "CAN",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "adc",
+        "label": "SAR ADC",
+        "en": "",
+        "enabled": false,
+        "builtin": true
+      },
+      {
+        "key": "debug",
+        "label": "调试接口",
+        "en": "Debug interface",
+        "enabled": true,
+        "builtin": true
+      }
+    ]
+  }
 }

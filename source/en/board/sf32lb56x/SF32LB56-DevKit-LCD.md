@@ -296,8 +296,8 @@ Open-source contributors may apply for free samples and can join QQ group 674699
 
 ## Related Documents
 
-- [SF32LB56x Chip Datasheet](https://wiki.sifli.com/silicon/index.html)
-- [SF32LB56x User Manual](https://wiki.sifli.com/silicon/index.html)
-- [SF32LB56-MOD Datasheet](https://wiki.sifli.com/silicon/index.html)
+- [SF32LB56x Chip Datasheet](https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-Datasheet%20V1p9p4.pdf)
+- [SF32LB56x User Manual](https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-User%20mannual%20V1p0p5.pdf)
+- [SF32LB56-MOD Datasheet (Chinese)](https://downloads.sifli.com/user%20manual/DS5602-SF32LB56-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf)
 - [SF32LB56-MOD Design Drawings](https://downloads.sifli.com/hardware/files/documentation/SF32LB56-MOD-V1.2.0.zip)
 - [SF32LB56-DevKit-LCD Design Drawings](https://downloads.sifli.com/hardware/files/documentation/SF32LB56-DevKit-LCD_V1.1.0.zip)

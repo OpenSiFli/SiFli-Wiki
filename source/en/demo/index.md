@@ -5,7 +5,7 @@ tocdepth: 1
 
 # Application Demos
 
-Choose a demo and board to flash matching official firmware directly from your browser.
+Filter demos by function or board model, then flash matching official firmware directly from your browser.
 
 ```{raw} html
 <div id="demo-catalog"><noscript>Enable JavaScript to select and download firmware, or read the test guides below.</noscript></div>

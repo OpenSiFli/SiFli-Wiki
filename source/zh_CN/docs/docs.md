@@ -26,22 +26,22 @@
 
 [中文规格书52x-vbat]: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V2p5p5.pdf
 [英文规格书52x-vbat]: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf
-[中文简介52x-vbat]: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf
-[英文简介52x-vbat]: https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-Product%20Brief%20V0p9.pdf
+[中文简介52x-vbat]: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5201-SF32LB52x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf
+[英文简介52x-vbat]: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5201-SF32LB52x-Product%20Brief%20V0p9.pdf
 [中文用户手册52x]: https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf
 [英文用户手册52x]: https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-User%20Manual%20V0p8p8.pdf
 
 [中文规格书52X-3p3]: https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p6.pdf
 [英文规格书52X-3p3]: https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf
 [中文简介52X-3p3]: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p1.pdf
-[英文简介52X-3p3]: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf
+[英文简介52X-3p3]: https://downloads.sifli.com/docs/Product%20Brief/SF32LB52X/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf
 
 [中文规格书57x-vbat]: https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf
 [英文规格书57x-vbat]: https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-Datasheet%20V0p2p3.pdf
 [中文简介57x-vbat]: https://downloads.sifli.com/docs/Datasheet/%E9%94%82%E7%94%B5/PB5701-SF32LB57x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20v0.4.pdf
 [英文简介57x-vbat]: https://downloads.sifli.com/docs/Datasheet/%E9%94%82%E7%94%B5/PB5701-SF32LB57x-Product%20Brief%20v0.4.pdf
-[中文用户手册57x]: https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf
-[英文用户手册57x]: https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-User%20Manual%20V0p1p1.pdf
+[中文用户手册57x]: https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p2.pdf
+[英文用户手册57x]: https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-User%20Manual%20V0p1p2.pdf
 
 [中文规格书57X-3p3]: https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf
 [英文规格书57X-3p3]: https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-Datasheet%20V0p2p3.pdf

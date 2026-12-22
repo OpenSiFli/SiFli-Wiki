@@ -4,6 +4,13 @@
   const dialog = ui("manager"), editor = ui("editor"), submit = ui("submit");
   const series = ui("series"), query = ui("query");
   const titles = {add:"新增料号", edit:"编辑料号", delete:"删除料号", restore:"恢复备份"};
+  const extensions = window.chipSettingsExtensions || [];
+  for (const {key,label} of extensions) {
+    const tab = button(label);
+    tab.dataset.view = key;
+    ui("nav").append(tab);
+  }
+  let settings;
   let state, action, readOperation, plan, busy = false, listTop = 0, dirty = false;
 
   function message(text = "", status = "") {
@@ -16,9 +23,14 @@
     ui("close").disabled = ui("back").disabled = busy;
     ui("add").disabled = !state;
     ui("restore").disabled = !state;
+    ui("nav").hidden = !!plan || !!action && !settings;
+    for (const tab of ui("nav").children) {
+      tab.disabled = busy || !state;
+      tab.setAttribute("aria-pressed", String(tab.dataset.view === (settings?.view ?? "parts")));
+    }
     ui("back").textContent = plan ? "返回修改" : action ? "返回列表" : "关闭";
     submit.hidden = !action;
-    submit.disabled = busy || !readOperation || !!plan && !plan.fingerprint;
+    submit.disabled = busy || !readOperation || !!plan && !plan.fingerprint || !!settings && !dirty;
     submit.textContent = plan ? (action === "restore" ? "确认恢复" : action === "delete" ? "备份并删除" : "备份并保存") :
       action === "restore" ? "预览恢复" : action === "delete" ? "预览删除" : "预览修改";
     submit.classList.toggle("chip-danger", action === "delete");
@@ -39,7 +51,7 @@
   }
 
   function reset() {
-    action = readOperation = plan = null;
+    action = readOperation = plan = settings = null;
     dirty = false;
     editor.replaceChildren();
     ui("preview").replaceChildren();
@@ -303,6 +315,25 @@
     return !dirty || confirm("放弃本次尚未保存的修改？");
   }
 
+  function configure(view) {
+    if (!settings) {
+      listTop = dialog.scrollTop;
+      settings = createChipSettings(editor, state, extensions, field, () => {
+        if (!dirty) {
+          dirty = true;
+          message("修改将一起预览，确认保存前不会写入文件。");
+          controls();
+        }
+      });
+      action = "configure";
+      readOperation = settings.read;
+      message("可跨页签调整配置，再一起预览和保存。");
+    }
+    settings.show(view);
+    controls();
+    dialog.scrollTop = 0;
+  }
+
   function openManager() {
     if (dialog.open) return;
     listTop = 0;
@@ -310,7 +341,7 @@
     reset();
     renderList();
     dialog.showModal();
-    run("正在读取料号…", refresh);
+    run("正在读取选型配置…", refresh);
   }
 
   ui("manage").onclick = () => {
@@ -323,12 +354,19 @@
   dialog.addEventListener("wiki-index-changed", event => {
     if (!dialog.open || action || plan || busy || !state) return;
     event.preventDefault();
-    run("正在同步料号…", refresh);
+    run("正在同步选型配置…", refresh);
   });
+  ui("nav").onclick = event => {
+    const tab = event.target.closest("button[data-view]");
+    if (!tab || tab.getAttribute("aria-pressed") === "true") return;
+    if (tab.dataset.view === "parts") {
+      if (discard()) reset();
+    } else configure(tab.dataset.view);
+  };
   ui("scope").onchange = series.onchange = query.oninput = renderList;
   ui("add").onclick = () => edit("add", state.products.find(p => p.id === series.value) || state.products[0]);
   ui("restore").onclick = () => edit("restore");
-  editor.oninput = e => { if (e.target.id !== "chip-product") dirty = true; };
+  editor.oninput = e => { if (!settings && e.target.id !== "chip-product") dirty = true; };
   ui("close").onclick = () => { if (discard()) dialog.close(); };
   dialog.oncancel = e => { if (busy || !discard()) e.preventDefault(); };
   dialog.onclose = () => {
@@ -356,6 +394,7 @@
         return;
       }
       const result = await api("chip-save", plan);
+      const savedView = settings?.view;
       const msg = result.message + "　备份编号 " + result.backup;
       if (action === "add" || action === "edit") {
         query.value = plan.operation.part.number;
@@ -368,6 +407,7 @@
       renderList();
       try {
         await refresh();
+        if (savedView) configure(savedView);
         message(msg, "done");
       } catch (err) {
         message(msg + "。刷新失败，请点击刷新。" + err.message, "error");

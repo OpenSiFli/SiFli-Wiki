@@ -130,7 +130,7 @@
         </div>
         <div class="hero-tools">
           <button type="button" class="button" data-help="buses">外设与接口说明 <svg class="icon"><use href="#i-info" /></svg></button>
-          <button type="button" class="button" data-help="bluetooth">蓝牙版本说明 <svg class="icon"><use href="#i-info" /></svg></button>
+          <button type="button" class="button" data-help="bluetooth"><span id="bluetoothTitle"></span> <svg class="icon"><use href="#i-info" /></svg></button>
         </div>
       </section>
       <div class="workbench">
@@ -145,30 +145,15 @@
           <div class="filter-body" id="filterBody">
             <fieldset class="series-field">
               <legend>芯片系列</legend>
-              <label class="field"
-                >选择系列<select id="series">
-                  <option value="any">全部 {{SERIES_COUNT}} 个 MCU 系列</option>
-                </select></label
-              >
-              <p class="filter-note">
-                52 / 57 系列中，x 为锂电供电，X 为稳压供电。
-              </p>
+              <div id="seriesControls"></div>
+              <p class="filter-note">52 / 57 系列中，x 为锂电供电，X 为稳压供电。</p>
             </fieldset>
             <fieldset class="bus-field">
-              <legend>常用外设<button id="morePeripherals" type="button" class="text-btn" aria-controls="peripheralSection">更多外设 ↓</button></legend>
-              <p class="count-note">填写所需的最少数量，0 表示不限。</p>
+              <legend><span id="busTitle"></span><button id="morePeripherals" type="button" class="text-btn" aria-controls="peripheralSection">更多外设 ↓</button></legend>
+              <p class="count-note" id="countNote">填写所需的最少数量，0 表示不限。</p>
               <div id="busControls"></div>
-              <p class="count-note">USB 按最高速率计数，HS 兼容 FS。</p>
-              <label class="field">USB 角色<select id="usbRole">
-                <option value="any">不限</option>
-                <option value="host">支持主机 Host</option>
-                <option value="device">仅设备 Device</option>
-              </select></label>
-              <label class="field">I²S 模式<select id="i2sMode">
-                <option value="any">不限</option>
-                <option value="slave">支持从模式</option>
-                <option value="tdm">支持 TDM</option>
-              </select></label>
+              <p class="count-note" id="usbNote">USB 按最高速率计数，HS 兼容 FS。</p>
+              <div id="roleControls"></div>
             </fieldset>
             <details id="peripheralSection">
               <summary>更多外设数量 <span>+</span></summary>
@@ -176,92 +161,32 @@
             </details>
             <fieldset>
               <legend>连接与算力</legend>
-              <label class="field"
-                >蓝牙连接<select id="bluetooth">
-                  <option value="any">不限协议</option>
-                  <option value="dual">需要经典蓝牙 + BLE</option>
-                  <option value="ble">支持 BLE 即可</option>
-                  <option value="le">仅低功耗蓝牙</option>
-                </select></label
-              >
-              <label class="field">蓝牙版本<select id="btVersion">
-                <option value="any">不限版本</option>
-              </select></label>
-              <div class="field">
-                <label for="coremark">CoreMark 系列公开值 </label
-                ><button
-                  class="help"
-                  data-help="coremark"
-                  aria-label="了解 CoreMark"
-                >
-                  ?</button
-                ><select id="coremark">
-                  <option value="0">不限</option>
-                  <option value="1000">至少 1,000</option>
-                  <option value="1500">至少 1,500</option>
-                  <option value="2000">至少 2,000</option>
-                </select>
-              </div>
+              <div id="connectControls" class="filter-fields"></div>
             </fieldset>
             <fieldset>
               <legend>封装与电源</legend>
-              <label class="field"
-                >具体封装<select id="package">
-                  <option value="any">不限封装</option>
-                  <option value="QFN">QFN</option>
-                  <option value="BGA">BGA / WBBGA</option>
-                </select></label
-              ><label class="field"
-                >供电电压<select id="voltage">
-                  <option value="any">不限电压</option>
-                  <option value="1.8">稳压 1.8 V</option>
-                  <option value="3.3">稳压 3.3 V</option>
-                  <option value="lithium">锂电池供电</option>
-                </select></label
-              >
+              <div id="packageControls"></div>
             </fieldset>
             <fieldset>
               <legend>图形与接口</legend>
-              <label class="field"
-                >显示接口<select id="display">
-                  <option value="any">不限接口</option>
-                  <option value="QSPI">SPI / DSPI / QSPI</option>
-                  <option value="QSPI-DDR">QSPI-DDR (SDK)</option>
-                  <option value="8080">8080</option>
-                  <option value="RGB">RGB / DPI</option>
-                  <option value="MIPI">MIPI-DSI</option>
-                  <option value="JDI">JDI</option>
-                  <option value="EPD">电子纸专用接口</option>
-                </select></label
-              >
-              <p class="filter-note">SPI 墨水屏请选择 SPI / DSPI / QSPI。电子纸专用接口指 8 或 16 位并行接口。</p>
+              <div id="displayControls"></div>
+              <p class="filter-note" id="displayNote">SPI 墨水屏请选择 SPI / DSPI / QSPI。电子纸专用接口指 8 或 16 位并行接口。</p>
+            </fieldset>
+            <fieldset>
+              <legend>其他条件</legend>
+              <div id="customControls"></div>
             </fieldset>
             <fieldset class="memory-field">
               <legend>Memory · 存储</legend>
-              <label class="field unit-field"
-                >NOR / PSRAM 容量单位<select id="memoryUnit">
-                  <option value="MB">MB</option>
-                  <option value="Mbit">Mbit</option>
-                </select></label
-              >
-              <p class="filter-note">
-                拖动滑块设置最小容量，0 表示不限。SRAM 每档 128 KB，NOR Flash
-                每档 1 MB，PSRAM 每档 4 MB。拖动时按最小步长取整。SRAM
-                为片上容量，NOR Flash、PSRAM 为料号的合封容量。8 Mbit = 1 MB。
-              </p>
+              <div id="unitControls"></div>
+              <p class="filter-note" id="memoryNote">拖动滑块设置最小容量，0 表示不限。8 Mbit = 1 MB。</p>
               <div id="memoryControls"></div>
             </fieldset>
             <div class="unknown-control">
-              <label
-                ><input type="checkbox" id="includeUnknown" />
-                包含参数未录入的料号</label
-              >
+              <label><input type="checkbox" id="includeUnknown" /><span id="unknownLabel"></span></label>
               <p>结果会标出缺少哪些参数。</p>
             </div>
-            <p class="filter-note">
-              封装、电压、合封内存与 GPIO
-              在同一料号上联合筛选。
-            </p>
+            <p class="filter-note" id="jointNote">封装、电压、合封内存与 GPIO 在同一料号上联合筛选。</p>
             <button class="button primary" id="resultsJump">查看结果</button>
           </div>
         </aside>

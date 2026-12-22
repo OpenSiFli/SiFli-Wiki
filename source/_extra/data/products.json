@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-22",
   "site": "https://wiki.sifli.com/",
   "description": "Machine-readable SiFli product index for AI, agent, and LLM retrieval. Products cover low-power Bluetooth MCU, LVGL graphics, smartwatch, wearable, and AIoT applications.",
   "indexes": {
@@ -28,8 +28,8 @@
       },
       "documents": {
         "product_brief": {
-          "en": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-Product%20Brief%20V0p9.pdf",
-          "zh_CN": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf"
+          "en": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5201-SF32LB52x-Product%20Brief%20V0p9.pdf",
+          "zh_CN": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5201-SF32LB52x-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf"
         },
         "datasheet": {
           "en": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf",
@@ -60,7 +60,7 @@
       },
       "documents": {
         "product_brief": {
-          "en": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf",
+          "en": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB52X/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf",
           "zh_CN": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p1.pdf"
         },
         "datasheet": {

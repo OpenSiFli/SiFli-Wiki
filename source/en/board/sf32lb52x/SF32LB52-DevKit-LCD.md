@@ -293,9 +293,9 @@ Open-source contributors may apply for free samples and can join QQ group 674699
 
 ## Related Documents
 
-- [SF32LB52x Chip Datasheet](https://wiki.sifli.com/silicon/index.html)
-- [SF32LB52x User Manual](https://wiki.sifli.com/silicon/index.html)
-- [SF32LB52-MOD-1 Datasheet](https://wiki.sifli.com/silicon/index.html)
+- [SF32LB52x Chip Datasheet](https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf)
+- [SF32LB52x User Manual](https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-User%20Manual%20V0p8p8.pdf)
+- [SF32LB52-MOD-1 Datasheet (Chinese)](https://downloads.sifli.com/user%20manual/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf)
 - [SF32LB52-MOD-1 Design Drawings](https://downloads.sifli.com/hardware/files/documentation/SF32LB52-MOD-1-V1.0.0.zip?)
 - [SF32LB52-DevKit-LCD Design Drawings](https://downloads.sifli.com/hardware/files/documentation/SF32LB52-DevKit-LCD_V1.2.0.zip?)
 - [SF32LB52-DevKit-LCD Adapter Board Fabrication Guide](../../hardware/SF32LB52-DevKit-LCD-Adapter.md)

@@ -11,12 +11,12 @@ const { createTransfers } = require("./transfers");
 const { createI18n } = require("./i18n");
 let storage;
 try { storage = window.localStorage; } catch {}
-const i18n = createI18n(storage);
 const DATA = window.SIFLI_DATA;
+const i18n = createI18n(storage, DATA.translations);
 if (window.self !== window.top && new URL(location.href).searchParams.get("embed") === "1")
   document.documentElement.classList.add("wiki-embed");
 const $ = (id) => document.getElementById(id);
-const config = createConfig(DATA),
+const config = createConfig(DATA, i18n),
   ui = {};
 let store;
 const catalog = createCatalog(DATA, config, () => store.state);
@@ -43,7 +43,7 @@ const {
   numericKeys,
   defaultFilters,
   filterKeys,
-  labels,
+  labelFor,
 } = config;
 const {
   results,
@@ -87,7 +87,7 @@ function render() {
   $("activeFilters").innerHTML = active
     .map(
       (k) =>
-        `<button class="filter-pill" data-remove-filter="${k}" aria-label="移除 ${esc(labels[k])} 筛选">${esc(labels[k])} · ${esc(optionLabel(k))} ${icon("close")}</button>`,
+        `<button class="filter-pill" data-remove-filter="${esc(k)}" aria-label="移除 ${esc(labelFor(k))} 筛选">${esc(labelFor(k))} · ${esc(optionLabel(k))} ${icon("close")}</button>`,
     )
     .join("");
   $("combinationNote").hidden = active.filter((k) => k !== "search").length < 2;
@@ -116,7 +116,7 @@ function render() {
     $("relaxations").innerHTML = suggestions
       .map(
         (s) =>
-          `<button class="button small" data-remove-filter="${s.key}">移除${esc(labels[s.key])} · 可见 ${s.count} 款</button>`,
+          `<button class="button small" data-remove-filter="${esc(s.key)}">移除${esc(labelFor(s.key))} · 可见 ${s.count} 款</button>`,
       )
       .join("");
   }
@@ -164,110 +164,152 @@ function resetFilters() {
 
 Object.assign(ui, { render, toggleSelect, openCompare, resetFilters });
 function initializeControls() {
-  for (const p of DATA.products)
-    $("series").insertAdjacentHTML(
-      "beforeend",
-      `<option value="${esc(p.id)}">${esc(p.name)} · ${p.orderingParts.length} 个料号</option>`,
-    );
-  for (const version of config.allowed.btVersion.slice(1).sort())
-    $("btVersion").add(new Option(version, version));
-  for (const option of DATA.packageOptions)
-    $("package").insertAdjacentHTML(
-      "beforeend",
-      `<option value="${esc(option)}">${esc(option)}</option>`,
-    );
-  for (const [key, label] of [
-    ["sram", "SRAM"],
-    ["nor", "NOR Flash"],
-    ["psram", "PSRAM"],
-  ])
-    $("memoryControls").insertAdjacentHTML(
-      "beforeend",
-      `<div class="memory-slider"><div class="slider-heading"><label for="${key}Min">${label}</label><output id="${key}MinValue" for="${key}Min">0 · 不限</output></div><input id="${key}Min" type="range" min="0" max="${memoryLimit(key + "Min", "MB")}" step="${sliderStep(key + "Min", "MB")}" value="0" aria-label="${label}最小容量"><div class="slider-scale"><span>0 · 不限</span><span id="${key}MinStepLabel"></span><span id="${key}MinMaxLabel"></span></div></div>`,
-    );
-  for (const [index, group] of config.peripheralGroups.entries()) {
-    const inputs = group.items.map(({key, label, note}) => {
-      const id = key.toLowerCase() + "Min";
-      const text = key === "SDIO" ? "SDIO" : label;
+  const { fields, options, textFor, peripheralGroups } = config;
+  document.querySelector('[data-help="buses"]').hidden = !DATA.help.peripherals.length;
+  $("bluetoothTitle").textContent = helpTexts.bluetooth[0];
+  const anyLabels = {series: "全部 " + DATA.products.length + " 个 MCU 系列", bluetooth: "不限协议",
+    btVersion: "不限版本", package: "不限封装", voltage: "不限电压", display: "不限接口"};
+  function selects(id, keys) {
+    const area = $(id);
+    area.replaceChildren();
+    for (const [key, choices] of options) {
+      if (!keys.includes(key)) continue;
+      const row = document.createElement("div");
+      row.className = key === "memoryUnit" ? "field unit-field" : "field";
+      const label = document.createElement("label");
+      label.htmlFor = key;
+      label.textContent = labelFor(key);
+      row.append(label);
+      if (key === "coremark") row.insertAdjacentHTML("beforeend",
+        '<button type="button" class="help" data-help="coremark" aria-label="了解 CoreMark">?</button>');
+      const select = document.createElement("select");
+      select.id = key;
+      if (key !== "memoryUnit") select.add(new Option(anyLabels[key] || "不限", defaultFilters[key]));
+      for (const choice of choices.values()) {
+        const family = key === "series" && DATA.products.find(p => p.id === choice.value);
+        const count = family ? " · " + family.orderingParts.length + " 个料号" : "";
+        select.add(new Option(textFor(choice) + count, choice.value));
+      }
+      row.append(select);
+      area.append(row);
+    }
+    const empty = !area.childElementCount;
+    area.hidden = empty;
+    area.closest("fieldset").hidden = empty;
+  }
+  selects("seriesControls", ["series"]);
+  selects("connectControls", ["bluetooth","btVersion","coremark"]);
+  selects("packageControls", ["package","voltage"]);
+  selects("displayControls", ["display"]);
+  selects("roleControls", ["usbRole","i2sMode"]);
+  selects("unitControls", ["memoryUnit"]);
+  selects("customControls", [...fields.keys()].filter(k => k.startsWith("x_")));
+  $("displayNote").hidden = !options.get("display")?.has("QSPI") || !options.get("display")?.has("EPD");
+  $("jointNote").hidden = !["package", "voltage", "gpioMin"].every(k => filterKeys.includes(k)) || !memoryKeys.length;
+  $("includeUnknown").closest(".unknown-control").hidden = !fields.has("includeUnknown");
+  $("unknownLabel").textContent = labelFor("includeUnknown");
+  const search = $("search");
+  search.closest(".search").hidden = !fields.has("search");
+  if (fields.has("search")) {
+    search.placeholder = textFor(fields.get("search"));
+    search.setAttribute("aria-label", search.placeholder);
+  }
+  $("memoryNote").hidden = !memoryKeys.length;
+  $("memoryControls").closest("fieldset").hidden = !memoryKeys.length && !fields.has("memoryUnit");
+  $("memoryControls").innerHTML = memoryKeys.map(key => {
+    const label = esc(labelFor(key));
+    return `<div class="memory-slider"><div class="slider-heading"><label for="${key}">${label}</label><output id="${key}Value" for="${key}">0 · 不限</output></div><input id="${key}" type="range" min="0" max="${memoryLimit(key)}" step="${sliderStep(key)}" value="0" aria-label="${label}最小容量"><div class="slider-scale"><span>0 · 不限</span><span id="${key}StepLabel"></span><span id="${key}MaxLabel"></span></div></div>`;
+  }).join("");
+
+  const quick = peripheralGroups.find(g => g.quick);
+  const extra = peripheralGroups.filter(g => !g.quick);
+  $("busTitle").textContent = quick ? textFor(quick) : "外设与接口";
+  $("busControls").hidden = !quick;
+  $("busControls").closest("fieldset").hidden = !quick && !extra.length && $("roleControls").hidden;
+  $("countNote").hidden = !peripheralGroups.length;
+  $("usbNote").hidden = !["usbMin", "usbfsMin", "usbhsMin"].some(k => filterKeys.includes(k));
+  $("morePeripherals").hidden = $("peripheralSection").hidden = !extra.length;
+  function inputs(group) {
+    return group.items.map(item => {
+      const id = esc(item.key.toLowerCase() + "Min");
+      const label = esc(textFor(item)), note = esc(textFor(item, "note"));
+      const text = group.quick && item.key === "SDIO" && item.label === "SD / SDIO / eMMC" ? "SDIO" : label;
       return `<div class="peripheral-minimum">
-        <label for="${id}" title="${esc(note)}"><strong>${esc(text)}</strong>${index ? `<small>${esc(note)}</small>` : ""}</label>
-        <input id="${id}" type="number" inputmode="numeric" min="0" max="1024" step="1" value="0" aria-label="${esc(label)}数量下限" title="${esc(note)}">
+        <label for="${id}" title="${note}"><strong>${text}</strong>${!group.quick && note ? `<small>${note}</small>` : ""}</label>
+        <input id="${id}" type="number" inputmode="numeric" min="0" max="1024" step="1" value="0" aria-label="${label}数量下限" title="${note}">
       </div>`;
     }).join("");
-    if (!index) $("busControls").innerHTML = inputs;
-    else $("peripheralControls").insertAdjacentHTML("beforeend", `<h3>${esc(group.title)}</h3>${inputs}`);
   }
+  $("busControls").innerHTML = quick ? inputs(quick) : "";
+  $("peripheralControls").innerHTML = extra.map(g => `<h3>${esc(textFor(g))}</h3>${inputs(g)}`).join("");
+  $("category").replaceChildren(...config.comparisonGroups.map(name => new Option(config.groupLabel(name), name)));
+  bindFilterInputs();
 }
-function bindEvents() {
-  document.querySelectorAll("[data-language]").forEach((button) => {
-    button.addEventListener("click", () => {
-      i18n.setLanguage(button.dataset.language);
-      i18n.apply();
-      document.querySelectorAll("input[type=number]").forEach((input) => {
-        if (input.validity.customError)
-          input.setCustomValidity(i18n.t("请输入 0 到 1024 的整数"));
-      });
-      render();
-      i18n.apply();
-    });
-  });
+function bindFilterInputs() {
   for (const key of filterKeys) {
     const el = $(key);
-    el.addEventListener(
-      ["search", ...numericKeys].includes(key) ? "input" : "change",
-      () => {
-        if (peripheralFilterKeys.includes(key)) {
-          if (
-            el.validity?.badInput ||
-            (el.value !== "" &&
-              (!Number.isInteger(el.valueAsNumber) ||
-                el.valueAsNumber < 0 ||
-                el.valueAsNumber > 1024))
-          ) {
-            el.setCustomValidity(i18n.t("请输入 0 到 1024 的整数"));
-            el.reportValidity();
-            return;
-          }
-          el.setCustomValidity("");
+    const handler = key === "search" || numericKeys.includes(key) ? "oninput" : "onchange";
+    el[handler] = () => {
+      if (peripheralFilterKeys.includes(key)) {
+        if (
+          el.validity?.badInput ||
+          (el.value !== "" &&
+            (!Number.isInteger(el.valueAsNumber) ||
+              el.valueAsNumber < 0 ||
+              el.valueAsNumber > 1024))
+        ) {
+          el.setCustomValidity(i18n.t("请输入 0 到 1024 的整数"));
+          el.reportValidity();
+          return;
         }
-        if (key === "memoryUnit") {
-          const unit = el.value;
-          for (const k of ["norMin", "psramMin"])
-            store.state.filters[k] = String(
-              snapSliderValue(
-                k,
-                +store.state.filters[k] * (unit === "MB" ? 1 / 8 : 8),
-                unit,
-              ),
-            );
-        }
-        store.state.filters[key] =
-          key === "includeUnknown"
-            ? el.checked
-            : memoryKeys.includes(key)
-              ? String(
-                  snapSliderValue(
-                    key,
-                    el.value,
-                    store.state.filters.memoryUnit,
-                  ),
-                )
-              : numericKeys.includes(key)
-                ? el.value || "0"
-                : el.value;
-        render();
-      },
-    );
+        el.setCustomValidity("");
+      }
+      if (key === "memoryUnit") {
+        const unit = el.value;
+        for (const k of memoryKeys.filter(catalog.isCapacity))
+          store.state.filters[k] = String(
+            snapSliderValue(
+              k,
+              +store.state.filters[k] * (unit === "MB" ? 1 / 8 : 8),
+              unit,
+            ),
+          );
+      }
+      store.state.filters[key] =
+        key === "includeUnknown"
+          ? el.checked
+          : memoryKeys.includes(key)
+            ? String(
+                snapSliderValue(
+                  key,
+                  el.value,
+                  store.state.filters.memoryUnit,
+                ),
+              )
+            : numericKeys.includes(key)
+              ? el.value || "0"
+              : el.value;
+      render();
+    };
     if (peripheralFilterKeys.includes(key))
-      el.addEventListener("blur", () => {
+      el.onblur = () => {
         if (el.value === "") {
           el.value = "0";
           store.state.filters[key] = "0";
           el.setCustomValidity("");
           render();
         }
-      });
+      };
   }
+}
+function bindEvents() {
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    button.addEventListener("click", () => {
+      i18n.setLanguage(button.dataset.language);
+      initializeControls();
+      render();
+    });
+  });
   document.addEventListener("click", (event) => {
     const target = event.target.closest("button");
     if (!target) return;
@@ -384,8 +426,6 @@ function bindEvents() {
 function start() {
   initializeControls();
   bindEvents();
-  for (const group of config.comparisonGroups)
-    $("category").add(new Option(group, group));
   restore();
   render();
 }
