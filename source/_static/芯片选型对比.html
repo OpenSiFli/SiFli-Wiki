@@ -3661,7 +3661,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
           <h1 id="heroTitle">SF32LB 芯片选型与对比</h1>
           <div class="hero-meta">
             <span><b>7</b> 个 MCU 系列</span><i></i>
-            <span><b>33</b> 个订购表料号</span>
+            <span><b>23</b> 个订购表料号</span>
           </div>
         </div>
         <div class="hero-tools">
@@ -3934,7 +3934,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
           <b>SiFli 芯片选型工作台</b>
         </div>
         <div>
-          <span>资料整理于 2026-12-21</span
+          <span>资料整理于 2026-12-22</span
           ><button class="text-btn" id="sourceBottom">
             数据来源与使用说明 ↗
           </button>
@@ -3996,8 +3996,8 @@ window.SIFLI_DATA = {
         "存储": {
           "SRAM": "512KB + 64KB",
           "合封PSRAM最大带宽": "288MB/s",
-          "合封PSRAM容量": "0 / 32 / 64 / 128 Mbit，按料号",
-          "合封Flash容量": "0 / 8 Mbit，按料号"
+          "合封PSRAM容量": "32 / 64 / 128 Mbit，按料号",
+          "合封Flash容量": "0 Mbit，按料号"
         },
         "蓝牙": {
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
@@ -4062,30 +4062,6 @@ window.SIFLI_DATA = {
         }
       },
       "orderingParts": [
-        {
-          "number": "SF32LB520U36",
-          "package": "QFN68L",
-          "packageDimensionsMM": "7×7×0.85",
-          "packagePitchMM": 0.35,
-          "embedded": "NOR 8 Mbit",
-          "norFlashMbit": 8,
-          "psramMbit": 0,
-          "gpio": 44,
-          "gpo": null,
-          "voltage": [
-            3.2,
-            4.7
-          ],
-          "ioVoltage": "3.3",
-          "slots": [
-            {
-              "name": "MPI1",
-              "type": "NOR",
-              "mb": 1
-            }
-          ],
-          "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
-        },
         {
           "number": "SF32LB523UB6",
           "package": "QFN68L",
@@ -4154,30 +4130,6 @@ window.SIFLI_DATA = {
               "name": "MPI1",
               "type": "OPI-P",
               "mb": 16
-            }
-          ],
-          "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
-        },
-        {
-          "number": "SF32LB523LUB6",
-          "package": "QFN68L",
-          "packageDimensionsMM": "7×7×0.85",
-          "packagePitchMM": 0.35,
-          "embedded": "OPI-PSRAM 32 Mbit",
-          "norFlashMbit": 0,
-          "psramMbit": 32,
-          "gpio": 44,
-          "gpo": null,
-          "voltage": [
-            3.2,
-            4.7
-          ],
-          "ioVoltage": "3.3",
-          "slots": [
-            {
-              "name": "MPI1",
-              "type": "OPI-P",
-              "mb": 4
             }
           ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
@@ -4281,8 +4233,8 @@ window.SIFLI_DATA = {
         "存储": {
           "SRAM": "512KB + 64KB",
           "合封PSRAM最大带宽": "288MB/s",
-          "合封PSRAM容量": "0 / 32 / 64 / 128 Mbit，按料号",
-          "合封Flash容量": "0 / 8 / 32 Mbit，按料号"
+          "合封PSRAM容量": "32 / 128 Mbit，按料号",
+          "合封Flash容量": "0 Mbit，按料号"
         },
         "蓝牙": {
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
@@ -4346,54 +4298,6 @@ window.SIFLI_DATA = {
       },
       "orderingParts": [
         {
-          "number": "SF32LB52BU36",
-          "package": "QFN68L",
-          "packageDimensionsMM": "7×7×0.85",
-          "packagePitchMM": 0.35,
-          "embedded": "8Mb NOR Flash",
-          "norFlashMbit": 8,
-          "psramMbit": 0,
-          "gpio": 45,
-          "gpo": null,
-          "voltage": [
-            3.3,
-            3.3
-          ],
-          "ioVoltage": "1.8 / 3.3",
-          "slots": [
-            {
-              "name": "MPI1",
-              "type": "NOR",
-              "mb": 1
-            }
-          ],
-          "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
-        },
-        {
-          "number": "SF32LB52BU56",
-          "package": "QFN68L",
-          "packageDimensionsMM": "7×7×0.85",
-          "packagePitchMM": 0.35,
-          "embedded": "32Mb NOR Flash",
-          "norFlashMbit": 32,
-          "psramMbit": 0,
-          "gpio": 45,
-          "gpo": null,
-          "voltage": [
-            3.3,
-            3.3
-          ],
-          "ioVoltage": "1.8 / 3.3",
-          "slots": [
-            {
-              "name": "MPI1",
-              "type": "NOR",
-              "mb": 4
-            }
-          ],
-          "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
-        },
-        {
           "number": "SF32LB52DUB6",
           "package": "QFN68L",
           "packageDimensionsMM": "7×7×0.85",
@@ -4413,54 +4317,6 @@ window.SIFLI_DATA = {
               "name": "MPI1",
               "type": "OPI-P",
               "mb": 4
-            }
-          ],
-          "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
-        },
-        {
-          "number": "SF32LB52EUB6",
-          "package": "QFN68L",
-          "packageDimensionsMM": "7×7×0.85",
-          "packagePitchMM": 0.35,
-          "embedded": "32Mb pSRAM",
-          "norFlashMbit": 0,
-          "psramMbit": 32,
-          "gpio": 45,
-          "gpo": null,
-          "voltage": [
-            3.3,
-            3.3
-          ],
-          "ioVoltage": "1.8 / 3.3",
-          "slots": [
-            {
-              "name": "MPI1",
-              "type": "OPI-P",
-              "mb": 4
-            }
-          ],
-          "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
-        },
-        {
-          "number": "SF32LB52GUC6",
-          "package": "QFN68L",
-          "packageDimensionsMM": "7×7×0.85",
-          "packagePitchMM": 0.35,
-          "embedded": "64Mb pSRAM",
-          "norFlashMbit": 0,
-          "psramMbit": 64,
-          "gpio": 45,
-          "gpo": null,
-          "voltage": [
-            3.3,
-            3.3
-          ],
-          "ioVoltage": "1.8 / 3.3",
-          "slots": [
-            {
-              "name": "MPI1",
-              "type": "OPI-P",
-              "mb": 8
             }
           ],
           "packageDetail": "QFN68L · 7×7×0.85 mm · P0.35"
@@ -4924,7 +4780,7 @@ window.SIFLI_DATA = {
         "存储": {
           "SRAM": "800KB + 160KB",
           "合封PSRAM最大带宽": "576MB/s",
-          "合封PSRAM容量": "0 / 32 / 64 / 96 / 128 Mbit，按料号",
+          "合封PSRAM容量": "64 / 96 / 128 Mbit，按料号",
           "合封Flash容量": "4 / 8 Mbit，按料号"
         },
         "蓝牙": {
@@ -5058,41 +4914,6 @@ window.SIFLI_DATA = {
           "packageDetail": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4"
         },
         {
-          "number": "SF32LB56WUND26",
-          "package": "QFN68L",
-          "packageDimensionsMM": "7×7×0.75",
-          "packagePitchMM": 0.35,
-          "embedded": "PSRAM 128 + NOR 4 Mbit",
-          "norFlashMbit": 4,
-          "psramMbit": 128,
-          "gpio": 44,
-          "gpo": null,
-          "voltage": [
-            1.7,
-            3.6
-          ],
-          "display": "SPI / DSPI / QSPI-DDR",
-          "hcpuGpio": 24,
-          "slots": [
-            {
-              "name": "MPI5",
-              "type": "NOR",
-              "mb": 0.5
-            },
-            {
-              "name": "MPI1",
-              "type": "",
-              "mb": 0
-            },
-            {
-              "name": "MPI2",
-              "type": "OPI-P",
-              "mb": 16
-            }
-          ],
-          "packageDetail": "QFN68L · 7×7×0.75 mm · P0.35"
-        },
-        {
           "number": "SF32LB563UCN26",
           "package": "QFN68L",
           "packageDimensionsMM": "7×7×0.75",
@@ -5118,76 +4939,6 @@ window.SIFLI_DATA = {
               "name": "MPI1",
               "type": "OPI-P",
               "mb": 8
-            },
-            {
-              "name": "MPI2",
-              "type": "",
-              "mb": 0
-            }
-          ],
-          "packageDetail": "QFN68L · 7×7×0.75 mm · P0.35"
-        },
-        {
-          "number": "SF32LB561UBN26",
-          "package": "QFN68L",
-          "packageDimensionsMM": "7×7×0.75",
-          "packagePitchMM": 0.35,
-          "embedded": "PSRAM 32 + NOR 4 Mbit",
-          "norFlashMbit": 4,
-          "psramMbit": 32,
-          "gpio": 44,
-          "gpo": null,
-          "voltage": [
-            1.7,
-            3.6
-          ],
-          "display": "SPI / DSPI / QSPI-DDR",
-          "hcpuGpio": 24,
-          "slots": [
-            {
-              "name": "MPI5",
-              "type": "NOR",
-              "mb": 0.5
-            },
-            {
-              "name": "MPI1",
-              "type": "OPI-P",
-              "mb": 4
-            },
-            {
-              "name": "MPI2",
-              "type": "",
-              "mb": 0
-            }
-          ],
-          "packageDetail": "QFN68L · 7×7×0.75 mm · P0.35"
-        },
-        {
-          "number": "SF32LB560UNN26",
-          "package": "QFN68L",
-          "packageDimensionsMM": "7×7×0.75",
-          "packagePitchMM": 0.35,
-          "embedded": "NOR 4 Mbit",
-          "norFlashMbit": 4,
-          "psramMbit": 0,
-          "gpio": 44,
-          "gpo": null,
-          "voltage": [
-            1.7,
-            3.6
-          ],
-          "display": "SPI / DSPI / QSPI-DDR",
-          "hcpuGpio": 24,
-          "slots": [
-            {
-              "name": "MPI5",
-              "type": "NOR",
-              "mb": 0.5
-            },
-            {
-              "name": "MPI1",
-              "type": "",
-              "mb": 0
             },
             {
               "name": "MPI2",
@@ -5869,7 +5620,7 @@ window.SIFLI_DATA = {
           "SRAM": "2176KB + 512KB + 1056KB",
           "合封PSRAM最大带宽": "1152MB/s",
           "合封PSRAM容量": "128 / 256 / 512 Mbit，按料号",
-          "合封Flash容量": "8 / 32 / 64 Mbit，按料号"
+          "合封Flash容量": "8 / 32 Mbit，按料号"
         },
         "蓝牙": {
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
@@ -5962,39 +5713,6 @@ window.SIFLI_DATA = {
               "name": "MPI2",
               "type": "OPI-P",
               "mb": 8
-            }
-          ],
-          "packageDetail": "BGA256 · 8.5×6.5×0.94 mm · P0.4"
-        },
-        {
-          "number": "SF32LB585V5E56",
-          "package": "BGA256",
-          "packageDimensionsMM": "8.5×6.5×0.94",
-          "packagePitchMM": 0.4,
-          "embedded": "4MB NOR Flash + 32MB ×16 PSRAM + 4MB NOR Flash",
-          "norFlashMbit": 64,
-          "psramMbit": 256,
-          "gpio": 154,
-          "gpo": 6,
-          "voltage": [
-            1.7,
-            3.6
-          ],
-          "slots": [
-            {
-              "name": "MPI5",
-              "type": "NOR",
-              "mb": 4
-            },
-            {
-              "name": "MPI1",
-              "type": "NOR",
-              "mb": 4
-            },
-            {
-              "name": "MPI2",
-              "type": "HPI-P",
-              "mb": 32
             }
           ],
           "packageDetail": "BGA256 · 8.5×6.5×0.94 mm · P0.4"
@@ -6367,7 +6085,7 @@ window.SIFLI_DATA = {
       ]
     }
   ],
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "version": "2.11",
   "sources": [
     {
