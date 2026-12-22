@@ -425,6 +425,7 @@ h2 {
 .filter-body {
   padding: 0 17px 17px;
 }
+.filter-fields { display: contents; }
 
 fieldset {
   border: 0;
@@ -2773,7 +2774,7 @@ footer .text-btn {
 }
 
 .parts-table td:nth-child(2),
-.sku-results td:nth-child(2) {
+.sku-results td[data-column="package"] {
   white-space: normal !important;
   min-width: 175px;
   max-width: 230px;
@@ -2894,8 +2895,8 @@ footer .text-btn {
   background: var(--tint);
 }
 
-.sku-results th:nth-child(2),
-.sku-results td:nth-child(2) {
+.sku-results th[data-column="package"],
+.sku-results td[data-column="package"] {
   min-width: 155px;
   max-width: 190px;
 }
@@ -3026,7 +3027,7 @@ footer .text-btn {
   .sku-results th,
   .sku-results td,
   .sku-results td:first-child,
-  .sku-results td:nth-child(2),
+  .sku-results td[data-column="package"],
   .sku-results td:last-child {
     display: block;
     position: static;
@@ -3046,7 +3047,7 @@ footer .text-btn {
   }
 
   .sku-results td:first-child,
-  .sku-results td:nth-child(2),
+  .sku-results td[data-column="package"],
   .sku-results td:last-child {
     grid-column: 1/-1;
   }
@@ -3331,7 +3332,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
 .sku-results .source-line { white-space:nowrap; }
 .sku-results tbody td { padding-block:10px; }
 .sku-results th:first-child, .sku-results td:first-child { min-width:180px; }
-.sku-results th:nth-child(2), .sku-results td:nth-child(2) { min-width:140px; }
+.sku-results th[data-column="package"], .sku-results td[data-column="package"] { min-width:140px; }
 .dialog p, .dialog li, .dialog .data-table td, .dialog .resource-link { font-size:13px; }
 .dialog .notice { margin-top:16px; }
 .parts-table .focused-part td { background:var(--selected); }
@@ -3368,7 +3369,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
 }
 @media (max-width: 620px) {
   .sku-results th:first-child, .sku-results td:first-child,
-  .sku-results th:nth-child(2), .sku-results td:nth-child(2) { min-width:0; }
+  .sku-results th[data-column="package"], .sku-results td[data-column="package"] { min-width:0; }
   .hero-meta { gap:5px 10px; }
   .hero-meta i { display:none; }
   .hero-meta span:first-child { display:none; }
@@ -3412,12 +3413,15 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
   margin-bottom: 10px;
 }
 #busControls .peripheral-minimum {
-  grid-template-columns: 1fr 47px;
+  grid-template-columns: minmax(0, 1fr) 47px;
   border: none;
   padding: 0;
   gap: 3px;
 }
-#busControls label { cursor: help; white-space: nowrap; color: var(--navy); }
+#busControls label { cursor: help; color: var(--navy); }
+.filters fieldset, #peripheralControls, .dialog, .filter-pill, .compare-table td,
+.hero-tools .button { overflow-wrap: anywhere; white-space: normal; }
+.filters .field, .filters .field > select { min-width: 0; max-width: 100%; }
 #busControls strong { font-size: 12px; font-weight: 600; }
 #busControls input { height: 32px; padding: 2px; font-size: 13px; }
 .peripheral-minimum:has(input.active-input) strong { color: var(--primary); }
@@ -3484,7 +3488,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
 @media (min-width: 621px) and (max-width: 1230px) {
   .sku-results th, .sku-results td { padding-inline: 6px; font-size: 11px; }
   .sku-results th:first-child, .sku-results td:first-child { padding-left: 9px; min-width: 134px; }
-  .sku-results th:nth-child(2), .sku-results td:nth-child(2) { min-width: 102px; }
+  .sku-results th[data-column="package"], .sku-results td[data-column="package"] { min-width: 102px; }
   .sku-results .sku-dimensions { display: none; }
   .sku-results .sku-number, .sku-results .source-line, .sku-results .sku-family { font-size: 11px; }
   .sku-results th:last-child, .sku-results td:last-child { padding-right: 8px; }
@@ -3666,7 +3670,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
         </div>
         <div class="hero-tools">
           <button type="button" class="button" data-help="buses">外设与接口说明 <svg class="icon"><use href="#i-info" /></svg></button>
-          <button type="button" class="button" data-help="bluetooth">蓝牙版本说明 <svg class="icon"><use href="#i-info" /></svg></button>
+          <button type="button" class="button" data-help="bluetooth"><span id="bluetoothTitle"></span> <svg class="icon"><use href="#i-info" /></svg></button>
         </div>
       </section>
       <div class="workbench">
@@ -3681,30 +3685,15 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
           <div class="filter-body" id="filterBody">
             <fieldset class="series-field">
               <legend>芯片系列</legend>
-              <label class="field"
-                >选择系列<select id="series">
-                  <option value="any">全部 7 个 MCU 系列</option>
-                </select></label
-              >
-              <p class="filter-note">
-                52 / 57 系列中，x 为锂电供电，X 为稳压供电。
-              </p>
+              <div id="seriesControls"></div>
+              <p class="filter-note">52 / 57 系列中，x 为锂电供电，X 为稳压供电。</p>
             </fieldset>
             <fieldset class="bus-field">
-              <legend>常用外设<button id="morePeripherals" type="button" class="text-btn" aria-controls="peripheralSection">更多外设 ↓</button></legend>
-              <p class="count-note">填写所需的最少数量，0 表示不限。</p>
+              <legend><span id="busTitle"></span><button id="morePeripherals" type="button" class="text-btn" aria-controls="peripheralSection">更多外设 ↓</button></legend>
+              <p class="count-note" id="countNote">填写所需的最少数量，0 表示不限。</p>
               <div id="busControls"></div>
-              <p class="count-note">USB 按最高速率计数，HS 兼容 FS。</p>
-              <label class="field">USB 角色<select id="usbRole">
-                <option value="any">不限</option>
-                <option value="host">支持主机 Host</option>
-                <option value="device">仅设备 Device</option>
-              </select></label>
-              <label class="field">I²S 模式<select id="i2sMode">
-                <option value="any">不限</option>
-                <option value="slave">支持从模式</option>
-                <option value="tdm">支持 TDM</option>
-              </select></label>
+              <p class="count-note" id="usbNote">USB 按最高速率计数，HS 兼容 FS。</p>
+              <div id="roleControls"></div>
             </fieldset>
             <details id="peripheralSection">
               <summary>更多外设数量 <span>+</span></summary>
@@ -3712,92 +3701,32 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
             </details>
             <fieldset>
               <legend>连接与算力</legend>
-              <label class="field"
-                >蓝牙连接<select id="bluetooth">
-                  <option value="any">不限协议</option>
-                  <option value="dual">需要经典蓝牙 + BLE</option>
-                  <option value="ble">支持 BLE 即可</option>
-                  <option value="le">仅低功耗蓝牙</option>
-                </select></label
-              >
-              <label class="field">蓝牙版本<select id="btVersion">
-                <option value="any">不限版本</option>
-              </select></label>
-              <div class="field">
-                <label for="coremark">CoreMark 系列公开值 </label
-                ><button
-                  class="help"
-                  data-help="coremark"
-                  aria-label="了解 CoreMark"
-                >
-                  ?</button
-                ><select id="coremark">
-                  <option value="0">不限</option>
-                  <option value="1000">至少 1,000</option>
-                  <option value="1500">至少 1,500</option>
-                  <option value="2000">至少 2,000</option>
-                </select>
-              </div>
+              <div id="connectControls" class="filter-fields"></div>
             </fieldset>
             <fieldset>
               <legend>封装与电源</legend>
-              <label class="field"
-                >具体封装<select id="package">
-                  <option value="any">不限封装</option>
-                  <option value="QFN">QFN</option>
-                  <option value="BGA">BGA / WBBGA</option>
-                </select></label
-              ><label class="field"
-                >供电电压<select id="voltage">
-                  <option value="any">不限电压</option>
-                  <option value="1.8">稳压 1.8 V</option>
-                  <option value="3.3">稳压 3.3 V</option>
-                  <option value="lithium">锂电池供电</option>
-                </select></label
-              >
+              <div id="packageControls"></div>
             </fieldset>
             <fieldset>
               <legend>图形与接口</legend>
-              <label class="field"
-                >显示接口<select id="display">
-                  <option value="any">不限接口</option>
-                  <option value="QSPI">SPI / DSPI / QSPI</option>
-                  <option value="QSPI-DDR">QSPI-DDR (SDK)</option>
-                  <option value="8080">8080</option>
-                  <option value="RGB">RGB / DPI</option>
-                  <option value="MIPI">MIPI-DSI</option>
-                  <option value="JDI">JDI</option>
-                  <option value="EPD">电子纸专用接口</option>
-                </select></label
-              >
-              <p class="filter-note">SPI 墨水屏请选择 SPI / DSPI / QSPI。电子纸专用接口指 8 或 16 位并行接口。</p>
+              <div id="displayControls"></div>
+              <p class="filter-note" id="displayNote">SPI 墨水屏请选择 SPI / DSPI / QSPI。电子纸专用接口指 8 或 16 位并行接口。</p>
+            </fieldset>
+            <fieldset>
+              <legend>其他条件</legend>
+              <div id="customControls"></div>
             </fieldset>
             <fieldset class="memory-field">
               <legend>Memory · 存储</legend>
-              <label class="field unit-field"
-                >NOR / PSRAM 容量单位<select id="memoryUnit">
-                  <option value="MB">MB</option>
-                  <option value="Mbit">Mbit</option>
-                </select></label
-              >
-              <p class="filter-note">
-                拖动滑块设置最小容量，0 表示不限。SRAM 每档 128 KB，NOR Flash
-                每档 1 MB，PSRAM 每档 4 MB。拖动时按最小步长取整。SRAM
-                为片上容量，NOR Flash、PSRAM 为料号的合封容量。8 Mbit = 1 MB。
-              </p>
+              <div id="unitControls"></div>
+              <p class="filter-note" id="memoryNote">拖动滑块设置最小容量，0 表示不限。8 Mbit = 1 MB。</p>
               <div id="memoryControls"></div>
             </fieldset>
             <div class="unknown-control">
-              <label
-                ><input type="checkbox" id="includeUnknown" />
-                包含参数未录入的料号</label
-              >
+              <label><input type="checkbox" id="includeUnknown" /><span id="unknownLabel"></span></label>
               <p>结果会标出缺少哪些参数。</p>
             </div>
-            <p class="filter-note">
-              封装、电压、合封内存与 GPIO
-              在同一料号上联合筛选。
-            </p>
+            <p class="filter-note" id="jointNote">封装、电压、合封内存与 GPIO 在同一料号上联合筛选。</p>
             <button class="button primary" id="resultsJump">查看结果</button>
           </div>
         </aside>
@@ -6104,161 +6033,940 @@ window.SIFLI_DATA = {
   ],
   "peripherals": [
     {
-      "key": "GPIO",
-      "label": "GPIO",
-      "note": "双向通用 I/O，不含仅输出的 GPO"
+      "key": "SPI",
+      "label": "SPI",
+      "en": "",
+      "note": "通用 SPI 实例，不含存储 MPI",
+      "noteEn": "General-purpose SPI instances, excluding memory MPI",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "UART",
       "label": "UART",
-      "note": "异步串行通信控制器"
+      "en": "",
+      "note": "异步串行通信控制器",
+      "noteEn": "Asynchronous serial controllers",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "I2C",
       "label": "I²C",
-      "note": "双线控制总线，按控制器计"
-    },
-    {
-      "key": "SPI",
-      "label": "SPI",
-      "note": "通用 SPI 实例，不含存储 MPI"
+      "en": "",
+      "note": "双线控制总线，按控制器计",
+      "noteEn": "Two-wire control buses",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "I2S",
       "label": "I²S",
-      "note": "数字音频总线，按控制器计"
-    },
-    {
-      "key": "PDM",
-      "label": "PDM",
-      "note": "数字麦克风接口，按控制器计"
-    },
-    {
-      "key": "CAN",
-      "label": "CAN",
-      "note": "经典 CAN 2.0B，不含 CAN FD"
-    },
-    {
-      "key": "USB",
-      "label": "USB 总数",
-      "note": "FS USB 与 HS USB 的合计"
-    },
-    {
-      "key": "SDIO",
-      "label": "SD / SDIO / eMMC",
-      "note": "SD、SDIO 和 eMMC 共用控制器"
-    },
-    {
-      "key": "ADC",
-      "label": "通用 SAR ADC",
-      "note": "转换器实例"
-    },
-    {
-      "key": "SDADC",
-      "label": "Sigma-Delta ADC",
-      "note": "通用 Sigma-Delta 实例"
-    },
-    {
-      "key": "AUDIOADC",
-      "label": "音频 ADC",
-      "note": "音频转换通路，不混入通用 ADC"
-    },
-    {
-      "key": "AUDIODAC",
-      "label": "音频 DAC",
-      "note": "音频转换通路"
-    },
-    {
-      "key": "COMP",
-      "label": "电压比较器",
-      "note": "比较器实例"
-    },
-    {
-      "key": "LCD",
-      "label": "LCD 控制器",
-      "note": "控制器实例"
-    },
-    {
-      "key": "DCMI",
-      "label": "摄像头控制器",
-      "note": "专用 DCMI 实例"
-    },
-    {
-      "key": "PTM",
-      "label": "PTM",
-      "note": "可编程任务模块实例"
-    },
-    {
-      "key": "PTC",
-      "label": "PTC",
-      "note": "可编程任务控制器实例"
-    },
-    {
-      "key": "PWM",
-      "label": "专用 PWM 模块",
-      "note": "独立 PWM 实例，定时器 PWM 不计入"
-    },
-    {
-      "key": "GPTIM",
-      "label": "GPTIM",
-      "note": "通用定时器实例"
-    },
-    {
-      "key": "BTIM",
-      "label": "BTIM",
-      "note": "基本定时器实例"
-    },
-    {
-      "key": "ATIM",
-      "label": "ATIM",
-      "note": "高级定时器实例"
-    },
-    {
-      "key": "LPTIM",
-      "label": "LPTIM",
-      "note": "低功耗定时器实例"
-    },
-    {
-      "key": "RTC",
-      "label": "RTC",
-      "note": "实时时钟实例"
-    },
-    {
-      "key": "WDT",
-      "label": "WDT",
-      "note": "看门狗实例，不含 IWDT"
-    },
-    {
-      "key": "IWDT",
-      "label": "IWDT",
-      "note": "独立看门狗实例"
+      "en": "",
+      "note": "数字音频总线，按控制器计",
+      "noteEn": "Digital audio buses",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "USBFS",
       "label": "FS USB",
-      "note": "最高速率为全速的控制器，12 Mbit/s"
+      "en": "",
+      "note": "最高速率为全速的控制器，12 Mbit/s",
+      "noteEn": "Full-speed controllers, 12 Mbit/s",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "USBHS",
       "label": "HS USB",
-      "note": "最高速率为高速的控制器，480 Mbit/s，兼容全速"
+      "en": "",
+      "note": "最高速率为高速的控制器，480 Mbit/s，兼容全速",
+      "noteEn": "High-speed controllers, 480 Mbit/s, FS compatible",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
-      "key": "ADCCH",
-      "label": "SAR ADC 通道",
-      "note": "含内部通道，外部引脚数需另查"
+      "key": "CAN",
+      "label": "CAN",
+      "en": "",
+      "note": "经典 CAN 2.0B，不含 CAN FD",
+      "noteEn": "Classic CAN 2.0B, excluding CAN FD",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
-      "key": "TEMP",
-      "label": "温度传感器",
-      "note": "片上温度传感器"
+      "key": "GPIO",
+      "label": "GPIO",
+      "en": "",
+      "note": "双向通用 I/O，不含仅输出的 GPO",
+      "noteEn": "Bidirectional I/O pins, excluding output-only GPOs",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "PDM",
+      "label": "PDM",
+      "en": "",
+      "note": "数字麦克风接口，按控制器计",
+      "noteEn": "Digital microphone interfaces",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "SDIO",
+      "label": "SD / SDIO / eMMC",
+      "en": "",
+      "note": "SD、SDIO 和 eMMC 共用控制器",
+      "noteEn": "SD, SDIO and eMMC share controllers",
+      "group": "common",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "USB",
+      "label": "USB 总数",
+      "en": "Total USB",
+      "note": "FS USB 与 HS USB 的合计",
+      "noteEn": "Sum of FS USB and HS USB",
+      "group": "communication",
+      "filter": true,
+      "detail": true,
+      "compare": true
     },
     {
       "key": "ISO7816",
       "label": "ISO 7816",
-      "note": "智能卡接口，按规格书列出的实例计"
+      "en": "",
+      "note": "智能卡接口，按规格书列出的实例计",
+      "noteEn": "Smart card interfaces listed in the datasheet",
+      "group": "communication",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "LCD",
+      "label": "LCD 控制器",
+      "en": "LCD controller",
+      "note": "控制器实例",
+      "noteEn": "Controller instances",
+      "group": "communication",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "DCMI",
+      "label": "摄像头控制器",
+      "en": "Camera controller",
+      "note": "专用 DCMI 实例",
+      "noteEn": "Dedicated DCMI instances",
+      "group": "communication",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "ADC",
+      "label": "通用 SAR ADC",
+      "en": "General-purpose SAR ADC",
+      "note": "转换器实例",
+      "noteEn": "Converter instances",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "ADCCH",
+      "label": "SAR ADC 通道",
+      "en": "SAR ADC channels",
+      "note": "含内部通道，外部引脚数需另查",
+      "noteEn": "Includes internal channels. Check external pins separately.",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "SDADC",
+      "label": "Sigma-Delta ADC",
+      "en": "",
+      "note": "通用 Sigma-Delta 实例",
+      "noteEn": "General-purpose Sigma-Delta instances",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "COMP",
+      "label": "电压比较器",
+      "en": "Voltage comparator",
+      "note": "比较器实例",
+      "noteEn": "Comparator instances",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "TEMP",
+      "label": "温度传感器",
+      "en": "Temperature sensor",
+      "note": "片上温度传感器",
+      "noteEn": "On-chip temperature sensor",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "AUDIOADC",
+      "label": "音频 ADC",
+      "en": "Audio ADC",
+      "note": "音频转换通路，不混入通用 ADC",
+      "noteEn": "Audio conversion paths, separate from general-purpose ADC",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "AUDIODAC",
+      "label": "音频 DAC",
+      "en": "Audio DAC",
+      "note": "音频转换通路",
+      "noteEn": "Audio conversion paths",
+      "group": "analog",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "PWM",
+      "label": "专用 PWM 模块",
+      "en": "Dedicated PWM module",
+      "note": "独立 PWM 实例，定时器 PWM 不计入",
+      "noteEn": "Dedicated PWM instances, excluding timer PWM",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "GPTIM",
+      "label": "GPTIM",
+      "en": "",
+      "note": "通用定时器实例",
+      "noteEn": "General-purpose timer instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "BTIM",
+      "label": "BTIM",
+      "en": "",
+      "note": "基本定时器实例",
+      "noteEn": "Basic timer instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "ATIM",
+      "label": "ATIM",
+      "en": "",
+      "note": "高级定时器实例",
+      "noteEn": "Advanced timer instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "LPTIM",
+      "label": "LPTIM",
+      "en": "",
+      "note": "低功耗定时器实例",
+      "noteEn": "Low-power timer instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "RTC",
+      "label": "RTC",
+      "en": "",
+      "note": "实时时钟实例",
+      "noteEn": "Real-time clock instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "WDT",
+      "label": "WDT",
+      "en": "",
+      "note": "看门狗实例，不含 IWDT",
+      "noteEn": "Watchdog instances, excluding IWDT",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "IWDT",
+      "label": "IWDT",
+      "en": "",
+      "note": "独立看门狗实例",
+      "noteEn": "Independent watchdog instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "PTM",
+      "label": "PTM",
+      "en": "",
+      "note": "可编程任务模块实例",
+      "noteEn": "Programmable task module instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
+    },
+    {
+      "key": "PTC",
+      "label": "PTC",
+      "en": "",
+      "note": "可编程任务控制器实例",
+      "noteEn": "Programmable task controller instances",
+      "group": "timers",
+      "filter": true,
+      "detail": true,
+      "compare": true
     }
   ],
+  "help": {
+    "peripherals": [
+      [
+        "USB",
+        "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。"
+      ],
+      [
+        "SPI / UART",
+        "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。"
+      ],
+      [
+        "I²C / I²S / PDM",
+        "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。"
+      ],
+      [
+        "CAN / CAN FD",
+        "56x、57x/X 和 58x 的 CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。当前资料未列独立的 I3C、LIN 控制器。"
+      ],
+      [
+        "SD / SDIO / eMMC",
+        "SD、SDIO 和 eMMC 共用控制器，按控制器计数。"
+      ],
+      [
+        "GPIO / SWD",
+        "GPIO 按封装列出，不含仅输出的 GPO。SWD 是芯片调试接口，J-Link 是外部调试器。"
+      ],
+      [
+        "ADC / PWM",
+        "SAR ADC 的通道数包含内部通道。专用 PWM 模块与定时器的 PWM 输出分开统计。"
+      ]
+    ],
+    "topics": {
+      "bluetooth": [
+        "蓝牙版本说明",
+        "55x 仅支持 BLE 5.2。其余系列支持双模蓝牙 6.3，包含经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。双模系列的规格书列有 LE Audio，实际功能取决于 SDK、协议栈配置和对端设备。"
+      ],
+      "coremark": [
+        "CoreMark 公开值",
+        "采用官网系列概述值，55x 按规格书双核 965 + 193 合计。不同处理器、频率、编译选项与测试条件会影响分数，该数值用于系列初筛，不能替代目标应用测试。"
+      ],
+      "sram": [
+        "SRAM 的合计口径",
+        "显示的是参数表已列 SRAM 分项的算术合计。例如 52 系列为 512 + 64 = 576 KB。不同核的内存不等于单核可连续分配的空间。55 系列为 1088 + 224 = 1312 KB SRAM，另有 96 KB 专用 TCM，共享 TCM 未重复统计。"
+      ],
+      "psram": [
+        "合封 PSRAM 最小容量",
+        "默认 MB，可切换 Mbit，8 Mbit = 1 MB。按同一料号订购表中的合封存储匹配，外接容量未计入。"
+      ]
+    }
+  },
+  "presentation": {
+    "columns": [
+      "package",
+      "sram",
+      "nor",
+      "psram",
+      "bluetooth"
+    ],
+    "sections": [
+      "counts",
+      "facts",
+      "notes",
+      "resources",
+      "parts",
+      "specs"
+    ],
+    "view": "table",
+    "sort": "series",
+    "category": "重点参数",
+    "diffOnly": false
+  },
+  "settings": {
+    "maxCompare": 8,
+    "steps": {
+      "sramMin": 128,
+      "norMin": 1,
+      "psramMin": 4
+    },
+    "groups": [
+      {
+        "key": "common",
+        "label": "常用外设",
+        "en": "Common peripherals",
+        "quick": true
+      },
+      {
+        "key": "communication",
+        "label": "通信与显示",
+        "en": "Connectivity & display",
+        "quick": false
+      },
+      {
+        "key": "analog",
+        "label": "模拟与音频",
+        "en": "Analog & audio",
+        "quick": false
+      },
+      {
+        "key": "timers",
+        "label": "定时器与任务控制",
+        "en": "Timers & task control",
+        "quick": false
+      }
+    ],
+    "filters": [
+      {
+        "key": "series",
+        "label": "选择系列",
+        "en": "Select a family",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "52",
+            "label": "SF32LB52x",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "52X",
+            "label": "SF32LB52X",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "55",
+            "label": "SF32LB55x",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "56",
+            "label": "SF32LB56x",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "57",
+            "label": "SF32LB57x",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "57X",
+            "label": "SF32LB57X",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "58",
+            "label": "SF32LB58x",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          }
+        ]
+      },
+      {
+        "key": "usbRole",
+        "label": "USB 角色",
+        "en": "USB role",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "host",
+            "label": "支持主机 Host",
+            "en": "Host support",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "device",
+            "label": "仅设备 Device",
+            "en": "Device only",
+            "enabled": true,
+            "builtin": true
+          }
+        ]
+      },
+      {
+        "key": "i2sMode",
+        "label": "I²S 模式",
+        "en": "I²S mode",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "slave",
+            "label": "支持从模式",
+            "en": "Slave mode supported",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "tdm",
+            "label": "支持 TDM",
+            "en": "TDM supported",
+            "enabled": true,
+            "builtin": true
+          }
+        ]
+      },
+      {
+        "key": "bluetooth",
+        "label": "蓝牙连接",
+        "en": "Bluetooth connectivity",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "dual",
+            "label": "需要经典蓝牙 + BLE",
+            "en": "Classic Bluetooth + BLE",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "ble",
+            "label": "支持 BLE 即可",
+            "en": "BLE supported",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "le",
+            "label": "仅低功耗蓝牙",
+            "en": "BLE only",
+            "enabled": true,
+            "builtin": true
+          }
+        ]
+      },
+      {
+        "key": "btVersion",
+        "label": "蓝牙版本",
+        "en": "Bluetooth version",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "5.2",
+            "label": "5.2",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "6.3",
+            "label": "6.3",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          }
+        ]
+      },
+      {
+        "key": "coremark",
+        "label": "CoreMark 系列公开值",
+        "en": "Published family CoreMark",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "1000",
+            "label": "至少 1,000",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "1500",
+            "label": "至少 1,500",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "2000",
+            "label": "至少 2,000",
+            "en": "",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "key": "package",
+        "label": "具体封装",
+        "en": "Package variant",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "QFN",
+            "label": "QFN",
+            "en": "",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "BGA",
+            "label": "BGA / WBBGA",
+            "en": "",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "BGA112 · 5.4×4.4×0.98 mm · P0.4",
+            "label": "BGA112 · 5.4×4.4×0.98 mm · P0.4",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "BGA112 · 5.4×4.4×1.03 mm · P0.4",
+            "label": "BGA112 · 5.4×4.4×1.03 mm · P0.4",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "BGA145 · 7×7×0.94 mm · P0.5",
+            "label": "BGA145 · 7×7×0.94 mm · P0.5",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "BGA169 · 7×7×0.94 mm · P0.5",
+            "label": "BGA169 · 7×7×0.94 mm · P0.5",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "BGA256 · 8.5×6.5×0.94 mm · P0.4",
+            "label": "BGA256 · 8.5×6.5×0.94 mm · P0.4",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "QFN68 · 7×7×0.9 mm · P0.35",
+            "label": "QFN68 · 7×7×0.9 mm · P0.35",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "QFN68L · 7×7×0.75 mm · P0.35",
+            "label": "QFN68L · 7×7×0.75 mm · P0.35",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "QFN68L · 7×7×0.85 mm · P0.35",
+            "label": "QFN68L · 7×7×0.85 mm · P0.35",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "QFN80 · 8×8×0.9 mm · P0.35",
+            "label": "QFN80 · 8×8×0.9 mm · P0.35",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          },
+          {
+            "value": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4",
+            "label": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4",
+            "en": "",
+            "enabled": true,
+            "auto": true
+          }
+        ]
+      },
+      {
+        "key": "voltage",
+        "label": "供电电压",
+        "en": "Supply voltage",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "1.8",
+            "label": "稳压 1.8 V",
+            "en": "Regulated 1.8 V",
+            "enabled": true
+          },
+          {
+            "value": "3.3",
+            "label": "稳压 3.3 V",
+            "en": "Regulated 3.3 V",
+            "enabled": true
+          },
+          {
+            "value": "lithium",
+            "label": "锂电池供电",
+            "en": "Li-ion battery",
+            "enabled": true,
+            "builtin": true
+          }
+        ]
+      },
+      {
+        "key": "display",
+        "label": "显示接口",
+        "en": "Display interface",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "QSPI",
+            "label": "SPI / DSPI / QSPI",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "QSPI-DDR",
+            "label": "QSPI-DDR (SDK)",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "8080",
+            "label": "8080",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "RGB",
+            "label": "RGB / DPI",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "MIPI",
+            "label": "MIPI-DSI",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "JDI",
+            "label": "JDI",
+            "en": "",
+            "enabled": true
+          },
+          {
+            "value": "EPD",
+            "label": "电子纸专用接口",
+            "en": "Dedicated e-paper interface",
+            "enabled": true
+          }
+        ]
+      },
+      {
+        "key": "memoryUnit",
+        "label": "NOR / PSRAM 容量单位",
+        "en": "NOR / PSRAM capacity unit",
+        "enabled": true,
+        "builtin": true,
+        "options": [
+          {
+            "value": "MB",
+            "label": "MB",
+            "en": "",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "Mbit",
+            "label": "Mbit",
+            "en": "",
+            "enabled": true,
+            "builtin": true
+          }
+        ]
+      },
+      {
+        "key": "sramMin",
+        "label": "SRAM",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "norMin",
+        "label": "NOR Flash",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "psramMin",
+        "label": "PSRAM",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "includeUnknown",
+        "label": "包含参数未录入的料号",
+        "en": "Include parts with missing data",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "search",
+        "label": "搜索料号、系列或接口，如 SF32LB57、SPI、HS USB",
+        "en": "Search parts, families or interfaces, e.g. SF32LB57, SPI or HS USB",
+        "enabled": true,
+        "builtin": true
+      }
+    ],
+    "facts": [
+      {
+        "key": "usb",
+        "label": "USB 2.0",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "bluetooth",
+        "label": "蓝牙",
+        "en": "Bluetooth",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "spi",
+        "label": "SPI",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "uart",
+        "label": "UART",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "i2c",
+        "label": "I²C",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "i2s",
+        "label": "I²S",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "sdmmc",
+        "label": "SDMMC",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "can",
+        "label": "CAN",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "adc",
+        "label": "SAR ADC",
+        "en": "",
+        "enabled": true,
+        "builtin": true
+      },
+      {
+        "key": "debug",
+        "label": "调试接口",
+        "en": "Debug interface",
+        "enabled": true,
+        "builtin": true
+      }
+    ]
+  },
   "packageOptions": [
     "BGA112 · 5.4×4.4×0.98 mm · P0.4",
     "BGA112 · 5.4×4.4×1.03 mm · P0.4",
@@ -6279,7 +6987,21 @@ window.SIFLI_DATA = {
 "use strict";
 /** Domain calculations. No DOM, storage, downloads, or event handling. */
 function createCatalog(DATA, config, getState) {
-  const { peripheralKeys } = config;
+  const selectable = config.peripheralGroups.flatMap(g => g.items);
+  const peripheralKeys = selectable.map(x => x.key);
+  const searchToken = value => value.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, "");
+  const searchKeys = new Map();
+  for (const {key,label,en} of selectable)
+    for (const name of [label,en]) if (name) searchKeys.set(searchToken(name),key);
+  for (const [alias,key] of Object.entries({fsusb:"USBFS", hsusb:"USBHS", usb20fs:"USBFS",
+    usb20hs:"USBHS", sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}))
+    if (peripheralKeys.includes(key)) searchKeys.set(alias,key);
+  for (const key of peripheralKeys) searchKeys.set(searchToken(key),key);
+  // Explicit lists are part-level rules even when attached to a family filter.
+  function nativeChoice(f, key) {
+    const option = config.options.get(key)?.get(f[key]);
+    return option?.parts ? null : option;
+  }
   const raw = (p, g, k) => p.specs[g]?.[k] ?? null;
   const normal = (v) =>
     String(v ?? "")
@@ -6290,28 +7012,20 @@ function createCatalog(DATA, config, getState) {
   function isCapacity(k) {
     return ["norMin", "psramMin"].includes(k);
   }
+  const parts = DATA.products.flatMap(p => p.orderingParts);
+  const maxima = {
+    sramMin: Math.max(...DATA.products.map(memory)),
+    norMin: Math.max(...parts.map(x => x.norFlashMbit)) / 8,
+    psramMin: Math.max(...parts.map(x => x.psramMbit)) / 8,
+  };
+  const unitFactor = (k, unit) => isCapacity(k) && unit === "Mbit" ? 8 : 1;
   function sliderStep(k, unit = getState().filters.memoryUnit) {
-    return k === "sramMin"
-      ? 128
-      : k === "norMin"
-        ? unit === "MB"
-          ? 1
-          : 8
-        : unit === "MB"
-          ? 4
-          : 32;
+    // Keep at least one usable step when the highest-capacity part is removed.
+    const step = Math.min(config.steps[k], maxima[k] || 1);
+    return step * unitFactor(k, unit);
   }
   function memoryLimit(k, unit = getState().filters.memoryUnit) {
-    const max =
-      k === "sramMin"
-        ? Math.max(...DATA.products.map((p) => memory(p)))
-        : Math.max(
-            ...DATA.products.flatMap((p) =>
-              p.orderingParts.map(
-                (x) => x[k === "norMin" ? "norFlashMbit" : "psramMbit"],
-              ),
-            ),
-          ) / (unit === "MB" ? 8 : 1);
+    const max = maxima[k] * unitFactor(k, unit);
     const step = sliderStep(k, unit);
     return Math.floor(max / step) * step;
   }
@@ -6355,29 +7069,32 @@ function createCatalog(DATA, config, getState) {
     function supportsDisplay(key) {
       if (key === "EPD") return p.epaper;
       if (display == null) return null;
-      return ["RGB","DPI"].includes(key) ? /RGB|DPI/.test(display) : display.includes(key);
+      return ["RGB","DPI"].includes(key) ? /RGB|DPI/.test(display) :
+        display.toLowerCase().includes(key.toLowerCase());
     }
-    if (f.display !== "any") test("display", supportsDisplay(f.display));
-    const query = f.search.trim().normalize("NFKC");
+    for (const [key, choices] of config.options) {
+      const numbers = choices.get(f[key])?.parts;
+      if (numbers) test(key, numbers.includes(part.number));
+    }
+    if (nativeChoice(f, "display")) test("display", supportsDisplay(f.display));
+    const query = config.fields.has("search") && f.search?.trim().normalize("NFKC");
     if (query) {
       // Keep suffix case only when both supply variants exist.
       const family = /^(?:SF32LB)?(5\d)([xX])$/i.exec(query);
       const q = query.toLowerCase();
-      const compact = q.replace(/[\s_-]/g, "");
-      const peripheralKey = {__proto__:null,fsusb:"USBFS", hsusb:"USBHS", usb20fs:"USBFS", usb20hs:"USBHS",
-        sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}[compact] ||
-        peripheralKeys.find(key => key.toLowerCase() === compact);
+      const compact = searchToken(q);
+      const peripheralKey = searchKeys.get(compact);
       if (family) {
-        const suffix = config.allowed.series.includes(family[1] + "X") ? family[2] : "x";
+        const suffix = DATA.products.some(x => x.id === family[1] + "X") ? family[2] : "x";
         test("search", p.name === "SF32LB" + family[1] + suffix);
       } else if (/^(sf32lb)?5\d$/i.test(query))
         test("search", p.name.slice(6,8) === query.slice(-2));
       else if (/^(mipi|mipi-dsi|jdi|dpi|rgb|8080|dspi|qspi|qspi-ddr|epd)$/i.test(query))
         test("search", supportsDisplay(query.toUpperCase()));
-      else if (["i3c","canfd","lin","jlink"].includes(compact))
-        test("search", compact === "canfd" && p.peripheralCounts.CAN ? false : null);
       else if (peripheralKey)
         test("search", lowerBound(peripheral(p, peripheralKey, part), 1));
+      else if (["i3c","canfd","lin","jlink"].includes(compact))
+        test("search", compact === "canfd" && p.peripheralCounts.CAN ? false : null);
       else {
         const searchable = [
           p.name, p.label, p.summary, ...p.tags, part.number, part.package, part.embedded,
@@ -6390,20 +7107,20 @@ function createCatalog(DATA, config, getState) {
         test("search", searchable.join(" ").normalize("NFKC").toLowerCase().includes(q));
       }
     }
-    if (f.package !== "any")
-      test("package", ["QFN", "BGA"].includes(f.package)
-        ? part.package.includes(f.package) : part.packageDetail === f.package);
-    if (f.voltage !== "any") test("voltage", supportedVoltage(p, part, f.voltage));
+    const pkg = nativeChoice(f, "package");
+    if (pkg) test("package", pkg.auto ? part.packageDetail === pkg.value :
+      part.package.toLowerCase().includes(pkg.value.toLowerCase()));
+    if (nativeChoice(f, "voltage")) test("voltage", supportedVoltage(p, part, f.voltage));
     for (const [key, field] of [
       ["nor", "norFlashMbit"],
       ["psram", "psramMbit"],
     ])
-      if (+f[key + "Min"] > 0) {
+      if (config.fields.has(key + "Min") && +f[key + "Min"] > 0) {
         const value =
           part[field] == null
             ? null
             : part[field] / (f.memoryUnit === "MB" ? 8 : 1);
-        test(key, lowerBound(value, f[key + "Min"]));
+        test(key + "Min", lowerBound(value, f[key + "Min"]));
       }
     for (const key of peripheralKeys) {
       const k = key.toLowerCase();
@@ -6414,7 +7131,7 @@ function createCatalog(DATA, config, getState) {
       part,
       fail,
       unknown,
-      visible: !fail.length && (f.includeUnknown || !unknown.length),
+      visible: !fail.length && (!unknown.length || config.fields.has("includeUnknown") && f.includeUnknown),
     };
   }
   function evaluate(p, f = getState().filters) {
@@ -6424,17 +7141,17 @@ function createCatalog(DATA, config, getState) {
       if (v === null) unknown.push(key);
       else if (!v) fail.push(key);
     };
-    if (f.series !== "any") test("series", p.id === f.series);
-    if (f.bluetooth !== "any")
+    if (nativeChoice(f, "series")) test("series", p.id === f.series);
+    if (nativeChoice(f, "bluetooth"))
       test("bluetooth", f.bluetooth === "ble" || p.btMode === f.bluetooth);
-    if (f.btVersion !== "any") test("btVersion", p.btVersion === f.btVersion);
-    if (f.i2sMode !== "any")
+    if (nativeChoice(f, "btVersion")) test("btVersion", p.btVersion === f.btVersion);
+    if (nativeChoice(f, "i2sMode"))
       test("i2sMode", f.i2sMode === "tdm" ? p.i2sMode === "tdm" : ["both","tdm"].includes(p.i2sMode));
-    if (+f.coremark)
+    if (nativeChoice(f, "coremark"))
       test("coremark", p.coremark == null ? null : p.coremark >= +f.coremark);
-    if (f.usbRole !== "any")
+    if (nativeChoice(f, "usbRole"))
       test("usbRole", p.usbRole === (f.usbRole === "host" ? "both" : "device"));
-    if (+f.sramMin > 0) test("sram", lowerBound(memory(p), f.sramMin));
+    if (config.fields.has("sramMin") && +f.sramMin > 0) test("sramMin", lowerBound(memory(p), f.sramMin));
     const partStates = p.orderingParts.map((part) =>
       partEvaluation(p, part, f, fail, unknown),
     );
@@ -6450,7 +7167,7 @@ function createCatalog(DATA, config, getState) {
       unknown: [...new Set(unknown)],
       matches,
       partStates,
-      visible: !fail.length && (f.includeUnknown || !unknown.length),
+      visible: !fail.length && (!unknown.length || config.fields.has("includeUnknown") && f.includeUnknown),
     };
   }
   function results(f = getState().filters) {
@@ -6505,7 +7222,8 @@ module.exports = { createCatalog };
 /** Comparison field definitions and table rendering. */
 function createComparison(context) {
   const $ = context.$;
-  const { DATA, catalog, store, formatters } = context;
+  const { catalog, store, formatters } = context;
+  const { compareCounts, compareSpecs, textFor, groupLabel } = context.config;
 
   const { raw, normal, memory, peripheral, selection } = catalog;
   const { esc, sourceName, capacity, voltageLabel } = formatters;
@@ -6567,11 +7285,11 @@ function createComparison(context) {
         name: "PSRAM 合封容量",
         get: (p) => (p.part ? capacity(p.part.psramMbit) : null),
       },
-      {
+      ...(compareCounts.some(x => x.key === "GPIO") ? [{
         group: "料号与存储",
         name: "GPIO 数量",
         get: (p) => (p.part?.gpio == null ? null : String(p.part.gpio)),
-      },
+      }] : []),
       {
         group: "料号与存储",
         name: "合封原文",
@@ -6580,7 +7298,7 @@ function createComparison(context) {
       {
         group: "系列概览",
         name: "CoreMark 公开值",
-        get: (p) => String(p.coremark),
+        get: (p) => p.coremark == null ? null : String(p.coremark),
       },
       { group: "系列概览", name: "处理器核心数", get: (p) => String(p.cores) },
       {
@@ -6588,9 +7306,10 @@ function createComparison(context) {
         name: "资料依据",
         get: sourceName,
       },
-      ...DATA.peripherals.map((x) => ({
+      ...compareCounts.map((x) => ({
         group: "外设数量",
-        name: x.label,
+        key: x.key,
+        name: textFor(x),
         get: (p) => {
           const n = peripheral(p, x.key, p.part);
           return Array.isArray(n)
@@ -6600,29 +7319,30 @@ function createComparison(context) {
               : String(n);
         },
       })),
-      ...DATA.categories.flatMap((g) =>
+      ...compareSpecs.flatMap((g) =>
         g.specs.map((s) => ({
           group: g.name,
-          name: s.name,
+          key: s.name,
+          name: textFor(s,"name"),
           get: (p) => comparisonRaw(p, g.name, s.name),
         })),
       ),
       {
         group: "资料与核对",
         name: "参数说明",
-        get: (p) => p.notes.join("\n"),
+        get: (p) => p.notes.map(note => context.i18n.t(note)).join("\n"),
       },
-      { group: "资料与核对", name: "产品资料", get: (p) => p.docs[context.i18n.language] },
+      { group: "资料与核对", name: "产品资料", link: true, get: (p) => p.docs[context.i18n.language] },
     ];
   }
 
   // Show the common buses next to the protocol, before the full controller list.
   const connectionFields = [
     ["蓝牙", "协议"], ["蓝牙", "蓝牙模式"],
-    ["外设数量", "I²C"], ["外设", "I²C 模式与速率"],
-    ["外设数量", "I²S"], ["外设", "I²S 模式与格式"],
-    ...["UART", "SPI", "PDM", "CAN", "SD / SDIO / eMMC"].map(name => ["外设数量", name]),
-    ["外设数量", "FS USB"], ["外设数量", "HS USB"], ["外设", "USB 角色"],
+    ["外设数量", "I2C"], ["外设", "I²C 模式与速率"],
+    ["外设数量", "I2S"], ["外设", "I²S 模式与格式"],
+    ...["UART", "SPI", "PDM", "CAN", "SDIO"].map(name => ["外设数量", name]),
+    ["外设数量", "USBFS"], ["外设数量", "USBHS"], ["外设", "USB 角色"],
     ["外设", "UART 波特率"], ["外设", "SPI 时钟"], ["外设", "SPI 数据宽度"],
     ["外设", "SDMMC 时钟"], ["外设", "调试接口"], ["图形", "显示接口"],
   ];
@@ -6631,7 +7351,7 @@ function createComparison(context) {
     const category = store.state.category;
     if (category === "重点参数" || category === "蓝牙与接口") {
       const links = connectionFields.map(([group, name]) =>
-        rows.find(r => r.group === group && r.name === name)).filter(Boolean);
+        rows.find(r => r.group === group && r.key === name)).filter(Boolean);
       const summary = links.map(r => ({...r, group: "蓝牙与接口"}));
       if (category === "蓝牙与接口") rows = summary;
       else rows = [
@@ -6639,11 +7359,11 @@ function createComparison(context) {
         ...summary,
         ...rows.filter(r => !links.includes(r) && (
           ["系列概览", "外设数量", "资料与核对"].includes(r.group) ||
-          ["大核", "小核", "SRAM", "GPU", "推屏帧率"].includes(r.name)
+          ["大核", "小核", "SRAM", "GPU", "推屏帧率"].includes(r.key)
         )),
       ];
     } else if (category === "全部参数") {
-      rows = rows.filter(r => r.group !== "外设" || !configurableCount(r.name));
+      rows = rows.filter(r => r.group !== "外设" || !configurableCount(r.key));
     } else rows = rows.filter(r => r.group === category);
     const ps = selection();
     if (store.state.diffOnly)
@@ -6654,7 +7374,7 @@ function createComparison(context) {
   }
   function cellContent(row, p) {
     const value = row.get(p);
-    if (row.name === "产品资料") {
+    if (row.link) {
       const label = sourceName(p);
       return `<a href="${esc(value)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
     }
@@ -6671,7 +7391,7 @@ function createComparison(context) {
         let heading = "";
         if (group !== row.group) {
           group = row.group;
-          heading = `<tr class="group-row"><th colspan="${ps.length + 1}">${esc(group)}</th></tr>`;
+          heading = `<tr class="group-row"><th colspan="${ps.length + 1}">${esc(groupLabel(group))}</th></tr>`;
         }
         return `${heading}<tr><td>${esc(row.name)}</td>${values.map((v,i) => `<td class="${diff ? "changed " : ""}${v === null ? "unknown-cell" : ""}">${cellContent(row,ps[i])}</td>`).join("")}</tr>`;
       })
@@ -6690,94 +7410,85 @@ module.exports = { createComparison };
 },
 "config": function(module, exports, require) {
 "use strict";
-// Filter definitions and compatibility limits. No chip specifications belong here.
-function createConfig(DATA) {
-  const MAX_COMPARE = 8;
-  const peripheralKeys = DATA.peripherals.map((x) => x.key);
-  // The same groups drive the sidebar and part details.
-  const peripheralGroups = [
-    ["常用外设", ["SPI", "UART", "I2C", "I2S", "USBFS", "USBHS", "CAN", "GPIO", "PDM", "SDIO"]],
-    ["通信与显示", ["USB", "ISO7816", "LCD", "DCMI"]],
-    ["模拟与音频", ["ADC", "ADCCH", "SDADC", "COMP", "TEMP", "AUDIOADC", "AUDIODAC"]],
-    ["定时器与任务控制", ["PWM", "GPTIM", "BTIM", "ATIM", "LPTIM", "RTC", "WDT", "IWDT", "PTM", "PTC"]],
-  ].map(([title, keys]) => ({title, items: keys.map(key => DATA.peripherals.find(x => x.key === key))}));
-  const quickKeys = peripheralGroups[0].items.map(x => x.key.toLowerCase() + "Min");
-  const memoryKeys = ["sramMin", "norMin", "psramMin"];
-  const peripheralFilterKeys = peripheralKeys.map(
-    (k) => k.toLowerCase() + "Min",
-  );
-  const numericKeys = [...memoryKeys, ...peripheralFilterKeys];
-  const defaultFilters = {
-    series: "any",
-    memoryUnit: "MB",
-    search: "",
-    bluetooth: "any",
-    btVersion: "any",
-    i2sMode: "any",
-    coremark: "0",
-    package: "any",
-    voltage: "any",
-    display: "any",
-    usbRole: "any",
-    ...Object.fromEntries(numericKeys.map((k) => [k, "0"])),
-    includeUnknown: false,
-  };
-  const filterKeys = Object.keys(defaultFilters);
-  const labels = {
-    series: "芯片系列",
-    memoryUnit: "容量单位",
-    search: "搜索",
-    bluetooth: "蓝牙",
-    btVersion: "蓝牙版本",
-    i2sMode: "I²S 模式",
-    coremark: "CoreMark",
-    package: "封装",
-    voltage: "供电",
-    display: "显示接口",
-    usbRole: "USB 角色",
-    sramMin: "SRAM 最小容量",
-    norMin: "NOR Flash 最小容量",
-    psramMin: "PSRAM 最小容量",
-    includeUnknown: "包含未录入参数",
-  };
-  for (const p of DATA.peripherals) {
-    labels[p.key] = p.label;
-    labels[p.key.toLowerCase() + "Min"] = p.label + " 下限";
+// The published catalog controls which inputs, detail rows and export columns exist.
+function createConfig(DATA, i18n) {
+  const { groups, filters, maxCompare: MAX_COMPARE, steps } = DATA.settings;
+  const translate = text => i18n ? i18n.t(text) : text;
+  function textFor(item, field = "label") {
+    const text = field === "name" && item.label ? item.label : item[field] ?? "";
+    return i18n?.language === "en" ? item[field === "note" ? "noteEn" : "en"] || translate(text) : text;
   }
-  const allowed = {
-    series: ["any", ...DATA.products.map((p) => p.id)],
-    memoryUnit: ["MB", "Mbit"],
-    bluetooth: ["any", "dual", "ble", "le"],
-    btVersion: ["any", ...new Set(DATA.products.map(p => p.btVersion))],
-    i2sMode: ["any", "slave", "tdm"],
-    coremark: ["0", "1000", "1500", "2000"],
-    package: ["any", "QFN", "BGA", ...DATA.packageOptions],
-    voltage: ["any", "1.8", "3.3", "lithium"],
-    display: ["any", "QSPI", "QSPI-DDR", "8080", "RGB", "MIPI", "JDI", "EPD"],
-    usbRole: ["any", "host", "device"],
-  };
-  const activeKeys = (filters) =>
-    filterKeys.filter(
-      (key) =>
-        !["includeUnknown", "memoryUnit"].includes(key) &&
-        String(filters[key]) !== String(defaultFilters[key]),
-    );
+  const enabled = filters.filter(f => f.enabled)
+    .map(f => ({...f, options:f.options?.filter(o => o.enabled && o.parts?.length !== 0)}))
+    .filter(f => !f.options || f.options.length);
+  const fields = new Map(enabled.map(f => [f.key, f]));
+  const peripheralKeys = DATA.peripherals.map(x => x.key);
+  const groupsFor = view => groups.map(g => ({
+    ...g, items: DATA.peripherals.filter(x => x.group === g.key && x[view]),
+  })).filter(g => g.items.length);
+  const peripheralGroups = groupsFor("filter");
+  const detailGroups = groupsFor("detail");
+  const compareCounts = DATA.peripherals.filter(x => x.compare);
+  const countId = x => x.key.toLowerCase() + "Min";
+  const quickKeys = peripheralGroups.filter(g => g.quick).flatMap(g => g.items.map(countId));
+  const memoryKeys = enabled.map(f => f.key).filter(key => Object.hasOwn(steps, key));
+  const peripheralFilterKeys = peripheralGroups.flatMap(g => g.items.map(countId));
+  const numericKeys = [...memoryKeys, ...peripheralFilterKeys];
 
+  // Disabled options and fields are excluded when restoring a saved or shared selection.
+  const allowed = {}, defaultFilters = {memoryUnit:"MB"};
+  const options = new Map();
+  for (const field of enabled) {
+    const key = field.key;
+    if (key === "search") defaultFilters[key] = "";
+    else if (key === "includeUnknown") defaultFilters[key] = false;
+    else if (memoryKeys.includes(key)) defaultFilters[key] = "0";
+    else {
+      const byValue = new Map(field.options.map(o => [o.value, o]));
+      options.set(key, byValue);
+      if (key === "memoryUnit") {
+        allowed[key] = [...byValue.keys()];
+        defaultFilters[key] = allowed[key][0];
+      } else {
+        defaultFilters[key] = key === "coremark" ? "0" : "any";
+        allowed[key] = [defaultFilters[key], ...byValue.keys()];
+      }
+    }
+  }
+  for (const key of peripheralFilterKeys) defaultFilters[key] = "0";
+  const filterKeys = [...fields.keys(), ...peripheralFilterKeys];
+  function labelFor(key) {
+    if (key === "search") return translate("搜索");
+    const field = fields.get(key);
+    if (field) return textFor(field);
+    const item = DATA.peripherals.find(x => x.key === key || countId(x) === key);
+    if (!item) return key;
+    return textFor(item) + (item.key === key ? "" : " " + translate("下限"));
+  }
+  const activeKeys = filters => filterKeys.filter(key =>
+    !["includeUnknown", "memoryUnit"].includes(key) && filters[key] != null &&
+    String(filters[key]) !== String(defaultFilters[key]));
+
+  // Do not reintroduce a removed count through an identically named legacy spec.
+  const counts = new Map(DATA.peripherals.map(x => [x.key, x]));
+  const countNames = new Set(["GPIO", "USBFS", "USBHS", ...peripheralKeys,
+    ...DATA.products.flatMap(p => Object.keys(p.peripheralCounts))]);
+  const specsFor = view => DATA.categories.filter(g => g[view] !== false).map(g => ({
+    ...g, specs: g.specs.filter(s => s[view] !== false &&
+      (g.name !== "外设" || !countNames.has(s.name) || counts.get(s.name)?.[view])),
+  })).filter(g => g.specs.length);
+  const detailSpecs = specsFor("detail"), compareSpecs = specsFor("compare");
+  const comparisonGroups = ["重点参数", "全部参数", "蓝牙与接口", "料号与存储", "系列概览",
+    ...(compareCounts.length ? ["外设数量"] : []), ...compareSpecs.map(g => g.name), "资料与核对"];
+  function groupLabel(name) {
+    const item = compareSpecs.find(g => g.name === name);
+    return item ? textFor(item, "name") : translate(name);
+  }
   return {
-    MAX_COMPARE,
-    peripheralGroups,
-    quickKeys,
-    comparisonGroups: ["重点参数", "全部参数", "蓝牙与接口", "料号与存储", "系列概览", "外设数量",
-      ...DATA.categories.map(g => g.name), "资料与核对"],
-    peripheralKeys,
-    memoryKeys,
-    peripheralFilterKeys,
-    numericKeys,
-    defaultFilters,
-    filterKeys,
-    labels,
-    allowed,
-    activeKeys,
+    MAX_COMPARE, steps, fields, options, textFor, labelFor, groupLabel,
+    peripheralGroups, detailGroups, compareCounts, detailSpecs, compareSpecs,
+    quickKeys, comparisonGroups, peripheralKeys, memoryKeys, peripheralFilterKeys,
+    numericKeys, defaultFilters, filterKeys, allowed, activeKeys,
   };
 }
 module.exports = { createConfig };
@@ -6792,6 +7503,8 @@ function createDialogs(context) {
 
   const { peripheral, evaluate } = catalog;
   const { esc, icon, sourceName } = formatters;
+  const sections = DATA.presentation?.sections;
+  const showSection = name => !Array.isArray(sections) || sections.includes(name);
   function documentationLink(p) {
     return `<a class="resource-link" href="${esc(p.docs[context.i18n.language])}" target="_blank" rel="noopener noreferrer">${esc(sourceName(p))}${icon("ext")}</a>`;
   }
@@ -6814,17 +7527,22 @@ function createDialogs(context) {
   function details(id, number) {
     const p = DATA.products.find((p) => p.id === id);
     if (!p) return;
-    const evaluated = evaluate(p);
+    const evaluated = showSection("parts") && evaluate(p);
     const part = p.orderingParts.find(x => x.number === number);
     const target = part ? { ...p, part } : p;
-    const rows = DATA.categories
+    const { textFor, detailSpecs, peripheralKeys } = context.config;
+    const detailGroups = showSection("counts") ? context.config.detailGroups : [];
+    const rows = (showSection("specs") ? detailSpecs : [])
+      .map(g => g.name === "外设" && !showSection("counts")
+        ? {...g, specs:g.specs.filter(s => !peripheralKeys.includes(s.name))} : g)
+      .filter(g => g.specs.length)
       .map(
         (g) =>
-          `<tr class="group-row"><th colspan="2">${esc(g.name)}</th></tr>${g.specs
+          `<tr class="group-row"><th colspan="2">${esc(textFor(g,"name"))}</th></tr>${g.specs
             .map((s) => {
               const v = ui.comparisonRaw(target, g.name, s.name);
               return /* HTML */ `<tr>
-                <td>${esc(s.name)}</td>
+                <td>${esc(textFor(s,"name"))}</td>
                 <td>
                   ${v === null
                     ? '<span class="unknown-cell">未录入</span>'
@@ -6835,26 +7553,30 @@ function createDialogs(context) {
             .join("")}`,
       )
       .join("");
-    const [common, ...extra] = context.config.peripheralGroups;
-    function counts({ title, items }) {
-      return `<h3>${esc(title)}</h3><dl class="count-grid">${items.map(({key,label,note}) => {
+    function counts(group) {
+      return `<h3>${esc(textFor(group))}</h3><dl class="count-grid">${group.items.map(item => {
+        const {key} = item;
         const value = [].concat(peripheral(p,key,part)).map(n => n ?? "未录入").join(" / ");
-        return `<div data-count="${key}" class="${value.includes("未录入") ? "unconfirmed" : ""}" title="${esc(note)}"><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`;
+        return `<div data-count="${esc(key)}" class="${value.includes("未录入") ? "unconfirmed" : ""}" title="${esc(textFor(item,"note"))}"><dt>${esc(textFor(item))}</dt><dd>${esc(value)}</dd></div>`;
       }).join("")}</dl>`;
     }
     const io = p.specs.外设;
-    const facts = [
-      ["USB 2.0", (p.usb === "HS" ? "HS · 480 Mbit/s · 兼容 FS" : "FS · 12 Mbit/s") + " · " + io["USB 角色"]],
-      ["蓝牙", [catalog.protocol(p), p.specs.蓝牙.蓝牙模式].join(" · ")],
-      ["SPI", [ui.comparisonRaw(target,"外设","SPI 时钟"), io["SPI 数据宽度"]].join(" · ")],
-      ["UART", io["UART 波特率"]],
-      ["I²C", io["I²C 模式与速率"]],
-      ["I²S", ui.comparisonRaw(target, "外设", "I²S 模式与格式")],
-      ["SDMMC", io["SDMMC 时钟"] + " · SDIO 3.0 / eMMC 4.51"],
-      ["CAN", peripheral(p,"CAN",part) ? "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD" : "未录入"],
-      ["SAR ADC", io["通用 ADC 分辨率"]],
-      ["调试接口", io.调试接口],
-    ];
+    const builtin = {
+      usb: (p.usb === "HS" ? "HS · 480 Mbit/s · 兼容 FS" : "FS · 12 Mbit/s") + " · " + io["USB 角色"],
+      bluetooth: [catalog.protocol(p), p.specs.蓝牙.蓝牙模式].join(" · "),
+      spi: [ui.comparisonRaw(target,"外设","SPI 时钟"), io["SPI 数据宽度"]].filter(Boolean).join(" · "),
+      uart: io["UART 波特率"],
+      i2c: io["I²C 模式与速率"],
+      i2s: ui.comparisonRaw(target, "外设", "I²S 模式与格式"),
+      sdmmc: io["SDMMC 时钟"] && io["SDMMC 时钟"] + " · SDIO 3.0 / eMMC 4.51",
+      can: peripheral(p,"CAN",part) ? "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD" : null,
+      adc: io["通用 ADC 分辨率"],
+      debug: io.调试接口,
+    };
+    const facts = (showSection("facts") ? DATA.settings.facts : []).filter(f => f.enabled).map(f => {
+      const value = f.values?.[p.id] || (f.builtin ? builtin[f.key] : null);
+      return `<div><dt>${esc(textFor(f))}</dt><dd>${esc(value || "未录入")}</dd></div>`;
+    });
     const resources = p.resources.map(([label, url]) =>
       `<a class="resource-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("ext")}</a>`
     ).join("");
@@ -6863,29 +7585,20 @@ function createDialogs(context) {
       `<div class="detail-heading"><h2>${esc(number || p.name)}</h2>${part ? ui.selectedHtml(p,part) : ""}</div>
        <p>${part ? esc([p.name,part.packageDetail,formatters.voltageLabel(part),part.embedded].join(" · ")) : esc(p.summary)}</p>
        <p>依据 ${esc(sourceName(p))}。</p>
-       ${counts(common)}
-       <h3>接口模式与速率</h3>
-       <dl class="interface-facts">${facts.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
-       ${extra.map(counts).join("")}
-       <p>数量为实例或标明的通道数。GPIO 按封装分别列值。未录入与 0 分开显示。</p>
-       <div class="notice">${p.notes.map(esc).join("<br>")}</div>
-       <h3>官方资料与开发资源</h3><div class="resource-grid">${documentationLink(p)}${resources}</div>
-       <details ${part ? "" : "open"}><summary>完整料号 · ${evaluated.matches.length} / ${p.orderingParts.length} 个匹配 <span>+</span></summary>
-       ${partsTable(p, evaluated.partStates, true, number)}</details>
-       <details><summary>扩展参数 <span>+</span></summary>
-       <div class="result-table-wrap"><table class="data-table"><tbody>${rows}</tbody></table></div></details>`,
+       ${detailGroups.filter(g => g.quick).map(counts).join("")}
+       ${facts.length ? `<h3>接口模式与速率</h3><dl class="interface-facts">${facts.join("")}</dl>` : ""}
+       ${detailGroups.filter(g => !g.quick).map(counts).join("")}
+       ${detailGroups.length ? "<p>数量为实例或标明的通道数。GPIO 按封装分别列值。未录入与 0 分开显示。</p>" : ""}
+       ${showSection("notes") && p.notes.length ? `<div class="notice">${p.notes.map(esc).join("<br>")}</div>` : ""}
+       ${showSection("resources") ? `<h3>官方资料与开发资源</h3><div class="resource-grid">${documentationLink(p)}${resources}</div>` : ""}
+       ${evaluated ? `<details ${part ? "" : "open"}><summary>完整料号 · ${evaluated.matches.length} / ${p.orderingParts.length} 个匹配 <span>+</span></summary>
+       ${partsTable(p, evaluated.partStates, true, number)}</details>` : ""}
+       ${rows ? `<details><summary>扩展参数 <span>+</span></summary>
+       <div class="result-table-wrap"><table class="data-table"><tbody>${rows}</tbody></table></div></details>` : ""}`,
     );
   }
   function peripheralGuide() {
-    const notes = [
-      ["USB", "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。"],
-      ["SPI / UART", "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。"],
-      ["I²C / I²S / PDM", "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。"],
-      ["CAN / CAN FD", "56x、57x/X 和 58x 的 CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。当前资料未列独立的 I3C、LIN 控制器。"],
-      ["SD / SDIO / eMMC", "SD、SDIO 和 eMMC 共用控制器，按控制器计数。"],
-      ["GPIO / SWD", "GPIO 按封装列出，不含仅输出的 GPO。SWD 是芯片调试接口，J-Link 是外部调试器。"],
-      ["ADC / PWM", "SAR ADC 的通道数包含内部通道。专用 PWM 模块与定时器的 PWM 输出分开统计。"],
-    ];
+    const notes = DATA.help.peripherals;
     showDialog("PERIPHERALS", `<h2>外设与接口说明</h2>
       <dl class="interface-facts guide-facts">${notes.map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       <p>引脚复用、合封存储和板级连接会影响可同时使用的接口数量。</p>`);
@@ -6896,24 +7609,7 @@ function createDialogs(context) {
       `<h2>数据与口径</h2><p>资料整理于 ${DATA.date}</p><h3>筛选口径</h3><ul><li>系列筛选可区分 SF32LB52x / 52X、57x / 57X，订购表中完整料号逐行保留。</li><li>稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。</li><li>存储通过滑块仅设置最小容量，达到下限的料号会显示，0 表示不限。SRAM 单位 KB，NOR Flash 和 PSRAM 默认 MB，可切换 Mbit，8 Mbit = 1 MB。筛选容量仅统计合封存储，0 表示该订购行未列合封该类存储，不表示无法外接。</li><li>封装、供电、NOR Flash、PSRAM、GPIO 和外设数量在同一料号上联合判断。GPIO 采用离散封装数量，部分封装还含仅输出引脚，这些引脚不计入 GPIO 数量，也不作为筛选项。</li><li>具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。默认排除缺少所筛参数的料号，勾选后可一并查看。</li><li>引脚复用、合封存储和板级连接会影响可同时使用的接口数量。</li><li>SRAM 为不同系统分项总和，未重复计算共享 TCM。55x 的 1312 KB SRAM 与另列的 96 KB 专用 TCM 分开。</li></ul><h3>官方资料与开发资源</h3><div class="resource-grid">${DATA.products.map(documentationLink).join("")}</div>${DATA.sources.map((s) => `<div class="source-card"><a href="${esc(context.i18n.language === "en" && s.enUrl || s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a><p>${esc(s.scope)}</p></div>`).join("")}<h3>本地保存与分享</h3><p>筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量和系列资料链接。</p><h3>导入选型条件</h3><textarea id="importValue" aria-label="粘贴分享链接或条件码" placeholder="粘贴链接、s= 开头的条件码或 JSON"></textarea><button class="button primary" id="importState">恢复这组选型条件</button>`,
     );
   }
-  const helpTexts = {
-    bluetooth: [
-      "蓝牙版本说明",
-      "55x 仅支持 BLE 5.2。其余系列支持双模蓝牙 6.3，包含经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。双模系列的规格书列有 LE Audio，实际功能取决于 SDK、协议栈配置和对端设备。",
-    ],
-    coremark: [
-      "CoreMark 公开值",
-      "采用官网系列概述值，55x 按规格书双核 965 + 193 合计。不同处理器、频率、编译选项与测试条件会影响分数，该数值用于系列初筛，不能替代目标应用测试。",
-    ],
-    sram: [
-      "SRAM 的合计口径",
-      "显示的是参数表已列 SRAM 分项的算术合计。例如 52 系列为 512 + 64 = 576 KB。不同核的内存不等于单核可连续分配的空间。55 系列为 1088 + 224 = 1312 KB SRAM，另有 96 KB 专用 TCM，共享 TCM 未重复统计。",
-    ],
-    psram: [
-      "合封 PSRAM 最小容量",
-      "默认 MB，可切换 Mbit，8 Mbit = 1 MB。按同一料号订购表中的合封存储匹配，外接容量未计入。",
-    ],
-  };
+  const helpTexts = DATA.help.topics;
 
   return { toast, showDialog, details, sources, peripheralGuide, helpTexts };
 }
@@ -6961,7 +7657,7 @@ module.exports = { createFormat };
 "use strict";
 const EN = require("./locales");
 const LANGUAGE_KEY = "sifli-selector-language";
-function createI18n(storage) {
+function createI18n(storage, translations = {}) {
   let language = "zh";
   try {
     if (storage.getItem(LANGUAGE_KEY) === "en") language = "en";
@@ -6976,9 +7672,11 @@ function createI18n(storage) {
   const count = (n, term, plural = term + "s") => `${n} ${n === "1" ? term : plural}`;
   function t(value) {
     const source = String(value ?? "");
-    if (language !== "en" || !/[\u4e00-\u9fff]/.test(source)) return source;
+    if (language !== "en") return source;
+    if (Object.hasOwn(translations, source) && translations[source]) return translations[source];
+    if (!/[\u4e00-\u9fff]/.test(source)) return source;
     let text = normalize(source);
-    if (EN[text]) return EN[text];
+    if (Object.hasOwn(EN, text)) return EN[text];
     const patterns = [
       [
         /^(依据 )?(SF32LB\d+[xX]) 系列芯片规格书和用户手册(。| ↗)?$/,
@@ -7246,6 +7944,9 @@ module.exports = {
   "小写 x 与大写 X 分别列出，料号归属按独立规格书确定。":
     "Lowercase x and uppercase X are separate families, based on their respective datasheets.",
   连接与算力: "Connectivity & performance",
+  其他条件: "Other requirements",
+  外设与接口: "Peripherals & interfaces",
+  "拖动滑块设置最小容量，0 表示不限。8 Mbit = 1 MB。": "Drag to set the minimum capacity. Zero means any. 8 Mbit = 1 MB.",
   蓝牙连接: "Bluetooth connectivity",
   不限协议: "Any protocol",
   "需要经典蓝牙 + BLE": "Classic Bluetooth + BLE",
@@ -7593,12 +8294,12 @@ const { createTransfers } = require("./transfers");
 const { createI18n } = require("./i18n");
 let storage;
 try { storage = window.localStorage; } catch {}
-const i18n = createI18n(storage);
 const DATA = window.SIFLI_DATA;
+const i18n = createI18n(storage, DATA.translations);
 if (window.self !== window.top && new URL(location.href).searchParams.get("embed") === "1")
   document.documentElement.classList.add("wiki-embed");
 const $ = (id) => document.getElementById(id);
-const config = createConfig(DATA),
+const config = createConfig(DATA, i18n),
   ui = {};
 let store;
 const catalog = createCatalog(DATA, config, () => store.state);
@@ -7625,7 +8326,7 @@ const {
   numericKeys,
   defaultFilters,
   filterKeys,
-  labels,
+  labelFor,
 } = config;
 const {
   results,
@@ -7669,7 +8370,7 @@ function render() {
   $("activeFilters").innerHTML = active
     .map(
       (k) =>
-        `<button class="filter-pill" data-remove-filter="${k}" aria-label="移除 ${esc(labels[k])} 筛选">${esc(labels[k])} · ${esc(optionLabel(k))} ${icon("close")}</button>`,
+        `<button class="filter-pill" data-remove-filter="${esc(k)}" aria-label="移除 ${esc(labelFor(k))} 筛选">${esc(labelFor(k))} · ${esc(optionLabel(k))} ${icon("close")}</button>`,
     )
     .join("");
   $("combinationNote").hidden = active.filter((k) => k !== "search").length < 2;
@@ -7698,7 +8399,7 @@ function render() {
     $("relaxations").innerHTML = suggestions
       .map(
         (s) =>
-          `<button class="button small" data-remove-filter="${s.key}">移除${esc(labels[s.key])} · 可见 ${s.count} 款</button>`,
+          `<button class="button small" data-remove-filter="${esc(s.key)}">移除${esc(labelFor(s.key))} · 可见 ${s.count} 款</button>`,
       )
       .join("");
   }
@@ -7746,110 +8447,152 @@ function resetFilters() {
 
 Object.assign(ui, { render, toggleSelect, openCompare, resetFilters });
 function initializeControls() {
-  for (const p of DATA.products)
-    $("series").insertAdjacentHTML(
-      "beforeend",
-      `<option value="${esc(p.id)}">${esc(p.name)} · ${p.orderingParts.length} 个料号</option>`,
-    );
-  for (const version of config.allowed.btVersion.slice(1).sort())
-    $("btVersion").add(new Option(version, version));
-  for (const option of DATA.packageOptions)
-    $("package").insertAdjacentHTML(
-      "beforeend",
-      `<option value="${esc(option)}">${esc(option)}</option>`,
-    );
-  for (const [key, label] of [
-    ["sram", "SRAM"],
-    ["nor", "NOR Flash"],
-    ["psram", "PSRAM"],
-  ])
-    $("memoryControls").insertAdjacentHTML(
-      "beforeend",
-      `<div class="memory-slider"><div class="slider-heading"><label for="${key}Min">${label}</label><output id="${key}MinValue" for="${key}Min">0 · 不限</output></div><input id="${key}Min" type="range" min="0" max="${memoryLimit(key + "Min", "MB")}" step="${sliderStep(key + "Min", "MB")}" value="0" aria-label="${label}最小容量"><div class="slider-scale"><span>0 · 不限</span><span id="${key}MinStepLabel"></span><span id="${key}MinMaxLabel"></span></div></div>`,
-    );
-  for (const [index, group] of config.peripheralGroups.entries()) {
-    const inputs = group.items.map(({key, label, note}) => {
-      const id = key.toLowerCase() + "Min";
-      const text = key === "SDIO" ? "SDIO" : label;
+  const { fields, options, textFor, peripheralGroups } = config;
+  document.querySelector('[data-help="buses"]').hidden = !DATA.help.peripherals.length;
+  $("bluetoothTitle").textContent = helpTexts.bluetooth[0];
+  const anyLabels = {series: "全部 " + DATA.products.length + " 个 MCU 系列", bluetooth: "不限协议",
+    btVersion: "不限版本", package: "不限封装", voltage: "不限电压", display: "不限接口"};
+  function selects(id, keys) {
+    const area = $(id);
+    area.replaceChildren();
+    for (const [key, choices] of options) {
+      if (!keys.includes(key)) continue;
+      const row = document.createElement("div");
+      row.className = key === "memoryUnit" ? "field unit-field" : "field";
+      const label = document.createElement("label");
+      label.htmlFor = key;
+      label.textContent = labelFor(key);
+      row.append(label);
+      if (key === "coremark") row.insertAdjacentHTML("beforeend",
+        '<button type="button" class="help" data-help="coremark" aria-label="了解 CoreMark">?</button>');
+      const select = document.createElement("select");
+      select.id = key;
+      if (key !== "memoryUnit") select.add(new Option(anyLabels[key] || "不限", defaultFilters[key]));
+      for (const choice of choices.values()) {
+        const family = key === "series" && DATA.products.find(p => p.id === choice.value);
+        const count = family ? " · " + family.orderingParts.length + " 个料号" : "";
+        select.add(new Option(textFor(choice) + count, choice.value));
+      }
+      row.append(select);
+      area.append(row);
+    }
+    const empty = !area.childElementCount;
+    area.hidden = empty;
+    area.closest("fieldset").hidden = empty;
+  }
+  selects("seriesControls", ["series"]);
+  selects("connectControls", ["bluetooth","btVersion","coremark"]);
+  selects("packageControls", ["package","voltage"]);
+  selects("displayControls", ["display"]);
+  selects("roleControls", ["usbRole","i2sMode"]);
+  selects("unitControls", ["memoryUnit"]);
+  selects("customControls", [...fields.keys()].filter(k => k.startsWith("x_")));
+  $("displayNote").hidden = !options.get("display")?.has("QSPI") || !options.get("display")?.has("EPD");
+  $("jointNote").hidden = !["package", "voltage", "gpioMin"].every(k => filterKeys.includes(k)) || !memoryKeys.length;
+  $("includeUnknown").closest(".unknown-control").hidden = !fields.has("includeUnknown");
+  $("unknownLabel").textContent = labelFor("includeUnknown");
+  const search = $("search");
+  search.closest(".search").hidden = !fields.has("search");
+  if (fields.has("search")) {
+    search.placeholder = textFor(fields.get("search"));
+    search.setAttribute("aria-label", search.placeholder);
+  }
+  $("memoryNote").hidden = !memoryKeys.length;
+  $("memoryControls").closest("fieldset").hidden = !memoryKeys.length && !fields.has("memoryUnit");
+  $("memoryControls").innerHTML = memoryKeys.map(key => {
+    const label = esc(labelFor(key));
+    return `<div class="memory-slider"><div class="slider-heading"><label for="${key}">${label}</label><output id="${key}Value" for="${key}">0 · 不限</output></div><input id="${key}" type="range" min="0" max="${memoryLimit(key)}" step="${sliderStep(key)}" value="0" aria-label="${label}最小容量"><div class="slider-scale"><span>0 · 不限</span><span id="${key}StepLabel"></span><span id="${key}MaxLabel"></span></div></div>`;
+  }).join("");
+
+  const quick = peripheralGroups.find(g => g.quick);
+  const extra = peripheralGroups.filter(g => !g.quick);
+  $("busTitle").textContent = quick ? textFor(quick) : "外设与接口";
+  $("busControls").hidden = !quick;
+  $("busControls").closest("fieldset").hidden = !quick && !extra.length && $("roleControls").hidden;
+  $("countNote").hidden = !peripheralGroups.length;
+  $("usbNote").hidden = !["usbMin", "usbfsMin", "usbhsMin"].some(k => filterKeys.includes(k));
+  $("morePeripherals").hidden = $("peripheralSection").hidden = !extra.length;
+  function inputs(group) {
+    return group.items.map(item => {
+      const id = esc(item.key.toLowerCase() + "Min");
+      const label = esc(textFor(item)), note = esc(textFor(item, "note"));
+      const text = group.quick && item.key === "SDIO" && item.label === "SD / SDIO / eMMC" ? "SDIO" : label;
       return `<div class="peripheral-minimum">
-        <label for="${id}" title="${esc(note)}"><strong>${esc(text)}</strong>${index ? `<small>${esc(note)}</small>` : ""}</label>
-        <input id="${id}" type="number" inputmode="numeric" min="0" max="1024" step="1" value="0" aria-label="${esc(label)}数量下限" title="${esc(note)}">
+        <label for="${id}" title="${note}"><strong>${text}</strong>${!group.quick && note ? `<small>${note}</small>` : ""}</label>
+        <input id="${id}" type="number" inputmode="numeric" min="0" max="1024" step="1" value="0" aria-label="${label}数量下限" title="${note}">
       </div>`;
     }).join("");
-    if (!index) $("busControls").innerHTML = inputs;
-    else $("peripheralControls").insertAdjacentHTML("beforeend", `<h3>${esc(group.title)}</h3>${inputs}`);
   }
+  $("busControls").innerHTML = quick ? inputs(quick) : "";
+  $("peripheralControls").innerHTML = extra.map(g => `<h3>${esc(textFor(g))}</h3>${inputs(g)}`).join("");
+  $("category").replaceChildren(...config.comparisonGroups.map(name => new Option(config.groupLabel(name), name)));
+  bindFilterInputs();
 }
-function bindEvents() {
-  document.querySelectorAll("[data-language]").forEach((button) => {
-    button.addEventListener("click", () => {
-      i18n.setLanguage(button.dataset.language);
-      i18n.apply();
-      document.querySelectorAll("input[type=number]").forEach((input) => {
-        if (input.validity.customError)
-          input.setCustomValidity(i18n.t("请输入 0 到 1024 的整数"));
-      });
-      render();
-      i18n.apply();
-    });
-  });
+function bindFilterInputs() {
   for (const key of filterKeys) {
     const el = $(key);
-    el.addEventListener(
-      ["search", ...numericKeys].includes(key) ? "input" : "change",
-      () => {
-        if (peripheralFilterKeys.includes(key)) {
-          if (
-            el.validity?.badInput ||
-            (el.value !== "" &&
-              (!Number.isInteger(el.valueAsNumber) ||
-                el.valueAsNumber < 0 ||
-                el.valueAsNumber > 1024))
-          ) {
-            el.setCustomValidity(i18n.t("请输入 0 到 1024 的整数"));
-            el.reportValidity();
-            return;
-          }
-          el.setCustomValidity("");
+    const handler = key === "search" || numericKeys.includes(key) ? "oninput" : "onchange";
+    el[handler] = () => {
+      if (peripheralFilterKeys.includes(key)) {
+        if (
+          el.validity?.badInput ||
+          (el.value !== "" &&
+            (!Number.isInteger(el.valueAsNumber) ||
+              el.valueAsNumber < 0 ||
+              el.valueAsNumber > 1024))
+        ) {
+          el.setCustomValidity(i18n.t("请输入 0 到 1024 的整数"));
+          el.reportValidity();
+          return;
         }
-        if (key === "memoryUnit") {
-          const unit = el.value;
-          for (const k of ["norMin", "psramMin"])
-            store.state.filters[k] = String(
-              snapSliderValue(
-                k,
-                +store.state.filters[k] * (unit === "MB" ? 1 / 8 : 8),
-                unit,
-              ),
-            );
-        }
-        store.state.filters[key] =
-          key === "includeUnknown"
-            ? el.checked
-            : memoryKeys.includes(key)
-              ? String(
-                  snapSliderValue(
-                    key,
-                    el.value,
-                    store.state.filters.memoryUnit,
-                  ),
-                )
-              : numericKeys.includes(key)
-                ? el.value || "0"
-                : el.value;
-        render();
-      },
-    );
+        el.setCustomValidity("");
+      }
+      if (key === "memoryUnit") {
+        const unit = el.value;
+        for (const k of memoryKeys.filter(catalog.isCapacity))
+          store.state.filters[k] = String(
+            snapSliderValue(
+              k,
+              +store.state.filters[k] * (unit === "MB" ? 1 / 8 : 8),
+              unit,
+            ),
+          );
+      }
+      store.state.filters[key] =
+        key === "includeUnknown"
+          ? el.checked
+          : memoryKeys.includes(key)
+            ? String(
+                snapSliderValue(
+                  key,
+                  el.value,
+                  store.state.filters.memoryUnit,
+                ),
+              )
+            : numericKeys.includes(key)
+              ? el.value || "0"
+              : el.value;
+      render();
+    };
     if (peripheralFilterKeys.includes(key))
-      el.addEventListener("blur", () => {
+      el.onblur = () => {
         if (el.value === "") {
           el.value = "0";
           store.state.filters[key] = "0";
           el.setCustomValidity("");
           render();
         }
-      });
+      };
   }
+}
+function bindEvents() {
+  document.querySelectorAll("[data-language]").forEach((button) => {
+    button.addEventListener("click", () => {
+      i18n.setLanguage(button.dataset.language);
+      initializeControls();
+      render();
+    });
+  });
   document.addEventListener("click", (event) => {
     const target = event.target.closest("button");
     if (!target) return;
@@ -7966,8 +8709,6 @@ function bindEvents() {
 function start() {
   initializeControls();
   bindEvents();
-  for (const group of config.comparisonGroups)
-    $("category").add(new Option(group, group));
   restore();
   render();
 }
@@ -7986,7 +8727,7 @@ function createResultsView(context) {
     peripheralFilterKeys,
     numericKeys,
     filterKeys,
-    labels,
+    labelFor,
   } = config;
   const { memory, results, selection, isCapacity, sliderStep, memoryLimit } =
     catalog;
@@ -8021,7 +8762,7 @@ function createResultsView(context) {
           ${states
             .map(
               ({ part: x, visible, unknown }) =>
-                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 未录入 " + unknown.map((k) => esc(labels[k] || k)).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
+                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 未录入 " + unknown.map((k) => esc(labelFor(k))).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
             )
             .join("")}
         </tbody>
@@ -8049,12 +8790,12 @@ function createResultsView(context) {
       </div>
       <p class="product-desc">${esc(p.summary)}</p>
       ${unknown.length
-        ? `<div class="status-warning">未录入参数 · ${unknown.map((k) => esc(labels[k] || k)).join("、")}</div>`
+        ? `<div class="status-warning">未录入参数 · ${unknown.map((k) => esc(labelFor(k))).join("、")}</div>`
         : ""}
       <div class="metric-grid">
         <div>
           <span class="metric-label">CoreMark 公开值</span>
-          <div class="metric-value">${format(p.coremark)}</div>
+          <div class="metric-value">${p.coremark == null ? "未录入" : format(p.coremark)}</div>
         </div>
         <div>
           <span class="metric-label">片上 SRAM</span>
@@ -8166,9 +8907,41 @@ function createResultsView(context) {
     }
   }
   function resultTable(list) {
+    const unit = store.state.filters.memoryUnit;
+    const divisor = unit === "MB" ? 8 : 1;
+    const definitions = {
+      package: {
+        label:"封装 / 供电",
+        content:(p,x) => `<span class="sku-package">${esc(x.package)}</span>
+          <span class="sku-dimensions">${esc(x.packageDetail.replace(x.package + " · ", ""))}</span>
+          <span class="source-line">${esc(voltageLabel(x))}</span>`,
+      },
+      sram: {label:"SRAM", unit:"KB", content:p => format(memory(p))},
+      nor: {label:"NOR Flash", unit, content:(p,x) => format(x.norFlashMbit / divisor)},
+      psram: {label:"PSRAM", unit, content:(p,x) => format(x.psramMbit / divisor)},
+      bluetooth: {
+        label:"蓝牙", note:"版本与模式",
+        content:p => `${esc(p.btVersion)}<span class="source-line">${p.btMode === "le" ? "BLE" : "BR/EDR + BLE"}</span>`,
+      },
+    };
+    const selected = context.DATA.presentation?.columns;
+    const columns = Array.isArray(selected) ? [...new Set(selected)].filter(key => Object.hasOwn(definitions,key))
+      : Object.keys(definitions);
+    const headings = columns.map(key => {
+      const field = definitions[key], small = field.unit || field.note;
+      return `<th scope="col" data-column="${key}">${field.label}${small ? `<small>${esc(small)}</small>` : ""}</th>`;
+    }).join("");
+    function cells(p, x) {
+      return columns.map(key => {
+        const field = definitions[key], label = field.label + (field.unit ? " / " + field.unit : "");
+        return `<td data-column="${key}" data-label="${esc(label)}"${field.unit ? ' class="sku-numeric"' : ""}>${field.content(p,x)}</td>`;
+      }).join("");
+    }
+    const sections = context.DATA.presentation?.sections;
+    const hint = !Array.isArray(sections) || sections.includes("counts") || sections.includes("facts");
     return /* HTML */ `<div class="list-intro">
-        <span>匹配料号列表</span
-        ><small>点击详情查看外设与接口。</small>
+        <span>匹配料号列表</span>
+        ${hint ? "<small>点击详情查看外设与接口。</small>" : ""}
       </div>
       <table class="data-table sku-results">
         <caption class="sr-only">
@@ -8177,15 +8950,7 @@ function createResultsView(context) {
         <thead>
           <tr>
             <th scope="col">完整料号 / 系列</th>
-            <th scope="col">封装 / 供电</th>
-            <th scope="col">SRAM<small>KB</small></th>
-            <th scope="col">
-              NOR Flash<small>${esc(store.state.filters.memoryUnit)}</small>
-            </th>
-            <th scope="col">
-              PSRAM<small>${esc(store.state.filters.memoryUnit)}</small>
-            </th>
-            <th scope="col">蓝牙<small>版本与模式</small></th>
+            ${headings}
             <th scope="col">操作</th>
           </tr>
         </thead>
@@ -8199,17 +8964,9 @@ function createResultsView(context) {
                     <td data-label="完整料号 / 系列">
                       <button class="detail-button sku-number" data-detail="${p.id}">${esc(x.number)}</button>
                       <span class="sku-family">${esc(p.name)}</span>
-                      ${unknown.length ? `<span class="sku-warning">未录入 · ${unknown.map(k => esc(labels[k] || k)).join("、")}</span>` : ""}
+                      ${unknown.length ? `<span class="sku-warning">未录入 · ${unknown.map(k => esc(labelFor(k))).join("、")}</span>` : ""}
                     </td>
-                    <td data-label="封装 / 供电">
-                      <span class="sku-package">${esc(x.package)}</span>
-                      <span class="sku-dimensions">${esc(x.packageDetail.replace(x.package + " · ", ""))}</span>
-                      <span class="source-line">${esc(voltageLabel(x))}</span>
-                    </td>
-                    <td class="sku-numeric" data-label="SRAM / KB">${format(memory(p))}</td>
-                    <td class="sku-numeric" data-label="NOR Flash / ${esc(store.state.filters.memoryUnit)}">${format(x.norFlashMbit / (store.state.filters.memoryUnit === "MB" ? 8 : 1))}</td>
-                    <td class="sku-numeric" data-label="PSRAM / ${esc(store.state.filters.memoryUnit)}">${format(x.psramMbit / (store.state.filters.memoryUnit === "MB" ? 8 : 1))}</td>
-                    <td data-label="蓝牙">${esc(p.btVersion)}<span class="source-line">${p.btMode === "le" ? "BLE" : "BR/EDR + BLE"}</span></td>
+                    ${cells(p,x)}
                     <td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>
                   </tr>`,
               ),
@@ -8259,28 +9016,29 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
     MAX_COMPARE,
   } = config;
   const { snapSliderValue } = catalog;
-  let state = {
-    filters: { ...defaultFilters },
-    selected: [],
-    sort: "series",
-    view: "table",
-    diffOnly: false,
-    category: "重点参数",
-    compareOpen: false,
-  };
+  function presentation(input, fallback) {
+    return {
+      sort: ["series","perf","memory"].includes(input.sort) ? input.sort : fallback.sort,
+      view: ["card","table"].includes(input.view) ? input.view : fallback.view,
+      diffOnly: typeof input.diffOnly === "boolean" ? input.diffOnly : fallback.diffOnly,
+      category: config.comparisonGroups.includes(input.category) ? input.category : fallback.category,
+    };
+  }
+  const defaults = presentation(DATA.presentation ?? {}, {
+    sort:"series", view:"table", diffOnly:false, category:"重点参数",
+  });
+  let state = sanitize();
   let storageError = false;
   function sanitize(input) {
     const out = {
       filters: { ...defaultFilters },
       selected: [],
-      sort: "series",
-      view: "table",
-      diffOnly: false,
-      category: "重点参数",
+      ...defaults,
       compareOpen: false,
     };
     if (!input || typeof input !== "object") return out;
     const f = input.filters ?? {};
+    const unit = allowed.memoryUnit?.includes(f.memoryUnit) ? f.memoryUnit : defaultFilters.memoryUnit;
     for (const k of filterKeys) {
       if (k === "search") out.filters[k] = String(f[k] ?? "").slice(0, 120);
       else if (k === "includeUnknown") out.filters[k] = f[k] === true;
@@ -8288,9 +9046,9 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
         const n = Number(f[k]);
         if (f[k] !== "" && f[k] != null && Number.isFinite(n) && n >= 0) {
           if (memoryKeys.includes(k)) {
-            out.filters[k] = String(
-              snapSliderValue(k, n, f.memoryUnit === "Mbit" ? "Mbit" : "MB"),
-            );
+            const previousUnit = f.memoryUnit === "Mbit" ? "Mbit" : "MB";
+            const factor = k === "sramMin" || unit === previousUnit ? 1 : unit === "Mbit" ? 8 : 1/8;
+            out.filters[k] = String(snapSliderValue(k, n * factor, unit));
           } else if (Number.isInteger(n))
             out.filters[k] = String(Math.min(1024, n));
         }
@@ -8298,8 +9056,8 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
         out.filters[k] = String(f[k]);
     }
     // Earlier versions used a minimum speed. All current parts support FS.
-    if (f.usb === "HS" && !+out.filters.usbhsMin) out.filters.usbhsMin = "1";
-    if (f.usb === "FS" && !+out.filters.usbMin) out.filters.usbMin = "1";
+    if (f.usb === "HS" && out.filters.usbhsMin === "0") out.filters.usbhsMin = "1";
+    if (f.usb === "FS" && out.filters.usbMin === "0") out.filters.usbMin = "1";
     out.selected = Array.isArray(input.selected)
       ? [...new Set(input.selected)]
           .filter((id) =>
@@ -8309,14 +9067,7 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
           )
           .slice(0, MAX_COMPARE)
       : [];
-    out.sort = ["series", "perf", "memory"].includes(input.sort)
-      ? input.sort
-      : "series";
-    out.view = input.view === "card" ? "card" : "table";
-    out.diffOnly = input.diffOnly === true;
-    out.category = config.comparisonGroups.includes(input.category)
-      ? input.category
-      : "重点参数";
+    Object.assign(out, presentation(input, defaults));
     out.compareOpen = input.compareOpen === true && out.selected.length >= 2;
     return out;
   }
@@ -8342,7 +9093,6 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
       const hash = location.hash.slice(1);
       if (hash.startsWith("s=")) {
         value = JSON.parse(decodeURIComponent(hash.slice(2)));
-        if (value?.layoutVersion !== 4) value = { ...value, view: "table" };
       } else {
         const current = localStorage.getItem(STORAGE_KEY);
         if (current) value = JSON.parse(current);
@@ -8350,7 +9100,6 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
           value = JSON.parse(
             localStorage.getItem("sifli-selector-v2.1") ?? "null",
           );
-          if (value) value = { ...value, view: "table" };
         }
       }
     } catch {}
@@ -8381,7 +9130,7 @@ module.exports = { createStore, STORAGE_KEY };
 function createTransfers(context) {
   const $ = context.$;
   const { DATA, config, catalog, store, formatters, ui } = context;
-  const { peripheralKeys, labels } = config;
+  const { compareCounts, labelFor, textFor, groupLabel } = config;
   const { memory, peripheral, results, selection } = catalog;
   const { esc, voltageLabel, sourceName } = formatters;
   const activeKeys = () => config.activeKeys(store.state.filters);
@@ -8413,7 +9162,7 @@ function createTransfers(context) {
     const keys = activeKeys();
     if (store.state.filters.includeUnknown) keys.push("includeUnknown");
     return keys.length
-      ? keys.map((k) => k === "includeUnknown" ? labels[k] : labels[k] + " " + optionLabel(k)).join(" / ")
+      ? keys.map((k) => k === "includeUnknown" ? labelFor(k) : labelFor(k) + " " + optionLabel(k)).join(" / ")
       : "全部系列";
   }
   function exportResults() {
@@ -8422,6 +9171,20 @@ function createTransfers(context) {
       toast("当前没有结果可导出");
       return;
     }
+    // Use the same visible interface specs and per-part overrides as comparison.
+    const primarySpecs = [
+      ["蓝牙","蓝牙模式"],
+      ...["USB 角色","UART 波特率","SPI 时钟","SPI 数据宽度","SDMMC 时钟",
+        "通用 ADC 分辨率","调试接口","I²C 模式与速率","I²S 模式与格式"].map(k => ["外设", k]),
+      ["图形","显示接口"],
+    ];
+    const fields = primarySpecs.flatMap(([group, name]) => {
+      const spec = config.compareSpecs.find(g => g.name === group)?.specs.find(s => s.name === name);
+      return spec ? [{group,spec}] : [];
+    });
+    for (const g of config.compareSpecs)
+      for (const spec of g.specs)
+        if (spec.custom) fields.push({group:g.name,spec});
     const rows = [
       ["思澈芯片逐料号筛选结果", "整理日期", DATA.date],
       ["筛选条件", filterDescription()],
@@ -8440,18 +9203,8 @@ function createTransfers(context) {
         "NOR_Flash_Mbit",
         "PSRAM_Mbit",
         "蓝牙版本",
-        "蓝牙模式",
-        "USB 角色",
-        "UART 波特率",
-        "SPI 时钟",
-        "SPI 数据宽度",
-        "SDMMC 时钟",
-        "通用 ADC 分辨率",
-        "调试接口",
-        "I²C 模式与速率",
-        "I²S 模式与格式",
-        "显示接口",
-        ...DATA.peripherals.map((x) => x.label),
+        ...fields.map(({spec}) => textFor(spec,"name")),
+        ...compareCounts.map(x => textFor(x)),
         "合封描述",
         "产品资料",
       ],
@@ -8461,7 +9214,7 @@ function createTransfers(context) {
           x.number,
           sourceName(p),
           unknown.length ? "含未录入参数" : "匹配",
-          unknown.map((k) => labels[k] || k).join("、"),
+          unknown.map((k) => labelFor(k)).join("、"),
           x.packageDetail,
           voltageLabel(x),
           memory(p),
@@ -8470,18 +9223,8 @@ function createTransfers(context) {
           x.norFlashMbit,
           x.psramMbit,
           p.btVersion,
-          p.specs.蓝牙.蓝牙模式,
-          p.specs.外设["USB 角色"],
-          p.specs.外设["UART 波特率"],
-          x.spiClock ?? p.specs.外设["SPI 时钟"],
-          p.specs.外设["SPI 数据宽度"],
-          p.specs.外设["SDMMC 时钟"],
-          p.specs.外设["通用 ADC 分辨率"],
-          p.specs.外设["调试接口"],
-          p.specs.外设["I²C 模式与速率"],
-          x.i2sNote ?? p.specs.外设["I²S 模式与格式"],
-          catalog.displayFor(p, x),
-          ...peripheralKeys.map((k) => peripheral(p, k, x)),
+          ...fields.map(({group,spec}) => ui.comparisonRaw({...p, part:x}, group, spec.name)),
+          ...compareCounts.map(item => peripheral(p, item.key, x)),
           x.embedded,
           p.docs[context.i18n.language],
         ]),
@@ -8505,7 +9248,7 @@ function createTransfers(context) {
       ],
       ["分组 / 参数", ...ps.map((p) => p.name)],
       ...allRows().map((row) => [
-        row.group + " / " + row.name,
+        groupLabel(row.group) + " / " + row.name,
         ...ps.map((p) => row.get(p)),
       ]),
     ];
@@ -8521,12 +9264,12 @@ function createTransfers(context) {
       `<th><strong>${esc(p.name)}</strong><br>${esc(voltageLabel(p.part))}<br>${esc(sourceName(p))}</th>`
     ).join("");
     $("printReport").innerHTML =
-      `<h1>思澈芯片选型比较</h1><p>资料整理日期 ${DATA.date} · ${esc(store.state.category)}${store.state.diffOnly ? " · 只看差异" : ""}</p><p>封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。</p><table><thead><tr><th>参数 / 条件</th>${headers}</tr></thead><tbody>${visibleRows()
+      `<h1>思澈芯片选型比较</h1><p>资料整理日期 ${DATA.date} · ${esc(groupLabel(store.state.category))}${store.state.diffOnly ? " · 只看差异" : ""}</p><p>封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。</p><table><thead><tr><th>参数 / 条件</th>${headers}</tr></thead><tbody>${visibleRows()
         .map((row) => {
           let title = "";
           if (group !== row.group) {
             group = row.group;
-            title = `<tr class="print-group"><th colspan="${ps.length + 1}">${esc(group)}</th></tr>`;
+            title = `<tr class="print-group"><th colspan="${ps.length + 1}">${esc(groupLabel(group))}</th></tr>`;
           }
           return (
             title +

@@ -1,0 +1,13 @@
+#chip-manager .chip-extra textarea{font:inherit;font-weight:400;color:inherit;width:100%;min-width:0;min-height:62px;padding:8px 11px;background:white;border:1px solid #cbd7e5;border-radius:7px;resize:vertical}
+#chip-manager .chip-extra .row>label:not(.check){flex:1 1 175px}
+#chip-manager .chip-extra details{min-width:0;padding:10px 14px;border:1px solid var(--edge);border-radius:8px}
+#chip-manager .chip-extra summary{cursor:pointer;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+#chip-manager .chip-extra details[open] summary{margin-bottom:12px}
+#chip-manager .chip-extra .chip-extra-line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) auto;gap:8px;align-items:end}
+#chip-manager .chip-extra .board{min-width:0}
+#chip-manager .chip-extra .small{min-height:34px;padding:5px 10px}
+#chip-manager .chip-extra .chip-extra-select{align-items:flex-end}
+@media(max-width:620px){
+  #chip-manager .chip-extra .chip-extra-line{grid-template-columns:minmax(0,1fr)}
+  #chip-manager .chip-extra .chip-extra-line button{justify-self:end}
+}

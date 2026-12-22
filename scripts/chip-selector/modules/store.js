@@ -12,28 +12,29 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
     MAX_COMPARE,
   } = config;
   const { snapSliderValue } = catalog;
-  let state = {
-    filters: { ...defaultFilters },
-    selected: [],
-    sort: "series",
-    view: "table",
-    diffOnly: false,
-    category: "重点参数",
-    compareOpen: false,
-  };
+  function presentation(input, fallback) {
+    return {
+      sort: ["series","perf","memory"].includes(input.sort) ? input.sort : fallback.sort,
+      view: ["card","table"].includes(input.view) ? input.view : fallback.view,
+      diffOnly: typeof input.diffOnly === "boolean" ? input.diffOnly : fallback.diffOnly,
+      category: config.comparisonGroups.includes(input.category) ? input.category : fallback.category,
+    };
+  }
+  const defaults = presentation(DATA.presentation ?? {}, {
+    sort:"series", view:"table", diffOnly:false, category:"重点参数",
+  });
+  let state = sanitize();
   let storageError = false;
   function sanitize(input) {
     const out = {
       filters: { ...defaultFilters },
       selected: [],
-      sort: "series",
-      view: "table",
-      diffOnly: false,
-      category: "重点参数",
+      ...defaults,
       compareOpen: false,
     };
     if (!input || typeof input !== "object") return out;
     const f = input.filters ?? {};
+    const unit = allowed.memoryUnit?.includes(f.memoryUnit) ? f.memoryUnit : defaultFilters.memoryUnit;
     for (const k of filterKeys) {
       if (k === "search") out.filters[k] = String(f[k] ?? "").slice(0, 120);
       else if (k === "includeUnknown") out.filters[k] = f[k] === true;
@@ -41,9 +42,9 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
         const n = Number(f[k]);
         if (f[k] !== "" && f[k] != null && Number.isFinite(n) && n >= 0) {
           if (memoryKeys.includes(k)) {
-            out.filters[k] = String(
-              snapSliderValue(k, n, f.memoryUnit === "Mbit" ? "Mbit" : "MB"),
-            );
+            const previousUnit = f.memoryUnit === "Mbit" ? "Mbit" : "MB";
+            const factor = k === "sramMin" || unit === previousUnit ? 1 : unit === "Mbit" ? 8 : 1/8;
+            out.filters[k] = String(snapSliderValue(k, n * factor, unit));
           } else if (Number.isInteger(n))
             out.filters[k] = String(Math.min(1024, n));
         }
@@ -51,8 +52,8 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
         out.filters[k] = String(f[k]);
     }
     // Earlier versions used a minimum speed. All current parts support FS.
-    if (f.usb === "HS" && !+out.filters.usbhsMin) out.filters.usbhsMin = "1";
-    if (f.usb === "FS" && !+out.filters.usbMin) out.filters.usbMin = "1";
+    if (f.usb === "HS" && out.filters.usbhsMin === "0") out.filters.usbhsMin = "1";
+    if (f.usb === "FS" && out.filters.usbMin === "0") out.filters.usbMin = "1";
     out.selected = Array.isArray(input.selected)
       ? [...new Set(input.selected)]
           .filter((id) =>
@@ -62,14 +63,7 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
           )
           .slice(0, MAX_COMPARE)
       : [];
-    out.sort = ["series", "perf", "memory"].includes(input.sort)
-      ? input.sort
-      : "series";
-    out.view = input.view === "card" ? "card" : "table";
-    out.diffOnly = input.diffOnly === true;
-    out.category = config.comparisonGroups.includes(input.category)
-      ? input.category
-      : "重点参数";
+    Object.assign(out, presentation(input, defaults));
     out.compareOpen = input.compareOpen === true && out.selected.length >= 2;
     return out;
   }
@@ -95,7 +89,6 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
       const hash = location.hash.slice(1);
       if (hash.startsWith("s=")) {
         value = JSON.parse(decodeURIComponent(hash.slice(2)));
-        if (value?.layoutVersion !== 4) value = { ...value, view: "table" };
       } else {
         const current = localStorage.getItem(STORAGE_KEY);
         if (current) value = JSON.parse(current);
@@ -103,7 +96,6 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
           value = JSON.parse(
             localStorage.getItem("sifli-selector-v2.1") ?? "null",
           );
-          if (value) value = { ...value, view: "table" };
         }
       }
     } catch {}

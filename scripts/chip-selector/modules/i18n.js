@@ -1,7 +1,7 @@
 "use strict";
 const EN = require("./locales");
 const LANGUAGE_KEY = "sifli-selector-language";
-function createI18n(storage) {
+function createI18n(storage, translations = {}) {
   let language = "zh";
   try {
     if (storage.getItem(LANGUAGE_KEY) === "en") language = "en";
@@ -16,9 +16,11 @@ function createI18n(storage) {
   const count = (n, term, plural = term + "s") => `${n} ${n === "1" ? term : plural}`;
   function t(value) {
     const source = String(value ?? "");
-    if (language !== "en" || !/[\u4e00-\u9fff]/.test(source)) return source;
+    if (language !== "en") return source;
+    if (Object.hasOwn(translations, source) && translations[source]) return translations[source];
+    if (!/[\u4e00-\u9fff]/.test(source)) return source;
     let text = normalize(source);
-    if (EN[text]) return EN[text];
+    if (Object.hasOwn(EN, text)) return EN[text];
     const patterns = [
       [
         /^(依据 )?(SF32LB\d+[xX]) 系列芯片规格书和用户手册(。| ↗)?$/,

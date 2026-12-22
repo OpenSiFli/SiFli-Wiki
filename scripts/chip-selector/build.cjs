@@ -5,9 +5,36 @@ const path = require("node:path");
 const assert = require("node:assert/strict");
 const read = name => fs.readFileSync(path.join(__dirname, name), "utf8").replace(/\r\n/g, "\n");
 const output = path.resolve(__dirname, "../../source/_static/芯片选型对比.html");
+const packageLabel = x => `${x.package} · ${x.packageDimensionsMM} mm · P${x.packagePitchMM}`;
+
+// Keep edited captions, visibility and ordering when a model changes. Only public
+// parts can contribute auto-generated choices. The raw settings also feed WikiAdmin.
+function syncOptions(data) {
+  const families = data.products;
+  const unique = values => [...new Set(values)].sort((a,b) => a.localeCompare(b,"en",{numeric:true}));
+  const sources = {
+    series: families.map(p => [p.id, p.name]),
+    btVersion: unique(families.map(p => p.btVersion)).map(v => [v,v]),
+    package: unique(families.flatMap(p => p.orderingParts.map(packageLabel))).map(v => [v,v]),
+  };
+  for (const f of data.settings.filters) {
+    if (!Object.hasOwn(sources, f.key)) continue;
+    const pending = new Map(sources[f.key]);
+    f.options = f.options.filter(o => !o.auto || pending.delete(o.value));
+    for (const [value,label] of pending) {
+      assert(!f.options.some(o => o.value === value), "自动选项与已有选项重复 " + label);
+      f.options.push({value,label,en:"",enabled:true,auto:true});
+    }
+  }
+}
 
 function compile(input = JSON.parse(read("catalog.json"))) {
   const data = structuredClone(input);
+  syncOptions(data);
+  // The workbench keeps removed built-in definitions for one-click recovery.
+  data.settings.filters=data.settings.filters.filter(f=>!f.removed);
+  data.settings.facts=data.settings.facts.filter(f=>!f.removed);
+  for (const f of data.settings.filters) if (f.options) f.options=f.options.filter(o=>!o.removed);
   const index = data.sources.find(s => s.id === "index");
   const parts = new Set(), packages = new Set(), families = new Set();
   const roles = {
@@ -32,10 +59,11 @@ function compile(input = JSON.parse(read("catalog.json"))) {
       for (const n of [x.norFlashMbit, x.psramMbit, x.gpio])
         assert(Number.isInteger(n) && n >= 0, x.number);
       for (const [key,n] of Object.entries({ ...p.peripheralCounts, ...x.peripheralCounts })) {
-        assert(data.peripherals.some(item => item.key === key), key);
+        // Removing a display definition leaves the original measurements intact.
+        assert(/^[A-Z][A-Z0-9_]{1,23}$/.test(key), key);
         assert(n === null || (Number.isInteger(n) && n >= 0), x.number + " " + key);
       }
-      x.packageDetail = `${x.package} · ${x.packageDimensionsMM} mm · P${x.packagePitchMM}`;
+      x.packageDetail = packageLabel(x);
       packages.add(x.packageDetail);
     }
     assert(["HS", "FS"].includes(p.usb) && ["device", "both"].includes(p.usbRole));
@@ -50,7 +78,7 @@ function compile(input = JSON.parse(read("catalog.json"))) {
     };
     for (const url of [...Object.values(p.docs), ...p.resources.map(r => r[1])])
       assert.equal(new URL(url).protocol, "https:");
-    specs.封装 = {封装: distinct("packageDetail").join("\n")};
+    specs.封装 = {...specs.封装, 封装: distinct("packageDetail").join("\n")};
     for (const [key,name] of [["psramMbit","合封PSRAM容量"], ["norFlashMbit","合封Flash容量"]])
       specs.存储[name] = distinct(key).sort((a,b) => a-b).join(" / ") + " Mbit，按料号";
     assert(p.btMode === "le" || p.btMode === "dual");
@@ -61,6 +89,7 @@ function compile(input = JSON.parse(read("catalog.json"))) {
     specs.外设["I²S 模式与格式"] = [roles[p.i2sMode], p.i2sRestriction].filter(Boolean).join(" · ");
     for (const { name } of data.categories.find(g => g.name === "外设").specs) {
       if (name in specs.外设) continue;
+      if (!Object.hasOwn(p.peripheralCounts,name)) continue;
       const counts = items.map(x => name === "GPIO" ? x.gpio :
         Object.hasOwn(x.peripheralCounts ?? {}, name) ? x.peripheralCounts[name] : p.peripheralCounts[name]);
       specs.外设[name] = [...new Set(counts.map(n => n ?? "未录入"))].join(" / ");
@@ -112,4 +141,4 @@ if (require.main === module) {
     console.log(output);
   }
 }
-module.exports = {compile, bundle};
+module.exports = {compile, bundle, syncOptions};

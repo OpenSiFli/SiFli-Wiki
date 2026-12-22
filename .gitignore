@@ -34,6 +34,9 @@ source/_ext/__pycache__/*.pyc
 !/AI-Doc/WikiAdmin/admin.js
 !/AI-Doc/WikiAdmin/admin.css
 !/AI-Doc/WikiAdmin/chip-admin.js
+!/AI-Doc/WikiAdmin/chip-settings.js
+!/AI-Doc/WikiAdmin/chip-extra.js
+!/AI-Doc/WikiAdmin/chip-extra.css
 !/AI-Doc/WikiAdmin/chip-admin.css
 !/AI-Doc/WikiAdmin/demo-admin.js
 !/AI-Doc/WikiAdmin/demo-admin.css

@@ -3,7 +3,7 @@
 function createTransfers(context) {
   const $ = context.$;
   const { DATA, config, catalog, store, formatters, ui } = context;
-  const { peripheralKeys, labels } = config;
+  const { compareCounts, labelFor, textFor, groupLabel } = config;
   const { memory, peripheral, results, selection } = catalog;
   const { esc, voltageLabel, sourceName } = formatters;
   const activeKeys = () => config.activeKeys(store.state.filters);
@@ -35,7 +35,7 @@ function createTransfers(context) {
     const keys = activeKeys();
     if (store.state.filters.includeUnknown) keys.push("includeUnknown");
     return keys.length
-      ? keys.map((k) => k === "includeUnknown" ? labels[k] : labels[k] + " " + optionLabel(k)).join(" / ")
+      ? keys.map((k) => k === "includeUnknown" ? labelFor(k) : labelFor(k) + " " + optionLabel(k)).join(" / ")
       : "全部系列";
   }
   function exportResults() {
@@ -44,6 +44,20 @@ function createTransfers(context) {
       toast("当前没有结果可导出");
       return;
     }
+    // Use the same visible interface specs and per-part overrides as comparison.
+    const primarySpecs = [
+      ["蓝牙","蓝牙模式"],
+      ...["USB 角色","UART 波特率","SPI 时钟","SPI 数据宽度","SDMMC 时钟",
+        "通用 ADC 分辨率","调试接口","I²C 模式与速率","I²S 模式与格式"].map(k => ["外设", k]),
+      ["图形","显示接口"],
+    ];
+    const fields = primarySpecs.flatMap(([group, name]) => {
+      const spec = config.compareSpecs.find(g => g.name === group)?.specs.find(s => s.name === name);
+      return spec ? [{group,spec}] : [];
+    });
+    for (const g of config.compareSpecs)
+      for (const spec of g.specs)
+        if (spec.custom) fields.push({group:g.name,spec});
     const rows = [
       ["思澈芯片逐料号筛选结果", "整理日期", DATA.date],
       ["筛选条件", filterDescription()],
@@ -62,18 +76,8 @@ function createTransfers(context) {
         "NOR_Flash_Mbit",
         "PSRAM_Mbit",
         "蓝牙版本",
-        "蓝牙模式",
-        "USB 角色",
-        "UART 波特率",
-        "SPI 时钟",
-        "SPI 数据宽度",
-        "SDMMC 时钟",
-        "通用 ADC 分辨率",
-        "调试接口",
-        "I²C 模式与速率",
-        "I²S 模式与格式",
-        "显示接口",
-        ...DATA.peripherals.map((x) => x.label),
+        ...fields.map(({spec}) => textFor(spec,"name")),
+        ...compareCounts.map(x => textFor(x)),
         "合封描述",
         "产品资料",
       ],
@@ -83,7 +87,7 @@ function createTransfers(context) {
           x.number,
           sourceName(p),
           unknown.length ? "含未录入参数" : "匹配",
-          unknown.map((k) => labels[k] || k).join("、"),
+          unknown.map((k) => labelFor(k)).join("、"),
           x.packageDetail,
           voltageLabel(x),
           memory(p),
@@ -92,18 +96,8 @@ function createTransfers(context) {
           x.norFlashMbit,
           x.psramMbit,
           p.btVersion,
-          p.specs.蓝牙.蓝牙模式,
-          p.specs.外设["USB 角色"],
-          p.specs.外设["UART 波特率"],
-          x.spiClock ?? p.specs.外设["SPI 时钟"],
-          p.specs.外设["SPI 数据宽度"],
-          p.specs.外设["SDMMC 时钟"],
-          p.specs.外设["通用 ADC 分辨率"],
-          p.specs.外设["调试接口"],
-          p.specs.外设["I²C 模式与速率"],
-          x.i2sNote ?? p.specs.外设["I²S 模式与格式"],
-          catalog.displayFor(p, x),
-          ...peripheralKeys.map((k) => peripheral(p, k, x)),
+          ...fields.map(({group,spec}) => ui.comparisonRaw({...p, part:x}, group, spec.name)),
+          ...compareCounts.map(item => peripheral(p, item.key, x)),
           x.embedded,
           p.docs[context.i18n.language],
         ]),
@@ -127,7 +121,7 @@ function createTransfers(context) {
       ],
       ["分组 / 参数", ...ps.map((p) => p.name)],
       ...allRows().map((row) => [
-        row.group + " / " + row.name,
+        groupLabel(row.group) + " / " + row.name,
         ...ps.map((p) => row.get(p)),
       ]),
     ];
@@ -143,12 +137,12 @@ function createTransfers(context) {
       `<th><strong>${esc(p.name)}</strong><br>${esc(voltageLabel(p.part))}<br>${esc(sourceName(p))}</th>`
     ).join("");
     $("printReport").innerHTML =
-      `<h1>思澈芯片选型比较</h1><p>资料整理日期 ${DATA.date} · ${esc(store.state.category)}${store.state.diffOnly ? " · 只看差异" : ""}</p><p>封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。</p><table><thead><tr><th>参数 / 条件</th>${headers}</tr></thead><tbody>${visibleRows()
+      `<h1>思澈芯片选型比较</h1><p>资料整理日期 ${DATA.date} · ${esc(groupLabel(store.state.category))}${store.state.diffOnly ? " · 只看差异" : ""}</p><p>封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。</p><table><thead><tr><th>参数 / 条件</th>${headers}</tr></thead><tbody>${visibleRows()
         .map((row) => {
           let title = "";
           if (group !== row.group) {
             group = row.group;
-            title = `<tr class="print-group"><th colspan="${ps.length + 1}">${esc(group)}</th></tr>`;
+            title = `<tr class="print-group"><th colspan="${ps.length + 1}">${esc(groupLabel(group))}</th></tr>`;
           }
           return (
             title +

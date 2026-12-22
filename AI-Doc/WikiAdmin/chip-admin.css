@@ -24,6 +24,48 @@
 #chip-manager .chip-diff{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:6px;overflow-wrap:anywhere;font-size:14px}
 #chip-manager .chip-diff>*{padding:7px;border-radius:6px;white-space:pre-wrap}
 #chip-manager code{font-size:13px;overflow-wrap:anywhere}
+#chip-nav{gap:6px 20px}
+#chip-manager .chip-top{position:sticky;top:0;background:white;z-index:2}
+#chip-nav button{white-space:nowrap;padding:10px 1px 9px}
+#chip-manager .chip-tools{gap:12px}
+#chip-settings-search{flex:1 1 210px}
+#chip-manager .chip-settings{border:1px solid var(--edge);border-radius:9px;min-width:0}
+#chip-manager .chip-settings:empty{border:0}
+#chip-manager .chip-setting{border-bottom:1px solid var(--edge);padding:12px}
+#chip-manager .chip-setting:last-child{border-bottom:0}
+#chip-manager .chip-setting:focus-within,#chip-manager .chip-setting:hover{background:#fbfdff}
+#chip-manager .chip-setting-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:18px}
+#chip-manager .chip-setting-title{overflow-wrap:anywhere}
+#chip-manager .chip-setting-title p{font-size:13px}
+#chip-manager .chip-flags{gap:6px 12px}
+#chip-manager .chip-flags label,#chip-manager .chip-actions label{font-size:13px;gap:4px}
+#chip-manager .chip-actions{gap:6px;justify-content:flex-end}
+#chip-manager .chip-actions .chip-move{min-width:30px}
+#chip-manager .chip-setting .board{background:#f3f7fd;margin-top:10px;padding:14px}
+#chip-manager .chip-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#chip-manager .chip-opt{border-radius:7px;padding:10px;background:white;border:1px solid var(--edge)}
+#chip-manager .chip-option-fields{display:grid;grid-template-columns:minmax(110px,.75fr) 1fr 1fr auto;gap:10px;align-items:center}
+#chip-manager .chip-option-fields .badge{margin:0;justify-self:start}
+#chip-manager .chip-option-fields .meta{overflow-wrap:anywhere}
+#chip-manager .chip-option-fields .chip-actions{padding-top:24px}
+#chip-manager .chip-picker{margin-top:10px;border-top:1px solid var(--edge)}
+#chip-manager .chip-picker summary{font-size:14px;color:var(--blue);cursor:pointer;padding:8px 0 2px}
+#chip-manager .chip-picker input[type=search]{flex:1 1 150px}
+#chip-manager .chip-picker>.row{padding:8px 0}
+#chip-manager .chip-parts{max-height:36dvh;overflow:auto}
+#chip-manager .chip-family{display:grid;grid-template-columns:128px 1fr;align-items:start;padding:9px 0;border-top:1px solid var(--edge)}
+#chip-manager .chip-family>.check{font-weight:600}
+#chip-manager .chip-family label{font-size:13px;overflow-wrap:anywhere;gap:5px}
+#chip-manager .chip-family .row{gap:7px 16px}
+#chip-manager .chip-setting,#chip-manager .chip-opt,#chip-manager input{scroll-margin-block:148px 86px}
+@media(max-height:580px){
+  #chip-manager .chip-top{position:static}
+}
+@media(max-width:900px){
+  #chip-manager .chip-option-fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #chip-manager .chip-option-fields .meta,#chip-manager .chip-option-fields .badge,#chip-manager .chip-option-fields .chip-actions,#chip-manager .chip-option-fields label:first-child{grid-column:1/-1}
+  #chip-manager .chip-option-fields .chip-actions{padding-top:0}
+}
 @media(max-width:760px){
   #chip-manage{margin-left:0}
   #chip-manager section{padding:14px}
@@ -40,4 +82,14 @@
   #chip-manager h2{font-size:16px}
   #chip-manager .bar{gap:5px;padding:9px}
   #chip-manager .chip-slot select{padding-inline:4px}
+  #chip-nav{gap:0 13px;padding-inline:14px}
+  #chip-nav button{min-height:36px;padding-block:7px}
+  #chip-manager .chip-tools{gap:7px}
+  #chip-manager .chip-setting-head,#chip-manager .chip-family,#chip-manager .chip-pair{grid-template-columns:minmax(0,1fr);gap:10px}
+  #chip-manager .chip-actions{justify-content:flex-start}
+  #chip-manager .chip-actions button{min-height:34px}
+  #chip-manager .chip-setting .board{padding:10px}
+  #chip-manager .chip-setting{padding:10px}
+  #chip-manager .chip-family label{min-height:26px}
+  #chip-manager .chip-option-fields{grid-template-columns:minmax(0,1fr)}
 }

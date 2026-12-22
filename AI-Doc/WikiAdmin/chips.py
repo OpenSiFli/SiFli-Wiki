@@ -71,8 +71,10 @@ class ChipStore:
             if BACKUP_ID.fullmatch(path.stem) and not path.is_symlink() and path.is_file():
                 rec = json.loads(read(self.backup_path(path.stem)))
                 backups.append(dict(id=path.stem, label=path.stem[:15] + " · " + rec["summary"]))
-        return dict(revision=digest(current), products=catalog["products"],
-                    peripherals=catalog["peripherals"], backups=backups)
+        return dict(revision=digest(current), backups=backups,
+                    **{key: catalog[key] for key in ("products", "peripherals", "settings", "presentation",
+                                                      "categories", "version", "sources", "help")},
+                    translations=catalog.get("translations", {}))
 
     def generate(self, op, before):
         data = dict(catalog=json.loads(before["catalog"].removeprefix("\ufeff")),
@@ -123,7 +125,7 @@ class ChipStore:
         if op["action"] == "restore":
             summary, changes, after = self.restore(op["backup"], revision)
         else:
-            ensure(op["action"] in ("add", "edit", "delete"), "未知芯片操作。")
+            ensure(op["action"] in ("add", "edit", "delete", "configure"), "未知芯片操作。")
             summary, changes, after = self.generate(op, before)
         ensure(all(isinstance(v, str) and v.strip() for v in after.values()), "选型输出不完整。")
         changed = [key for key in FILES if before[key] != after[key]]

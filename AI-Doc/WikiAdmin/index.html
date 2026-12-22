@@ -7,7 +7,10 @@
   <link rel="stylesheet" href="/admin.css">
   <link rel="stylesheet" href="/demo-admin.css">
   <link rel="stylesheet" href="/chip-admin.css">
+  <link rel="stylesheet" href="/chip-extra.css">
   <script src="/admin.js" defer></script>
+  <script src="/chip-settings.js" defer></script>
+  <script src="/chip-extra.js" defer></script>
   <script src="/chip-admin.js" defer></script>
   <script src="/demo-admin.js" defer></script>
 </head>
@@ -134,10 +137,20 @@
   </dialog>
   <dialog id="chip-manager" aria-labelledby="chip-title">
     <form id="chip-form" autocomplete="off">
-      <div class="row bar">
-        <h2 id="chip-title">芯片选型管理</h2>
-        <a class="push" href="/chip-selector" target="_blank" rel="noopener">打开选型工具 ↗</a>
-        <button type="button" class="flat" id="chip-close" aria-label="关闭芯片选型管理">✕</button>
+      <div class="chip-top">
+        <div class="row bar">
+          <h2 id="chip-title">芯片选型管理</h2>
+          <a class="push" href="/chip-selector" target="_blank" rel="noopener">打开选型工具 ↗</a>
+          <button type="button" class="flat" id="chip-close" aria-label="关闭芯片选型管理">✕</button>
+        </div>
+        <nav id="chip-nav" class="row" aria-label="选型管理范围">
+          <button type="button" data-view="parts" aria-pressed="true">料号</button>
+          <button type="button" data-view="filters" aria-pressed="false">筛选项</button>
+          <button type="button" data-view="peripherals" aria-pressed="false">外设数量</button>
+          <button type="button" data-view="groups" aria-pressed="false">外设分组</button>
+          <button type="button" data-view="facts" aria-pressed="false">模式与速率</button>
+          <button type="button" data-view="limits" aria-pressed="false">对比与容量</button>
+        </nav>
       </div>
       <div id="chip-body">
         <section id="chip-list">

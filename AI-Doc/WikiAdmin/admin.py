@@ -34,6 +34,9 @@ STATIC = {"/": ("index.html", "text/html"), "/admin.css": ("admin.css", "text/cs
           "/demo-admin.css": ("demo-admin.css", "text/css"),
           "/demo-admin.js": ("demo-admin.js", "text/javascript"),
           "/chip-admin.css": ("chip-admin.css", "text/css"),
+          "/chip-extra.js": ("chip-extra.js", "text/javascript"),
+          "/chip-extra.css": ("chip-extra.css", "text/css"),
+          "/chip-settings.js": ("chip-settings.js", "text/javascript"),
           "/chip-admin.js": ("chip-admin.js", "text/javascript"),
           "/admin.js": ("admin.js", "text/javascript")}
 
@@ -170,7 +173,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.reply({"error": "地址不存在。"}, 404)
         try:
             size = int(self.headers.get("Content-Length", 0))
-            limit = 1500000 if self.path.startswith("/api/demo-") else 262144
+            limit = 1500000 if self.path.startswith(("/api/demo-", "/api/chip-")) else 262144
             if not 0 < size <= limit:
                 return self.reply({"error": "表单过大或缺少内容。"}, 413)
             body = json.loads(self.rfile.read(size))

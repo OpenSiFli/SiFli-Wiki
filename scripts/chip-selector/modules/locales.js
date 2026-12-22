@@ -143,6 +143,9 @@ module.exports = {
   "小写 x 与大写 X 分别列出，料号归属按独立规格书确定。":
     "Lowercase x and uppercase X are separate families, based on their respective datasheets.",
   连接与算力: "Connectivity & performance",
+  其他条件: "Other requirements",
+  外设与接口: "Peripherals & interfaces",
+  "拖动滑块设置最小容量，0 表示不限。8 Mbit = 1 MB。": "Drag to set the minimum capacity. Zero means any. 8 Mbit = 1 MB.",
   蓝牙连接: "Bluetooth connectivity",
   不限协议: "Any protocol",
   "需要经典蓝牙 + BLE": "Classic Bluetooth + BLE",
