@@ -1,7 +1,21 @@
 "use strict";
 /** Domain calculations. No DOM, storage, downloads, or event handling. */
 function createCatalog(DATA, config, getState) {
-  const { peripheralKeys } = config;
+  const selectable = config.peripheralGroups.flatMap(g => g.items);
+  const peripheralKeys = selectable.map(x => x.key);
+  const searchToken = value => value.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, "");
+  const searchKeys = new Map();
+  for (const {key,label,en} of selectable)
+    for (const name of [label,en]) if (name) searchKeys.set(searchToken(name),key);
+  for (const [alias,key] of Object.entries({fsusb:"USBFS", hsusb:"USBHS", usb20fs:"USBFS",
+    usb20hs:"USBHS", sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}))
+    if (peripheralKeys.includes(key)) searchKeys.set(alias,key);
+  for (const key of peripheralKeys) searchKeys.set(searchToken(key),key);
+  // Explicit lists are part-level rules even when attached to a family filter.
+  function nativeChoice(f, key) {
+    const option = config.options.get(key)?.get(f[key]);
+    return option?.parts ? null : option;
+  }
   const raw = (p, g, k) => p.specs[g]?.[k] ?? null;
   const normal = (v) =>
     String(v ?? "")
@@ -12,28 +26,20 @@ function createCatalog(DATA, config, getState) {
   function isCapacity(k) {
     return ["norMin", "psramMin"].includes(k);
   }
+  const parts = DATA.products.flatMap(p => p.orderingParts);
+  const maxima = {
+    sramMin: Math.max(...DATA.products.map(memory)),
+    norMin: Math.max(...parts.map(x => x.norFlashMbit)) / 8,
+    psramMin: Math.max(...parts.map(x => x.psramMbit)) / 8,
+  };
+  const unitFactor = (k, unit) => isCapacity(k) && unit === "Mbit" ? 8 : 1;
   function sliderStep(k, unit = getState().filters.memoryUnit) {
-    return k === "sramMin"
-      ? 128
-      : k === "norMin"
-        ? unit === "MB"
-          ? 1
-          : 8
-        : unit === "MB"
-          ? 4
-          : 32;
+    // Keep at least one usable step when the highest-capacity part is removed.
+    const step = Math.min(config.steps[k], maxima[k] || 1);
+    return step * unitFactor(k, unit);
   }
   function memoryLimit(k, unit = getState().filters.memoryUnit) {
-    const max =
-      k === "sramMin"
-        ? Math.max(...DATA.products.map((p) => memory(p)))
-        : Math.max(
-            ...DATA.products.flatMap((p) =>
-              p.orderingParts.map(
-                (x) => x[k === "norMin" ? "norFlashMbit" : "psramMbit"],
-              ),
-            ),
-          ) / (unit === "MB" ? 8 : 1);
+    const max = maxima[k] * unitFactor(k, unit);
     const step = sliderStep(k, unit);
     return Math.floor(max / step) * step;
   }
@@ -77,29 +83,32 @@ function createCatalog(DATA, config, getState) {
     function supportsDisplay(key) {
       if (key === "EPD") return p.epaper;
       if (display == null) return null;
-      return ["RGB","DPI"].includes(key) ? /RGB|DPI/.test(display) : display.includes(key);
+      return ["RGB","DPI"].includes(key) ? /RGB|DPI/.test(display) :
+        display.toLowerCase().includes(key.toLowerCase());
     }
-    if (f.display !== "any") test("display", supportsDisplay(f.display));
-    const query = f.search.trim().normalize("NFKC");
+    for (const [key, choices] of config.options) {
+      const numbers = choices.get(f[key])?.parts;
+      if (numbers) test(key, numbers.includes(part.number));
+    }
+    if (nativeChoice(f, "display")) test("display", supportsDisplay(f.display));
+    const query = config.fields.has("search") && f.search?.trim().normalize("NFKC");
     if (query) {
       // Keep suffix case only when both supply variants exist.
       const family = /^(?:SF32LB)?(5\d)([xX])$/i.exec(query);
       const q = query.toLowerCase();
-      const compact = q.replace(/[\s_-]/g, "");
-      const peripheralKey = {__proto__:null,fsusb:"USBFS", hsusb:"USBHS", usb20fs:"USBFS", usb20hs:"USBHS",
-        sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}[compact] ||
-        peripheralKeys.find(key => key.toLowerCase() === compact);
+      const compact = searchToken(q);
+      const peripheralKey = searchKeys.get(compact);
       if (family) {
-        const suffix = config.allowed.series.includes(family[1] + "X") ? family[2] : "x";
+        const suffix = DATA.products.some(x => x.id === family[1] + "X") ? family[2] : "x";
         test("search", p.name === "SF32LB" + family[1] + suffix);
       } else if (/^(sf32lb)?5\d$/i.test(query))
         test("search", p.name.slice(6,8) === query.slice(-2));
       else if (/^(mipi|mipi-dsi|jdi|dpi|rgb|8080|dspi|qspi|qspi-ddr|epd)$/i.test(query))
         test("search", supportsDisplay(query.toUpperCase()));
-      else if (["i3c","canfd","lin","jlink"].includes(compact))
-        test("search", compact === "canfd" && p.peripheralCounts.CAN ? false : null);
       else if (peripheralKey)
         test("search", lowerBound(peripheral(p, peripheralKey, part), 1));
+      else if (["i3c","canfd","lin","jlink"].includes(compact))
+        test("search", compact === "canfd" && p.peripheralCounts.CAN ? false : null);
       else {
         const searchable = [
           p.name, p.label, p.summary, ...p.tags, part.number, part.package, part.embedded,
@@ -112,20 +121,20 @@ function createCatalog(DATA, config, getState) {
         test("search", searchable.join(" ").normalize("NFKC").toLowerCase().includes(q));
       }
     }
-    if (f.package !== "any")
-      test("package", ["QFN", "BGA"].includes(f.package)
-        ? part.package.includes(f.package) : part.packageDetail === f.package);
-    if (f.voltage !== "any") test("voltage", supportedVoltage(p, part, f.voltage));
+    const pkg = nativeChoice(f, "package");
+    if (pkg) test("package", pkg.auto ? part.packageDetail === pkg.value :
+      part.package.toLowerCase().includes(pkg.value.toLowerCase()));
+    if (nativeChoice(f, "voltage")) test("voltage", supportedVoltage(p, part, f.voltage));
     for (const [key, field] of [
       ["nor", "norFlashMbit"],
       ["psram", "psramMbit"],
     ])
-      if (+f[key + "Min"] > 0) {
+      if (config.fields.has(key + "Min") && +f[key + "Min"] > 0) {
         const value =
           part[field] == null
             ? null
             : part[field] / (f.memoryUnit === "MB" ? 8 : 1);
-        test(key, lowerBound(value, f[key + "Min"]));
+        test(key + "Min", lowerBound(value, f[key + "Min"]));
       }
     for (const key of peripheralKeys) {
       const k = key.toLowerCase();
@@ -136,7 +145,7 @@ function createCatalog(DATA, config, getState) {
       part,
       fail,
       unknown,
-      visible: !fail.length && (f.includeUnknown || !unknown.length),
+      visible: !fail.length && (!unknown.length || config.fields.has("includeUnknown") && f.includeUnknown),
     };
   }
   function evaluate(p, f = getState().filters) {
@@ -146,17 +155,17 @@ function createCatalog(DATA, config, getState) {
       if (v === null) unknown.push(key);
       else if (!v) fail.push(key);
     };
-    if (f.series !== "any") test("series", p.id === f.series);
-    if (f.bluetooth !== "any")
+    if (nativeChoice(f, "series")) test("series", p.id === f.series);
+    if (nativeChoice(f, "bluetooth"))
       test("bluetooth", f.bluetooth === "ble" || p.btMode === f.bluetooth);
-    if (f.btVersion !== "any") test("btVersion", p.btVersion === f.btVersion);
-    if (f.i2sMode !== "any")
+    if (nativeChoice(f, "btVersion")) test("btVersion", p.btVersion === f.btVersion);
+    if (nativeChoice(f, "i2sMode"))
       test("i2sMode", f.i2sMode === "tdm" ? p.i2sMode === "tdm" : ["both","tdm"].includes(p.i2sMode));
-    if (+f.coremark)
+    if (nativeChoice(f, "coremark"))
       test("coremark", p.coremark == null ? null : p.coremark >= +f.coremark);
-    if (f.usbRole !== "any")
+    if (nativeChoice(f, "usbRole"))
       test("usbRole", p.usbRole === (f.usbRole === "host" ? "both" : "device"));
-    if (+f.sramMin > 0) test("sram", lowerBound(memory(p), f.sramMin));
+    if (config.fields.has("sramMin") && +f.sramMin > 0) test("sramMin", lowerBound(memory(p), f.sramMin));
     const partStates = p.orderingParts.map((part) =>
       partEvaluation(p, part, f, fail, unknown),
     );
@@ -172,7 +181,7 @@ function createCatalog(DATA, config, getState) {
       unknown: [...new Set(unknown)],
       matches,
       partStates,
-      visible: !fail.length && (f.includeUnknown || !unknown.length),
+      visible: !fail.length && (!unknown.length || config.fields.has("includeUnknown") && f.includeUnknown),
     };
   }
   function results(f = getState().filters) {

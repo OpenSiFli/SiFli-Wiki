@@ -7,13 +7,17 @@
   <link rel="stylesheet" href="/admin.css">
   <link rel="stylesheet" href="/demo-admin.css">
   <link rel="stylesheet" href="/chip-admin.css">
+  <link rel="stylesheet" href="/chip-extra.css">
   <script src="/admin.js" defer></script>
+  <script src="/chip-settings.js" defer></script>
+  <script src="/chip-extra.js" defer></script>
   <script src="/chip-admin.js" defer></script>
   <script src="/demo-admin.js" defer></script>
 </head>
 <body>
   <header><div class="frame row">
     <strong><span>SiFli</span> Wiki 管理工作台</strong><span class="local">本机管理</span>
+    <a class="review-entry" href="/reviews">文档审查清单</a>
     <button id="chip-manage" type="button" class="primary" aria-haspopup="dialog" aria-controls="chip-manager">芯片选型管理</button>
     <span class="push site" id="site" role="status">正在检测预览站</span>
     <button id="site-open" type="button">打开 Wiki ↗</button>
@@ -26,7 +30,7 @@
         <button id="reload" type="button">重新扫描</button>
         <button id="add" type="button" disabled>添加链接</button>
         <button id="newTool" type="button" disabled>新增工具版本</button>
-        <button id="demo-manage" type="button" aria-haspopup="dialog" aria-controls="demo-manager">Demo 导入与资源</button>
+        <button id="demo-manage" type="button" aria-haspopup="dialog" aria-controls="demo-manager">Demo 导入、资源与分类</button>
         <button id="release" type="button" class="primary" disabled>新增固件版本</button>
       </div>
     </div>
@@ -74,13 +78,14 @@
   <dialog id="demo-manager" aria-labelledby="demo-title">
     <form id="demo-form">
       <div class="row bar">
-        <h2 id="demo-title">Demo 导入与资源</h2>
+        <h2 id="demo-title">Demo 导入、资源与分类</h2>
         <button class="push flat" type="button" id="demo-close" aria-label="关闭">✕</button>
       </div>
       <div id="demo-input">
         <nav class="row" aria-label="Demo 操作">
           <button type="button" data-pane="import" aria-pressed="true">导入管理包</button>
           <button type="button" data-pane="urls" aria-pressed="false">资源链接</button>
+          <button type="button" data-pane="categories" aria-pressed="false">分类管理</button>
           <button type="button" data-pane="undo" aria-pressed="false">恢复备份</button>
         </nav>
         <section id="demo-import">
@@ -96,6 +101,26 @@
             <p>用 COSBrowser 上传下列文件，核对文件名和 SHA-256，再粘贴公开的 HTTPS 下载地址。可分批保存。留空会在 Wiki 显示待上传状态，清空已有地址会移除下载链接。</p>
             <div id="demo-files" class="boards"></div>
           </div>
+        </section>
+        <section id="demo-categories" hidden>
+          <p id="demo-category-error" role="alert" class="warning" hidden></p>
+          <div>
+            <h3>Demo 归类</h3>
+            <p>为每个 Demo 选择一级或二级功能分类。支持的开发板由固件清单决定，调整分类不会改变适配范围。</p>
+          </div>
+          <div id="demo-assignments"></div>
+          <details class="change">
+            <summary>功能分类 · 编辑名称与层级</summary>
+            <p>删除前，请先移走该分类中的 Demo，并移除下级分类。</p>
+            <div id="demo-functions" class="boards"></div>
+            <button type="button" id="demo-add-function">添加一级分类</button>
+          </details>
+          <details class="change">
+            <summary>开发板系列 · 编辑名称与分组</summary>
+            <p>多个系列代码用逗号分隔，例如 SF32LB52, SF32LB57。未指定分组的开发板归入「其他系列」。</p>
+            <div id="demo-series" class="boards"></div>
+            <button type="button" id="demo-add-series">添加系列分组</button>
+          </details>
         </section>
         <section id="demo-undo" hidden>
           <p id="demo-no-backup" hidden>首次保存后会在这里显示备份。</p>
@@ -113,10 +138,20 @@
   </dialog>
   <dialog id="chip-manager" aria-labelledby="chip-title">
     <form id="chip-form" autocomplete="off">
-      <div class="row bar">
-        <h2 id="chip-title">芯片选型管理</h2>
-        <a class="push" href="/chip-selector" target="_blank" rel="noopener">打开选型工具 ↗</a>
-        <button type="button" class="flat" id="chip-close" aria-label="关闭芯片选型管理">✕</button>
+      <div class="chip-top">
+        <div class="row bar">
+          <h2 id="chip-title">芯片选型管理</h2>
+          <a class="push" href="/chip-selector" target="_blank" rel="noopener">打开选型工具 ↗</a>
+          <button type="button" class="flat" id="chip-close" aria-label="关闭芯片选型管理">✕</button>
+        </div>
+        <nav id="chip-nav" class="row" aria-label="选型管理范围">
+          <button type="button" data-view="parts" aria-pressed="true">料号</button>
+          <button type="button" data-view="filters" aria-pressed="false">筛选项</button>
+          <button type="button" data-view="peripherals" aria-pressed="false">外设数量</button>
+          <button type="button" data-view="groups" aria-pressed="false">外设分组</button>
+          <button type="button" data-view="facts" aria-pressed="false">模式与速率</button>
+          <button type="button" data-view="limits" aria-pressed="false">对比与容量</button>
+        </nav>
       </div>
       <div id="chip-body">
         <section id="chip-list">

@@ -9,6 +9,8 @@ header{background:white;border-bottom:1px solid var(--edge)}
 header .frame{min-height:62px;padding:10px 0}
 header strong{font-size:21px;letter-spacing:-.7px}
 header strong span{color:var(--blue)}
+.review-entry{display:inline-flex;align-items:center;min-height:40px;padding:7px 13px;border-radius:7px;background:#eaf3ff;border:1px solid #b8d6fb;font-size:14px;font-weight:600}
+.review-entry:hover{background:#daebff;text-decoration:none}
 .local{font-size:12px;color:var(--dim);padding-left:13px;border-left:1px solid var(--edge)}
 a{text-decoration:none;color:var(--blue);font-weight:500}
 a:hover{text-decoration:underline}
@@ -123,6 +125,16 @@ button.small{padding:4px 9px;min-height:28px;font-size:13px}
 .scope strong{font-size:14px;margin-right:auto}
 .refList{max-height:min(40dvh,405px);overflow:auto}
 .refList .ref.checked{background:#f8fbff}
+.ai-index{min-width:0;border-top:1px solid var(--edge);background:#fff}
+.ai-index>summary{cursor:pointer;padding:11px 12px;line-height:1.7;font-size:14px;color:#26496d;overflow-wrap:anywhere}
+.ai-index>summary:hover{background:#eff6ff}
+.ai-index>summary span{display:inline-block;margin-left:12px;font-size:13px}
+.ai-index .index-count{color:#1259ab;font-weight:600}
+.index-scope{position:relative}
+.index-scope>button{position:absolute;top:9px;right:9px}
+.index-scope summary{padding-right:98px}
+#changes>.ai-index{border:1px solid var(--edge);border-radius:7px}
+#changes>.ai-index .change{margin:0 10px 10px}
 .ref>input{flex:none;align-self:flex-start;width:17px;height:17px;min-height:0;accent-color:var(--blue)}
 .related{display:grid;gap:8px;grid-template-columns:minmax(0,1fr)}
 .change summary{padding:9px 12px;background:#f1f5fa;list-style-position:inside;cursor:pointer;font-weight:600;border:1px solid var(--edge);border-radius:6px;overflow-wrap:anywhere;font-size:14px}
@@ -172,6 +184,11 @@ button.small{padding:4px 9px;min-height:28px;font-size:13px}
 .urlrow{display:flex;align-items:center;gap:8px;margin-top:3px}
 .urlrow .url{min-width:0;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;font-size:13px}
 .urlrow input{width:80%;font-size:13px;min-height:27px;padding:0}
+.urlrow.raw-address .url{white-space:normal;overflow-wrap:anywhere;overflow:visible}
+.page-hint{margin:0 2% 10px;padding:8px 12px;background:#edf5ff;color:#234f7d;font-size:13px;border-radius:7px;overflow-wrap:anywhere}
+.page-hint strong,.page-hint a{min-width:0}
+.grid.line-hit,.grid.line-hit:hover{box-shadow:inset 4px 0 #e69c12;background:#fff7de}
+.grid.line-hit .meta{color:#875509;font-weight:600}
 button.copy{color:var(--blue);font-size:12px;white-space:nowrap;min-height:23px;padding:1px 6px;border-color:#dfe7f1}
 #filters select{font-size:14px}
 #manual{max-width:120px}

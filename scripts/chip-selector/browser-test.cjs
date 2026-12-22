@@ -6,7 +6,9 @@ const { pathToFileURL } = require("node:url");
 const { chromium } = require("playwright");
 
 const target = process.argv[2] || pathToFileURL(resolve(__dirname, "../../source/_static/芯片选型对比.html"));
-const publicParts = require("./catalog.json").products.flatMap(p => p.orderingParts.map(x => x.number)).sort();
+const data = require("./catalog.json");
+const publicParts = data.products.flatMap(p => p.orderingParts.map(x => x.number)).sort();
+const size = where => data.products.filter(where).reduce((n,p) => n+p.orderingParts.length,0);
 const editionStatus = /草稿|发布版|\b(?:draft|released|undefined)\b|(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i;
 const pair = ["SF32LB573UB7N6", "SF32LB57GVD776"];
 
@@ -46,15 +48,14 @@ async function exercise(browser, lang) {
   assert.equal(await page.getAttribute("html", "lang"), lang === "en" ? "en" : "zh-CN");
   if (lang === "en") assert.doesNotMatch((await page.innerText("body")).replace(/^中文$/m, ""), /[\u4e00-\u9fff]/);
   const parts = await rows.evaluateAll(items => items.map(row => row.dataset.part));
-  assert.equal(parts.length, 33);
-  assert.equal(new Set(parts).size, 33);
+  assert.equal(new Set(parts).size, publicParts.length);
   assert.deepEqual([...parts].sort(), publicParts);
   assert.equal(await page.locator("#origin, .part-source").count(), 0);
   await page.selectOption("#display", "EPD");
   assert.equal(await rows.count(), 8);
   await page.check("#includeUnknown");
-  assert.equal(await rows.count(), 33);
-  assert.equal(await rows.locator(".sku-warning").count(), 25);
+  assert.equal(await rows.count(), publicParts.length);
+  assert.equal(await rows.locator(".sku-warning").count(), size(p=>p.epaper==null));
   assert.match(await rows.locator(".sku-warning").first().innerText(), lang === "en" ? /Not recorded/ : /未录入/);
   await page.click("#reset");
   await page.click('[data-help="bluetooth"]');
@@ -69,20 +70,25 @@ async function exercise(browser, lang) {
   const headings = await page.innerText("#tableResults thead");
   assert.doesNotMatch(headings, /GPIO|I²[CS]|USB|SPI|UART|控制器/);
   assert.match(headings, /蓝牙|Bluetooth/);
-  assert.equal(await rows.locator(".part-detail").count(), 33);
-  assert.equal(await page.locator(".filters input[type=number]").count(),31);
+  assert.equal(await rows.locator(".part-detail").count(), publicParts.length);
+  const peripheralIds = data.peripherals.filter(x=>x.filter).map(x=>x.key.toLowerCase()+"Min");
+  const inputs = await page.locator(".filters input[type=number]").evaluateAll(els=>els.map(el=>el.id));
+  assert.deepEqual(inputs.sort(),peripheralIds.sort());
+  const enabled = key => data.settings.filters.some(f=>f.key===key && f.enabled && !f.removed);
+  for (const key of ["usbRole","i2sMode","btVersion","bluetooth"])
+    assert.equal(await page.locator("#"+key).count(),Number(enabled(key)),key);
   await page.click('[data-help="buses"]');
   assert.match(await page.innerText("#dialogContent"), /CAN FD/);
   if (english) assert.doesNotMatch(await page.innerText("#dialogContent"), /[\u4e00-\u9fff]/);
   await page.click("#closeDialog");
-  for (const [key, n, family, fs, hs] of [["usbhsMin",4,"58","0","1"],["usbfsMin",29,"52","1","0"]]) {
+  for (const [key, n, family, fs, hs] of [["usbhsMin",size(p=>p.usb==="HS"),"58","0","1"],["usbfsMin",size(p=>p.usb==="FS"),"52","1","0"]]) {
     await page.fill("#" + key, "1");
     assert.equal(await rows.count(),n);
-    if (family === "58") assert.equal(await count(family),4);
+    if (family === "58") assert.equal(await count(family),n);
     else assert.equal(await count("58"),0);
     await rows.first().locator(".part-detail").click();
     const details = page.locator("#dialogContent");
-    assert.equal(await details.locator("[data-count]").count(),31);
+    assert.equal(await details.locator("[data-count]").count(),data.peripherals.filter(x=>x.detail).length);
     assert.equal(await details.locator("[data-count=USBFS] dd").innerText(), fs);
     assert.equal(await details.locator("[data-count=USBHS] dd").innerText(), hs);
     assert.equal(await details.locator("[data-count=USB] dd").innerText(), "1");
@@ -97,7 +103,10 @@ async function exercise(browser, lang) {
     await page.click("#closeDialog");
     await page.click("#reset");
   }
-  await page.selectOption("#usbRole","device");
+  // The published selector can hide the USB role filter. Use the same device-only
+  // family to exercise the SPI/I²S combination under that configuration.
+  if (enabled("usbRole")) await page.selectOption("#usbRole","device");
+  else await page.selectOption("#series","55");
   assert.equal(await rows.count(),4);
   await page.fill("#spiMin","4");
   assert.equal(await rows.count(),3);
@@ -128,18 +137,21 @@ async function exercise(browser, lang) {
   await page.click("#closeDialog");
   await page.click("#tableView");
   await page.click("#reset");
-  for (const [id, n] of [["57", 4], ["57X", 4], ["58", 4]]) {
+  for (const [id, n] of [["57", 4], ["57X", 4], ["58", size(p=>p.id==="58")]]) {
     await page.selectOption("#series", id);
     assert.equal(await rows.count(), n);
     assert.equal(await count(id), n);
   }
   await page.click("#reset");
-  await page.selectOption("#btVersion", "5.2");
+  const version = enabled("btVersion");
+  const radio = version ? "#btVersion" : "#bluetooth";
+  const choice = version ? "6.3" : "dual";
+  await page.selectOption(radio, version ? "5.2" : "le");
   assert.equal(await count("55"), 4);
   assert.equal(await rows.count(), await count("55"));
-  await page.selectOption("#btVersion", "6.3");
+  await page.selectOption(radio, choice);
   assert.equal(await count("55"), 0);
-  assert.equal(await rows.count(), 29);
+  assert.equal(await rows.count(), size(p=>version ? p.btVersion==="6.3" : p.btMode==="dual"));
   if (!await page.isVisible("#i2cMin")) await page.click("#peripheralSection summary");
   for (const [input, minimum] of [["#i2cMin", 4], ["#i2sMin", 2]]) {
     await page.fill(input, String(minimum + 1));
@@ -200,7 +212,7 @@ async function exercise(browser, lang) {
   if (english) assert.doesNotMatch(references, /[\u4e00-\u9fff]/);
   await page.fill("#importValue", share);
   await page.click("#importState");
-  assert.equal(await page.inputValue("#btVersion"), "6.3");
+  assert.equal(await page.inputValue(radio), choice);
   assert.equal(await page.inputValue("#i2cMin"), "4");
   assert.equal(await page.inputValue("#i2sMin"), "2");
   assert(await page.isChecked("#diffOnly"));
@@ -215,7 +227,7 @@ async function exercise(browser, lang) {
   await widths();
   assert.deepEqual(errors, []);
   await page.close();
-  console.log("PASS", lang, "33 public parts, filters, comparison, CSV, print preview, sharing, 5 widths");
+  console.log("PASS", lang, parts.length, "public parts, filters, comparison, CSV, print preview, sharing, 5 widths");
 }
 
 (async () => {

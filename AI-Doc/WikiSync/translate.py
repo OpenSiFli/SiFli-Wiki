@@ -9,7 +9,7 @@ import shutil
 import subprocess
 import tempfile
 
-from wiki_text import valid
+from wiki_text import valid, validation_error
 
 
 def digest(data):
@@ -52,8 +52,11 @@ Return exactly one object for each numeric id, without combining or omitting ent
 Text is one line per entry, with no markdown fences or surrounding commentary.
 Every @@N@@ token represents a protected element such as a link delimiter or table cell divider.
 Copy all tokens verbatim in original order, keeping their meaning and boundaries. Do not add formatting.
-Preserve all numbers exactly as digits, including decimal points, serial numbers and version strings.
-Never spell out numbers or change units. Keep part numbers, pin names, function names and capitalisation.
+Preserve every Arabic numeral verbatim, including decimal points, serial numbers, and version strings.
+Do not add digits. Express Chinese number words in English words, e.g. 两路 → two channels,
+三轴 → three-axis and 双 → dual. Keep 3 轴 as 3-axis, ×1 as ×1 and I²C as I²C.
+Keep digits and pin names in their original table cells. Never change units.
+Keep part numbers, pin names, function names and capitalisation.
 Keep names like SF32LB57-DevKit-Core-3p3 and syntax such as C identifiers unchanged.
 Use English only, transliterating Chinese names if necessary.
 Translate every visible sentence including headings and captions. Do not invent missing technical details.
@@ -134,16 +137,18 @@ class Engine:
                 if len(answers)!=len(group):
                     raise ValueError('译文行数不一致。')
                 failed=[]
+                reasons=[]
                 for src,dst in zip(group,answers):
-                    if valid(src,dst):
+                    reason=validation_error(src,dst)
+                    if not reason:
                         self.cache[key(src)]=out[src]=dst
                     else:
                         failed.append(src)
+                        reasons.append(f'第 {missing[src]} 行{reason}')
                 save_json(self.file,self.cache)
                 if not failed:
                     break
                 group=failed
             if failed:
-                nums='、'.join(str(missing[s]) for s in failed)
-                raise ValueError(f'{page} 第 {nums} 行未通过数字、引脚、语言或格式检查，请重试或设置固定译文。')
+                raise ValueError(page+' 译文校验失败，请重试或设置固定译文。\n  '+'\n  '.join(reasons))
         return out

@@ -9,7 +9,7 @@ function createResultsView(context) {
     peripheralFilterKeys,
     numericKeys,
     filterKeys,
-    labels,
+    labelFor,
   } = config;
   const { memory, results, selection, isCapacity, sliderStep, memoryLimit } =
     catalog;
@@ -44,7 +44,7 @@ function createResultsView(context) {
           ${states
             .map(
               ({ part: x, visible, unknown }) =>
-                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 未录入 " + unknown.map((k) => esc(labels[k] || k)).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
+                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 未录入 " + unknown.map((k) => esc(labelFor(k))).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
             )
             .join("")}
         </tbody>
@@ -72,12 +72,12 @@ function createResultsView(context) {
       </div>
       <p class="product-desc">${esc(p.summary)}</p>
       ${unknown.length
-        ? `<div class="status-warning">未录入参数 · ${unknown.map((k) => esc(labels[k] || k)).join("、")}</div>`
+        ? `<div class="status-warning">未录入参数 · ${unknown.map((k) => esc(labelFor(k))).join("、")}</div>`
         : ""}
       <div class="metric-grid">
         <div>
           <span class="metric-label">CoreMark 公开值</span>
-          <div class="metric-value">${format(p.coremark)}</div>
+          <div class="metric-value">${p.coremark == null ? "未录入" : format(p.coremark)}</div>
         </div>
         <div>
           <span class="metric-label">片上 SRAM</span>
@@ -189,9 +189,41 @@ function createResultsView(context) {
     }
   }
   function resultTable(list) {
+    const unit = store.state.filters.memoryUnit;
+    const divisor = unit === "MB" ? 8 : 1;
+    const definitions = {
+      package: {
+        label:"封装 / 供电",
+        content:(p,x) => `<span class="sku-package">${esc(x.package)}</span>
+          <span class="sku-dimensions">${esc(x.packageDetail.replace(x.package + " · ", ""))}</span>
+          <span class="source-line">${esc(voltageLabel(x))}</span>`,
+      },
+      sram: {label:"SRAM", unit:"KB", content:p => format(memory(p))},
+      nor: {label:"NOR Flash", unit, content:(p,x) => format(x.norFlashMbit / divisor)},
+      psram: {label:"PSRAM", unit, content:(p,x) => format(x.psramMbit / divisor)},
+      bluetooth: {
+        label:"蓝牙", note:"版本与模式",
+        content:p => `${esc(p.btVersion)}<span class="source-line">${p.btMode === "le" ? "BLE" : "BR/EDR + BLE"}</span>`,
+      },
+    };
+    const selected = context.DATA.presentation?.columns;
+    const columns = Array.isArray(selected) ? [...new Set(selected)].filter(key => Object.hasOwn(definitions,key))
+      : Object.keys(definitions);
+    const headings = columns.map(key => {
+      const field = definitions[key], small = field.unit || field.note;
+      return `<th scope="col" data-column="${key}">${field.label}${small ? `<small>${esc(small)}</small>` : ""}</th>`;
+    }).join("");
+    function cells(p, x) {
+      return columns.map(key => {
+        const field = definitions[key], label = field.label + (field.unit ? " / " + field.unit : "");
+        return `<td data-column="${key}" data-label="${esc(label)}"${field.unit ? ' class="sku-numeric"' : ""}>${field.content(p,x)}</td>`;
+      }).join("");
+    }
+    const sections = context.DATA.presentation?.sections;
+    const hint = !Array.isArray(sections) || sections.includes("counts") || sections.includes("facts");
     return /* HTML */ `<div class="list-intro">
-        <span>匹配料号列表</span
-        ><small>点击详情查看外设与接口。</small>
+        <span>匹配料号列表</span>
+        ${hint ? "<small>点击详情查看外设与接口。</small>" : ""}
       </div>
       <table class="data-table sku-results">
         <caption class="sr-only">
@@ -200,15 +232,7 @@ function createResultsView(context) {
         <thead>
           <tr>
             <th scope="col">完整料号 / 系列</th>
-            <th scope="col">封装 / 供电</th>
-            <th scope="col">SRAM<small>KB</small></th>
-            <th scope="col">
-              NOR Flash<small>${esc(store.state.filters.memoryUnit)}</small>
-            </th>
-            <th scope="col">
-              PSRAM<small>${esc(store.state.filters.memoryUnit)}</small>
-            </th>
-            <th scope="col">蓝牙<small>版本与模式</small></th>
+            ${headings}
             <th scope="col">操作</th>
           </tr>
         </thead>
@@ -222,17 +246,9 @@ function createResultsView(context) {
                     <td data-label="完整料号 / 系列">
                       <button class="detail-button sku-number" data-detail="${p.id}">${esc(x.number)}</button>
                       <span class="sku-family">${esc(p.name)}</span>
-                      ${unknown.length ? `<span class="sku-warning">未录入 · ${unknown.map(k => esc(labels[k] || k)).join("、")}</span>` : ""}
+                      ${unknown.length ? `<span class="sku-warning">未录入 · ${unknown.map(k => esc(labelFor(k))).join("、")}</span>` : ""}
                     </td>
-                    <td data-label="封装 / 供电">
-                      <span class="sku-package">${esc(x.package)}</span>
-                      <span class="sku-dimensions">${esc(x.packageDetail.replace(x.package + " · ", ""))}</span>
-                      <span class="source-line">${esc(voltageLabel(x))}</span>
-                    </td>
-                    <td class="sku-numeric" data-label="SRAM / KB">${format(memory(p))}</td>
-                    <td class="sku-numeric" data-label="NOR Flash / ${esc(store.state.filters.memoryUnit)}">${format(x.norFlashMbit / (store.state.filters.memoryUnit === "MB" ? 8 : 1))}</td>
-                    <td class="sku-numeric" data-label="PSRAM / ${esc(store.state.filters.memoryUnit)}">${format(x.psramMbit / (store.state.filters.memoryUnit === "MB" ? 8 : 1))}</td>
-                    <td data-label="蓝牙">${esc(p.btVersion)}<span class="source-line">${p.btMode === "le" ? "BLE" : "BR/EDR + BLE"}</span></td>
+                    ${cells(p,x)}
                     <td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>
                   </tr>`,
               ),

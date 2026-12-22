@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "last_updated": "2026-12-17",
+  "last_updated": "2026-12-22",
   "site": "https://wiki.sifli.com/",
   "description": "Machine-readable SiFli download index for product documents, hardware checklists, EDA libraries, and development tools.",
   "indexes": {
@@ -15,7 +15,7 @@
       "category": "product_brief",
       "product": "SF32LB52x Series",
       "language": "en",
-      "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/PB5201-SF32LB52x-Product%20Brief%20V0p9.pdf"
+      "url": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5201-SF32LB52x-Product%20Brief%20V0p9.pdf"
     },
     {
       "id": "sf32lb52x-vbat-datasheet-en",
@@ -39,7 +39,7 @@
       "category": "product_brief",
       "product": "SF32LB52X 3.3 V Supply Version",
       "language": "en",
-      "url": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB52x/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf"
+      "url": "https://downloads.sifli.com/docs/Product%20Brief/SF32LB52X/PB5202-SF32LB52X-Product%20Brief%20V0p1.pdf"
     },
     {
       "id": "sf32lb52x-3p3-datasheet-en",

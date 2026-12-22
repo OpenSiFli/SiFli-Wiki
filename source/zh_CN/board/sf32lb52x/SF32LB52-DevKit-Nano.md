@@ -298,8 +298,8 @@ A：可以关闭硬件流控来解决这个问题。打开设备管理器 -> 右
 
 ## 6. 相关文档
 
-- [SF32LB52x芯片技术规格书](https://wiki.sifli.com/silicon/index.html)
-- [SF32LB52x用户手册](https://wiki.sifli.com/silicon/index.html)
+- [SF32LB52X芯片技术规格书](https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p6.pdf)
+- [SF32LB52x用户手册](https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf)
 - [SF32LB52-DevKit-Nano设计图纸](https://downloads.sifli.com/hardware/files/documentation/SF32LB52-DevKit-Nano_V1.0.0.zip?)
 - [SF32LB52-DevKit-LCD转接板制作指南](../../hardware/SF32LB52-DevKit-LCD-Adapter.md)
 

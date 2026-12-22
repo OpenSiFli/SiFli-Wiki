@@ -2,7 +2,8 @@
 /** Comparison field definitions and table rendering. */
 function createComparison(context) {
   const $ = context.$;
-  const { DATA, catalog, store, formatters } = context;
+  const { catalog, store, formatters } = context;
+  const { compareCounts, compareSpecs, textFor, groupLabel } = context.config;
 
   const { raw, normal, memory, peripheral, selection } = catalog;
   const { esc, sourceName, capacity, voltageLabel } = formatters;
@@ -64,11 +65,11 @@ function createComparison(context) {
         name: "PSRAM 合封容量",
         get: (p) => (p.part ? capacity(p.part.psramMbit) : null),
       },
-      {
+      ...(compareCounts.some(x => x.key === "GPIO") ? [{
         group: "料号与存储",
         name: "GPIO 数量",
         get: (p) => (p.part?.gpio == null ? null : String(p.part.gpio)),
-      },
+      }] : []),
       {
         group: "料号与存储",
         name: "合封原文",
@@ -77,7 +78,7 @@ function createComparison(context) {
       {
         group: "系列概览",
         name: "CoreMark 公开值",
-        get: (p) => String(p.coremark),
+        get: (p) => p.coremark == null ? null : String(p.coremark),
       },
       { group: "系列概览", name: "处理器核心数", get: (p) => String(p.cores) },
       {
@@ -85,9 +86,10 @@ function createComparison(context) {
         name: "资料依据",
         get: sourceName,
       },
-      ...DATA.peripherals.map((x) => ({
+      ...compareCounts.map((x) => ({
         group: "外设数量",
-        name: x.label,
+        key: x.key,
+        name: textFor(x),
         get: (p) => {
           const n = peripheral(p, x.key, p.part);
           return Array.isArray(n)
@@ -97,29 +99,30 @@ function createComparison(context) {
               : String(n);
         },
       })),
-      ...DATA.categories.flatMap((g) =>
+      ...compareSpecs.flatMap((g) =>
         g.specs.map((s) => ({
           group: g.name,
-          name: s.name,
+          key: s.name,
+          name: textFor(s,"name"),
           get: (p) => comparisonRaw(p, g.name, s.name),
         })),
       ),
       {
         group: "资料与核对",
         name: "参数说明",
-        get: (p) => p.notes.join("\n"),
+        get: (p) => p.notes.map(note => context.i18n.t(note)).join("\n"),
       },
-      { group: "资料与核对", name: "产品资料", get: (p) => p.docs[context.i18n.language] },
+      { group: "资料与核对", name: "产品资料", link: true, get: (p) => p.docs[context.i18n.language] },
     ];
   }
 
   // Show the common buses next to the protocol, before the full controller list.
   const connectionFields = [
     ["蓝牙", "协议"], ["蓝牙", "蓝牙模式"],
-    ["外设数量", "I²C"], ["外设", "I²C 模式与速率"],
-    ["外设数量", "I²S"], ["外设", "I²S 模式与格式"],
-    ...["UART", "SPI", "PDM", "CAN", "SD / SDIO / eMMC"].map(name => ["外设数量", name]),
-    ["外设数量", "FS USB"], ["外设数量", "HS USB"], ["外设", "USB 角色"],
+    ["外设数量", "I2C"], ["外设", "I²C 模式与速率"],
+    ["外设数量", "I2S"], ["外设", "I²S 模式与格式"],
+    ...["UART", "SPI", "PDM", "CAN", "SDIO"].map(name => ["外设数量", name]),
+    ["外设数量", "USBFS"], ["外设数量", "USBHS"], ["外设", "USB 角色"],
     ["外设", "UART 波特率"], ["外设", "SPI 时钟"], ["外设", "SPI 数据宽度"],
     ["外设", "SDMMC 时钟"], ["外设", "调试接口"], ["图形", "显示接口"],
   ];
@@ -128,7 +131,7 @@ function createComparison(context) {
     const category = store.state.category;
     if (category === "重点参数" || category === "蓝牙与接口") {
       const links = connectionFields.map(([group, name]) =>
-        rows.find(r => r.group === group && r.name === name)).filter(Boolean);
+        rows.find(r => r.group === group && r.key === name)).filter(Boolean);
       const summary = links.map(r => ({...r, group: "蓝牙与接口"}));
       if (category === "蓝牙与接口") rows = summary;
       else rows = [
@@ -136,11 +139,11 @@ function createComparison(context) {
         ...summary,
         ...rows.filter(r => !links.includes(r) && (
           ["系列概览", "外设数量", "资料与核对"].includes(r.group) ||
-          ["大核", "小核", "SRAM", "GPU", "推屏帧率"].includes(r.name)
+          ["大核", "小核", "SRAM", "GPU", "推屏帧率"].includes(r.key)
         )),
       ];
     } else if (category === "全部参数") {
-      rows = rows.filter(r => r.group !== "外设" || !configurableCount(r.name));
+      rows = rows.filter(r => r.group !== "外设" || !configurableCount(r.key));
     } else rows = rows.filter(r => r.group === category);
     const ps = selection();
     if (store.state.diffOnly)
@@ -151,7 +154,7 @@ function createComparison(context) {
   }
   function cellContent(row, p) {
     const value = row.get(p);
-    if (row.name === "产品资料") {
+    if (row.link) {
       const label = sourceName(p);
       return `<a href="${esc(value)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
     }
@@ -168,7 +171,7 @@ function createComparison(context) {
         let heading = "";
         if (group !== row.group) {
           group = row.group;
-          heading = `<tr class="group-row"><th colspan="${ps.length + 1}">${esc(group)}</th></tr>`;
+          heading = `<tr class="group-row"><th colspan="${ps.length + 1}">${esc(groupLabel(group))}</th></tr>`;
         }
         return `${heading}<tr><td>${esc(row.name)}</td>${values.map((v,i) => `<td class="${diff ? "changed " : ""}${v === null ? "unknown-cell" : ""}">${cellContent(row,ps[i])}</td>`).join("")}</tr>`;
       })

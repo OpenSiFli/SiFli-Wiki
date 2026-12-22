@@ -59,6 +59,35 @@ class ChipRoundTrip(unittest.TestCase):
         self.save(self.restore(redo))
         self.assertEqual(self.store.snapshot(), after)
 
+    def test_configure_and_restore_without_touching_guides_or_private_parts(self):
+        state = self.store.index()
+        settings = state["settings"]
+        settings["filters"].append(dict(
+            key="x_check", label="应用场景", en="Use", enabled=True,
+            options=[dict(value="x_demo", label="测试", en="Test", enabled=True,
+                          parts=[self.op["number"]])]))
+        state["peripherals"].append(dict(
+            key="TESTPORT", label="测试接口", en="Test", group="common", filter=False,
+            detail=True, compare=False, note="", noteEn=""))
+        counts = {p["id"]: dict(p["peripheralCounts"], TESTPORT=2) for p in state["products"]}
+        op = dict(action="configure", revision=state["revision"], settings=settings,
+                  peripherals=state["peripherals"], counts=counts)
+        preview, before, after = self.store.plan(op)
+        self.assertCountEqual(preview["files"], [chips.FILES["catalog"], chips.FILES["html"]])
+        self.assertEqual(self.store.snapshot(), before)
+        self.assertIn("TESTPORT", after["html"])
+        self.assertNotIn("TESTPORT", before["html"])
+        with self.assertRaises(ValueError):
+            self.store.save(op, "outdated")
+        key = self.save(op)
+        self.assertEqual(self.store.snapshot(), after)
+        self.assertEqual(self.store.index()["settings"], settings)
+        self.assertEqual(self.store.index()["peripherals"], state["peripherals"])
+        with self.assertRaises(ValueError):
+            self.store.plan(op)
+        self.save(self.restore(key))
+        self.assertEqual(self.store.snapshot(), self.original)
+
     def test_private_edit_does_not_change_public_files(self):
         item = self.private_item
         self.save(dict(action="add", series="57", revision=self.op["revision"], part=item))
@@ -190,7 +219,8 @@ class ChipRoundTrip(unittest.TestCase):
                     self.assertEqual("'unsafe-inline'" in policy, path == "/chip-selector")
                     return json.loads(data) if path.startswith("/api/") else data
 
-                for route in ("/chip-admin.css", "/chip-admin.js"):
+                for route in ("/chip-admin.css", "/chip-admin.js", "/chip-settings.js",
+                              "/chip-extra.js", "/chip-extra.css"):
                     self.assertTrue(request(route))
                 self.assertEqual(request("/api/chips"), self.store.index())
                 self.assertEqual(request("/chip-selector"), self.original["html"].encode())

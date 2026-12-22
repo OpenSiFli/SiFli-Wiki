@@ -7,7 +7,7 @@ const node = (tag, text = "", className = "") => {
   return e;
 };
 const option = (text, value) => new Option(text, value);
-const langName = {zh_CN: "中文", en: "英文", _static: "中英共用"};
+const langName = {zh_CN: "中文", en: "英文", _static: "中英共用", _extra:"AI 检索索引"};
 const titles = {"core-power":"52 / 57 Core 低功耗", standby:"Standby", deepsleep:"DeepSleep", power: "52 平台功耗测试", bt: "蓝牙功耗", coremark: "处理器功耗",
   "ble-range": "BLE 拉距测试", range: "收发一体固件", xiaozhi: "AI 小智", voice: "语音对话固件"};
 const title = id => titles[id] || id;
@@ -33,12 +33,25 @@ function alertUser(message) {
 const displayUrl = url => decoded(url).replace(/^https?:\/\//, "");
 const countRefs = refs => refs.reduce((n, r) => n + (r.lines.length || 1), 0);
 const pageCount = refs => distinct(refs.map(r => r.page)).length;
+const aiCategory = "AI 检索索引";
+const isIndex = r => r.kind==="mirror";
 const firmwareName = r => [title(r.demo), title(r.variant), r.version].join(" · ");
 const compactBoard = s => s.replace("sf32lb","").replace("-core_", " Core ").replace("-lcd_", " LCD ").replace("-nano_", " Nano ").toUpperCase();
 const boardText = names => names.map(compactBoard).join(" / ");
 let siteInfo, connecting;
 
 let data, rows, pages, build, pending, category = "全部", pageNumber = 1;
+let sourceLine = 0;
+
+// Support board shorthand such as “57 EPD” and “57EPD” without changing the URLs used for grouping.
+function pageSearch(page) {
+  const name = page.split("/").at(-1).replace(/\.(md|rst)$/i,"");
+  const short = name.replace(/^sf32lb/i,"").replace(/-devkit-/i,"").replace(/[-_ ]/g,"");
+  return [page, data.titles[page], short].join(" ").toLowerCase();
+}
+const pageHint = node("div","","row page-hint");
+pageHint.hidden = true;
+$("filters").after(pageHint);
 
 async function api(path, body) {
   const response = await fetch("/api/" + path, body && {
@@ -178,17 +191,18 @@ function makeRows() {
     pagePriority(a.refs[0].page)-pagePriority(b.refs[0].page));
   for (const g of [...rows,...releaseRows,...toolRows]) {
     if(g.type==="release")g.url=(g.refs.find(r=>r.role==="package")||g.refs[0]).url;
-    const parts=g.refs.flatMap(r=>[r.page,...r.labels,r.url,r.title,r.section,r.demo,r.variant,r.tool,r.version,...(r.boards||[]),...r.parts?.map(p=>p.section)||[]]);
+    const parts=g.refs.flatMap(r=>[pageSearch(r.page),...r.labels,r.url,r.title,r.section,r.demo,r.variant,r.tool,r.version,...(r.boards||[]),...r.parts?.map(p=>p.section)||[]]);
     g.manual=manualFor(g.url);
     const raw=[g.label,g.url,g.manual,...parts].join(" ");
     g.search=[raw,...parts.map(x=>decoded(x||""))].join(" ").toLowerCase().replace(/(\d)p(?=\d)/g,"$1.");
   }
 }
 const categoryRows = cat => {
+  if(cat===aiCategory)return rows.filter(g=>g.refs.some(isIndex));
   if(cat==="备份")return data.history;
   if(cat==="固件")return releaseRows;
   if(cat==="工具版本")return toolRows;
-  return rows.filter(g=>cat==="全部" || g.refs.some(r=>r.category===cat && r.kind!=="firmware"));
+  return rows.filter(g=>g.refs.some(r=>!isIndex(r)&&(cat==="全部" || (r.category===cat && r.kind!=="firmware"))));
 };
 function load(message) {
   return deskSync.load(message);
@@ -204,7 +218,7 @@ async function loadIndex(message, background) {
     pages=Object.keys(data.titles).sort((a,b)=>pagePriority(a)-pagePriority(b));
     makeRows();
     $("tabs").replaceChildren();
-    for(const cat of ["全部","网页","文档","下载","固件","工具版本","备份"]){
+    for(const cat of ["全部","网页","文档","下载","固件","工具版本",aiCategory,"备份"]){
       const tab=button(cat,()=>{category=cat;reset();});
       tab.append(node("b",categoryRows(cat).length));
       tab.dataset.cat=cat;
@@ -214,13 +228,14 @@ async function loadIndex(message, background) {
     $("release").disabled=!releaseRows.length;
     $("newTool").disabled=!data.tools.length;
     alertUser(message||"");
-    updatePages();render();
+    updatePages(true);render();
     probe();
     return true;
   } catch(err){alertUser("读取失败。"+err.message);}
   finally{$("reload").disabled=false;}
 }
 function matchesLanguage(r,lang){
+  if(category===aiCategory&&!isIndex(r))return false;
   if(!lang)return true;
   if(lang==="_static")return r.kind!=="page";
   return r.page.startsWith(lang+"/");
@@ -230,18 +245,68 @@ function filteredRefs(g) {
   const candidates=g.type?relatedFor(g):g.refs;
   return candidates.filter(r=>matchesLanguage(r,lang)&&(!file||r.page===file));
 }
-function updatePages() {
+function updatePages(keepMissing=false) {
   if(!data)return;
   const prev=$("page").value;
   const available=category==="备份"?[]:distinct(categoryRows(category).flatMap(relatedFor).filter(r=>matchesLanguage(r,$("language").value)).map(r=>r.page));
   $("page").replaceChildren(option("全部页面",""),...available.sort((a,b)=>pagePriority(a)-pagePriority(b)||a.localeCompare(b,"zh")).map(p=>
-    option(data.titles[p]?language(p)+" · "+data.titles[p]+"  /  "+p.split("/").slice(1).join("/"):p,p)));
-  if(available.includes(prev))$("page").value=prev;
+    option(p.startsWith("_extra/")?aiCategory+" · "+p.split("/").at(-1):data.titles[p]?language(p)+" · "+data.titles[p]+"  /  "+p.split("/").slice(1).join("/"):p,p)));
+  if(prev&&keepMissing&&!available.includes(prev))$("page").add(option("未收录 · "+prev,prev));
+  if(prev&&(keepMissing||available.includes(prev)))$("page").value=prev;
 }
 function reset() {
+  sourceLine=0;
+  if(category===aiCategory||location.hash.startsWith("#page=")||location.hash.startsWith("#indexes")||location.hash.startsWith("#search="))
+    history.replaceState(history.state,"",location.pathname+location.search+(category===aiCategory?"#indexes":""));
   $("query").value=$("language").value=$("page").value=$("manual").value="";
   $("multi").checked=false;$("sort").value="default";
   pageNumber=1;updatePages();render();
+}
+
+function pageLink(page,line) {
+  return "#page="+encodeURIComponent(page)+(line?"&line="+line:"");
+}
+
+function showPage(page,line) {
+  category=page.startsWith("_extra/")?aiCategory:"全部";
+  $("query").value=$("language").value=$("manual").value="";
+  $("multi").checked=false;
+  $("sort").value="default";
+  pageNumber=1;
+  updatePages();
+  $("page").value=page;
+  if(!$("page").value){
+    // Keep the missing page as an empty filter. Never broaden an edit to the entire site.
+    $("page").add(option("未收录 · "+page,page));
+    $("page").value=page;
+  }
+  sourceLine=/^[1-9]\d*$/.test(line)?Number(line):0;
+  render();
+}
+
+function showPageHint(terms,entries) {
+  const file=$("page").value;
+  pageHint.replaceChildren();
+  if(file) {
+    pageHint.append(node("strong",file));
+    if(sourceLine)pageHint.append(node("span",entries.some(g=>g.lineHit) ?
+      "已定位第 "+sourceLine+" 行" : "第 "+sourceLine+" 行没有收录链接，请核对源文件或其他行。"));
+    else if(!data.links.some(r=>r.page===file))pageHint.append(node("span","该页暂无可管理的链接。"));
+    pageHint.append(button("清除页面筛选",()=>{$("page").value="";$("page").onchange();},"small"));
+  } else if(category==="全部" && terms.join("").length>=3) {
+    const available=new Set(entries.flatMap(filteredRefs).map(r=>r.page));
+    const matches=pages.filter(p=>available.has(p)&&terms.every(t=>pageSearch(p).includes(t)));
+    if(matches.length&&matches.length<=4){
+      pageHint.append(node("span","只看页面"));
+      for(const page of matches){
+        const link=node("a",language(page)+" · "+data.titles[page]);
+        link.href=pageLink(page);
+        link.title=page;
+        pageHint.append(link);
+      }
+    }
+  }
+  pageHint.hidden=!pageHint.childElementCount;
 }
 
 
@@ -276,7 +341,8 @@ function jumpFor(r, target, compact=false) {
       target.append(node("span",name+(r.excluded?" · 未发布":" · 仅定义，页面未引用"),"unpublished"));
       return;
     }
-    const link=button(name+" ↗",()=>preview(r),"jump"+(compact?" single":""));
+    const nth=r.occurrence??(r.page===$("page").value?r.lines.indexOf(sourceLine):-1);
+    const link=button(name+" ↗",()=>preview(r,"zh_CN",null,nth>=0?nth:undefined),"jump"+(compact?" single":""));
     link.title=describe(r);
     target.append(link);
     if(!compact && r.parts.length>1) {
@@ -298,7 +364,15 @@ function jumpFor(r, target, compact=false) {
     }
     if(area.children.length)target.append(area);
     else target.append(node("span","未找到使用该工具前缀的页面","unpublished"));
-  } else target.append(node("span",r.title+" · 站点索引","meta"));
+  } else target.append(node("span",compact?aiCategory:r.title,"meta"));
+}
+
+function indexSection(refs) {
+  const section=node("details","","ai-index");
+  const summary=node("summary");
+  summary.append(node("strong",aiCategory),node("span",pageCount(refs)+" 个文件 · "+countRefs(refs)+" 处","meta"));
+  section.append(summary);
+  return section;
 }
 function refDetail(r, select=null) {
   const el=node("div","","ref");
@@ -323,7 +397,7 @@ function relatedFor(g) {
 function renderLocation(g,location,container) {
   const all=relatedFor(g);
   const visible=filteredRefs(g);
-  const best=visible.find(r=>r.kind==="page"&&!r.excluded&&!r.definitionOnly)||visible.find(r=>r.kind==="firmware")||visible[0]||all[0];
+  const best=g.lineHit||visible.find(r=>r.kind==="page"&&!r.excluded&&!r.definitionOnly)||visible.find(r=>r.kind==="firmware")||visible[0]||all[0];
   if(g.type==="release"){
     const boards=Object.keys(g.record.files);
     location.append(node("span",boardText(boards),"boardslabel"));
@@ -345,7 +419,8 @@ function renderLocation(g,location,container) {
     }
     container.replaceChildren();
     const preferred=new Set(visible);
-    for (const entry of [...all].sort((a,b)=>Number(preferred.has(b))-Number(preferred.has(a)))) {
+    const mirrors=all.filter(isIndex);
+    for (const entry of all.filter(r=>!isIndex(r)).sort((a,b)=>Number(preferred.has(b))-Number(preferred.has(a)))) {
       const detail=refDetail(entry);
       if(entry.kind==="firmware" && g.type!=="release"){
         const rel=releaseRows.find(x=>x.refs.includes(entry));
@@ -354,17 +429,22 @@ function renderLocation(g,location,container) {
       if(entry.kind==="tool" && g.type!=="tool")detail.append(button("编辑版本",()=>toolForm(toolRows.find(x=>x.tool.id===entry.tool && x.entry.version===entry.version)),"small"));
       container.append(detail);
     }
+    if(mirrors.length){
+      const section=indexSection(mirrors);
+      for(const r of mirrors)section.append(refDetail(r));
+      container.append(section);
+    }
     container.hidden=false;toggle.setAttribute("aria-expanded","true");toggle.textContent=text+"  ▴";
   },"locations");
   toggle.setAttribute("aria-expanded","false");
   location.append(toggle);
 }
-function address(main,g){
+function address(main,g,raw=false){
   let displayed=g.url;
   if(g.type==="release"&&!Object.values(g.record.files).some(f=>f.url))displayed="仅源码 · "+g.url;
   if(g.type==="release"&&g.refs.filter(r=>r.role==="package").length>1)displayed=g.refs.filter(r=>r.role==="package").length+" 个板型下载包 · "+g.url;
-  const line=node("div","","urlrow");
-  const url=node("span",decoded(displayed),"url");url.title=g.url;
+  const line=node("div","",raw?"urlrow raw-address":"urlrow");
+  const url=node("span",raw?displayed:decoded(displayed),"url");url.title=g.url;
   const copy=button("复制",async()=>{
     try{
       await navigator.clipboard.writeText(g.url);
@@ -380,14 +460,26 @@ function address(main,g){
   line.append(url);
   if(g.type!=="release")line.append(copy);
   main.append(line);
-  if(!g.type && g.key.startsWith("doc:"))main.append(node("p",g.key.slice(4),"meta"));
+  if(!raw && !g.type && g.key.startsWith("doc:"))main.append(node("p",g.key.slice(4),"meta"));
+}
+
+// Present the selected page's spelling and caption while retaining every related ref for the scope picker.
+function pageGroup(group) {
+  if(!$("page").value||group.type)return group;
+  const local=filteredRefs(group).filter(r=>r.kind==="page"||isIndex(r));
+  if(!local.length)return group;
+  const lineHit=local.find(r=>r.lines.includes(sourceLine));
+  const first=lineHit||local[0];
+  const label=first.parts?.find(p=>p.line===sourceLine)?.label||(isIndex(first)?group.label:first.labels.join(" / "))||group.label;
+  return {...group,local,lineHit,label,url:first.url,firstLine:Math.min(...local.flatMap(r=>r.lines))};
 }
 function render(){
   if(!data)return;
   const history=category==="备份";
+  $("language").hidden=category===aiCategory;
   for (const tab of $("tabs").children)tab.setAttribute("aria-pressed",String(tab.dataset.cat===category));
   $("filters").hidden=$("summary").hidden=history;
-  $("manual").hidden=!["全部","文档"].includes(category);
+  $("manual").hidden=!["全部","文档",aiCategory].includes(category);
   $("columns").firstElementChild.textContent=history?"保存时间与修改内容":category==="固件"?"版本与资源":"名称与链接";
   $("columns").children[1].textContent=history?"涉及文件":"引用位置";
   const terms=$("query").value.trim().toLowerCase().replace(/(\d)p(?=\d)/g,"$1.").split(/\s+/);
@@ -395,10 +487,18 @@ function render(){
     if(!filteredRefs(g).length || ($("manual").value && g.manual!==$("manual").value))return false;
     if($("multi").checked && countRefs(relatedFor(g))<2 && !(g.record && Object.keys(g.record.files).length>1))return false;
     return terms.every(t=>g.search.includes(t));
-  });
+  }).map(pageGroup);
+  if(!history && (data.titles[$("page").value]||$("page").value.startsWith("_extra/")) && $("sort").value==="default" && !entries[0]?.type)
+    entries.sort((a,b)=>a.firstLine-b.firstLine);
   if(!history && $("sort").value==="popular")entries.sort((a,b)=>countRefs(relatedFor(b))-countRefs(relatedFor(a)));
   if(!history && $("sort").value==="name")entries.sort((a,b)=>a.label.localeCompare(b.label,"zh"));
   const total=Math.max(1,Math.ceil(entries.length/pageSize));
+  if(sourceLine){
+    const hit=entries.findIndex(g=>g.lineHit);
+    if(hit>=0)pageNumber=1+Math.floor(hit/pageSize);
+  }
+  if(history)pageHint.hidden=true;
+  else showPageHint(terms,entries);
   pageNumber=Math.min(pageNumber,total);
   $("results").replaceChildren();
   for(const g of entries.slice((pageNumber-1)*pageSize,pageNumber*pageSize)){
@@ -416,7 +516,15 @@ function render(){
       main.append(node("span",g.category,"badge cat-"+g.category));
       if(g.manual)main.append(node("span",g.manual,"badge pdf"));
       main.append(node("strong",g.label));
-      address(main,g);
+      if(g.local){
+        if(g.lineHit)row.classList.add("line-hit");
+        for(const r of g.local){
+          const lines=distinct(r.lines).join("、");
+          const caption=r.labels.join(" / ");
+          main.append(node("p","第 "+lines+" 行"+(caption&&caption!==g.label?" · "+caption:""),"meta"));
+          address(main,{...g,url:r.url},true);
+        }
+      }else address(main,g);
       renderLocation(g,location,detail);
       action=button(g.type?"编辑版本":countRefs(g.refs)>1?"统一修改":"编辑",()=>{
         if(g.type==="release")releaseForm(g);
@@ -435,6 +543,7 @@ function render(){
   }
   $("pagenum").textContent=pageNumber+" / "+total;
   $("prev").disabled=pageNumber===1;$("next").disabled=pageNumber===total;
+  $("results").querySelector(".line-hit")?.scrollIntoView({block:"nearest"});
 }
 
 
@@ -443,11 +552,24 @@ function pickRefs(refs, preset, target) {
   const bar=node("div","","row scope");
   const count=node("strong");
   const list=node("div","","refList");
+  const mirrors=refs.filter(isIndex);
+  const indexList=node("div","","refList");
+  const indexCount=node("span","","index-count");
+  const indexToggle=button("",()=>{
+    const select=pairs.some(([cb,r])=>isIndex(r)&&!cb.checked);
+    for(const [cb,r] of pairs)if(isIndex(r))cb.checked=select;
+    sync();
+  },"small");
   const pairs=[];
   const selected=()=>pairs.filter(([el])=>el.checked).map(([,r])=>r);
   function sync(){
     const s=selected();
     count.textContent="已选 "+pageCount(s)+" 个文件 · "+countRefs(s)+" 处";
+    if(mirrors.length){
+      const chosen=s.filter(isIndex);
+      indexCount.textContent="已选 "+countRefs(chosen)+" / "+countRefs(mirrors)+" 处";
+      indexToggle.textContent=chosen.length===mirrors.length?"取消索引":"全选索引";
+    }
     for(const [el] of pairs)el.closest(".ref").classList.toggle("checked",el.checked);
   }
   function choose(fn) {for(const [el,r] of pairs)el.checked=fn(r);sync();}
@@ -459,18 +581,35 @@ function pickRefs(refs, preset, target) {
   bar.prepend(count);
   for(const r of refs){
     const cb=node("input");cb.type="checkbox";cb.checked=preset.includes(r);
-    cb.setAttribute("aria-label","选择 "+captionFor(r)+" "+r.page);
+    cb.dataset.refId=r.id;
+    cb.setAttribute("aria-label","选择 "+captionFor(r)+" "+describe(r));
     cb.onchange=sync;
     pairs.push([cb,r]);
-    list.append(refDetail(r,cb));
+    (isIndex(r)?indexList:list).append(refDetail(r,cb));
   }
-  box.append(bar,list);target.append(box);
+  box.append(bar,list);
+  if(mirrors.length){
+    const section=indexSection(mirrors);
+    section.firstChild.append(indexCount);
+    section.append(indexList);
+    const group=node("div","","index-scope");
+    group.append(section,indexToggle);
+    box.append(group);
+  }
+  target.append(box);
   sync();
   return selected;
 }
 
 function bulkForm(g){
-  const preset=filteredRefs(g);
+  const matching=new Set(filteredRefs(g));
+  const choices=g.refs.flatMap(r=>{
+    if(r.kind!=="page"||r.parts.length<2)return [r];
+    return r.parts.map((part,i)=>({...r,id:r.id+":"+i,occurrence:i,parent:r,
+      label:part.label,labels:part.label?[part.label]:[],section:part.section,
+      parts:[part],lines:[part.line]}));
+  });
+  const preset=choices.filter(r=>matching.has(r.parent||r)&&(!g.lineHit||r.lines.includes(sourceLine)));
   let readSelected,sha;
   openEditor("修改链接",()=>{
     const refs=readSelected();
@@ -505,10 +644,11 @@ function bulkForm(g){
   }
   if(g.key.startsWith("doc:")||g.key.startsWith("local:"))
     fields.append(node("p","跨目录请用完整网址或 / 开头的站内路径。替换时会使用上方输入的地址。"));
-  fields.append(node("h3","修改范围"),node("p",preset.length===g.refs.length?
-    "已选中全部同址引用。取消勾选即可保留某些页面的原地址。":
-    "已按语言或页面筛选预选。选择「全部」可同时更新其他页面和索引。"));
-  readSelected=pickRefs(g.refs,preset,fields);
+  fields.append(node("h3","修改范围"),node("p",preset.length===choices.length?
+    "已选中全部同址引用。网页可按行取消勾选，折叠索引不改变选择。":
+    (g.lineHit?"已预选定位行。":"已按当前来源筛选预选。")+"选择「全部」可同时更新其他页面和索引。"));
+  if(choices.length>g.refs.length)fields.append(node("p","同一页面有多个入口使用此地址。请按链接文字和行号核对勾选范围。","warning"));
+  readSelected=pickRefs(g.local?[...preset,...choices.filter(r=>!preset.includes(r))]:choices,preset,fields);
 }
 function relatedPicker(refInputs, fields) {
   const box=node("section","","related");
@@ -527,7 +667,6 @@ function relatedPicker(refInputs, fields) {
     box.hidden=false;
     box.append(node("h3","同步文档中的相同链接"),node("p","已列出使用原地址的页面和索引，可取消勾选。"));
     select=pickRefs(refs,refs.filter(r=>memory.get(r.id)!==false),box);
-    box.querySelectorAll("input[type=checkbox]").forEach((el,i)=>el.dataset.refId=refs[i].id);
   }
   for(const [,el] of refInputs)el.addEventListener("input",update);
   update();
@@ -696,7 +835,8 @@ $("form").onsubmit = async event => {
       const message = "已保存“" + result.title + "”，共更新 " + result.count + " 个文件。可在「备份」中恢复。";
       if(operationSaved?.action==="bulk"){
         const visible=$("query").value.trim();
-        category="全部";pageNumber=1;
+        if(category!==aiCategory)category="全部";
+        pageNumber=1;
         $("query").value=visible?operationSaved.url:"";
         $("manual").value="";
         $("multi").checked=false;
@@ -705,6 +845,7 @@ $("form").onsubmit = async event => {
         category={release:"固件",tool:"工具版本",add:"全部",restore:"备份"}[operationSaved.action];
         $("query").value=operationSaved.version||operationSaved.url||"";
         $("page").value=$("manual").value=$("language").value="";
+        clearLine();
         $("multi").checked=false;
         pageNumber=1;
       }
@@ -716,6 +857,9 @@ $("form").onsubmit = async event => {
     pending = {operation, fingerprint:result.fingerprint};
     $("changes").replaceChildren(node("h3", result.title + " · " + result.changes.length + " 个文件"));
     for (const alert of result.alerts) $("changes").append(node("p", alert, "warning"));
+    const indexChanges=result.changes.filter(c=>c.page.startsWith("_extra/"));
+    const indexes=node("details","","ai-index");
+    indexes.append(node("summary",aiCategory+" · 将修改 "+indexChanges.length+" 个文件"));
     for (const change of result.changes) {
       const diff = node("pre");
       for (const line of change.diff) {
@@ -723,8 +867,10 @@ $("form").onsubmit = async event => {
       }
       const block=node("details","","change");
       block.open=result.changes.length<=3 || change===result.changes[0];
-      block.append(node("summary","source/"+change.page),diff);$("changes").append(block);
+      block.append(node("summary","source/"+change.page),diff);
+      (indexChanges.includes(change)?indexes:$("changes")).append(block);
     }
+    if(indexChanges.length)$("changes").append(indexes);
     const editedEnglish=result.changes.filter(c=>c.page.startsWith("en/"));
     if(editedEnglish.length){
       const tip=node("details","","change");
@@ -751,12 +897,25 @@ $("form").onsubmit = async event => {
 $("editor").oncancel=e=>{if($("submit").disabled)e.preventDefault();};
 $("cancel").onclick = () => pending ? back() : $("editor").close();
 $("close").onclick = () => $("editor").close();
-$("query").oninput = $("page").onchange = () => { pageNumber = 1; render(); };
-$("language").onchange = () => { updatePages(); pageNumber = 1; render(); };
+function clearLine() {
+  sourceLine=0;
+  if(location.hash.startsWith("#page=")){
+    const hash=$("page").value?pageLink($("page").value):"";
+    history.replaceState(history.state,"",location.pathname+location.search+hash);
+  }
+}
+$("query").oninput = () => {clearLine();pageNumber = 1; render();};
+$("page").onchange = () => {
+  sourceLine=0;
+  history.replaceState(history.state,"",location.pathname+location.search+($("page").value?pageLink($("page").value):""));
+  pageNumber=1;
+  render();
+};
+$("language").onchange = () => { updatePages(); $("query").oninput(); };
 $("reset").onclick = reset;
 $("reload").onclick = () => load();
-$("prev").onclick = () => { pageNumber--; render(); $("tabs").scrollIntoView(); };
-$("next").onclick = () => { pageNumber++; render(); $("tabs").scrollIntoView(); };
+$("prev").onclick = () => { clearLine();pageNumber--; render(); $("tabs").scrollIntoView(); };
+$("next").onclick = () => { clearLine();pageNumber++; render(); $("tabs").scrollIntoView(); };
 $("add").onclick = () => linkForm();
 $("release").onclick = () => releaseForm();
 $("manual").onchange=$("sort").onchange=$("multi").onchange=()=>{pageNumber=1;render();};
@@ -786,10 +945,16 @@ const deskSync = (() => {
     if (hash === "#demos" && !$("demo-manage")?.onclick) return;
     requestedHash = "";
     if (hash === "#demos") $("demo-manage").click();
-    else if (hash === "#links" || hash.startsWith("#search=")) {
-      category = "全部";
+    else if (hash.startsWith("#page=")) {
+      const args=new URLSearchParams(hash.slice(1));
+      const name=args.get("page")?.replace(/^source\//,"");
+      if(name)showPage(name,args.get("line"));
+    }
+    else if (hash === "#links" || hash.startsWith("#search=") || hash === "#indexes" || hash.startsWith("#indexes&")) {
+      category = hash.startsWith("#indexes")?aiCategory:"全部";
       reset();
       $("query").value = new URLSearchParams(hash.slice(1)).get("search") || "";
+      history.replaceState(history.state,"",location.pathname+location.search+hash);
       render();
     }
   }
@@ -824,6 +989,16 @@ const deskSync = (() => {
       if (!$("chip-manager").dispatchEvent(update)) chipVersion = v.sources;
     }
     const notices = [];
+    const reviews=document.querySelector(".review-entry");
+    if(reviews && v!==undefined){
+      const outdated=!v || v.backend==="restart";
+      reviews.onclick=outdated ? event=>{
+        event.preventDefault();
+        report("此窗口仍在使用旧版服务。请双击工程根目录的“启动Wiki管理.bat”，从新打开的工作台进入文档审查清单。");
+        status.scrollIntoView({block:"nearest"});
+      } : null;
+      reviews.title=outdated?"旧窗口，请从启动脚本打开新版工作台":"查看问题、批注与修复进度";
+    }
     if (v?.backend === "restart") notices.push("管理服务已更新，请保存手头工作后重启 Wiki 管理服务。");
     if (v === null) notices.push("当前服务仅支持同浏览器保存通知和切回时刷新。重启 Wiki 管理服务可启用自动检测。");
     if (blocked() && data && (uiChanged || changed)) notices.push("有更新，关闭编辑窗口后会自动同步。");

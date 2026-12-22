@@ -3,6 +3,7 @@
 const assert = require("node:assert/strict");
 const {isDeepStrictEqual: equal} = require("node:util");
 const {bundle} = require("./build.cjs");
+const {configure, syncPartReferences, syncChoices} = require("./settings.cjs");
 const {boot, slotLabel, updateGuide, verifyGuide} = require("./guides.cjs");
 const integer = n => Number.isSafeInteger(n) && n >= 0;
 const positive = n => Number.isFinite(n) && n > 0;
@@ -99,16 +100,21 @@ function changesFor(a,b) {
       after:String(next[field] ?? (b ? "继承系列" : "—"))}));
 }
 
-function plan({catalog, private: hidden, zh, en, operation:op}) {
-  assert(record(op) && ["edit","add","delete"].includes(op.action),"请选择操作。");
+function changePart(catalog, hidden, zh, en, op) {
+  assert(["edit","add","delete"].includes(op.action),"请选择操作。");
   const p = catalog.products.find(f => f.id === op.series);
   assert(p,"请选择芯片系列。");
-  for (const [key,parts] of Object.entries(hidden))
-    assert(catalog.products.some(f => f.id === key) && parts.every(x => x.wiki === true), "内部数据格式错误。");
   const internal = hidden[p.id] ?? [];
   const before = op.action === "add" ? null : [...p.orderingParts,...internal].find(x => x.number === op.number);
   assert(op.action === "add" || before,"原料号不存在，请刷新。");
   const after = op.action === "delete" ? null : readPart(p,op.part,before);
+  // A deleted display definition no longer has an input in the part form.
+  // Keep its original override on unrelated edits, including private records.
+  if (after) {
+    const keys = new Set(catalog.peripherals.map(x => x.key));
+    for (const [key,value] of Object.entries(before?.peripheralCounts ?? {}))
+      if (!keys.has(key)) (after.peripheralCounts ??= {})[key] = value;
+  }
   const all = [...catalog.products.flatMap(f => f.orderingParts),...Object.values(hidden).flat()];
   assert(!after || !all.some(x => x !== before && x.number === after.number), "该料号已存在。");
   const changes = changesFor(before,after);
@@ -127,21 +133,39 @@ function plan({catalog, private: hidden, zh, en, operation:op}) {
   const oldPart = before?.wiki ? null : before;
   const newPart = after?.wiki ? null : after;
   if (oldPart || newPart) {
+    syncPartReferences(catalog,oldPart,newPart,changes);
+    syncChoices(catalog,changes);
     zh = updateGuide(zh,false,oldPart,newPart);
     en = updateGuide(en,true,oldPart,newPart);
-    catalog.date = new Intl.DateTimeFormat("sv-SE").format(new Date());
   }
-  verifyGuide(zh,catalog,false,hidden);
-  verifyGuide(en,catalog,true,hidden);
-  const html = bundle(catalog);
-  const outputs = [zh, en, html, serialize(catalog)];
-  for (const part of Object.values(hidden).flat())
-    assert(!outputs.some(text => text.includes(part.number)),
-      "公开文件正文仍引用内部料号 " + part.number + "，请先处理引用。");
   const verb = {edit:"修改",add:"新增",delete:"删除"}[op.action];
   const summary = verb + " " + (after ?? before).number + " · " +
     (newPart ? "公开" : oldPart ? "从公开列表移除" : "仅工作台");
-  return {catalog:serialize(catalog),private:serialize(hidden),zh,en,html,summary,changes};
+  return {zh,en,summary,changes,publicChange:!!(newPart || oldPart)};
+}
+
+function plan({catalog, private: hidden, zh, en, operation:op}) {
+  assert(record(op),"请选择操作。");
+  for (const [key,parts] of Object.entries(hidden))
+    assert(catalog.products.some(f => f.id === key) && Array.isArray(parts) && parts.every(x => x.wiki === true),
+      "内部数据格式错误。");
+  const result = op.action === "configure"
+    ? {...configure(catalog,op),zh,en,publicChange:true}
+    : changePart(catalog,hidden,zh,en,op);
+  ({zh,en} = result);
+  if (result.publicChange) catalog.date = new Intl.DateTimeFormat("sv-SE").format(new Date());
+  verifyGuide(zh,catalog,false,hidden);
+  verifyGuide(en,catalog,true,hidden);
+  const html = bundle(catalog);
+  const json = serialize(catalog);
+  const internal = Object.values(hidden).flat();
+  if (internal.length) {
+    const outputs = [zh,en,html,json].map(text => text.toUpperCase());
+    for (const part of internal)
+      assert(!outputs.some(text => text.includes(part.number.toUpperCase().replace(/^SF32LB/,""))),
+        "公开文件正文仍引用内部料号 " + part.number + "，请先处理引用。");
+  }
+  return {catalog:json,private:serialize(hidden),zh,en,html,summary:result.summary,changes:result.changes};
 }
 if (require.main === module) {
   try {

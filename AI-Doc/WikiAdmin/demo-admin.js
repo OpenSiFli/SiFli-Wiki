@@ -4,8 +4,8 @@
   const dialog = ui("manager");
   const submit = ui("submit");
   const tabs = dialog.querySelectorAll("[data-pane]");
-  const panes = ["import", "urls", "undo"];
-  let state, active, plan, busy = false;
+  const panes = ["import", "urls", "categories", "undo"];
+  let state, active, plan, categories, busy = false;
 
   function message(text = "", status = "") {
     ui("message").textContent = text;
@@ -17,7 +17,7 @@
     ui("close").disabled = ui("back").disabled = busy;
     ui("back").textContent = plan ? "返回修改" : "取消";
     const available = state && (active === "import" ? ui("archive").files.length :
-      active === "urls" ? ui("item").value : ui("history").value);
+      active === "urls" ? ui("item").value : active === "categories" ? categories : ui("history").value);
     submit.disabled = busy || !available || (plan && !plan.fingerprint);
     submit.textContent = plan ? (active === "undo" ? "确认恢复" : "备份并保存") :
       (active === "undo" ? "预览恢复" : "预览修改");
@@ -29,7 +29,9 @@
     tabs.forEach(tab => tab.setAttribute("aria-pressed", tab.dataset.pane === pane));
     panes.forEach(id => {
       ui(id).hidden = id !== pane;
-      ui(id).querySelectorAll("input, select").forEach(el => { el.disabled = id !== pane; });
+      ui(id).querySelectorAll("input, select").forEach(el => {
+        el.disabled = id !== pane || (id === "categories" && !categories);
+      });
     });
     ui("input").hidden = false;
     ui("preview").hidden = true;
@@ -91,9 +93,98 @@
     controls();
   }
 
+  function showAssignments() {
+    const {functions, assignments} = categories;
+    const choices = [["未分类", ""]];
+    for (const group of functions) {
+      const name = group.title.zh || "新分类";
+      choices.push([name, group.id]);
+      for (const child of group.children) choices.push([name + " / " + (child.title.zh || "新分类"), child.id]);
+    }
+    ui("assignments").replaceChildren(...state.categoryDemos.map(demo => {
+      const row = node("label");
+      const title = node("span", demo.title);
+      title.append(node("span", demo.families.join(" · "), "meta"));
+      const select = node("select");
+      select.dataset.demo = demo.id;
+      select.append(...choices.map(([text, id]) => option(text, id)));
+      select.value = assignments[demo.id] || "";
+      select.onchange = () => {
+        if (select.value) assignments[demo.id] = select.value;
+        else delete assignments[demo.id];
+        message();
+      };
+      row.append(title, select);
+      return row;
+    }));
+  }
+
+  function showCategories(focus) {
+    const {functions, assignments, series} = categories;
+    let focusInput;
+    function add(list) {
+      const item = {id: "category-" + crypto.randomUUID(), title: {zh: "", en: ""}};
+      if (list === functions) item.children = [];
+      if (list === series) item.families = [];
+      list.push(item);
+      showCategories(item);
+    }
+    function row(item, list) {
+      const group = node("div", "", "demo-category");
+      const kind = item.children ? "一级分类" : item.families ? "开发板系列" : "二级分类";
+      function field(name, value, update) {
+        const input = node("input");
+        input.value = value;
+        input.required = true;
+        input.placeholder = name;
+        input.setAttribute("aria-label", kind + " · " + name);
+        input.oninput = () => { update(input.value.trim()); message(); };
+        group.append(input);
+        return input;
+      }
+      const chinese = field("中文名称", item.title.zh, value => { item.title.zh = value; });
+      if (item === focus) focusInput = chinese;
+      chinese.onchange = showAssignments;
+      field("英文名称", item.title.en, value => { item.title.en = value; });
+      if (item.families) {
+        field("系列代码", item.families.join(", "), value => {
+          item.families = value.toUpperCase().split(/[,，\s]+/).filter(Boolean);
+        });
+      }
+      const actions = node("div", "", "row");
+      if (item.children) actions.append(button("添加二级分类", () => add(item.children), "small"));
+      actions.append(button("删除", () => {
+        if (item.children?.length || Object.values(assignments).includes(item.id)) {
+          return message("请先移走该分类中的 Demo，并移除下级分类。", "error");
+        }
+        if (item.families?.length && !confirm("删除这个分组后，" + item.families.join("、") + " 将归入「其他系列」。继续删除？")) return;
+        list.splice(list.indexOf(item), 1);
+        showCategories();
+      }, "small"));
+      group.append(actions);
+      return group;
+    }
+    message();
+    showAssignments();
+    ui("functions").replaceChildren(...functions.map(item => {
+      const block = node("div", "", "board");
+      block.append(row(item, functions), ...item.children.map(child => row(child, item.children)));
+      return block;
+    }));
+    ui("series").replaceChildren(...series.map(item => row(item, series)));
+    ui("add-function").onclick = () => add(functions);
+    ui("add-series").onclick = () => add(series);
+    focusInput?.focus();
+  }
+
   async function refresh(preferred, selected) {
     const previous = new Set(state?.items.map(d => d.id));
     state = await api("demos");
+    categories = structuredClone(state.categories);
+    const error = ui("category-error");
+    error.textContent = state.categoryError || "无法读取分类配置，请重启 Wiki 管理服务后重试。";
+    for (const child of ui("categories").children) child.hidden = child === error ? !!categories : !categories;
+    if (categories) showCategories();
     const entries = state.items;
     ui("item").replaceChildren(...entries.map(item => option(
       [item.title, item.board, item.version].join(" · "), item.id)));
@@ -112,6 +203,14 @@
 
   async function operation() {
     if (active === "undo") return {kind: "undo", key: ui("history").value};
+    if (active === "categories") {
+      const current = await api("demos");
+      if (JSON.stringify(current.categories) !== JSON.stringify(state.categories) ||
+          JSON.stringify(current.categoryDemos) !== JSON.stringify(state.categoryDemos)) {
+        throw Error("分类或 Demo 列表已在其他窗口更新，请关闭并重新打开管理窗口核对。");
+      }
+      return {kind: "categories", categories};
+    }
     if (active === "urls") {
       const urls = Object.create(null);
       for (const input of ui("files").querySelectorAll("input")) {
@@ -152,7 +251,8 @@
     for (const warning of result.warnings || []) panel.append(node("p", warning, "warning"));
     if (result.files?.length) panel.append(listFiles(result.files, false));
     if (!result.changes.length) {
-      panel.append(node("p", "当前内容已一致，无需保存。可返回「资源链接」核对待上传文件。"));
+      panel.append(node("p", op.kind === "categories" ? "分类没有变化，无需保存。" :
+        "当前内容已一致，无需保存。可返回「资源链接」核对待上传文件。"));
     }
     for (const change of result.changes) {
       const details = node("details", "", "change");
@@ -197,6 +297,9 @@
   ui("archive").onchange = () => { message(); controls(); };
   ui("item").onchange = showResources;
   ui("history").onchange = () => message();
+  ui("categories").addEventListener("invalid", event => {
+    event.target.closest("details").open = true;
+  }, true);
   tabs.forEach(tab => { tab.onclick = () => edit(tab.dataset.pane); });
   ui("back").onclick = () => plan ? edit(active) : dialog.close();
   ui("close").onclick = () => dialog.close();
@@ -221,7 +324,7 @@
       const msg = (op.kind === "undo" ? "已恢复" : "已保存") + "。备份编号 " + result.backup;
       await load(msg);
       try {
-        await refresh(op.kind === "undo" ? null : "urls", op.id);
+        await refresh(op.kind === "undo" ? null : op.kind === "categories" ? "categories" : "urls", op.id);
         message(msg, "done");
       } catch (err) {
         state = null;

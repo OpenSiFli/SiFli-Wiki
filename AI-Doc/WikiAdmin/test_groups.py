@@ -81,6 +81,22 @@ class LinkGroups(unittest.TestCase):
         for name, text in self.original.items():
             self.assertEqual(read(self.source / name), text, name)
 
+    def test_standalone_indexes_remain_grouped_and_editable(self):
+        files = ["_extra/data/products.json", "_extra/llms-products.txt", "_extra/llms.txt"]
+        dest = "https://wiki.sifli.com/docs/product-index.html"
+        for name in files:
+            body = json.dumps({"chinese": dest}) if name.endswith(".json") else "- Chinese: " + dest
+            (self.source / name).write_text(body, encoding="utf-8")
+        self.index = self.store.index()
+        refs = self.refs(dest)
+        self.assertEqual({r["page"] for r in refs}, set(files))
+        self.assertTrue(all(r["kind"] == "mirror" and r["key"] == dest for r in refs))
+        new = dest + "#products"
+        preview, _, after = self.store.plan(self.op(dest, new))
+        self.assertEqual(set(after), set(files))
+        self.assertTrue(all(new in s for s in after.values()))
+        self.assertIn("3 处", preview["title"])
+
     def test_multiple_formats_and_hash_removal(self):
         op = self.op(ZIP,NEXT)
         preview, _, after = self.store.plan(op)
@@ -124,6 +140,79 @@ class LinkGroups(unittest.TestCase):
             self.store.plan(dict(op,url="../index.md"))
         p = self.store.plan(dict(op,url=NEW.replace("DS1001","DS1002")))[0]
         self.assertTrue(any("编号" in a for a in p["alerts"]))
+
+    def test_bulk_one_occurrence_on_same_line_and_mirror(self):
+        op = self.op(OLD, NEW, ZH, INDEX)
+        page = self.refs(OLD, ZH)[0]
+        self.assertEqual(page["lines"], [3, 3])
+        op["ids"] = [page["id"] + ":1", self.refs(OLD, INDEX)[0]["id"]]
+        preview, _, after = self.store.plan(op)
+        self.assertIn("2 处", preview["title"])
+        self.assertEqual(after[ZH], self.original[ZH].replace("[备用](" + OLD, "[备用](" + NEW))
+        self.assertIn("A V1p1", after[INDEX])
+        self.assertEqual(self.original[ZH], read(self.source / ZH))
+        with self.assertRaises(ValueError):
+            self.store.save(dict(op, ids=[page["id"]]), preview["fingerprint"])
+        saved = self.store.save(op, preview["fingerprint"])
+        self.assertEqual(read(self.source / ZH), after[ZH])
+        self.commit(dict(action="restore", id=saved["id"]))
+        self.assertEqual(self.original[ZH], read(self.source / ZH))
+
+    def test_bulk_scoped_positions_and_stale_revision(self):
+        entry = "[用户手册](" + OLD + ")"
+        html = '<a href="' + OLD + '">用户手册</a>'
+        original = html + " " + entry + " " + entry + "\r\n" + entry
+        (self.source / ZH).write_bytes(original.encode())
+        self.index = self.store.index()
+        op = self.op(OLD, NEW, ZH)
+        base = op["ids"][0]
+        op["ids"] = [base + ":3", base + ":1"]
+        preview, _, after = self.store.plan(op)
+        changed = entry.replace(OLD, NEW)
+        self.assertIn("2 处", preview["title"])
+        self.assertEqual(after[ZH], html + " " + changed + " " + entry + "\r\n" + changed)
+        with self.assertRaises(ValueError):
+            self.store.save(dict(op, ids=[base + ":0", base + ":1"]), preview["fingerprint"])
+        (self.source / ZH).write_bytes(("# 标题\n" + original).encode())
+        with self.assertRaises(ValueError):
+            self.store.save(op, preview["fingerprint"])
+
+    def test_bulk_reject_invalid_occurrences(self):
+        op = self.op(OLD, NEW, ZH)
+        base = op["ids"][0]
+        bad = [[base + s] for s in (":", ":01", ":-1", ":+1", ":2", ":0:1", ":1.0", ":0 ")]
+        bad += [[base + ":0", base + ":0"], [base + ":1", base], [base, base + ":0"], [[]], [None]]
+        bad += [[self.refs(OLD, name)[0]["id"] + ":0"] for name in (EN, INDEX, FIRMWARE)]
+        for ids in bad:
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                self.store.plan(dict(op, ids=ids))
+        tool = self.op(ZIP, NEXT, TOOLS)
+        with self.assertRaises(ValueError):
+            self.store.plan(dict(tool, ids=[tool["ids"][0] + ":0"]))
+
+    def test_manual_kind_warning_only_for_selected_links(self):
+        old = "https://wiki.sifli.com/docs/product-index.html"
+        for lang, labels in [(ZH, ["芯片规格书", "用户手册", "芯片简介"]),
+                             (EN, ["Chip Datasheet", "User Manual", "Chip Introduction"])]:
+            original = "\n".join(f"- [SF32LB57x {label}]({old})" for label in labels)
+            (self.source / lang).write_bytes(original.encode())
+            self.index = self.store.index()
+            op = self.op(old, NEW, lang)
+            preview, _, after = self.store.plan(op)
+            self.assertEqual(after[lang], original.replace(old, NEW))
+            self.assertEqual(len(preview["alerts"]), 2)
+            for line, expected in ((2, "UM"), (3, "PB")):
+                alert = preview["alerts"][line - 2]
+                for value in (lang, f"第 {line} 行", labels[line - 1], expected, "DS1001"):
+                    self.assertIn(value, alert)
+            base = op["ids"][0]
+            ds_only = dict(op, ids=[base + ":0"])
+            self.assertEqual(self.store.plan(ds_only)[0]["alerts"], [])
+            for kind in ["UM", "PB"]:
+                other = dict(ds_only, url=NEW.replace("DS", kind))
+                alert, = self.store.plan(other)[0]["alerts"]
+                self.assertIn("DS", alert)
+                self.assertIn("第 1 行", alert)
 
     def test_hidden_and_definition_only(self):
         self.assertTrue(self.refs(OLD,"zh_CN/hidden.md")[0]["excluded"])

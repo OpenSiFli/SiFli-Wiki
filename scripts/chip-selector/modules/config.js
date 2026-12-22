@@ -1,92 +1,83 @@
 "use strict";
-// Filter definitions and compatibility limits. No chip specifications belong here.
-function createConfig(DATA) {
-  const MAX_COMPARE = 8;
-  const peripheralKeys = DATA.peripherals.map((x) => x.key);
-  // The same groups drive the sidebar and part details.
-  const peripheralGroups = [
-    ["常用外设", ["SPI", "UART", "I2C", "I2S", "USBFS", "USBHS", "CAN", "GPIO", "PDM", "SDIO"]],
-    ["通信与显示", ["USB", "ISO7816", "LCD", "DCMI"]],
-    ["模拟与音频", ["ADC", "ADCCH", "SDADC", "COMP", "TEMP", "AUDIOADC", "AUDIODAC"]],
-    ["定时器与任务控制", ["PWM", "GPTIM", "BTIM", "ATIM", "LPTIM", "RTC", "WDT", "IWDT", "PTM", "PTC"]],
-  ].map(([title, keys]) => ({title, items: keys.map(key => DATA.peripherals.find(x => x.key === key))}));
-  const quickKeys = peripheralGroups[0].items.map(x => x.key.toLowerCase() + "Min");
-  const memoryKeys = ["sramMin", "norMin", "psramMin"];
-  const peripheralFilterKeys = peripheralKeys.map(
-    (k) => k.toLowerCase() + "Min",
-  );
-  const numericKeys = [...memoryKeys, ...peripheralFilterKeys];
-  const defaultFilters = {
-    series: "any",
-    memoryUnit: "MB",
-    search: "",
-    bluetooth: "any",
-    btVersion: "any",
-    i2sMode: "any",
-    coremark: "0",
-    package: "any",
-    voltage: "any",
-    display: "any",
-    usbRole: "any",
-    ...Object.fromEntries(numericKeys.map((k) => [k, "0"])),
-    includeUnknown: false,
-  };
-  const filterKeys = Object.keys(defaultFilters);
-  const labels = {
-    series: "芯片系列",
-    memoryUnit: "容量单位",
-    search: "搜索",
-    bluetooth: "蓝牙",
-    btVersion: "蓝牙版本",
-    i2sMode: "I²S 模式",
-    coremark: "CoreMark",
-    package: "封装",
-    voltage: "供电",
-    display: "显示接口",
-    usbRole: "USB 角色",
-    sramMin: "SRAM 最小容量",
-    norMin: "NOR Flash 最小容量",
-    psramMin: "PSRAM 最小容量",
-    includeUnknown: "包含未录入参数",
-  };
-  for (const p of DATA.peripherals) {
-    labels[p.key] = p.label;
-    labels[p.key.toLowerCase() + "Min"] = p.label + " 下限";
+// The published catalog controls which inputs, detail rows and export columns exist.
+function createConfig(DATA, i18n) {
+  const { groups, filters, maxCompare: MAX_COMPARE, steps } = DATA.settings;
+  const translate = text => i18n ? i18n.t(text) : text;
+  function textFor(item, field = "label") {
+    const text = field === "name" && item.label ? item.label : item[field] ?? "";
+    return i18n?.language === "en" ? item[field === "note" ? "noteEn" : "en"] || translate(text) : text;
   }
-  const allowed = {
-    series: ["any", ...DATA.products.map((p) => p.id)],
-    memoryUnit: ["MB", "Mbit"],
-    bluetooth: ["any", "dual", "ble", "le"],
-    btVersion: ["any", ...new Set(DATA.products.map(p => p.btVersion))],
-    i2sMode: ["any", "slave", "tdm"],
-    coremark: ["0", "1000", "1500", "2000"],
-    package: ["any", "QFN", "BGA", ...DATA.packageOptions],
-    voltage: ["any", "1.8", "3.3", "lithium"],
-    display: ["any", "QSPI", "QSPI-DDR", "8080", "RGB", "MIPI", "JDI", "EPD"],
-    usbRole: ["any", "host", "device"],
-  };
-  const activeKeys = (filters) =>
-    filterKeys.filter(
-      (key) =>
-        !["includeUnknown", "memoryUnit"].includes(key) &&
-        String(filters[key]) !== String(defaultFilters[key]),
-    );
+  const enabled = filters.filter(f => f.enabled)
+    .map(f => ({...f, options:f.options?.filter(o => o.enabled && o.parts?.length !== 0)}))
+    .filter(f => !f.options || f.options.length);
+  const fields = new Map(enabled.map(f => [f.key, f]));
+  const peripheralKeys = DATA.peripherals.map(x => x.key);
+  const groupsFor = view => groups.map(g => ({
+    ...g, items: DATA.peripherals.filter(x => x.group === g.key && x[view]),
+  })).filter(g => g.items.length);
+  const peripheralGroups = groupsFor("filter");
+  const detailGroups = groupsFor("detail");
+  const compareCounts = DATA.peripherals.filter(x => x.compare);
+  const countId = x => x.key.toLowerCase() + "Min";
+  const quickKeys = peripheralGroups.filter(g => g.quick).flatMap(g => g.items.map(countId));
+  const memoryKeys = enabled.map(f => f.key).filter(key => Object.hasOwn(steps, key));
+  const peripheralFilterKeys = peripheralGroups.flatMap(g => g.items.map(countId));
+  const numericKeys = [...memoryKeys, ...peripheralFilterKeys];
 
+  // Disabled options and fields are excluded when restoring a saved or shared selection.
+  const allowed = {}, defaultFilters = {memoryUnit:"MB"};
+  const options = new Map();
+  for (const field of enabled) {
+    const key = field.key;
+    if (key === "search") defaultFilters[key] = "";
+    else if (key === "includeUnknown") defaultFilters[key] = false;
+    else if (memoryKeys.includes(key)) defaultFilters[key] = "0";
+    else {
+      const byValue = new Map(field.options.map(o => [o.value, o]));
+      options.set(key, byValue);
+      if (key === "memoryUnit") {
+        allowed[key] = [...byValue.keys()];
+        defaultFilters[key] = allowed[key][0];
+      } else {
+        defaultFilters[key] = key === "coremark" ? "0" : "any";
+        allowed[key] = [defaultFilters[key], ...byValue.keys()];
+      }
+    }
+  }
+  for (const key of peripheralFilterKeys) defaultFilters[key] = "0";
+  const filterKeys = [...fields.keys(), ...peripheralFilterKeys];
+  function labelFor(key) {
+    if (key === "search") return translate("搜索");
+    const field = fields.get(key);
+    if (field) return textFor(field);
+    const item = DATA.peripherals.find(x => x.key === key || countId(x) === key);
+    if (!item) return key;
+    return textFor(item) + (item.key === key ? "" : " " + translate("下限"));
+  }
+  const activeKeys = filters => filterKeys.filter(key =>
+    !["includeUnknown", "memoryUnit"].includes(key) && filters[key] != null &&
+    String(filters[key]) !== String(defaultFilters[key]));
+
+  // Do not reintroduce a removed count through an identically named legacy spec.
+  const counts = new Map(DATA.peripherals.map(x => [x.key, x]));
+  const countNames = new Set(["GPIO", "USBFS", "USBHS", ...peripheralKeys,
+    ...DATA.products.flatMap(p => Object.keys(p.peripheralCounts))]);
+  const specsFor = view => DATA.categories.filter(g => g[view] !== false).map(g => ({
+    ...g, specs: g.specs.filter(s => s[view] !== false &&
+      (g.name !== "外设" || !countNames.has(s.name) || counts.get(s.name)?.[view])),
+  })).filter(g => g.specs.length);
+  const detailSpecs = specsFor("detail"), compareSpecs = specsFor("compare");
+  const comparisonGroups = ["重点参数", "全部参数", "蓝牙与接口", "料号与存储", "系列概览",
+    ...(compareCounts.length ? ["外设数量"] : []), ...compareSpecs.map(g => g.name), "资料与核对"];
+  function groupLabel(name) {
+    const item = compareSpecs.find(g => g.name === name);
+    return item ? textFor(item, "name") : translate(name);
+  }
   return {
-    MAX_COMPARE,
-    peripheralGroups,
-    quickKeys,
-    comparisonGroups: ["重点参数", "全部参数", "蓝牙与接口", "料号与存储", "系列概览", "外设数量",
-      ...DATA.categories.map(g => g.name), "资料与核对"],
-    peripheralKeys,
-    memoryKeys,
-    peripheralFilterKeys,
-    numericKeys,
-    defaultFilters,
-    filterKeys,
-    labels,
-    allowed,
-    activeKeys,
+    MAX_COMPARE, steps, fields, options, textFor, labelFor, groupLabel,
+    peripheralGroups, detailGroups, compareCounts, detailSpecs, compareSpecs,
+    quickKeys, comparisonGroups, peripheralKeys, memoryKeys, peripheralFilterKeys,
+    numericKeys, defaultFilters, filterKeys, allowed, activeKeys,
   };
 }
 module.exports = { createConfig };

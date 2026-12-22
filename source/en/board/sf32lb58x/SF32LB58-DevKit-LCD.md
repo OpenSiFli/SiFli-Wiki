@@ -655,9 +655,9 @@ Obtain the development board:
 
 ## Related Documents
 
-- [SF32LB58x Chip Datasheet](https://wiki.sifli.com/silicon/index.html)
-- [SF32LB58x User Manual](https://wiki.sifli.com/silicon/index.html)
-- [SF32LB58-MOD Datasheet](https://wiki.sifli.com/silicon/index.html)
+- [SF32LB58x Chip Datasheet](https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-Datasheet%20V1p8p9.pdf)
+- [SF32LB58x User Manual](https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-User%20mannual%20V0p4p6.pdf)
+- [SF32LB58-MOD Datasheet (Chinese)](https://downloads.sifli.com/user%20manual/DS5802-SF32LB58-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p1.pdf)
 - [SF32LB58-MOD Design Drawings](https://downloads.sifli.com/hardware/files/documentation/SF32LB58-MOD-V1.0.1.zip?)
 - [SF32LB58-DevKit-LCD Design Drawings](https://downloads.sifli.com/hardware/files/documentation/SF32LB58-DevKit-LCD-V1.0.1.zip?)
 - [SF32LB58-DevKit-LCD Design Drawings - LCEDA Project](https://downloads.sifli.com/hardware/files/documentation/ProPrj_SF32LB58-DevKit-LCD_2025-09-24.epro?)

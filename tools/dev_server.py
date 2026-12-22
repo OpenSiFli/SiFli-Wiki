@@ -87,16 +87,16 @@ def snapshot() -> float:
     return latest
 
 
-def watch_english(stop: threading.Event) -> None:
-    last = snapshot()
+def watch_english(stop: threading.Event, last: float | None = None) -> None:
+    if last is None:
+        last = snapshot()
     while not stop.wait(POLL_SECONDS):
         current = snapshot()
         if current > last:
+            # 保留构建开始前的时间戳。构建期间保存的文件留给下一轮处理。
             last = current
             log("[英文站] 检测到修改，正在重建…")
             build_english()
-            # 构建过程本身不会写入受监视目录，这里再取一次快照避免重复触发
-            last = max(last, snapshot())
 
 
 def main() -> int:
@@ -125,8 +125,9 @@ def main() -> int:
 
     if not args.no_en:
         log("正在构建英文站（首次约 20-30 秒）…")
+        initial = snapshot()
         build_english()
-        watcher = threading.Thread(target=watch_english, args=(stop,), daemon=True)
+        watcher = threading.Thread(target=watch_english, args=(stop, initial), daemon=True)
         watcher.start()
 
     base = f"http://{args.host}:{args.port}"

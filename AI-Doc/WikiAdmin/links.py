@@ -72,8 +72,10 @@ def checked_url(value, *, https_only=False):
 def classify(url):
     target = urlsplit(url)
     path = unquote(target.path).lower()
-    if path.endswith((".zip", ".7z", ".tar.gz", ".rar", ".exe", ".bin", ".hex", ".apk")):
+    if path.endswith((".zip", ".7z", ".tar.gz", ".rar", ".exe", ".bin", ".hex", ".apk", ".epro2")):
         return "下载"
+    if target.hostname == "downloads.sifli.com" and path.rstrip("/").endswith("/user manual"):
+        return "文档"
     if not target.scheme or target.hostname in ("docs.sifli.com", "wiki.sifli.com") or \
             path.endswith((".md", ".rst", ".pdf", ".docx", ".xlsx", ".pptx", ".doc", ".xls")):
         return "文档"
@@ -119,14 +121,20 @@ def positions(text, rst):
         for pattern in patterns:
             for match in pattern.finditer(line):
                 start, end = match.span("url")
-                if any(start < b and end > a for a, b in taken):
+                if any(start < b and end > a for a, b, _, _ in taken):
                     continue
                 url = text[begin + start:begin + end]
                 if not url or url.startswith(("mailto:", "tel:", "data:")):
                     continue
-                taken.append((start, end))
                 label = match.groupdict().get("label", "").strip()
-                yield begin + start, begin + end, number, url, label
+                if pattern is HTML_LINK:
+                    caption = re.match(r"[^>]*>(.*?)</a>", line[match.end():], re.I)
+                    if caption:
+                        label = re.sub("<[^>]+>", "", caption[1]).strip()
+                taken.append((start, end, url, label))
+        # Number occurrences in source order even when a line mixes HTML and Markdown.
+        for start, end, url, label in sorted(taken):
+            yield begin + start, begin + end, number, url, label
 
 
 def read(path):
@@ -287,13 +295,9 @@ def document_refs(page, text, docs):
     title, sections = page_context(text, rst, page)
     found = {}
     for start, end, line, url, label in positions(text, rst):
-        section, card, raw = sections[line]
+        section, card, _ = sections[line]
         if label == ":link:":
             label = card or section
-        if not label:
-            match = re.search(r'<a\b[^>]*href\s*=\s*["\']' + re.escape(url) + r'["\'][^>]*>(.*?)</a>', raw, re.I)
-            if match:
-                label = re.sub("<[^>]+>", "", match[1]).strip()
         if url not in found:
             found[url] = link_item(page, url, label, docs, title=title, section=section,
                                    preview=page_url(page), kind="page", parts=[])
@@ -344,13 +348,12 @@ def mirror_spans(name, text):
         yield match.start(), match.end(), text.count("\n", 0, match.start())+1, match[0], ""
 
 
-def mirror_refs(name, text, active):
+def mirror_refs(name, text):
+    # Index entries remain editable even after the last article switches to a direct PDF.
     entries = {}
     for _, _, line, url, _ in mirror_spans(name, text):
-        if canonical_external(url) not in active:
-            continue
         if url not in entries:
-            entries[url] = link_item(name, url, "下载索引" if "downloads" in name else "站点索引",
+            entries[url] = link_item(name, url, "下载索引" if "downloads" in name else "AI 检索索引",
                                      (), kind="mirror", title=Path(name).name)
         entries[url]["lines"].append(line)
     return list(entries.values())
@@ -384,6 +387,60 @@ def check_manual_change(old, new, alerts):
         alerts.append(f"手册编号或语言已改变（{src[0]} {src[1]} → {dest[0]} {dest[1]}），请核对替换范围。")
     elif tuple(map(int, re.split("[p.]", dest[2]))) < tuple(map(int, re.split("[p.]", src[2]))):
         alerts.append("新地址中的手册版本比原版本低，请确认是否需要回退。")
+
+
+MANUAL_LABELS = {
+    "PB": re.compile(r"(?:芯片|产品)简介|\b(?:product\s+brief|chip\s+(?:introduction|overview))\b", re.I),
+    "UM": re.compile(r"用户手册|\buser(?:'s)?\s+manual\b", re.I),
+    "DS": re.compile(r"(?:技术)?规格书|\bdata\s*sheet\b", re.I),
+}
+
+
+def check_manual_labels(refs, url, alerts):
+    filename = unquote(posixpath.basename(urlsplit(url).path))
+    target = re.match(r"((?:DS|UM|PB)\d{4})(?!\d).*\.pdf$", filename, re.I)
+    if not target:
+        return
+    code = target[1].upper()
+    for ref in refs:
+        for part in ref.get("parts", ()):
+            label = part["label"]
+            kinds = [kind for kind, pattern in MANUAL_LABELS.items() if pattern.search(label)]
+            if len(kinds) == 1 and kinds[0] != code[:2]:
+                alerts.append(f"{ref['page']} 第 {part['line']} 行「{label}」通常对应 {kinds[0]}，"
+                              f"新链接为 {code}，请确认手册类型。")
+
+
+def bulk_refs(links, ids, key):
+    """Bare IDs select every occurrence. An ID with :n selects just its n-th page link."""
+    ensure(isinstance(ids, list) and ids, "请勾选要更新的位置。")
+    by_id = {r["id"]: r for r in links if r["key"] == key}
+    selected = {}
+    for token in ids:
+        ensure(isinstance(token, str), "无效的引用位置。")
+        base, sep, suffix = token.partition(":")
+        ref = by_id.get(base)
+        ensure(ref, "引用位置已变化，或选择的链接目标不同。请重新扫描。")
+        if sep:
+            ensure(ref["kind"] == "page" and len(ref["parts"]) > 1 and
+                   re.fullmatch(r"0|[1-9][0-9]{0,8}", suffix) and int(suffix) < len(ref["parts"]),
+                   "引用序号无效，请重新扫描。")
+            numbers = selected.setdefault(base, set())
+            ensure(numbers is not None and int(suffix) not in numbers, "引用位置重复，请重新选择。")
+            numbers.add(int(suffix))
+        else:
+            ensure(base not in selected, "引用位置重复，请重新选择。")
+            selected[base] = None
+    result = []
+    for base, ref in by_id.items():
+        if base not in selected:
+            continue
+        numbers = selected[base]
+        if numbers is not None:
+            parts = [ref["parts"][i] for i in sorted(numbers)]
+            ref = dict(ref, occurrences=numbers, parts=parts, lines=[p["line"] for p in parts])
+        result.append(ref)
+    return result
 
 
 def dated(text):
@@ -487,8 +544,17 @@ def apply_targets(name, text, refs, changes, alerts, sha=""):
             checked_url(target)
             ensure(target.lower().startswith(("https://","http://")), "站点索引需要完整网址。")
     spans = mirror_spans(name, text) if mirror else positions(text, name.endswith(".rst"))
-    hits = [(a, b, old) for a,b,_,old,_ in spans if old in mapping]
-    ensure(set(mapping) == {old for _,_,old in hits}, f"{name} 引用已变化，请重新扫描。")
+    by_url = {ref["url"]: [] for ref in refs}
+    for a, b, _, old, _ in spans:
+        if old in by_url:
+            by_url[old].append((a, b, old))
+    hits = []
+    for ref in refs:
+        candidates = by_url[ref["url"]]
+        numbers = ref.get("occurrences", range(len(candidates)))
+        ensure(len(numbers) == len(ref["lines"]) and all(i < len(candidates) for i in numbers),
+               f"{name} 引用已变化，请重新扫描。")
+        hits.extend(candidates[i] for i in numbers)
     for start,end,old in sorted(hits, reverse=True):
         new = mapping[old]
         if text[start-1:start] == "'":
@@ -549,9 +615,8 @@ class Catalogue:
                         ref["preview"] = None
                         ref["excluded"] = True
                 links.extend(refs)
-        active = {item["key"] for item in links}
         for name,text in mirrors.items():
-            links.extend(mirror_refs(name, text, active))
+            links.extend(mirror_refs(name, text))
         return {"links": links, "pages": pages, "titles": titles, "firmware": firmware,
                 "firmwarePage": FIRMWARE, "tools": tools, "toolPage": TOOLS, "history": self.history()}
 
@@ -585,12 +650,7 @@ class Catalogue:
             title = "恢复 " + record["date"] + " 的修改前备份"
         elif action == "bulk":
             index = self.index()
-            ids = operation["ids"]
-            ensure(isinstance(ids, list) and ids and len(ids) == len(set(ids)), "请勾选要更新的位置。")
-            selected = set(ids)
-            matches = [r for r in index["links"] if r["id"] in selected]
-            ensure(len(matches) == len(ids) and all(r["key"] == operation["key"] for r in matches),
-                   "引用位置已变化，或选择的链接目标不同。请重新扫描。")
+            matches = bulk_refs(index["links"], operation.get("ids"), operation["key"])
             url = checked_url(operation["url"])
             if len({posixpath.dirname(r["page"]) for r in matches}) > 1 or (
                     len({r["page"] for r in matches}) > 1 and not urlsplit(url).path):
@@ -601,6 +661,7 @@ class Catalogue:
             changes = {r["id"]: url for r in matches if r["url"] != url}
             if changes:
                 check_manual_change(matches[0]["url"], url, alerts)
+                check_manual_labels((r for r in matches if r["id"] in changes), url, alerts)
             counts = 0
             for name in dict.fromkeys(r["page"] for r in matches if r["id"] in changes):
                 text = original(name)
