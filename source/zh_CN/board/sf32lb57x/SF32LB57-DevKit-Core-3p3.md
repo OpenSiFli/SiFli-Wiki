@@ -335,7 +335,7 @@ SF32LB57-DevKit-Core-3p3是基于思澈科技SF32LB57ZUN3N6或SF32LB57ZUN7N6芯�
 
 ## 6. 相关文档
 
-- [SF32LB57X芯片技术规格书](https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf)
+- [SF32LB57X芯片技术规格书](https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf)
 - [SF32LB57X用户手册](https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf)
 - [SF32LB57-DevKit-Core-3p3设计图纸](https://downloads.sifli.com/hardware/files/documentation/SF32LB57-DevKit-Core-3p3-V100_2026-10-25.zip)
 - [显示屏转接板制作指南](../sf32lb52x/SF-DevKit-LCM-Adapter.md)（制作方法参考，接线请以本页的 16 针 FPC 接口定义为准）
