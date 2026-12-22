@@ -43,12 +43,49 @@ test("An internal record never reaches the public catalog, bundle or bilingual g
   }
 });
 
+test("An edit changes only its column and a guide-only part can be added without duplication", () => {
+  const p = source.products.find(f => f.id === "52");
+  const part = p.orderingParts[0];
+  const number = "SF32LB520U36";
+  const header = text => text.split(/\r?\n/).find(s => /^Part #.*520U36/.test(s));
+  const edit = {action:"edit",series:p.id,number:part.number,part:{...part, gpio:part.gpio + 1}};
+  const edited = apply(init,edit);
+  assert(!edited.html.includes(number));
+  assert.throws(() => apply(init,{action:"add",series:p.id,part:{...part,number,wiki:true}}),/内部料号/);
+  const added = apply(edited,{action:"add",series:p.id,part:{...part,number}});
+  for (const lang of ["zh","en"]) {
+    const original = init[lang].split(/\r?\n/);
+    const changed = edited[lang].split(/\r?\n/).filter((row,i) => row !== original[i]);
+    assert.equal(changed.length,1);
+    assert.match(changed[0], /GPIOs\s*\|\s*44\s*\|\s*45\s*\|/);
+    assert.equal(header(edited[lang]),header(init[lang]));
+    assert.equal(header(added[lang]).match(/520U36/g).length,1);
+    assert.throws(() => apply({...init,[lang]:init[lang].replace("525UC6","520U36")},edit), /型号指南/);
+  }
+});
+
+test("Guide columns handle deletion, re-adding and parts outside the historical recommendation list", () => {
+  const p = source.products.find(f => f.id === "57");
+  const absent = p.orderingParts.find(x => x.number.endsWith("570VN7N6"));
+  const op = {action:"edit",series:p.id,number:absent.number,part:{...absent,gpio:57}};
+  const edited = apply(init,op);
+  const part = p.orderingParts[0];
+  const deleted = apply(edited,{action:"delete",series:p.id,number:part.number});
+  const restored = apply(deleted,{action:"add",series:p.id,part});
+  for (const lang of ["zh","en"]) {
+    assert.equal(edited[lang],init[lang]);
+    assert(!deleted[lang].includes(part.number.slice(6)));
+    assert.equal(restored[lang].split(part.number).length,2);
+    assert(restored[lang].includes('src="silicon.png"'));
+  }
+});
+
 test("Reject duplicate parts, stale tables, invalid counts, storage and voltage", () => {
   const p = source.products.find(f => f.id === "57");
   const part = p.orderingParts[0];
   const op = {action:"edit",series:p.id,number:part.number};
   assert.throws(() => apply(init,{action:"add",series:p.id,part}), /已存在/);
-  assert.throws(() => apply({...init,en:init.en.replace(part.number,"gone")}, {...op,part:{...part,gpio:42}}));
+  assert.throws(() => apply({...init,en:init.en.replace(part.number.slice(6),"gone")}, {...op,part:{...part,gpio:42}}), /型号指南/);
   for (const patch of [{voltage:[4,3]}, {gpio:-1}, {slots:[]}, {peripheralCounts:{UART:-1}}, {number:"SF32LB57XTEST"}])
     assert.throws(() => apply(init,{...op,part:{...part,...patch}}));
   const invalid = structuredClone(source);

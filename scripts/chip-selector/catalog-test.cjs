@@ -14,7 +14,7 @@ const catalog = createCatalog(data, config, () => ({ sort: "series", filters: co
 const find = filters => catalog.results({ ...config.defaultFilters, ...filters }).flatMap(r => r.matches);
 const ids = filters => find(filters).map(r => r.part.number).sort();
 
-test("Both guides and the selector agree on full SF32LB part numbers and ordering sources", () => {
+test("The public selector and both guides agree on shared part numbers", () => {
   const all = ids({});
   const source = require("./catalog.json");
   const {verifyGuide} = require("./guides.cjs");
@@ -120,7 +120,7 @@ test("FS and HS count distinct controllers, with legacy speed and role filtering
   assert.deepEqual(ids(store.sanitize({filters:{usb:"FS"}}).filters),ids({}));
 });
 
-test("Family sources follow the bilingual Wiki index without pinning manual revisions", () => {
+test("Family sources use the Wiki index and both guides retain the numbering rules and comparison chart", () => {
   for (const lang of ["zh","en"]) {
     const anchors = new Set();
     for (const p of data.products) {
@@ -132,7 +132,10 @@ test("Family sources follow the bilingual Wiki index without pinning manual revi
       anchors.add(url.hash);
     }
     const guide = readFileSync(resolve(__dirname, "../../source", lang === "en" ? "en" : "zh_CN", "silicon/芯片型号指南.md"), "utf8");
-    assert.doesNotMatch(guide, /(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i);
+    assert.match(guide, /^## .*SF32LB5xyZxYx6/m);
+    assert.equal(guide.match(/^Part #\s*\|/gm).length,6);
+    assert.match(guide, /<img src="silicon\.png"/);
+    assert.doesNotMatch(guide, /接口与蓝牙版本说明|Interfaces and Bluetooth versions|草稿|\bdraft\b/i);
   }
   assert.doesNotMatch(JSON.stringify(data), /(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i);
 });
