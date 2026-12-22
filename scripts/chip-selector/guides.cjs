@@ -1,106 +1,107 @@
 "use strict";
-// Only change rows owned by the SF32LB catalog. Leave the surrounding prose,
+// Only change columns owned by the SF32LB catalog. Leave the surrounding prose,
 // diagrams, headings and manual Markdown intact.
 const assert = require("node:assert/strict");
 
-const tableRow = cells => "| " + cells.join(" | ") + " |";
 const boot = name => name === "MPI5" || name === "QSPI1-L";
 function slotLabel({name, type, mb}) {
   if (!type) return "—";
   const size = mb < 1 ? mb * 1024 + " KB" : mb + " MB";
   return boot(name) ? size : size + " " + type;
 }
-function partRow(x) {
-  const model = x.number;
-  const cells = x.slots.map(slotLabel);
-  switch (x.number.slice(6,8)) {
-    case "52": {
-      const v = [...new Set(x.voltage)].join("–") + " V";
-      return tableRow([model, v === "1.8 V" ? "**1.8 V**" : v, x.ioVoltage + " V", x.gpio, ...cells]);
-    }
-    case "55":
-    case "56":
-      return tableRow([model, x.package, x.hcpuGpio + " + " + (x.gpio - x.hcpuGpio), ...cells]);
-    case "57":
-      return tableRow([model, x.package, x.packageDimensionsMM.replaceAll("×"," × "), x.gpio, ...cells]);
-    case "58":
-      return tableRow([model, ...cells]);
-    default: throw Error("该系列尚无型号指南表格。");
-  }
-}
 
-function summaryRows(p, en, lines) {
-  // The guide owns the last column. Preserve it when splitting or merging rows.
-  // All three 55x models share a datasheet. Keep 52x/52X and 57x/57X distinct.
-  const family = p.id === "55" ? "SF32LB55" : p.name;
-  const row = lines.find(s => s.startsWith("| " + family) && /^\| SF32LB\w{3}(?: · \w+)? \| /.test(s));
-  const ref = row?.match(/\| (\[[^\]]+\]\(https:\/\/[^\s)]+\)) \|$/)?.[1];
-  assert(ref, "请检查型号指南的规格书列 " + p.name);
-  const mode = p.btMode === "le" ? "BLE" : en ? "Dual mode" : "双模";
-  const clock = en ? {master:"Master only", both:"Master / slave", tdm:"Master / slave + TDM"}
-    : {master:"仅主模式", both:"主 / 从", tdm:"主 / 从 + TDM"};
-  const groups = new Map();
-  for (const x of p.orderingParts) {
-    const label = p.id === "55" ? x.number.slice(0,9) : p.name;
-    if (!groups.has(label)) groups.set(label, []);
-    const values = {...p.peripheralCounts, ...x.peripheralCounts};
-    const get = k => values[k] ?? (en ? "Not recorded" : "未录入");
-    groups.get(label).push({part:x.number, cells:[mode + " " + p.btVersion, get("I2C"), get("I2S"),
-      clock[p.i2sMode], get("UART"), get("SPI"), get("PDM"), p.usb, ref]});
-  }
-  // Split a family into explicitly labelled parts if their interface counts differ.
-  return [...groups].flatMap(([label, entries]) => {
-    const first = tableRow([label, ...entries[0].cells]);
-    return entries.every(x => tableRow([label, ...x.cells]) === first)
-      ? [first] : entries.map(x => tableRow([label + " · " + x.part, ...x.cells]));
-  });
-}
-
-// These published guide entries are maintained independently of the selector.
-// A part listed in the catalog always goes through full row validation.
+// The historical guide lists selected models by column, usually without SF32LB.
+// Both 52 supplies share one table, while the two 57 supplies have separate ones.
 const guideOnly = new Set([
-  "SF32LB520U36", "SF32LB523LUB6", "SF32LB52BU36", "SF32LB52BU56", "SF32LB52EUB6", "SF32LB52GUC6",
-  "SF32LB560UNN26", "SF32LB561UBN26", "SF32LB56WUND26",
-  "SF32LB585V5E56",
+  "520U36", "52BU36", "52BU56", "52EUB6", "52GUC6", "560UNN26", "561UBN26",
+  "56WUND26", "585V5E56", "SS6600A8",
 ]);
-const rowNumber = row => row.split(" | ", 1)[0].slice(2);
+const short = number => number.trim().replace(/^SF32LB/, "");
+const series = n => n === "SS6600A8" ? "55" : /^57[A-Z]/.test(n) ? "57X" : n.slice(0,2);
+const label = row => row[0].trim().replace(/\s+(?:Boot )?SiP$/, "");
 
-function verifyGuide(text, catalog, en) {
-  const independent = new Set(guideOnly);
-  for (const p of catalog.products)
-    for (const x of p.orderingParts) independent.delete(x.number);
-  // Exempt at most one row per guide-only number. Duplicates remain mismatches.
-  const rows = text.split(/\r?\n/).filter(row =>
-    row.startsWith("| SF32LB") && !independent.delete(rowNumber(row)));
-  const expected = catalog.products.flatMap(p => [...summaryRows(p,en,rows), ...p.orderingParts.map(partRow)]);
-  const mismatch = expected.find(row => !rows.includes(row)) ?? rows.find(row => !expected.includes(row));
-  assert(!mismatch && rows.length === expected.length,
-    (en ? "英文" : "中文") + "型号指南与选型数据不一致，请先核对 " + (mismatch?.split("|")[1] || "重复行"));
+function tables(lines, en) {
+  const result = new Map();
+  const error = (en ? "英文" : "中文") + "型号指南的料号表格式异常";
+  for (let i = 0; i < lines.length; i++) {
+    if (!/^Part #\s*\|/.test(lines[i])) continue;
+    const start = i, rows = [];
+    while (lines[i]?.includes("|")) rows.push(lines[i++].split("|"));
+    const names = rows[0].slice(1).map(short);
+    const id = series(names[0]);
+    assert(!result.has(id) && names.every(n => series(n) === id) && new Set(names).size === names.length, error);
+    assert(rows.every(r => r.length === names.length + 1) && label(rows.at(-1)) === "Temperature", error);
+    result.set(id, {start, rows, names});
+  }
+  assert(result.size === 6, error);
+  return result;
 }
 
-function updateGuide(text, en, prev, next, before, after) {
+function fields(x) {
+  if (!x) return {};
+  const values = {
+    "Part #":x.number, Package:x.package, Sizes:x.packageDimensionsMM.replaceAll("×","x") + " mm",
+    Pitch:x.packagePitchMM + "mm", "\\# of GPIOs":x.gpio,
+    "HCPU GPIOs":x.hcpuGpio, "LCPU GPIOs":x.hcpuGpio == null ? null : x.gpio-x.hcpuGpio,
+    "AON GPO":x.gpo, "Display Interface":x.display, "I/O Voltage":x.ioVoltage && x.ioVoltage + "V",
+    "Power Supply":[...new Set(x.voltage)].join("~") + "V",
+  };
+  for (const {name, type, mb} of x.slots)
+    values[name] = type ? (mb < 1 ? mb*1024 + "KB" : mb + "MB") + " " + type : "n/a";
+  return values;
+}
+
+function verifyGuide(text, catalog, en, hidden = {}) {
+  const parts = new Map(catalog.products.flatMap(p => p.orderingParts.map(x => [short(x.number),x])));
+  const internal = new Set(Object.values(hidden).flat().map(x => short(x.number)));
+  const error = (en ? "英文" : "中文") + "型号指南与选型数据不一致，请先核对 ";
+  for (const {rows,names} of tables(text.split(/\r?\n/),en).values()) {
+    const columns = new Map(rows.map(r => [label(r),r]));
+    names.forEach((name,i) => {
+      const part = parts.get(name);
+      assert(!internal.has(name), "型号指南仍引用内部料号 " + name);
+      if (!part) return assert(guideOnly.has(name), error + name);
+      parts.delete(name);
+      const values = fields(part);
+      const keys = part.hcpuGpio != null ? ["HCPU GPIOs","LCPU GPIOs"]
+        : series(name) === "58" ? ["AON GPO"] : ["\\# of GPIOs"];
+      for (const key of [...keys,...part.slots.map(s => s.name)]) {
+        const cell = columns.get(key)?.[i+1].trim();
+        // The restored table lists 1 MB for this boot slot. Keep it until edited.
+        if (name === "566VCB36" && key === "MPI5" && cell === "1MB NOR" && values[key] === "512KB NOR") continue;
+        assert.equal(cell, String(values[key] ?? "—"), error + name + " " + key);
+      }
+    });
+  }
+  // This part was not in the historical list of recommended 57x models.
+  parts.delete("570VN7N6");
+  assert(!parts.size, error + parts.keys().next().value);
+}
+
+function updateGuide(text, en, before, after) {
   const nl = text.includes("\r\n") ? "\r\n" : "\n";
   const lines = text.split(nl);
-  const oldSummary = summaryRows(prev,en,lines), i = lines.indexOf(oldSummary[0]);
-  assert(i >= 0 && oldSummary.every((line,j) => line === lines[i+j]), "请检查型号指南的系列汇总表。");
-  lines.splice(i,oldSummary.length,...summaryRows(next,en,lines));
-  if (before) {
-    const index = lines.indexOf(partRow(before));
-    assert(index >= 0, "找不到原料号行。");
-    lines.splice(index,1,...(after ? [partRow(after)] : []));
-  } else {
-    // If the operator adds a guide entry to the selector, update it in place.
-    const existing = guideOnly.has(after.number)
-      ? lines.findIndex(line => line.startsWith("| SF32LB") && rowNumber(line) === after.number) : -1;
-    if (existing >= 0) {
-      lines[existing] = partRow(after);
-      return lines.join(nl);
-    }
-    const numbers = new Set(prev.orderingParts.map(x => x.number));
-    const index = lines.findLastIndex(line => line.startsWith("| ") && numbers.has(line.split(" ")[1]));
-    assert(index >= 0, "找不到系列表格。");
-    lines.splice(index + 1, 0, partRow(after));
+  const name = short((before || after).number);
+  const {start,rows,names} = tables(lines,en).get(series(name));
+  const col = names.indexOf(name) + 1;
+  if (before && !col) {
+    assert(name === "570VN7N6", "型号指南找不到原料号 " + name);
+    if (!after || after.number === before.number) return text;
   }
+  const old = fields(col ? before : null), current = fields(after);
+  rows.forEach((row,i) => {
+    const key = label(row);
+    const value = i === 1 ? "-:" : current[key] ?? "—";
+    if (!after) row.splice(col,1);
+    else if (!col) row.push(i === 1 ? value : " " + value);
+    else if (i !== 1 && (before ? old[key] !== current[key] : current[key] != null)) {
+      // Keep the original padding and untouched manual cells on an edit.
+      const width = row[col].length;
+      row[col] = " " + value;
+      if (col < row.length-1) row[col] = row[col].padEnd(width);
+    }
+    lines[start+i] = row.join("|");
+  });
   return lines.join(nl);
 }
 module.exports = {boot, slotLabel, verifyGuide, updateGuide};
