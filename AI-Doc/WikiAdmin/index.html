@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SiFli Wiki 管理工作台</title>
+  <link rel="stylesheet" href="/admin.css">
+  <link rel="stylesheet" href="/demo-admin.css">
+  <link rel="stylesheet" href="/chip-admin.css">
+  <script src="/admin.js" defer></script>
+  <script src="/chip-admin.js" defer></script>
+  <script src="/demo-admin.js" defer></script>
+</head>
+<body>
+  <header><div class="frame row">
+    <strong><span>SiFli</span> Wiki 管理工作台</strong><span class="local">本机管理</span>
+    <button id="chip-manage" type="button" class="primary" aria-haspopup="dialog" aria-controls="chip-manager">芯片选型管理</button>
+    <span class="push site" id="site" role="status">正在检测预览站</span>
+    <button id="site-open" type="button">打开 Wiki ↗</button>
+    <button id="demo-open" class="flat" type="button">预览 Demo ↗</button>
+  </div></header>
+  <main class="frame">
+    <div class="row heading">
+      <div><h1>链接管理</h1><p>同一地址只需维护一次。点击页面名称定位链接，保存前可逐项核对。</p></div>
+      <div class="row push">
+        <button id="reload" type="button">重新扫描</button>
+        <button id="add" type="button" disabled>添加链接</button>
+        <button id="newTool" type="button" disabled>新增工具版本</button>
+        <button id="demo-manage" type="button" aria-haspopup="dialog" aria-controls="demo-manager">Demo 导入与资源</button>
+        <button id="release" type="button" class="primary" disabled>新增固件版本</button>
+      </div>
+    </div>
+    <div id="notice" role="status">正在读取页面与固件清单…</div>
+    <section class="panel">
+      <nav class="row" id="tabs" aria-label="链接分类"></nav>
+      <div id="filters" class="row">
+        <input id="query" type="search" placeholder="搜索手册编号、页面、网址、版本或板型" aria-label="搜索链接">
+        <select id="language" aria-label="来源页面语言">
+          <option value="">全部来源</option>
+          <option value="zh_CN">中文页面</option>
+          <option value="en">英文页面</option>
+          <option value="_static">共用清单和索引</option>
+        </select>
+        <select id="manual" aria-label="手册文件语言">
+          <option value="">全部文件</option><option>中文手册</option><option>英文手册</option>
+        </select>
+        <select id="page" aria-label="页面"><option value="">全部页面</option></select>
+        <label id="multiFilter" class="check"><input type="checkbox" id="multi">多处引用</label>
+        <button id="reset" class="flat" type="button">重置</button>
+      </div>
+      <div class="row summary" id="summary"><span id="summary-count"></span>
+        <select id="sort" aria-label="排序" class="push"><option value="default">默认顺序</option><option value="popular">引用最多</option><option value="name">按名称</option></select>
+      </div>
+      <div id="columns" class="grid columns"><span>名称与链接</span><span>引用位置</span><span>操作</span></div>
+      <div id="results"></div>
+      <div class="row foot">
+        <span id="count" aria-live="polite"></span>
+        <button id="prev" class="push">上一页</button><span id="pagenum"></span><button id="next">下一页</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="editor" aria-labelledby="title">
+    <form id="form">
+      <div class="row bar"><h2 id="title">编辑</h2><button class="push flat" type="button" id="close" aria-label="关闭">✕</button></div>
+      <div id="fields"></div>
+      <div id="changes" hidden></div>
+      <p id="error" role="alert" hidden></p>
+      <div class="row bar bottom">
+        <button type="button" id="cancel" class="push">取消</button>
+        <button class="primary" id="submit" type="submit">预览修改</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="demo-manager" aria-labelledby="demo-title">
+    <form id="demo-form">
+      <div class="row bar">
+        <h2 id="demo-title">Demo 导入与资源</h2>
+        <button class="push flat" type="button" id="demo-close" aria-label="关闭">✕</button>
+      </div>
+      <div id="demo-input">
+        <nav class="row" aria-label="Demo 操作">
+          <button type="button" data-pane="import" aria-pressed="true">导入管理包</button>
+          <button type="button" data-pane="urls" aria-pressed="false">资源链接</button>
+          <button type="button" data-pane="undo" aria-pressed="false">恢复备份</button>
+        </nav>
+        <section id="demo-import">
+          <label>选择本机的 .demo.zip 管理包
+            <input type="file" id="demo-archive" accept=".zip" aria-describedby="demo-help">
+          </label>
+          <p id="demo-help">包内包含 demo.json、中英文指南和文件校验清单，大小不超过 1 MiB。固件和工具包单独放在上传目录。导入后可在「资源链接」补齐下载地址。</p>
+        </section>
+        <section id="demo-urls" hidden>
+          <p id="demo-empty" hidden>还没有导入的 Demo。请先导入管理包。</p>
+          <div id="demo-resources">
+            <label>已导入的 Demo<select id="demo-item"></select></label>
+            <p>用 COSBrowser 上传下列文件，核对文件名和 SHA-256，再粘贴公开的 HTTPS 下载地址。可分批保存。留空会在 Wiki 显示待上传状态，清空已有地址会移除下载链接。</p>
+            <div id="demo-files" class="boards"></div>
+          </div>
+        </section>
+        <section id="demo-undo" hidden>
+          <p id="demo-no-backup" hidden>首次保存后会在这里显示备份。</p>
+          <label>选择要恢复的操作<select id="demo-history"></select></label>
+          <p>恢复前可查看受影响的页面和资源清单。此操作只影响本地 Wiki，COS 上的文件保持原样。</p>
+        </section>
+      </div>
+      <section id="demo-preview" hidden></section>
+      <div class="row bar bottom">
+        <p id="demo-message" role="status" aria-live="polite"></p>
+        <button type="button" id="demo-back" class="push">取消</button>
+        <button type="submit" id="demo-submit" class="primary">预览修改</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="chip-manager" aria-labelledby="chip-title">
+    <form id="chip-form" autocomplete="off">
+      <div class="row bar">
+        <h2 id="chip-title">芯片选型管理</h2>
+        <a class="push" href="/chip-selector" target="_blank" rel="noopener">打开选型工具 ↗</a>
+        <button type="button" class="flat" id="chip-close" aria-label="关闭芯片选型管理">✕</button>
+      </div>
+      <div id="chip-body">
+        <section id="chip-list">
+          <div class="row chip-filters">
+            <select id="chip-series" aria-label="筛选系列"></select>
+            <select id="chip-scope" aria-label="筛选展示范围">
+              <option value="">全部范围</option><option value="ds">公开</option><option value="wiki">仅工作台</option>
+            </select>
+            <input type="search" id="chip-query" placeholder="搜索料号、系列或封装" aria-label="搜索芯片">
+            <button type="button" id="chip-refresh">刷新</button>
+            <button type="button" id="chip-restore">恢复备份</button>
+            <button type="button" id="chip-add" class="primary">新增料号</button>
+          </div>
+          <p id="chip-count" aria-live="polite"></p>
+          <div class="chip-row chip-columns" aria-hidden="true">
+            <span>料号 / 系列</span><span>封装 / 引脚</span><span>合封存储</span><span>操作</span>
+          </div>
+          <div id="chip-results"></div>
+        </section>
+        <section id="chip-editor" hidden></section>
+        <section id="chip-preview" hidden></section>
+      </div>
+      <div class="row bar bottom">
+        <p id="chip-message" role="status" aria-live="polite"></p>
+        <button type="button" id="chip-back" class="push">关闭</button>
+        <button type="submit" class="primary" id="chip-submit" hidden>预览修改</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

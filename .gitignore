@@ -17,10 +17,43 @@ source/_ext/__pycache__/*.pyc
 *.py
 !/source/_ext/sifli_demo.py
 *.bat
+!/启动Wiki管理.bat
+!/同步英文.bat
+!/start_dev_gbk.bat
 *.yml
 
-# AI 审查资料与结果（仅本地使用，不入库）
-AI-Doc/
+# 仅共享工作台和翻译工具的源文件。内部资料、私有料号、备份和运行状态留在本机。
+/AI-Doc/*
+!/AI-Doc/WikiAdmin/
+/AI-Doc/WikiAdmin/*
+!/AI-Doc/WikiAdmin/admin.py
+!/AI-Doc/WikiAdmin/links.py
+!/AI-Doc/WikiAdmin/chips.py
+!/AI-Doc/WikiAdmin/demos.py
+!/AI-Doc/WikiAdmin/preview_site.py
+!/AI-Doc/WikiAdmin/admin.js
+!/AI-Doc/WikiAdmin/admin.css
+!/AI-Doc/WikiAdmin/chip-admin.js
+!/AI-Doc/WikiAdmin/chip-admin.css
+!/AI-Doc/WikiAdmin/demo-admin.js
+!/AI-Doc/WikiAdmin/demo-admin.css
+!/AI-Doc/WikiAdmin/index.html
+!/AI-Doc/WikiAdmin/location.html
+!/AI-Doc/WikiAdmin/使用说明.md
+!/AI-Doc/WikiAdmin/test_admin.py
+!/AI-Doc/WikiAdmin/test_chips.py
+!/AI-Doc/WikiAdmin/test_demos.py
+!/AI-Doc/WikiAdmin/test_groups.py
+
+!/AI-Doc/WikiSync/
+/AI-Doc/WikiSync/*
+!/AI-Doc/WikiSync/sync.py
+!/AI-Doc/WikiSync/wiki_text.py
+!/AI-Doc/WikiSync/translate.py
+!/AI-Doc/WikiSync/preview_report.py
+!/AI-Doc/WikiSync/settings.json
+!/AI-Doc/WikiSync/test_sync.py
+!/AI-Doc/WikiSync/使用说明.md
 
 # WorkBuddy 工作区（预览截图、浏览器缓存、记忆等，全部不入库）
 .workbuddy/

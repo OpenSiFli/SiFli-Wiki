@@ -1,0 +1,152 @@
+{
+  "skip": [
+    "tools/墨水屏波形转换工具.md"
+  ],
+  "paths": {
+    "application/E墨水屏.md": "application/E-paper.md"
+  },
+  "keep_english": [
+    "appnote/pm/SF32LB52-DevKit-Core-3p3开发板测试指南.md"
+  ],
+  "extra_toc": {
+    "appnote/index.md": [
+      "SF32LB52-DevKit-Core-3p3 Development Board Test Guide <pm/SF32LB52-DevKit-Core-3p3开发板测试指南>"
+    ]
+  },
+  "links": {},
+  "page_links": {
+    "board/sf32lb57x/SF32LB57-DevKit-Core-3p3.md": {
+      "SF-DevKit-LCM-Adapter": "../sf32lb52x/SF-DevKit-LCM-Adapter",
+      "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf": "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-Datasheet%20V0p2p3.pdf",
+      "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf": "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-User%20Manual%20V0p1p1.pdf"
+    },
+    "board/sf32lb57x/SF32LB57-DevKit-Core-V.md": {
+      "SF-DevKit-LCM-Adapter": "../sf32lb52x/SF-DevKit-LCM-Adapter",
+      "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf": "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-Datasheet%20V0p2p3.pdf",
+      "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf": "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-Datasheet%20V0p2p3.pdf",
+      "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf": "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-User%20Manual%20V0p1p1.pdf"
+    },
+    "appnote/pm/思澈52平台拉距测试.md": {
+      "https://wiki.sifli.com/board/sf32lb52x/SF32LB52-DevKit-Core-3p3.html#pcb": "https://wiki.sifli.com/en/board/sf32lb52x/SF32LB52-DevKit-Core-3p3.html#pcb-component-position-lookup"
+    },
+    "board/sf32lb52x/SF32LB52-DevKit-LCD.md": {
+      "assets/Modem.png": "https://github.com/user-attachments/assets/2c63e07c-7730-4495-9819-29a2636a0e77"
+    },
+    "board/sf32lb52x/SF32LB52-DevKit-Nano.md": {
+      "assets/Modem.png": "https://github.com/user-attachments/assets/2c63e07c-7730-4495-9819-29a2636a0e77"
+    },
+    "board/sf32lb52x/SF32LB52-OED-6'-EPD.md": {
+      "assets/Modem.png": "https://github.com/user-attachments/assets/2c63e07c-7730-4495-9819-29a2636a0e77"
+    },
+    "board/sf32lb52x/SF32LB52-黄山派.md": {
+      "assets/Modem.png": "https://github.com/user-attachments/assets/2c63e07c-7730-4495-9819-29a2636a0e77"
+    }
+  },
+  "translations": {
+    "思澈科技": "SiFli Technologies",
+    "应用笔记": "Application Notes",
+    "思澈52平台拉距测试": "SiFli 52 Series Range Test",
+    "思澈52平台低功耗测试": "SiFli 52 Series Low-Power Measurement Report",
+    "开发板版本信息：": "Development Board Versions",
+    "管脚详细描述": "Pin Descriptions",
+    "供电说明": "Power Supply",
+    "下载和调试": "Programming and Debugging",
+    "音频扩展": "Audio Expansion",
+    "按键": "Buttons",
+    "LED控制": "LED Control",
+    "外置Flash": "External Flash",
+    "PCB元件位置查询": "PCB Component Locator",
+    "LCD显示屏接口": "LCD Interface"
+  },
+  "glossary": {
+    "思澈": "SiFli",
+    "思澈科技": "SiFli Technologies",
+    "开发板": "development board",
+    "原理图": "schematic",
+    "烧录": "flashing",
+    "串口": "serial port",
+    "模组": "module",
+    "管脚": "pin",
+    "合封": "in-package",
+    "黄山派": "Huangshan Pi",
+    "固件": "firmware",
+    "屏幕模组": "display module"
+  },
+  "page_text": {
+    "hardware/index.md": {
+      "资源下载": "Resource Downloads"
+    },
+    "appnote/pm/思澈52平台拉距测试.md": {
+      "PA27默认未低电平，设备默认未发射模式。": "The table below maps a low level on PA27 to transmit mode. Verify the default setting before use."
+    },
+    "board/sf32lb57x/SF32LB57-DevKit-Core-V.md": {
+      "@@0@@SF32LB57X 芯片技术规格书（3.3 V 供电）@@1@@": "@@0@@SF32LB57X Chip Datasheet (3.3 V supply)@@1@@",
+      "@@0@@SF32LB57x 芯片技术规格书（锂电池供电）@@1@@": "@@0@@SF32LB57x Chip Datasheet (lithium battery)@@1@@"
+    }
+  },
+  "attachments": [
+    ".png",
+    ".svg",
+    ".jpg",
+    ".jpeg",
+    ".gif",
+    ".webp",
+    ".bmp",
+    ".ico",
+    ".pdf",
+    ".xlsx",
+    ".xls",
+    ".docx",
+    ".zip",
+    ".7z",
+    ".csv",
+    ".mp4",
+    ".webm",
+    ".bin",
+    ".txt"
+  ],
+  "keep_images": {
+    "hardware/SF32LB520-3-5-7-HW-Application.md": [
+      {
+        "ref": "assets/52xA/sf32lb52x-OVP-SET.png",
+        "after": "计算时要考虑芯片和电阻的误差。具体公式为："
+      }
+    ],
+    "hardware/SF32LB58x-HW-Application.md": [
+      {
+        "ref": "assets/58x/sf32lb58x-BALL-PCB.png",
+        "after": "封装基板BALL信息，如图3.5所示。"
+      }
+    ]
+  },
+  "review_notes": {
+    "appnote/pm/思澈52平台拉距测试.md": [
+      {
+        "match": "PA27默认未低电平",
+        "note": "中文第 83 行“默认未低电平”含义不清。预览按后文表格说明低电平对应 TX，默认状态仍需确认。"
+      },
+      {
+        "match": "测试环境2",
+        "note": "第二个测试环境的表头原文仍为“环境1”，预览保留这个数字。"
+      }
+    ],
+    "board/sf32lb57x/SF32LB57-DevKit-Core-3p3.md": [
+      {
+        "match": "](SF-DevKit-LCM-Adapter)",
+        "note": "相对路径已映射到现有的 52 系列转接板指南，需确认 57 系列的适用范围。"
+      }
+    ],
+    "board/sf32lb57x/SF32LB57-DevKit-Core-V.md": [
+      {
+        "match": "](SF-DevKit-LCM-Adapter)",
+        "note": "转接板链接采用现有指南，接线兼容性需由硬件负责人核对。"
+      }
+    ],
+    "hardware/SF32LB57x-HW-Application.md": [
+      {
+        "match": "SF32LB57-VH-MHS-SCH-V4.svg",
+        "note": "中文使用 V4 原理图，当前英文使用 V3，请确认所选图纸适用于相应硬件版本。"
+      }
+    ]
+  }
+}
