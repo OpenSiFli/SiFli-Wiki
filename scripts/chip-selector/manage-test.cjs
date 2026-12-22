@@ -43,6 +43,25 @@ test("An internal record never reaches the public catalog, bundle or bilingual g
   }
 });
 
+test("Editing a part preserves guide-only rows and datasheets without adding parts to the selector", () => {
+  const p = source.products.find(f => f.id === "52");
+  const part = p.orderingParts[0];
+  const number = "SF32LB520U36";
+  const row = text => text.split(/\r?\n/).filter(s => s.startsWith("| " + number + " | "));
+  const edit = {action:"edit",series:p.id,number:part.number,part:{...part, gpio:part.gpio + 1}};
+  const edited = apply(init,edit);
+  assert(!edited.html.includes(number));
+  const added = apply(edited,{action:"add",series:p.id,part:{...part,number}});
+  for (const lang of ["zh","en"]) {
+    assert.equal(row(init[lang]).length,1);
+    assert.deepEqual(row(edited[lang]),row(init[lang]));
+    assert.equal(row(added[lang]).length,1);
+    const refs = text => text.match(/\[DS[^\n]+/g);
+    assert.deepEqual(refs(edited[lang]),refs(init[lang]));
+    assert.throws(() => apply({...init,[lang]:init[lang] + "\n" + row(init[lang])[0]},edit), /型号指南/);
+  }
+});
+
 test("Reject duplicate parts, stale tables, invalid counts, storage and voltage", () => {
   const p = source.products.find(f => f.id === "57");
   const part = p.orderingParts[0];

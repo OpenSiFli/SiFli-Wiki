@@ -120,7 +120,7 @@ test("FS and HS count distinct controllers, with legacy speed and role filtering
   assert.deepEqual(ids(store.sanitize({filters:{usb:"FS"}}).filters),ids({}));
 });
 
-test("Family sources follow the bilingual Wiki index without pinning manual revisions", () => {
+test("Family sources use the Wiki index and the bilingual guides retain their datasheet column", () => {
   for (const lang of ["zh","en"]) {
     const anchors = new Set();
     for (const p of data.products) {
@@ -132,7 +132,14 @@ test("Family sources follow the bilingual Wiki index without pinning manual revi
       anchors.add(url.hash);
     }
     const guide = readFileSync(resolve(__dirname, "../../source", lang === "en" ? "en" : "zh_CN", "silicon/芯片型号指南.md"), "utf8");
-    assert.doesNotMatch(guide, /(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i);
+    const rows = guide.split(/\r?\n/).filter(line => /^\| SF32LB\w{3} \| /.test(line));
+    assert.equal(rows.length, 9);
+    for (const row of rows) {
+      const cells = row.slice(2,-2).split(" | ");
+      assert.equal(cells.length, 10);
+      assert.match(cells[9], /^\[DS\d{4} V[\d.]+\]\(https:\/\/downloads\.sifli\.com\/.+\.pdf#page=\d+\)$/);
+    }
+    assert.doesNotMatch(guide, /草稿|\bdraft\b/i);
   }
   assert.doesNotMatch(JSON.stringify(data), /(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i);
 });

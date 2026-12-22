@@ -12,7 +12,7 @@ Wiki 左侧导航的[中文工具页](../../source/zh_CN/silicon/chip-selector.m
 
 ## 手工维护系列与资料
 
-1. 在[产品资料汇总](https://wiki.sifli.com/docs/product-index.html)核对各系列现行的芯片规格书和用户手册。PDF 链接统一由中英文产品资料汇总维护。指南、选型工具和导出按系列和资料类型引用，不写资料编号、修订版本、页码或表号。`catalog.json` 中的 `docSection` 指向对应语言的系列章节。仅在章节地址变化时更新此字段。不要以 `AI-Doc` 中的本地副本作为芯片规格依据。
+1. 在[产品资料汇总](https://wiki.sifli.com/docs/product-index.html)核对各系列现行的芯片规格书和用户手册。中英文指南独立维护规格书列，工作台更新其他料号时保留该列和仅在指南中列出的料号。选型工具和导出按系列和资料类型引用，不写资料编号、修订版本、页码或表号。`catalog.json` 中的 `docSection` 指向对应语言的系列章节。仅在章节地址变化时更新此字段。不要以 `AI-Doc` 中的本地副本作为芯片规格依据。
 2. 在 `orderingParts` 按完整料号填写。存储以 Mbit 计，SRAM 以 KB 计。料号的 `peripheralCounts` 和 `display` 优先于系列值。未确认的外设数量用 `null`，有依据确认不存在时填 0。公开 `catalog.json` 只保留可对外展示的订购表料号。`slots` 按手册的合封接口顺序填写类型和 MB 数，空位的类型留空、容量填 0。总容量应与每个接口之和一致。
 3. 同步[中文指南](../../source/zh_CN/silicon/芯片型号指南.md)、[英文指南](../../source/en/silicon/芯片型号指南.md)及相关测试预期。新增显示文本时更新 `modules/locales.js`。
 4. 在仓库根目录用 Node.js 运行下列命令，将源文件和生成页面一起提交。前三条命令只用 Node.js 内置模块。浏览器测试另需可用的 Playwright 和 Microsoft Edge。
