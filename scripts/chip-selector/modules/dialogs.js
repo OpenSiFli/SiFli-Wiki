@@ -5,7 +5,10 @@ function createDialogs(context) {
   const { DATA, catalog, formatters, ui } = context;
 
   const { peripheral, evaluate } = catalog;
-  const { esc, icon } = formatters;
+  const { esc, icon, sourceName } = formatters;
+  function documentationLink(p) {
+    return `<a class="resource-link" href="${esc(p.docs[context.i18n.language])}" target="_blank" rel="noopener noreferrer">${esc(sourceName(p))}${icon("ext")}</a>`;
+  }
   const partsTable = (...args) => ui.partsTable(...args);
   let timer;
   function toast(text) {
@@ -73,15 +76,14 @@ function createDialogs(context) {
       part ? "PART DETAILS" : "PRODUCT FAMILY",
       `<div class="detail-heading"><h2>${esc(number || p.name)}</h2>${part ? ui.selectedHtml(p,part) : ""}</div>
        <p>${part ? esc([p.name,part.packageDetail,formatters.voltageLabel(part),part.embedded].join(" · ")) : esc(p.summary)}</p>
-       <p>${esc(p.partDataNote)}</p>
+       <p>依据 ${esc(sourceName(p))}。</p>
        ${counts(common)}
        <h3>接口模式与速率</h3>
        <dl class="interface-facts">${facts.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
-       <p class="detail-reference">接口速率依据 · ${esc(io["接口速率依据"])}<br>蓝牙版本 · ${esc(p.specs.蓝牙.版本依据)}</p>
        ${extra.map(counts).join("")}
        <p>数量为实例或标明的通道数。GPIO 按封装分别列值。未录入与 0 分开显示。</p>
        <div class="notice">${p.notes.map(esc).join("<br>")}</div>
-       <h3>官方资料与开发资源</h3><div class="resource-grid">${resources}</div>
+       <h3>官方资料与开发资源</h3><div class="resource-grid">${documentationLink(p)}${resources}</div>
        <details ${part ? "" : "open"}><summary>完整料号 · ${evaluated.matches.length} / ${p.orderingParts.length} 个匹配 <span>+</span></summary>
        ${partsTable(p, evaluated.partStates, true, number)}</details>
        <details><summary>扩展参数 <span>+</span></summary>
@@ -105,7 +107,7 @@ function createDialogs(context) {
   function sources() {
     showDialog(
       "DATA & METHODOLOGY",
-      `<h2>数据与口径</h2><p>资料整理于 ${DATA.date}</p><h3>筛选口径</h3><ul><li>系列筛选可区分 SF32LB52x / 52X、57x / 57X，订购表中完整料号逐行保留。</li><li>稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。</li><li>存储通过滑块仅设置最小容量，达到下限的料号会显示，0 表示不限。SRAM 单位 KB，NOR Flash 和 PSRAM 默认 MB，可切换 Mbit，8 Mbit = 1 MB。筛选容量仅统计合封存储，0 表示该订购行未列合封该类存储，不表示无法外接。</li><li>封装、供电、NOR Flash、PSRAM、GPIO 和外设数量在同一料号上联合判断。GPIO 采用离散封装数量，部分封装还含仅输出引脚，这些引脚不计入 GPIO 数量，也不作为筛选项。</li><li>具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。默认排除缺少所筛参数的料号，勾选后可一并查看。</li><li>引脚复用、合封存储和板级连接会影响可同时使用的接口数量。</li><li>SRAM 为不同系统分项总和，未重复计算共享 TCM。55x 的 1312 KB SRAM 与另列的 96 KB 专用 TCM 分开。</li></ul><h3>官方资料与开发资源</h3>${DATA.sources.map((s) => `<div class="source-card"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a><p>${esc(s.scope)}</p></div>`).join("")}<h3>本地保存与分享</h3><p>筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量与规格书页码。</p><h3>导入选型条件</h3><textarea id="importValue" aria-label="粘贴分享链接或条件码" placeholder="粘贴链接、s= 开头的条件码或 JSON"></textarea><button class="button primary" id="importState">恢复这组选型条件</button>`,
+      `<h2>数据与口径</h2><p>资料整理于 ${DATA.date}</p><h3>筛选口径</h3><ul><li>系列筛选可区分 SF32LB52x / 52X、57x / 57X，订购表中完整料号逐行保留。</li><li>稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。</li><li>存储通过滑块仅设置最小容量，达到下限的料号会显示，0 表示不限。SRAM 单位 KB，NOR Flash 和 PSRAM 默认 MB，可切换 Mbit，8 Mbit = 1 MB。筛选容量仅统计合封存储，0 表示该订购行未列合封该类存储，不表示无法外接。</li><li>封装、供电、NOR Flash、PSRAM、GPIO 和外设数量在同一料号上联合判断。GPIO 采用离散封装数量，部分封装还含仅输出引脚，这些引脚不计入 GPIO 数量，也不作为筛选项。</li><li>具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。默认排除缺少所筛参数的料号，勾选后可一并查看。</li><li>引脚复用、合封存储和板级连接会影响可同时使用的接口数量。</li><li>SRAM 为不同系统分项总和，未重复计算共享 TCM。55x 的 1312 KB SRAM 与另列的 96 KB 专用 TCM 分开。</li></ul><h3>官方资料与开发资源</h3><div class="resource-grid">${DATA.products.map(documentationLink).join("")}</div>${DATA.sources.map((s) => `<div class="source-card"><a href="${esc(context.i18n.language === "en" && s.enUrl || s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a><p>${esc(s.scope)}</p></div>`).join("")}<h3>本地保存与分享</h3><p>筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量和系列资料链接。</p><h3>导入选型条件</h3><textarea id="importValue" aria-label="粘贴分享链接或条件码" placeholder="粘贴链接、s= 开头的条件码或 JSON"></textarea><button class="button primary" id="importState">恢复这组选型条件</button>`,
     );
   }
   const helpTexts = {

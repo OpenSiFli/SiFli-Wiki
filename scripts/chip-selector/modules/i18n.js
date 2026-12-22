@@ -19,12 +19,12 @@ function createI18n(storage) {
     if (language !== "en" || !/[\u4e00-\u9fff]/.test(source)) return source;
     let text = normalize(source);
     if (EN[text]) return EN[text];
-    text = text.replace(
-      /(DS\d+ V[\d.]+)，订购表第 (\d+) 页（PDF 第 (\d+) 页）。/g,
-      (_, version, page, pdf) =>
-        `${version}, ordering table p. ${page} (PDF p. ${pdf}).`,
-    );
     const patterns = [
+      [
+        /^(依据 )?(SF32LB\d+[xX]) 系列芯片规格书和用户手册(。| ↗)?$/,
+        (_, prefix, family, suffix = "") =>
+          `${prefix ? "Based on the " : ""}${family} datasheet and user manual${suffix === "。" ? "." : suffix}`,
+      ],
       [
         /^(\d+) 个料号匹配 · (\d+) 项筛选条件(.*?) · 最多对比 (\d+) 个料号$/,
         (_, n, f, u, max) =>
@@ -41,26 +41,6 @@ function createI18n(storage) {
       ],
       [/^已导出 (\d+) 个匹配料号$/, (_, n) => `Exported ${count(n, "matching part")}`],
       [/^全部 (\d+) 个 MCU 系列$/, (_, n) => `All ${n} MCU families`],
-      [
-        /^DS(\d+) V([\d.]+)，订购表第 (\d+) 页（PDF 第 (\d+) 页）。$/,
-        (_, id, v, page, pdf) =>
-          `DS${id} V${v}, ordering table p. ${page} (PDF p. ${pdf}).`,
-      ],
-      [
-        /^订购表第 (\d+) 页，PDF 第 (\d+) 页。(.+)。$/,
-        (_, page, pdf, status) =>
-          `Ordering table p. ${page}, PDF p. ${pdf}. ${t(status)}.`,
-      ],
-      [
-        /^整理日期 (.*?)。(\d+) 个 MCU 系列、(\d+) 个完整料号依据产品索引中各自独立规格书组织。$/,
-        (_, date, f, n) =>
-          `Compiled on ${date}. ${f} MCU families and ${n} part numbers, organized by their separate datasheets in the product index.`,
-      ],
-      [
-        /^(\d+) 个 MCU 系列、(\d+) 个完整料号，逐项保留规格书版本与订购表页码。$/,
-        (_, f, n) =>
-          `${f} MCU families and ${n} part numbers, with datasheet versions and ordering-table page references.`,
-      ],
       [/^展开 (\d+) 个匹配料号$/, (_, n) => `Show ${count(n, "matching part")}`],
       [/^查看 (.+) 详情$/, (_, part) => `View details for ${part}`],
       [/^将 (.+) 加入对比$/, (_, part) => `Add ${part} to comparison`],

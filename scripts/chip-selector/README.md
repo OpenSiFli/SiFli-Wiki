@@ -12,7 +12,7 @@ Wiki 左侧导航的[中文工具页](../../source/zh_CN/silicon/chip-selector.m
 
 ## 手工维护系列与资料
 
-1. 从[思澈官网](https://www.sifli.com/zh/products/chips/guide)和[官方资料汇总](https://wiki.sifli.com/docs/product-index.html)打开现行规格书，核对对应系列、语言、修订日期和订购表。不要用 `AI-Doc` 目录中的本地副本作为芯片规格依据。更新 `catalog.json` 的 `datasheet`、`interfacePages`、`resources` 和对应数据。`page` 为印刷页码，`pdfPage` 和 `interfacePages` 按 PDF 文件从 1 开始计数。
+1. 在[产品资料汇总](https://wiki.sifli.com/docs/product-index.html)核对各系列现行的芯片规格书和用户手册。PDF 链接统一由中英文产品资料汇总维护。指南、选型工具和导出按系列和资料类型引用，不写资料编号、修订版本、页码或表号。`catalog.json` 中的 `docSection` 指向对应语言的系列章节。仅在章节地址变化时更新此字段。不要以 `AI-Doc` 中的本地副本作为芯片规格依据。
 2. 在 `orderingParts` 按完整料号填写。存储以 Mbit 计，SRAM 以 KB 计。料号的 `peripheralCounts` 和 `display` 优先于系列值。未确认的外设数量用 `null`，有依据确认不存在时填 0。公开 `catalog.json` 只保留可对外展示的订购表料号。`slots` 按手册的合封接口顺序填写类型和 MB 数，空位的类型留空、容量填 0。总容量应与每个接口之和一致。
 3. 同步[中文指南](../../source/zh_CN/silicon/芯片型号指南.md)、[英文指南](../../source/en/silicon/芯片型号指南.md)及相关测试预期。新增显示文本时更新 `modules/locales.js`。
 4. 在仓库根目录用 Node.js 运行下列命令，将源文件和生成页面一起提交。前三条命令只用 Node.js 内置模块。浏览器测试另需可用的 Playwright 和 Microsoft Edge。
@@ -26,8 +26,8 @@ node scripts/chip-selector/browser-test.cjs
 
 ## 资料核对
 
-订购表及接口章节的页码随版本变化。工具的「数据与口径」和料号详情提供对应链接。52x/X 的蓝牙版本采用英文 DS5201 V2.5.7、DS5202 V0.2.7 的修订记录。双模系列标注 6.3，55x 按 DS5501 标注 BLE 5.2，并按表 0-1 区分各子型号。57x/X 分别核对 DS5701 和 DS5702 的表 4-1、表 6-1 以及 I²C 和 I²S 章节。供货情况、板级引脚复用和协议栈功能须另行确认。
+完整料号、内存和封装依据各系列芯片规格书中的订购表。蓝牙版本和接口速率依据系列芯片规格书，接口模式和方向结合系列用户手册核对。双模系列标注 6.3，SF32LB55x 标注 BLE 5.2，并按子型号区分外设数量。对于 SF32LB52 和 SF32LB57，分别核对锂电池供电与稳压供电系列。供货情况、板级引脚复用和协议栈功能须另行确认。
 
-外设分组由 `modules/config.js` 的 `peripheralGroups` 定义。FS USB 和 HS USB 按控制器最高速率分别计数，58x 兼容 FS。55x 仅支持设备模式，见 UM5501 第 7.5 节。各系列的 USB、SPI、UART 和 SDMMC 速率资料见 `usbPage`、`ratePage` 和 `manual`。接口分组、料号详情、导出和对比应使用相同的料号级数据。
+外设分组由 `modules/config.js` 的 `peripheralGroups` 定义。FS USB 和 HS USB 按控制器最高速率分别计数，58x 兼容 FS。依据 SF32LB55x 系列用户手册，55x 仅支持设备模式。接口分组、料号详情、导出和对比应使用相同的料号级数据。
 
 筛选和对比交互参考 [Espressif Product Selector](https://products.espressif.com/en/product-selector) 和 [Telink 产品选型](https://products.telink-semi.cn/#/)。芯片参数来自思澈资料。

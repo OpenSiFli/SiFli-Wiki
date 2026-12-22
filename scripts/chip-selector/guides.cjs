@@ -30,8 +30,6 @@ function partRow(x) {
 }
 
 function summaryRows(p, en) {
-  const {code, version, url} = p.datasheet;
-  const ref = `[${code} V${version}](${url}#page=${p.id === "55" ? 8 : 4})`;
   const mode = p.btMode === "le" ? "BLE" : en ? "Dual mode" : "双模";
   const clock = en ? {master:"Master only", both:"Master / slave", tdm:"Master / slave + TDM"}
     : {master:"仅主模式", both:"主 / 从", tdm:"主 / 从 + TDM"};
@@ -42,7 +40,7 @@ function summaryRows(p, en) {
     const values = {...p.peripheralCounts, ...x.peripheralCounts};
     const get = k => values[k] ?? (en ? "Not recorded" : "未录入");
     groups.get(label).push({part:x.number, cells:[mode + " " + p.btVersion, get("I2C"), get("I2S"),
-      clock[p.i2sMode], get("UART"), get("SPI"), get("PDM"), p.usb, ref]});
+      clock[p.i2sMode], get("UART"), get("SPI"), get("PDM"), p.usb]});
   }
   // Split a family into explicitly labelled parts if their interface counts differ.
   return [...groups].flatMap(([label, entries]) => {

@@ -8,6 +8,7 @@ const output = path.resolve(__dirname, "../../source/_static/芯片选型对比.
 
 function compile(input = JSON.parse(read("catalog.json"))) {
   const data = structuredClone(input);
+  const index = data.sources.find(s => s.id === "index");
   const parts = new Set(), packages = new Set(), families = new Set();
   const roles = {
     master: "仅主模式，PCM 最高 24 位",
@@ -17,7 +18,6 @@ function compile(input = JSON.parse(read("catalog.json"))) {
   for (const p of data.products) {
     assert(/^\w+$/.test(p.id) && !families.has(p.id), p.id);
     families.add(p.id);
-    const ds = p.datasheet;
     const items = p.orderingParts;
     assert(items.length && items.every(x => !x.wiki), "公开目录不应包含内部料号。");
     const specs = p.specs;
@@ -43,20 +43,13 @@ function compile(input = JSON.parse(read("catalog.json"))) {
     p.peripheralCounts.USBFS = p.usb === "FS" ? p.peripheralCounts.USB : 0;
     p.peripheralCounts.USBHS = p.usb === "HS" ? p.peripheralCounts.USB : 0;
     specs.外设["USB 角色"] = p.usbRole === "device" ? "仅设备 Device" : "主机 / 设备 Host / Device";
-    specs.外设["接口速率依据"] = `${ds.code} · PDF ${p.ratePage}`;
-    p.partDataNote = `${ds.code} V${ds.version}，订购表第 ${ds.page} 页（PDF 第 ${ds.pdfPage} 页）。`;
-    data.sources.push({id: ds.code, name: p.name + " · " + ds.code + " V" + ds.version,
-      url: ds.url + "#page=" + ds.pdfPage, scope: p.partDataNote + " " + ds.status});
-    const edition = ds.url.includes("-Datasheet") ? "EN" : "CN";
-    p.resources.splice(2, 0, [`I²C / I²S · ${edition} PDF ${p.interfacePages}`,
-      ds.url + "#page=" + p.interfacePages.split("–")[0]]);
-    p.resources.splice(3, 0,
-      [`USB · ${ds.code} PDF ${p.usbPage}`, ds.url + "#page=" + p.usbPage],
-      [`UART / SPI / SDMMC · ${ds.code} PDF ${p.ratePage}`, ds.url + "#page=" + p.ratePage],
-      [`USB · ${p.manual.code} CN PDF ${p.manual.usbPage}`, p.manual.url + "#page=" + p.manual.usbPage],
-      [`I²S · ${p.manual.code} CN PDF ${p.manual.i2sPage}`, p.manual.url + "#page=" + p.manual.i2sPage],
-      [`SWD · ${ds.code} PDF ${p.debugPage}`, ds.url + "#page=" + p.debugPage]);
-    for (const [,url] of p.resources) assert.equal(new URL(url).protocol, "https:");
+    // Link to each family's documentation index, independent of PDF revisions.
+    p.docs = {
+      zh: index.url + "#" + p.docSection.zh,
+      en: index.enUrl + "#" + p.docSection.en,
+    };
+    for (const url of [...Object.values(p.docs), ...p.resources.map(r => r[1])])
+      assert.equal(new URL(url).protocol, "https:");
     specs.封装 = {封装: distinct("packageDetail").join("\n")};
     for (const [key,name] of [["psramMbit","合封PSRAM容量"], ["norFlashMbit","合封Flash容量"]])
       specs.存储[name] = distinct(key).sort((a,b) => a-b).join(" / ") + " Mbit，按料号";

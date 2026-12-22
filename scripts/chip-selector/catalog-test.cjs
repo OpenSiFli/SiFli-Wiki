@@ -112,11 +112,27 @@ test("FS and HS count distinct controllers, with legacy speed and role filtering
   assert.equal(ids({usbRole:"host", usbfsMin:1}).length,25);
   for (const p of data.products) {
     assert.equal(p.peripheralCounts.USBFS + p.peripheralCounts.USBHS, p.peripheralCounts.USB);
-    assert(p.resources.some(([,url]) => url.endsWith("#page=" + p.usbPage)));
   }
   for(const query of ["USB HS","hs usb","USBHS","USB 2.0 HS"]) assert.deepEqual(ids({search:query}),hs);
   assert.deepEqual(ids({search:"FS USB"}),fs);
   const store = createStore(data,config,catalog,{},()=>{});
   assert.deepEqual(ids(store.sanitize({filters:{usb:"HS"}}).filters),hs);
   assert.deepEqual(ids(store.sanitize({filters:{usb:"FS"}}).filters),ids({}));
+});
+
+test("Family sources follow the bilingual Wiki index without pinning manual revisions", () => {
+  for (const lang of ["zh","en"]) {
+    const anchors = new Set();
+    for (const p of data.products) {
+      const url = new URL(p.docs[lang]);
+      assert.equal(url.origin, "https://wiki.sifli.com");
+      assert.equal(url.pathname, (lang === "en" ? "/en" : "") + "/docs/product-index.html");
+      assert(url.hash.startsWith("#" + p.name.toLowerCase()));
+      assert(!anchors.has(url.hash));
+      anchors.add(url.hash);
+    }
+    const guide = readFileSync(resolve(__dirname, "../../source", lang === "en" ? "en" : "zh_CN", "silicon/芯片型号指南.md"), "utf8");
+    assert.doesNotMatch(guide, /(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i);
+  }
+  assert.doesNotMatch(JSON.stringify(data), /(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i);
 });

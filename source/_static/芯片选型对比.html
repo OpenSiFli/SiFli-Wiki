@@ -3882,7 +3882,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
             <div>
               <b>资料来源与适用范围</b>
               <p>
-                料号取自规格书订购表，详情中列有规格书版本和对应页码。
+                料号依据各系列芯片规格书的订购表，外设工作模式参见相应系列的用户手册。
               </p>
             </div>
             <button class="text-btn" id="sources">
@@ -3982,14 +3982,6 @@ window.SIFLI_DATA = {
       "coremark": 984,
       "sramKB": 576,
       "epaper": null,
-      "datasheet": {
-        "code": "DS5201",
-        "version": "2.5.7",
-        "page": 51,
-        "pdfPage": 62,
-        "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf",
-        "status": "发布版"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "3.2–4.7 V",
@@ -4012,7 +4004,6 @@ window.SIFLI_DATA = {
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "19 dBm",
           "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5201 EN V2.5.7 · PDF 4–5",
           "协议": "双模蓝牙 6.3",
           "蓝牙模式": "BR/EDR + BLE · LE Audio"
         },
@@ -4034,7 +4025,7 @@ window.SIFLI_DATA = {
           "蓝牙发射峰值电流 (0dBm)": "2.6mA@3.3V",
           "BLE 连接态功耗 (500ms间隔)": "Δ8.7 µA @ 0 dBm",
           "BR Sniff功耗 (500ms间隔)": "Δ17.8 µA @ 0 dBm, attempt=4",
-          "睡眠功耗": "Sleep 18 µA · DS5201 EN 4-6",
+          "睡眠功耗": "Sleep 18 µA",
           "RTC功耗": "2uA"
         },
         "音频": {
@@ -4053,7 +4044,6 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "12 bit",
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
-          "接口速率依据": "DS5201 · PDF 40",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
           "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
           "GPIO": "44",
@@ -4237,38 +4227,6 @@ window.SIFLI_DATA = {
       ],
       "resources": [
         [
-          "DS5201 English V2.5.7",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf#page=62"
-        ],
-        [
-          "DS5201 中文规格书 V2.5.5",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V2p5p5.pdf#page=4"
-        ],
-        [
-          "I²C / I²S · EN PDF 29–30",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf#page=29"
-        ],
-        [
-          "USB · DS5201 PDF 33",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf#page=33"
-        ],
-        [
-          "UART / SPI / SDMMC · DS5201 PDF 40",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf#page=40"
-        ],
-        [
-          "USB · UM5201 CN PDF 174",
-          "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf#page=174"
-        ],
-        [
-          "I²S · UM5201 CN PDF 283",
-          "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf#page=283"
-        ],
-        [
-          "SWD · DS5201 PDF 54",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf#page=54"
-        ],
-        [
           "官方产品页",
           "https://www.sifli.com/zh/products/chips/sf32lb52x-bat"
         ],
@@ -4288,19 +4246,16 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
-      "interfacePages": "29–30",
       "supplyType": "battery",
       "usbRole": "both",
-      "usbPage": 33,
-      "ratePage": 40,
-      "debugPage": 54,
-      "manual": {
-        "code": "UM5201",
-        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf",
-        "usbPage": 174,
-        "i2sPage": 283
+      "docSection": {
+        "zh": "sf32lb52x",
+        "en": "sf32lb52x-lithium-battery-powered-version"
       },
-      "partDataNote": "DS5201 V2.5.7，订购表第 51 页（PDF 第 62 页）。"
+      "docs": {
+        "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb52x",
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb52x-lithium-battery-powered-version"
+      }
     },
     {
       "id": "52X",
@@ -4312,14 +4267,6 @@ window.SIFLI_DATA = {
       "coremark": 984,
       "sramKB": 576,
       "epaper": null,
-      "datasheet": {
-        "code": "DS5202",
-        "version": "0.2.7",
-        "page": 50,
-        "pdfPage": 60,
-        "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf",
-        "status": "草稿"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "1.8 V / 3.3 V，按料号",
@@ -4342,7 +4289,6 @@ window.SIFLI_DATA = {
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "19 dBm",
           "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5202 EN V0.2.7 · PDF 4–5",
           "协议": "双模蓝牙 6.3",
           "蓝牙模式": "BR/EDR + BLE · LE Audio"
         },
@@ -4363,7 +4309,7 @@ window.SIFLI_DATA = {
           "BLE 连接态功耗 (500ms间隔)": "Δ8.7 µA @ 0 dBm",
           "BR Sniff功耗 (500ms间隔)": "Δ20.1 µA @ 0 dBm, attempt=4",
           "RTC功耗": "2uA",
-          "睡眠功耗": "Sleep 18 µA · DS5202 EN 4-7"
+          "睡眠功耗": "Sleep 18 µA"
         },
         "音频": {
           "ADC": "1x, 24-bit, SNR 99dB",
@@ -4381,7 +4327,6 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "12 bit",
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
-          "接口速率依据": "DS5202 · PDF 38",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
           "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
           "GPIO": "45",
@@ -4586,41 +4531,9 @@ window.SIFLI_DATA = {
       "notes": [
         "请按订购表区分 1.8 V 和 3.3 V 型号。",
         "Δ 为相对 Sleep 的电流增量。52D 使用 1.8 V 系统供电，模拟、音频和射频供电需单独核对。",
-        "DS5202 表 4-6 的测试电压标注不一致，未沿用锂电版的处理器电流。"
+        "SF32LB52X 系列芯片规格书中的测试电压标注不一致，未沿用锂电版的处理器电流。"
       ],
       "resources": [
-        [
-          "DS5202 English V0.2.7",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf#page=60"
-        ],
-        [
-          "DS5202 中文规格书 V0.2.6",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p6.pdf#page=4"
-        ],
-        [
-          "I²C / I²S · EN PDF 26–27",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf#page=26"
-        ],
-        [
-          "USB · DS5202 PDF 30",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf#page=30"
-        ],
-        [
-          "UART / SPI / SDMMC · DS5202 PDF 38",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf#page=38"
-        ],
-        [
-          "USB · UM5201 CN PDF 174",
-          "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf#page=174"
-        ],
-        [
-          "I²S · UM5201 CN PDF 283",
-          "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf#page=283"
-        ],
-        [
-          "SWD · DS5202 PDF 52",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf#page=52"
-        ],
         [
           "硬件设计指南",
           "https://wiki.sifli.com/hardware/SF32LB52B-E-G-J-HW-Application.html"
@@ -4633,19 +4546,16 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
-      "interfacePages": "26–27",
       "supplyType": "regulated",
       "usbRole": "both",
-      "usbPage": 30,
-      "ratePage": 38,
-      "debugPage": 52,
-      "manual": {
-        "code": "UM5201",
-        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf",
-        "usbPage": 174,
-        "i2sPage": 283
+      "docSection": {
+        "zh": "sf32lb52x-3-3v",
+        "en": "sf32lb52x-3-3-v-supply-version"
       },
-      "partDataNote": "DS5202 V0.2.7，订购表第 50 页（PDF 第 60 页）。"
+      "docs": {
+        "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb52x-3-3v",
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb52x-3-3-v-supply-version"
+      }
     },
     {
       "id": "55",
@@ -4657,14 +4567,6 @@ window.SIFLI_DATA = {
       "coremark": 1158,
       "sramKB": 1312,
       "epaper": null,
-      "datasheet": {
-        "code": "DS5501",
-        "version": "1.7.2",
-        "page": 66,
-        "pdfPage": 78,
-        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf",
-        "status": "发布版"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
@@ -4687,7 +4589,6 @@ window.SIFLI_DATA = {
           "灵敏度 (EDR 2Mbps)": "-",
           "最大发射功率 (BR/BLE)": "10 dBm",
           "最大发射功率 (EDR2/3)": "-",
-          "版本依据": "DS5501 V1.7.2 · PDF 3–5",
           "协议": "BLE 5.2",
           "蓝牙模式": "仅低功耗蓝牙"
         },
@@ -4707,9 +4608,9 @@ window.SIFLI_DATA = {
           "小核 （While Loop）": "7.9uA/MHz @3.3V",
           "蓝牙接收峰值电流": "BLE 2.0 mA @ 3.3 V",
           "蓝牙发射峰值电流 (0dBm)": "2.6mA@3.3V",
-          "BLE 连接态功耗 (500ms间隔)": "14.7 µA @ 3.3 V, 0 dBm · DS5501 4-10",
+          "BLE 连接态功耗 (500ms间隔)": "14.7 µA @ 3.3 V, 0 dBm",
           "BR Sniff功耗 (500ms间隔)": "-",
-          "睡眠功耗": "ISLEEP 2.7 µA @ 3.3 V · DS5501 4-8",
+          "睡眠功耗": "ISLEEP 2.7 µA @ 3.3 V",
           "RTC功耗": "600nA"
         },
         "音频": {
@@ -4728,7 +4629,6 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "10 bit",
           "调试接口": "SWD",
           "USB 角色": "仅设备 Device",
-          "接口速率依据": "DS5501 · PDF 43",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
           "I²S 模式与格式": "仅主模式，PCM 最高 24 位 · I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
           "GPIO": "49 / 95 / 113",
@@ -4970,48 +4870,12 @@ window.SIFLI_DATA = {
       ],
       "notes": [
         "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
-        "DS5501 概览与 USB 专章的角色标注不同。按 USB 专章及 UM5501 第 7.5 节，仅支持设备模式。",
-        "DS5501 表 0-1 按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。",
-        "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量未录入。",
+        "依据 SF32LB55x 系列用户手册，USB 仅支持设备模式。",
+        "SF32LB55x 系列芯片规格书按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。",
+        "551 的 Sigma-Delta ADC 数量未录入。",
         "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。"
       ],
       "resources": [
-        [
-          "DS5501 中文规格书 V1.7.2",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=78"
-        ],
-        [
-          "DS5501 English",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-Datasheet%20V1p7p2.pdf"
-        ],
-        [
-          "I²C / I²S · CN PDF 33–34",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=33"
-        ],
-        [
-          "USB · DS5501 PDF 37",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=37"
-        ],
-        [
-          "UART / SPI / SDMMC · DS5501 PDF 43",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=43"
-        ],
-        [
-          "USB · UM5501 CN PDF 199",
-          "https://downloads.sifli.com/docs/user%20manual/SF32LB55x/UM5501-SF32LB55x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p3p4.pdf#page=199"
-        ],
-        [
-          "I²S · UM5501 CN PDF 276",
-          "https://downloads.sifli.com/docs/user%20manual/SF32LB55x/UM5501-SF32LB55x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p3p4.pdf#page=276"
-        ],
-        [
-          "SWD · DS5501 PDF 74",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=74"
-        ],
-        [
-          "DS5501 · PDF 8 (0-1)",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=8"
-        ],
         [
           "官方产品页",
           "https://www.sifli.com/zh/products/chips/sf32lb55x"
@@ -5024,20 +4888,17 @@ window.SIFLI_DATA = {
       "btVersion": "5.2",
       "btMode": "le",
       "i2sMode": "master",
-      "interfacePages": "33–34",
       "supplyType": "regulated",
       "usbRole": "device",
-      "usbPage": 37,
-      "ratePage": 43,
-      "debugPage": 74,
-      "manual": {
-        "code": "UM5501",
-        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB55x/UM5501-SF32LB55x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p3p4.pdf",
-        "usbPage": 199,
-        "i2sPage": 276
-      },
       "i2sRestriction": "I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
-      "partDataNote": "DS5501 V1.7.2，订购表第 66 页（PDF 第 78 页）。"
+      "docSection": {
+        "zh": "sf32lb55x",
+        "en": "sf32lb55x-series"
+      },
+      "docs": {
+        "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb55x",
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb55x-series"
+      }
     },
     {
       "id": "56",
@@ -5049,14 +4910,6 @@ window.SIFLI_DATA = {
       "coremark": 1378,
       "sramKB": 960,
       "epaper": null,
-      "datasheet": {
-        "code": "DS5601",
-        "version": "1.9.4",
-        "page": 71,
-        "pdfPage": 81,
-        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf",
-        "status": "发布版"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
@@ -5079,7 +4932,6 @@ window.SIFLI_DATA = {
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "19 dBm",
           "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5601 V1.9.4 · PDF 4–5",
           "协议": "双模蓝牙 6.3",
           "蓝牙模式": "BR/EDR + BLE · LE Audio"
         },
@@ -5119,7 +4971,6 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "12 bit",
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
-          "接口速率依据": "DS5601 · PDF 45",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
           "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
           "GPIO": "120 / 44",
@@ -5388,43 +5239,11 @@ window.SIFLI_DATA = {
       "notes": [
         "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
         "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "566 子系列的启动 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。",
+        "依据 SF32LB56x 系列芯片规格书，566 子系列的启动 NOR 为 512 KB，使用模组时请核实具体配置。",
         "QFN68L 按型号指南仅筛选 QSPI，DPI、8080 和 JDI 请选 WBBGA175 并核对引脚。",
         "CAN1 已由规格书内存映射与中断表确认。GPIO 随 QFN68L 与 WBBGA175 封装变化。"
       ],
       "resources": [
-        [
-          "DS5601 中文规格书 V1.9.4",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf#page=81"
-        ],
-        [
-          "DS5601 English",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-Datasheet%20V1p9p4.pdf"
-        ],
-        [
-          "I²C / I²S · CN PDF 33–34",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf#page=33"
-        ],
-        [
-          "USB · DS5601 PDF 37",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf#page=37"
-        ],
-        [
-          "UART / SPI / SDMMC · DS5601 PDF 45",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf#page=45"
-        ],
-        [
-          "USB · UM5601 CN PDF 221",
-          "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V1p0p5.pdf#page=221"
-        ],
-        [
-          "I²S · UM5601 CN PDF 332",
-          "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V1p0p5.pdf#page=332"
-        ],
-        [
-          "SWD · DS5601 PDF 62",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf#page=62"
-        ],
         [
           "官方产品页",
           "https://www.sifli.com/zh/products/chips/sf32lb56x"
@@ -5445,19 +5264,16 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
-      "interfacePages": "33–34",
       "supplyType": "regulated",
       "usbRole": "both",
-      "usbPage": 37,
-      "ratePage": 45,
-      "debugPage": 62,
-      "manual": {
-        "code": "UM5601",
-        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V1p0p5.pdf",
-        "usbPage": 221,
-        "i2sPage": 332
+      "docSection": {
+        "zh": "sf32lb56x",
+        "en": "sf32lb56x-series"
       },
-      "partDataNote": "DS5601 V1.9.4，订购表第 71 页（PDF 第 81 页）。"
+      "docs": {
+        "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb56x",
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb56x-series"
+      }
     },
     {
       "id": "57",
@@ -5470,14 +5286,6 @@ window.SIFLI_DATA = {
       "coremark": 1968,
       "sramKB": 592,
       "epaper": true,
-      "datasheet": {
-        "code": "DS5701",
-        "version": "0.2.3",
-        "page": 73,
-        "pdfPage": 83,
-        "url": "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf",
-        "status": "草稿"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "3–4.7 V",
@@ -5494,7 +5302,6 @@ window.SIFLI_DATA = {
           "合封Flash容量": "0 / 128 Mbit，按料号"
         },
         "蓝牙": {
-          "版本依据": "DS5701 V0.2.3 · PDF 4–5",
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
           "灵敏度 (EDR 2Mbps)": "-95 dBm",
           "最大发射功率 (BR/BLE)": "17 dBm",
@@ -5523,7 +5330,6 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "12 bit",
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
-          "接口速率依据": "DS5701 · PDF 37",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）",
           "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位，支持 TDM",
           "GPIO": "46 / 58",
@@ -5722,42 +5528,10 @@ window.SIFLI_DATA = {
       ],
       "notes": [
         "VCC 系统输入范围为 3.0–4.7 V，开机电压为 3.5 V ±10%。",
-        "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
+        "Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
         "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
       ],
       "resources": [
-        [
-          "DS5701 中文规格书 V0.2.3",
-          "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf#page=83"
-        ],
-        [
-          "DS5701 English",
-          "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-Datasheet%20V0p2p3.pdf"
-        ],
-        [
-          "I²C / I²S · CN PDF 26–27",
-          "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf#page=26"
-        ],
-        [
-          "USB · DS5701 PDF 30",
-          "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf#page=30"
-        ],
-        [
-          "UART / SPI / SDMMC · DS5701 PDF 37",
-          "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf#page=37"
-        ],
-        [
-          "USB · UM5701 CN PDF 198",
-          "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf#page=198"
-        ],
-        [
-          "I²S · UM5701 CN PDF 334",
-          "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf#page=334"
-        ],
-        [
-          "SWD · DS5701 PDF 56",
-          "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf#page=56"
-        ],
         [
           "电子纸开发板",
           "https://www.sifli.com/zh/products/devkits/sf32lb57-devkit-epd"
@@ -5778,19 +5552,16 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "tdm",
-      "interfacePages": "26–27",
       "supplyType": "battery",
       "usbRole": "both",
-      "usbPage": 30,
-      "ratePage": 37,
-      "debugPage": 56,
-      "manual": {
-        "code": "UM5701",
-        "url": "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf",
-        "usbPage": 198,
-        "i2sPage": 334
+      "docSection": {
+        "zh": "sf32lb57x",
+        "en": "sf32lb57x-lithium-battery-powered-version"
       },
-      "partDataNote": "DS5701 V0.2.3，订购表第 73 页（PDF 第 83 页）。"
+      "docs": {
+        "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb57x",
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb57x-lithium-battery-powered-version"
+      }
     },
     {
       "id": "57X",
@@ -5803,14 +5574,6 @@ window.SIFLI_DATA = {
       "coremark": 1968,
       "sramKB": 592,
       "epaper": true,
-      "datasheet": {
-        "code": "DS5702",
-        "version": "0.2.3",
-        "page": 73,
-        "pdfPage": 83,
-        "url": "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf",
-        "status": "草稿"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "2.97–3.63 V",
@@ -5827,7 +5590,6 @@ window.SIFLI_DATA = {
           "合封Flash容量": "0 / 8 / 128 / 256 Mbit，按料号"
         },
         "蓝牙": {
-          "版本依据": "DS5702 V0.2.3 · PDF 4–5",
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
           "灵敏度 (EDR 2Mbps)": "-95 dBm",
           "最大发射功率 (BR/BLE)": "17 dBm",
@@ -5856,7 +5618,6 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "12 bit",
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
-          "接口速率依据": "DS5702 · PDF 36",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）",
           "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位，支持 TDM",
           "GPIO": "47 / 58",
@@ -6054,44 +5815,12 @@ window.SIFLI_DATA = {
         "图形加速"
       ],
       "notes": [
-        "订购表标称供电 3.3 V，PVDD 工作范围见 DS5702 表 4-1。",
-        "接收峰值电流按产品特性的 BR 条目填写。草稿框图另标 2.0 mA。",
-        "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
+        "订购表标称供电 3.3 V，PVDD 工作范围见 SF32LB57X 系列芯片规格书。",
+        "接收峰值电流按产品特性的 BR 条目填写。框图另标 2.0 mA。",
+        "Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
         "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
       ],
       "resources": [
-        [
-          "DS5702 中文规格书 V0.2.3",
-          "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf#page=83"
-        ],
-        [
-          "DS5702 English",
-          "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-Datasheet%20V0p2p3.pdf"
-        ],
-        [
-          "I²C / I²S · CN PDF 25–26",
-          "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf#page=25"
-        ],
-        [
-          "USB · DS5702 PDF 29",
-          "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf#page=29"
-        ],
-        [
-          "UART / SPI / SDMMC · DS5702 PDF 36",
-          "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf#page=36"
-        ],
-        [
-          "USB · UM5701 CN PDF 198",
-          "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf#page=198"
-        ],
-        [
-          "I²S · UM5701 CN PDF 334",
-          "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf#page=334"
-        ],
-        [
-          "SWD · DS5702 PDF 55",
-          "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf#page=55"
-        ],
         [
           "SF32LB57X 硬件设计指南",
           "https://wiki.sifli.com/hardware/SF32LB57x-HW-Application.html"
@@ -6104,19 +5833,16 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "tdm",
-      "interfacePages": "25–26",
       "supplyType": "regulated",
       "usbRole": "both",
-      "usbPage": 29,
-      "ratePage": 36,
-      "debugPage": 55,
-      "manual": {
-        "code": "UM5701",
-        "url": "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf",
-        "usbPage": 198,
-        "i2sPage": 334
+      "docSection": {
+        "zh": "sf32lb57x-3-3v",
+        "en": "sf32lb57x-3-3-v-supply-version"
       },
-      "partDataNote": "DS5702 V0.2.3，订购表第 73 页（PDF 第 83 页）。"
+      "docs": {
+        "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb57x-3-3v",
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb57x-3-3-v-supply-version"
+      }
     },
     {
       "id": "58",
@@ -6128,14 +5854,6 @@ window.SIFLI_DATA = {
       "coremark": 2362,
       "sramKB": 3744,
       "epaper": null,
-      "datasheet": {
-        "code": "DS5801",
-        "version": "1.8.9",
-        "page": 78,
-        "pdfPage": 88,
-        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf",
-        "status": "发布版"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
@@ -6158,7 +5876,6 @@ window.SIFLI_DATA = {
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "17 dBm",
           "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5801 V1.8.9 · PDF 4–5",
           "协议": "双模蓝牙 6.3",
           "蓝牙模式": "BR/EDR + BLE · LE Audio"
         },
@@ -6198,7 +5915,6 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "12 bit",
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
-          "接口速率依据": "DS5801 · PDF 50",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
           "I²S 模式与格式": "仅主模式，PCM 最高 24 位 · I²S1 仅接收，I²S2/3 支持收发",
           "GPIO": "154",
@@ -6395,38 +6111,6 @@ window.SIFLI_DATA = {
       ],
       "resources": [
         [
-          "DS5801 中文规格书 V1.8.9",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf#page=88"
-        ],
-        [
-          "DS5801 English",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-Datasheet%20V1p8p9.pdf"
-        ],
-        [
-          "I²C / I²S · CN PDF 39–40",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf#page=39"
-        ],
-        [
-          "USB · DS5801 PDF 42",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf#page=42"
-        ],
-        [
-          "UART / SPI / SDMMC · DS5801 PDF 50",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf#page=50"
-        ],
-        [
-          "USB · UM5801 CN PDF 233",
-          "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p4p6.pdf#page=233"
-        ],
-        [
-          "I²S · UM5801 CN PDF 370",
-          "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p4p6.pdf#page=370"
-        ],
-        [
-          "SWD · DS5801 PDF 70",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf#page=70"
-        ],
-        [
           "官方产品页",
           "https://www.sifli.com/zh/products/chips/sf32lb58x"
         ],
@@ -6446,20 +6130,17 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "master",
-      "interfacePages": "39–40",
       "supplyType": "regulated",
       "usbRole": "both",
-      "usbPage": 42,
-      "ratePage": 50,
-      "debugPage": 70,
-      "manual": {
-        "code": "UM5801",
-        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p4p6.pdf",
-        "usbPage": 233,
-        "i2sPage": 370
-      },
       "i2sRestriction": "I²S1 仅接收，I²S2/3 支持收发",
-      "partDataNote": "DS5801 V1.8.9，订购表第 78 页（PDF 第 88 页）。"
+      "docSection": {
+        "zh": "sf32lb58x",
+        "en": "sf32lb58x-series"
+      },
+      "docs": {
+        "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb58x",
+        "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb58x-series"
+      }
     }
   ],
   "categories": [
@@ -6524,9 +6205,6 @@ window.SIFLI_DATA = {
         },
         {
           "name": "蓝牙模式"
-        },
-        {
-          "name": "版本依据"
         },
         {
           "name": "灵敏度 (BLE 1Mbps)"
@@ -6685,9 +6363,6 @@ window.SIFLI_DATA = {
         },
         {
           "name": "调试接口"
-        },
-        {
-          "name": "接口速率依据"
         }
       ]
     }
@@ -6699,55 +6374,14 @@ window.SIFLI_DATA = {
       "id": "index",
       "name": "思澈官方产品资料汇总",
       "url": "https://wiki.sifli.com/docs/product-index.html",
-      "scope": "芯片规格书、产品简介及用户手册。"
+      "scope": "芯片规格书、产品简介及用户手册。",
+      "enUrl": "https://wiki.sifli.com/en/docs/product-index.html"
     },
     {
       "id": "lcdc",
       "name": "SiFli SDK · QSPI-DDR",
       "url": "https://github.com/OpenSiFli/SiFli-SDK/blob/a3139f63eebee17a5a5add923612156da658d64b/drivers/Include/bf0_hal_lcdc.h#L67-L72",
       "scope": "QSPI-DDR 按该版 SDK 的 LCDC_SUPPORT_DDR_QSPI 定义筛选，包含 52、56 和 57 系列。请核对实际 SDK 版本和屏幕时序。"
-    },
-    {
-      "id": "DS5201",
-      "name": "SF32LB52x · DS5201 V2.5.7",
-      "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf#page=62",
-      "scope": "DS5201 V2.5.7，订购表第 51 页（PDF 第 62 页）。 发布版"
-    },
-    {
-      "id": "DS5202",
-      "name": "SF32LB52X · DS5202 V0.2.7",
-      "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf#page=60",
-      "scope": "DS5202 V0.2.7，订购表第 50 页（PDF 第 60 页）。 草稿"
-    },
-    {
-      "id": "DS5501",
-      "name": "SF32LB55x · DS5501 V1.7.2",
-      "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=78",
-      "scope": "DS5501 V1.7.2，订购表第 66 页（PDF 第 78 页）。 发布版"
-    },
-    {
-      "id": "DS5601",
-      "name": "SF32LB56x · DS5601 V1.9.4",
-      "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf#page=81",
-      "scope": "DS5601 V1.9.4，订购表第 71 页（PDF 第 81 页）。 发布版"
-    },
-    {
-      "id": "DS5701",
-      "name": "SF32LB57x · DS5701 V0.2.3",
-      "url": "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf#page=83",
-      "scope": "DS5701 V0.2.3，订购表第 73 页（PDF 第 83 页）。 草稿"
-    },
-    {
-      "id": "DS5702",
-      "name": "SF32LB57X · DS5702 V0.2.3",
-      "url": "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf#page=83",
-      "scope": "DS5702 V0.2.3，订购表第 73 页（PDF 第 83 页）。 草稿"
-    },
-    {
-      "id": "DS5801",
-      "name": "SF32LB58x · DS5801 V1.8.9",
-      "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf#page=88",
-      "scope": "DS5801 V1.8.9，订购表第 78 页（PDF 第 88 页）。 发布版"
     }
   ],
   "peripherals": [
@@ -7029,10 +6663,10 @@ function createCatalog(DATA, config, getState) {
       else {
         const searchable = [
           p.name, p.label, p.summary, ...p.tags, part.number, part.package, part.embedded,
-          p.datasheet.code, "Bluetooth", p.btMode === "dual" ? "dual-mode" : "BLE only",
+          "Bluetooth", p.btMode === "dual" ? "dual-mode" : "BLE only",
           p.epaper ? "EPD e-paper" : "", display,
           ...Object.values(p.specs).flatMap(g => Object.entries(g)
-            .filter(([k]) => k !== "显示接口" && k !== "版本依据" && k !== "封装")
+            .filter(([k]) => k !== "显示接口" && k !== "封装")
             .map(([,v]) => v)),
         ];
         test("search", searchable.join(" ").normalize("NFKC").toLowerCase().includes(q));
@@ -7233,13 +6867,8 @@ function createComparison(context) {
       { group: "系列概览", name: "处理器核心数", get: (p) => String(p.cores) },
       {
         group: "系列概览",
-        name: "料号来源",
-        get: (p) => p.partDataNote,
-      },
-      {
-        group: "系列概览",
-        name: "系列规格书",
-        get: (p) => `${p.datasheet.code} V${p.datasheet.version} · ${p.datasheet.status}`,
+        name: "资料依据",
+        get: sourceName,
       },
       ...DATA.peripherals.map((x) => ({
         group: "外设数量",
@@ -7265,19 +6894,19 @@ function createComparison(context) {
         name: "参数说明",
         get: (p) => p.notes.join("\n"),
       },
-      { group: "资料与核对", name: "产品资料", get: (p) => p.datasheet.url + "#page=" + p.datasheet.pdfPage },
+      { group: "资料与核对", name: "产品资料", get: (p) => p.docs[context.i18n.language] },
     ];
   }
 
   // Show the common buses next to the protocol, before the full controller list.
   const connectionFields = [
-    ["蓝牙", "协议"], ["蓝牙", "蓝牙模式"], ["蓝牙", "版本依据"],
+    ["蓝牙", "协议"], ["蓝牙", "蓝牙模式"],
     ["外设数量", "I²C"], ["外设", "I²C 模式与速率"],
     ["外设数量", "I²S"], ["外设", "I²S 模式与格式"],
     ...["UART", "SPI", "PDM", "CAN", "SD / SDIO / eMMC"].map(name => ["外设数量", name]),
     ["外设数量", "FS USB"], ["外设数量", "HS USB"], ["外设", "USB 角色"],
     ["外设", "UART 波特率"], ["外设", "SPI 时钟"], ["外设", "SPI 数据宽度"],
-    ["外设", "SDMMC 时钟"], ["外设", "接口速率依据"], ["外设", "调试接口"], ["图形", "显示接口"],
+    ["外设", "SDMMC 时钟"], ["外设", "调试接口"], ["图形", "显示接口"],
   ];
   function visibleRows() {
     let rows = allRows();
@@ -7308,7 +6937,7 @@ function createComparison(context) {
   function cellContent(row, p) {
     const value = row.get(p);
     if (row.name === "产品资料") {
-      const label = p.datasheet.code + " · PDF " + p.datasheet.pdfPage;
+      const label = sourceName(p);
       return `<a href="${esc(value)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
     }
     return value == null ? "未录入" : esc(value);
@@ -7332,7 +6961,7 @@ function createComparison(context) {
     $("compareHint").textContent =
       `${ps.length} 个料号 · 当前显示 ${rows.length} 项 · 浅蓝色标出差异 · 缺失字段显示为“未录入”`;
     $("compareTable").innerHTML =
-      `<table class="data-table compare-table"><thead><tr><th>参数 / 条件</th>${ps.map((p) => `<th>${esc(p.name)}<span class="source-line">${esc(p.seriesName)} · ${esc(sourceName(p))}</span><button class="remove-compare" data-remove-selected="${p.id}">从对比移除 ×</button></th>`).join("")}</tr></thead><tbody>${body || `<tr><td colspan="${ps.length + 1}">当前分组没有可显示的差异项。</td></tr>`}</tbody></table>`;
+      `<table class="data-table compare-table"><thead><tr><th>参数 / 条件</th>${ps.map((p) => `<th>${esc(p.name)}<span class="source-line">${esc(p.seriesName)}</span><button class="remove-compare" data-remove-selected="${p.id}">从对比移除 ×</button></th>`).join("")}</tr></thead><tbody>${body || `<tr><td colspan="${ps.length + 1}">当前分组没有可显示的差异项。</td></tr>`}</tbody></table>`;
     context.i18n?.apply();
   }
 
@@ -7444,7 +7073,10 @@ function createDialogs(context) {
   const { DATA, catalog, formatters, ui } = context;
 
   const { peripheral, evaluate } = catalog;
-  const { esc, icon } = formatters;
+  const { esc, icon, sourceName } = formatters;
+  function documentationLink(p) {
+    return `<a class="resource-link" href="${esc(p.docs[context.i18n.language])}" target="_blank" rel="noopener noreferrer">${esc(sourceName(p))}${icon("ext")}</a>`;
+  }
   const partsTable = (...args) => ui.partsTable(...args);
   let timer;
   function toast(text) {
@@ -7512,15 +7144,14 @@ function createDialogs(context) {
       part ? "PART DETAILS" : "PRODUCT FAMILY",
       `<div class="detail-heading"><h2>${esc(number || p.name)}</h2>${part ? ui.selectedHtml(p,part) : ""}</div>
        <p>${part ? esc([p.name,part.packageDetail,formatters.voltageLabel(part),part.embedded].join(" · ")) : esc(p.summary)}</p>
-       <p>${esc(p.partDataNote)}</p>
+       <p>依据 ${esc(sourceName(p))}。</p>
        ${counts(common)}
        <h3>接口模式与速率</h3>
        <dl class="interface-facts">${facts.map(([label,value]) => `<div><dt>${esc(label)}</dt><dd>${esc(value)}</dd></div>`).join("")}</dl>
-       <p class="detail-reference">接口速率依据 · ${esc(io["接口速率依据"])}<br>蓝牙版本 · ${esc(p.specs.蓝牙.版本依据)}</p>
        ${extra.map(counts).join("")}
        <p>数量为实例或标明的通道数。GPIO 按封装分别列值。未录入与 0 分开显示。</p>
        <div class="notice">${p.notes.map(esc).join("<br>")}</div>
-       <h3>官方资料与开发资源</h3><div class="resource-grid">${resources}</div>
+       <h3>官方资料与开发资源</h3><div class="resource-grid">${documentationLink(p)}${resources}</div>
        <details ${part ? "" : "open"}><summary>完整料号 · ${evaluated.matches.length} / ${p.orderingParts.length} 个匹配 <span>+</span></summary>
        ${partsTable(p, evaluated.partStates, true, number)}</details>
        <details><summary>扩展参数 <span>+</span></summary>
@@ -7544,7 +7175,7 @@ function createDialogs(context) {
   function sources() {
     showDialog(
       "DATA & METHODOLOGY",
-      `<h2>数据与口径</h2><p>资料整理于 ${DATA.date}</p><h3>筛选口径</h3><ul><li>系列筛选可区分 SF32LB52x / 52X、57x / 57X，订购表中完整料号逐行保留。</li><li>稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。</li><li>存储通过滑块仅设置最小容量，达到下限的料号会显示，0 表示不限。SRAM 单位 KB，NOR Flash 和 PSRAM 默认 MB，可切换 Mbit，8 Mbit = 1 MB。筛选容量仅统计合封存储，0 表示该订购行未列合封该类存储，不表示无法外接。</li><li>封装、供电、NOR Flash、PSRAM、GPIO 和外设数量在同一料号上联合判断。GPIO 采用离散封装数量，部分封装还含仅输出引脚，这些引脚不计入 GPIO 数量，也不作为筛选项。</li><li>具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。默认排除缺少所筛参数的料号，勾选后可一并查看。</li><li>引脚复用、合封存储和板级连接会影响可同时使用的接口数量。</li><li>SRAM 为不同系统分项总和，未重复计算共享 TCM。55x 的 1312 KB SRAM 与另列的 96 KB 专用 TCM 分开。</li></ul><h3>官方资料与开发资源</h3>${DATA.sources.map((s) => `<div class="source-card"><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a><p>${esc(s.scope)}</p></div>`).join("")}<h3>本地保存与分享</h3><p>筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量与规格书页码。</p><h3>导入选型条件</h3><textarea id="importValue" aria-label="粘贴分享链接或条件码" placeholder="粘贴链接、s= 开头的条件码或 JSON"></textarea><button class="button primary" id="importState">恢复这组选型条件</button>`,
+      `<h2>数据与口径</h2><p>资料整理于 ${DATA.date}</p><h3>筛选口径</h3><ul><li>系列筛选可区分 SF32LB52x / 52X、57x / 57X，订购表中完整料号逐行保留。</li><li>稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。</li><li>存储通过滑块仅设置最小容量，达到下限的料号会显示，0 表示不限。SRAM 单位 KB，NOR Flash 和 PSRAM 默认 MB，可切换 Mbit，8 Mbit = 1 MB。筛选容量仅统计合封存储，0 表示该订购行未列合封该类存储，不表示无法外接。</li><li>封装、供电、NOR Flash、PSRAM、GPIO 和外设数量在同一料号上联合判断。GPIO 采用离散封装数量，部分封装还含仅输出引脚，这些引脚不计入 GPIO 数量，也不作为筛选项。</li><li>具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。默认排除缺少所筛参数的料号，勾选后可一并查看。</li><li>引脚复用、合封存储和板级连接会影响可同时使用的接口数量。</li><li>SRAM 为不同系统分项总和，未重复计算共享 TCM。55x 的 1312 KB SRAM 与另列的 96 KB 专用 TCM 分开。</li></ul><h3>官方资料与开发资源</h3><div class="resource-grid">${DATA.products.map(documentationLink).join("")}</div>${DATA.sources.map((s) => `<div class="source-card"><a href="${esc(context.i18n.language === "en" && s.enUrl || s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a><p>${esc(s.scope)}</p></div>`).join("")}<h3>本地保存与分享</h3><p>筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量和系列资料链接。</p><h3>导入选型条件</h3><textarea id="importValue" aria-label="粘贴分享链接或条件码" placeholder="粘贴链接、s= 开头的条件码或 JSON"></textarea><button class="button primary" id="importState">恢复这组选型条件</button>`,
     );
   }
   const helpTexts = {
@@ -7589,7 +7220,7 @@ function createFormat(getState) {
   const icon = (name) =>
     `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const format = (n) => Number(n).toLocaleString("en-US");
-  const sourceName = (p) => `${p.datasheet.code} V${p.datasheet.version} · ${p.datasheet.status}`;
+  const sourceName = (p) => `${p.seriesName ?? p.name} 系列芯片规格书和用户手册`;
   function capacity(n, unit = getState().filters.memoryUnit) {
     return n == null
       ? "未录入"
@@ -7630,12 +7261,12 @@ function createI18n(storage) {
     if (language !== "en" || !/[\u4e00-\u9fff]/.test(source)) return source;
     let text = normalize(source);
     if (EN[text]) return EN[text];
-    text = text.replace(
-      /(DS\d+ V[\d.]+)，订购表第 (\d+) 页（PDF 第 (\d+) 页）。/g,
-      (_, version, page, pdf) =>
-        `${version}, ordering table p. ${page} (PDF p. ${pdf}).`,
-    );
     const patterns = [
+      [
+        /^(依据 )?(SF32LB\d+[xX]) 系列芯片规格书和用户手册(。| ↗)?$/,
+        (_, prefix, family, suffix = "") =>
+          `${prefix ? "Based on the " : ""}${family} datasheet and user manual${suffix === "。" ? "." : suffix}`,
+      ],
       [
         /^(\d+) 个料号匹配 · (\d+) 项筛选条件(.*?) · 最多对比 (\d+) 个料号$/,
         (_, n, f, u, max) =>
@@ -7652,26 +7283,6 @@ function createI18n(storage) {
       ],
       [/^已导出 (\d+) 个匹配料号$/, (_, n) => `Exported ${count(n, "matching part")}`],
       [/^全部 (\d+) 个 MCU 系列$/, (_, n) => `All ${n} MCU families`],
-      [
-        /^DS(\d+) V([\d.]+)，订购表第 (\d+) 页（PDF 第 (\d+) 页）。$/,
-        (_, id, v, page, pdf) =>
-          `DS${id} V${v}, ordering table p. ${page} (PDF p. ${pdf}).`,
-      ],
-      [
-        /^订购表第 (\d+) 页，PDF 第 (\d+) 页。(.+)。$/,
-        (_, page, pdf, status) =>
-          `Ordering table p. ${page}, PDF p. ${pdf}. ${t(status)}.`,
-      ],
-      [
-        /^整理日期 (.*?)。(\d+) 个 MCU 系列、(\d+) 个完整料号依据产品索引中各自独立规格书组织。$/,
-        (_, date, f, n) =>
-          `Compiled on ${date}. ${f} MCU families and ${n} part numbers, organized by their separate datasheets in the product index.`,
-      ],
-      [
-        /^(\d+) 个 MCU 系列、(\d+) 个完整料号，逐项保留规格书版本与订购表页码。$/,
-        (_, f, n) =>
-          `${f} MCU families and ${n} part numbers, with datasheet versions and ordering-table page references.`,
-      ],
       [/^展开 (\d+) 个匹配料号$/, (_, n) => `Show ${count(n, "matching part")}`],
       [/^查看 (.+) 详情$/, (_, part) => `View details for ${part}`],
       [/^将 (.+) 加入对比$/, (_, part) => `Add ${part} to comparison`],
@@ -7775,7 +7386,7 @@ module.exports = { createI18n };
 "use strict";
 // English display translations. Catalog values and filter IDs stay unchanged.
 module.exports = {
-  "料号取自规格书订购表，详情中列有规格书版本和对应页码。": "Part numbers come from datasheet ordering tables. Open Details for the datasheet version and page number.",
+  "料号依据各系列芯片规格书的订购表，外设工作模式参见相应系列的用户手册。": "Part numbers follow each family’s datasheet ordering table. See the corresponding user manual for peripheral operating modes.",
   "点击详情查看外设与接口。": "Open Details to view interfaces and peripherals.",
   "参数说明": "Specification notes",
   "包含参数未录入的料号": "Include parts with missing data",
@@ -7793,7 +7404,7 @@ module.exports = {
   "封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。": "Package, in-package memory, supply and GPIO are part-specific. Peripheral and display values use family specifications when part-specific data is unavailable.",
   "55x 仅支持 BLE 5.2。其余系列支持双模蓝牙 6.3，包含经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。双模系列的规格书列有 LE Audio，实际功能取决于 SDK、协议栈配置和对端设备。": "The 55x supports BLE 5.2 only. Other families support dual-mode Bluetooth 6.3, including Classic Bluetooth (BR/EDR) and BLE. Their datasheets list LE Audio. Available features depend on the SDK, stack configuration and peer device.",
   "BGA112 的 6 个仅输出引脚不计入 GPIO 数。": "The six output-only pins on BGA112 are excluded from GPIO counts.",
-  "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量未录入。": "The Chinese and English editions of Table 0-1 differ for the 551 Sigma-Delta ADC. Its count is not recorded.",
+  "551 的 Sigma-Delta ADC 数量未录入。": "The Sigma-Delta ADC count for the 551 is not recorded.",
   "更多外设 ↓": "More ↓",
   "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚": "Master only, up to 24-bit PCM. Verify TX and RX against the pinout.",
   "常用外设": "Common peripherals",
@@ -7825,13 +7436,12 @@ module.exports = {
   "UART 波特率": "UART baud rate",
   "通用 ADC 分辨率": "General ADC resolution",
   "调试接口": "Debug interface",
-  "接口速率依据": "Interface rate reference",
   "仅主模式，PCM 最高 24 位": "Master only, up to 24-bit PCM",
   "I²S1 仅接收，I²S2/3 支持收发": "I²S1 is receive-only. I²S2/3 can transmit and receive.",
   "I²S1 仅接收，I²S2 支持收发，需核对具体型号引出": "I²S1 is receive-only. I²S2 can transmit and receive. Check pins for the selected part.",
   "单路 HS USB 也支持全速模式，按最高速率计为 1 路 HS USB。": "The single HS USB controller also supports full speed. It counts as one HS USB controller.",
   "1 个模块，4 路通用 PWM 和 1 路呼吸灯 PWM": "1 module, 4 general PWM channels and 1 breathing-light channel",
-  "DS5501 概览与 USB 专章的角色标注不同。按 USB 专章及 UM5501 第 7.5 节，仅支持设备模式。": "The DS5501 overview and USB chapter differ. The USB chapter and UM5501 section 7.5 specify device mode only.",
+  "依据 SF32LB55x 系列用户手册，USB 仅支持设备模式。": "The SF32LB55x user manual specifies USB device mode only.",
   "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。": "The interface rates table lists 8 MHz for SPI3/4. The SPI chapter lists 24 MHz. Check clock and operating conditions.",
   "操作": "Actions",
   "详情": "Details",
@@ -7846,8 +7456,8 @@ module.exports = {
   "SD、SDIO 和 eMMC 共用控制器，按控制器计数。": "SD, SDIO and eMMC share controllers. Each controller counts once.",
   "GPIO 按封装列出，不含仅输出的 GPO。SWD 是芯片调试接口，J-Link 是外部调试器。": "GPIO counts are package-specific and exclude output-only GPOs. SWD is the debug interface. J-Link is an external probe.",
   "SAR ADC 的通道数包含内部通道。专用 PWM 模块与定时器的 PWM 输出分开统计。": "SAR ADC totals include internal channels. Dedicated PWM modules are counted separately from timer PWM outputs.",
-  "接收峰值电流按产品特性的 BR 条目填写。草稿框图另标 2.0 mA。": "Peak receive current follows the BR entry in Features. The draft block diagram lists 2.0 mA.",
-  "566 子系列的启动 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。": "Ordering Table 5-8 lists 512 KB of boot NOR for the 566 subfamily. Verify individual module configurations.",
+  "接收峰值电流按产品特性的 BR 条目填写。框图另标 2.0 mA。": "Peak receive current follows the BR entry in Features. The block diagram lists 2.0 mA.",
+  "依据 SF32LB56x 系列芯片规格书，566 子系列的启动 NOR 为 512 KB，使用模组时请核实具体配置。": "The SF32LB56x datasheet lists 512 KB of boot NOR for the 566 subfamily. Verify individual module configurations.",
   "稳压 1.8 V": "Regulated 1.8 V",
   "稳压 3.3 V": "Regulated 3.3 V",
   "锂电池供电": "Li-ion battery",
@@ -7865,13 +7475,9 @@ module.exports = {
   "支持 TDM": "TDM supported",
   "52 / 57 系列中，x 为锂电供电，X 为稳压供电。": "For the 52 and 57 series, x indicates a Li-ion battery and X a regulated supply.",
   "料号来源": "Part source",
-  "料号来源链接": "Part source URL",
-  "规格书订购表": "Datasheet ordering table",
-  "系列规格书": "Family datasheet",
   "蓝牙版本": "Bluetooth version",
   "蓝牙模式": "Bluetooth mode",
   "不限版本": "Any version",
-  "版本依据": "Version reference",
   "版本与模式": "Version and mode",
   "控制器数量": "Controllers",
   "仅低功耗蓝牙": "BLE only",
@@ -7893,12 +7499,12 @@ module.exports = {
   "搜索料号、系列或接口，如 SF32LB57、SPI、HS USB": "Search parts, families or interfaces, e.g. SF32LB57, SPI or HS USB",
   "QFN68L 按 44 个 GPIO 统计。": "The QFN68L has 44 GPIOs.",
   "请按订购表区分 1.8 V 和 3.3 V 型号。": "Use the ordering table to distinguish 1.8 V and 3.3 V parts.",
-  "DS5202 表 4-6 的测试电压标注不一致，未沿用锂电版的处理器电流。": "DS5202 Table 4-6 has conflicting test voltage labels. CPU current from the battery version is excluded.",
-  "DS5501 表 0-1 按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。": "DS5501 Table 0-1 lists 3 / 5 / 6 I²C and 1 / 1 / 2 I²S controllers for the 551 / 555 / 557 respectively. The 557 has 71 + 42 GPIOs. The 551 SDIO count follows the peripheral row. Check pins and storage use.",
+  "SF32LB52X 系列芯片规格书中的测试电压标注不一致，未沿用锂电版的处理器电流。": "The SF32LB52X datasheet has conflicting test voltage labels. CPU current from the battery version is excluded.",
+  "SF32LB55x 系列芯片规格书按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。": "The SF32LB55x datasheet lists 3 / 5 / 6 I²C and 1 / 1 / 2 I²S controllers for the 551 / 555 / 557 respectively. The 557 has 71 + 42 GPIOs. The 551 SDIO count follows the peripheral row. Check pins and storage use.",
   "QFN68L 按型号指南仅筛选 QSPI，DPI、8080 和 JDI 请选 WBBGA175 并核对引脚。": "The model guide lists QSPI for QFN68L. For DPI, 8080 and JDI, select WBBGA175 and check pin assignments.",
   "VCC 系统输入范围为 3.0–4.7 V，开机电压为 3.5 V ±10%。": "The VCC input range is 3.0–4.7 V. The power-on voltage is 3.5 V ±10%.",
-  "订购表标称供电 3.3 V，PVDD 工作范围见 DS5702 表 4-1。": "The nominal supply is 3.3 V. See DS5702 Table 4-1 for the PVDD operating range.",
-  "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。": "In Table 4-6, Δ is the increase in current over deep sleep. CAN 2.0B supports up to 1 Mbit/s. CAN FD is unsupported.",
+  "订购表标称供电 3.3 V，PVDD 工作范围见 SF32LB57X 系列芯片规格书。": "The nominal supply is 3.3 V. See the SF32LB57X datasheet for the PVDD operating range.",
+  "Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。": "Δ is the increase in current over deep sleep. CAN 2.0B supports up to 1 Mbit/s. CAN FD is unsupported.",
 
   芯片选型工作台: "Chip Selector",
   "思澈芯片选型工作台 · SiFli": "SiFli Chip Selector",
@@ -7968,8 +7574,6 @@ module.exports = {
   暂时没有匹配料号: "No matching parts",
   "清除筛选，查看全部": "Clear filters and show all",
   "个 MCU 系列、": "MCU families and",
-  "个完整料号，逐项保留规格书版本与订购表页码。":
-    "part numbers, with datasheet versions and ordering-table page references.",
   查看数据说明: "View data notes",
   料号参数对比: "Compare part specifications",
   收起对比: "Close comparison",
@@ -8026,11 +7630,11 @@ module.exports = {
   合封原文: "In-package description (source)",
   系列概览: "Family overview",
   处理器核心数: "CPU core count",
-  规格书版本与页码: "Datasheet version & pages",
   外设数量: "Peripheral counts",
   资料与核对: "Sources & verification",
   需要核对的信息: "Items to verify",
   产品资料: "Product documentation",
+  资料依据: "Sources",
   当前没有结果可导出: "No results to export",
   思澈芯片逐料号筛选结果: "SiFli part selection results",
   筛选条件: "Filters",
@@ -8043,9 +7647,6 @@ module.exports = {
   合封描述: "In-package description",
   规格书: "Datasheet",
   版本: "Version",
-  订购表页码: "Ordering table page",
-  PDF页码: "PDF page",
-  规格书链接: "Datasheet URL",
   思澈料号完整对比: "SiFli full part comparison",
   "思澈芯片完整对比.csv": "SiFli-full-comparison.csv",
   "思澈芯片逐料号筛选结果.csv": "SiFli-part-selection.csv",
@@ -8073,8 +7674,8 @@ module.exports = {
   扩展参数: "Additional parameters",
   官方资料与交互参考: "Official sources & interface references",
   本地保存与分享: "Local storage & sharing",
-  "筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量与规格书页码。":
-    "Filters and comparisons are saved locally in this browser. This page has no server upload, quotation, stock or lifecycle API. For offline sharing, send the same HTML file and selection code. CSV exports list memory, peripheral counts and datasheet pages per part.",
+  "筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量和系列资料链接。":
+    "Filters and comparisons are saved locally in this browser. This page has no server upload, quotation, stock or lifecycle API. For offline sharing, send the same HTML file and selection code. CSV exports list memory, peripheral counts and family documentation links for each part.",
   导入选型条件: "Import a selection",
   粘贴分享链接或条件码: "Paste a shared link or selection code",
   "粘贴链接、s= 开头的条件码或 JSON":
@@ -8144,7 +7745,6 @@ module.exports = {
     "CAN1 is confirmed by the datasheet memory map and interrupt table. GPIO counts differ between QFN68L and WBBGA175.",
   "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。":
     "There are 154 GPIOs plus 6 output-only GPOs. The ordering-table suffixes x8 / x16 after MB indicate bus width. Total memory across dies is not necessarily one contiguous address space for a single core.",
-  中文规格书: "Chinese datasheet",
   官方产品页: "Official product page",
   "SDK 与示例": "SDK & examples",
   "SDK 开发文档": "SDK documentation",
@@ -8154,8 +7754,6 @@ module.exports = {
   硬件资料目录: "Hardware documentation",
   配套开发板: "Development board",
   配套模组: "Module",
-  发布版: "Released",
-  草稿: "Draft",
   电源管理: "Power management",
   充电: "Charging",
   集成充电器: "Integrated charger",
@@ -8725,7 +8323,7 @@ function createResultsView(context) {
       <div class="product-head">
         <div>
           <div class="series-kicker">
-            ${p.datasheet.code} · ${matches.length} / ${options} 个料号匹配
+            ${matches.length} / ${options} 个料号匹配
           </div>
           <h3>${esc(p.name)}</h3>
         </div>
@@ -8778,7 +8376,7 @@ function createResultsView(context) {
         ${partsTable(p, matches)}
       </details>
       <div class="product-alert">
-        ${icon("info")}<span>${esc(p.partDataNote)}</span>
+        ${icon("info")}<span>依据 ${esc(formatters.sourceName(p))}。</span>
       </div>
       <div class="product-bottom">
         <button class="detail-button" data-detail="${p.id}">
@@ -9113,7 +8711,7 @@ function createTransfers(context) {
       [
         "系列",
         "完整料号",
-        "料号来源",
+        "资料依据",
         "状态",
         "未录入参数",
         "封装",
@@ -9125,13 +8723,11 @@ function createTransfers(context) {
         "PSRAM_Mbit",
         "蓝牙版本",
         "蓝牙模式",
-        "版本依据",
         "USB 角色",
         "UART 波特率",
         "SPI 时钟",
         "SPI 数据宽度",
         "SDMMC 时钟",
-        "接口速率依据",
         "通用 ADC 分辨率",
         "调试接口",
         "I²C 模式与速率",
@@ -9139,18 +8735,13 @@ function createTransfers(context) {
         "显示接口",
         ...DATA.peripherals.map((x) => x.label),
         "合封描述",
-        "规格书",
-        "版本",
-        "订购表页码",
-        "PDF页码",
-        "规格书链接",
-        "料号来源链接",
+        "产品资料",
       ],
       ...rs.flatMap(({ p, matches }) =>
         matches.map(({ part: x, unknown }) => [
           p.name,
           x.number,
-          "规格书订购表",
+          sourceName(p),
           unknown.length ? "含未录入参数" : "匹配",
           unknown.map((k) => labels[k] || k).join("、"),
           x.packageDetail,
@@ -9162,13 +8753,11 @@ function createTransfers(context) {
           x.psramMbit,
           p.btVersion,
           p.specs.蓝牙.蓝牙模式,
-          p.specs.蓝牙.版本依据,
           p.specs.外设["USB 角色"],
           p.specs.外设["UART 波特率"],
           x.spiClock ?? p.specs.外设["SPI 时钟"],
           p.specs.外设["SPI 数据宽度"],
           p.specs.外设["SDMMC 时钟"],
-          p.specs.外设["接口速率依据"],
           p.specs.外设["通用 ADC 分辨率"],
           p.specs.外设["调试接口"],
           p.specs.外设["I²C 模式与速率"],
@@ -9176,12 +8765,7 @@ function createTransfers(context) {
           catalog.displayFor(p, x),
           ...peripheralKeys.map((k) => peripheral(p, k, x)),
           x.embedded,
-          p.datasheet.code,
-          p.datasheet.version,
-          p.datasheet.page,
-          p.datasheet.pdfPage,
-          p.datasheet.url,
-          p.datasheet.url + "#page=" + p.datasheet.pdfPage,
+          p.docs[context.i18n.language],
         ]),
       ),
     ];
@@ -9216,7 +8800,7 @@ function createTransfers(context) {
     let group = "";
     // Selected parts may come from different filters. Print their own supplies and sources.
     const headers = ps.map(p =>
-      `<th><strong>${esc(p.name)}</strong><br>${esc(p.seriesName)} · ${esc(voltageLabel(p.part))}<br>${esc(sourceName(p))}</th>`
+      `<th><strong>${esc(p.name)}</strong><br>${esc(voltageLabel(p.part))}<br>${esc(sourceName(p))}</th>`
     ).join("");
     $("printReport").innerHTML =
       `<h1>思澈芯片选型比较</h1><p>资料整理日期 ${DATA.date} · ${esc(store.state.category)}${store.state.diffOnly ? " · 只看差异" : ""}</p><p>封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。</p><table><thead><tr><th>参数 / 条件</th>${headers}</tr></thead><tbody>${visibleRows()

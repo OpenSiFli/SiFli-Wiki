@@ -51,7 +51,7 @@ function createTransfers(context) {
       [
         "系列",
         "完整料号",
-        "料号来源",
+        "资料依据",
         "状态",
         "未录入参数",
         "封装",
@@ -63,13 +63,11 @@ function createTransfers(context) {
         "PSRAM_Mbit",
         "蓝牙版本",
         "蓝牙模式",
-        "版本依据",
         "USB 角色",
         "UART 波特率",
         "SPI 时钟",
         "SPI 数据宽度",
         "SDMMC 时钟",
-        "接口速率依据",
         "通用 ADC 分辨率",
         "调试接口",
         "I²C 模式与速率",
@@ -77,18 +75,13 @@ function createTransfers(context) {
         "显示接口",
         ...DATA.peripherals.map((x) => x.label),
         "合封描述",
-        "规格书",
-        "版本",
-        "订购表页码",
-        "PDF页码",
-        "规格书链接",
-        "料号来源链接",
+        "产品资料",
       ],
       ...rs.flatMap(({ p, matches }) =>
         matches.map(({ part: x, unknown }) => [
           p.name,
           x.number,
-          "规格书订购表",
+          sourceName(p),
           unknown.length ? "含未录入参数" : "匹配",
           unknown.map((k) => labels[k] || k).join("、"),
           x.packageDetail,
@@ -100,13 +93,11 @@ function createTransfers(context) {
           x.psramMbit,
           p.btVersion,
           p.specs.蓝牙.蓝牙模式,
-          p.specs.蓝牙.版本依据,
           p.specs.外设["USB 角色"],
           p.specs.外设["UART 波特率"],
           x.spiClock ?? p.specs.外设["SPI 时钟"],
           p.specs.外设["SPI 数据宽度"],
           p.specs.外设["SDMMC 时钟"],
-          p.specs.外设["接口速率依据"],
           p.specs.外设["通用 ADC 分辨率"],
           p.specs.外设["调试接口"],
           p.specs.外设["I²C 模式与速率"],
@@ -114,12 +105,7 @@ function createTransfers(context) {
           catalog.displayFor(p, x),
           ...peripheralKeys.map((k) => peripheral(p, k, x)),
           x.embedded,
-          p.datasheet.code,
-          p.datasheet.version,
-          p.datasheet.page,
-          p.datasheet.pdfPage,
-          p.datasheet.url,
-          p.datasheet.url + "#page=" + p.datasheet.pdfPage,
+          p.docs[context.i18n.language],
         ]),
       ),
     ];
@@ -154,7 +140,7 @@ function createTransfers(context) {
     let group = "";
     // Selected parts may come from different filters. Print their own supplies and sources.
     const headers = ps.map(p =>
-      `<th><strong>${esc(p.name)}</strong><br>${esc(p.seriesName)} · ${esc(voltageLabel(p.part))}<br>${esc(sourceName(p))}</th>`
+      `<th><strong>${esc(p.name)}</strong><br>${esc(voltageLabel(p.part))}<br>${esc(sourceName(p))}</th>`
     ).join("");
     $("printReport").innerHTML =
       `<h1>思澈芯片选型比较</h1><p>资料整理日期 ${DATA.date} · ${esc(store.state.category)}${store.state.diffOnly ? " · 只看差异" : ""}</p><p>封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。</p><table><thead><tr><th>参数 / 条件</th>${headers}</tr></thead><tbody>${visibleRows()

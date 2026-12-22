@@ -7,6 +7,7 @@ const { chromium } = require("playwright");
 
 const target = process.argv[2] || pathToFileURL(resolve(__dirname, "../../source/_static/芯片选型对比.html"));
 const publicParts = require("./catalog.json").products.flatMap(p => p.orderingParts.map(x => x.number)).sort();
+const editionStatus = /草稿|发布版|\b(?:draft|released|undefined)\b|(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i;
 const pair = ["SF32LB573UB7N6", "SF32LB57GVD776"];
 
 async function exercise(browser, lang) {
@@ -118,8 +119,9 @@ async function exercise(browser, lang) {
   if (lang === "en") assert.match(await page.innerText("#resultSummary"), /1 matching part · 1 active filter ·/);
   await page.click("#cardView");
   const source = await page.innerText("#cards .product-alert");
-  assert.match(source, /DS5701/);
-  assert.match(source, /订购表第|ordering table p\./);
+  assert.match(source, /SF32LB57x/);
+  assert.match(source, english ? /datasheet and user manual/ : /系列芯片规格书和用户手册/);
+  assert.doesNotMatch(source, editionStatus);
   await page.click("#cards .part-list summary");
   await page.click("#cards .part-detail");
   assert.equal(await page.innerText("#dialogContent h2"), pair[0]);
@@ -149,6 +151,8 @@ async function exercise(browser, lang) {
   const results = await csv("#export");
   for (const part of pair) assert(results.includes(part), part);
   assert(!results.includes("SF32LB551U4O5"));
+  assert.doesNotMatch(results, editionStatus);
+  assert(results.includes(english ? "/en/docs/product-index.html#sf32lb57x" : "/docs/product-index.html#sf32lb57x"));
   assert.match(results, /I[²2]C/);
   assert.match(results, /I[²2]S/);
   for (const label of ["FS USB","HS USB","UART","SPI","GPIO","CAN","PDM","SWD"]) assert(results.includes(label));
@@ -168,12 +172,15 @@ async function exercise(browser, lang) {
   const comparison = await csv("#compareCsv");
   for (const part of pair) assert(comparison.includes(part));
   assert.match(comparison, /6\.3/);
+  assert.doesNotMatch(comparison, editionStatus);
+  assert.doesNotMatch(await page.innerText("#compareTable"), editionStatus);
   await page.evaluate(() => window.addEventListener("beforeprint", () => document.body.dataset.printed = "yes"));
   await page.click("#print");
   assert.equal(await page.getAttribute("body", "data-printed"), "yes");
   assert.deepEqual(await page.locator("#printReport thead strong").allTextContents(), pair);
-  assert.match(await page.textContent("#printReport thead"), /SF32LB57x.*DS5701.*SF32LB57X.*DS5702/);
+  assert.match(await page.textContent("#printReport thead"), /SF32LB57x.*SF32LB57X/);
   if (lang === "en") assert.doesNotMatch(await page.textContent("#printReport"), /[\u4e00-\u9fff]/);
+  assert.doesNotMatch(await page.textContent("#printReport"), editionStatus);
   await page.click("#share");
   const share = await page.inputValue("#shareValue");
   assert.match(share, /(?:^|#)s=/);
@@ -181,6 +188,16 @@ async function exercise(browser, lang) {
   await page.click("#clearCompare");
   await page.click("#reset");
   await page.click("#sources");
+  const references = await page.innerText("#dialogContent");
+  const links = page.locator("#dialogContent .resource-link");
+  assert.equal(await links.count(), 7);
+  for (const p of require("./catalog.json").products) {
+    const target = "https://wiki.sifli.com/" + (english ? "en/" : "") + "docs/product-index.html#" + p.docSection[lang];
+    const link = page.locator('#dialogContent a[href="' + target + '"]');
+    assert((await link.innerText()).includes(p.name));
+  }
+  assert.doesNotMatch(references, editionStatus);
+  if (english) assert.doesNotMatch(references, /[\u4e00-\u9fff]/);
   await page.fill("#importValue", share);
   await page.click("#importState");
   assert.equal(await page.inputValue("#btVersion"), "6.3");

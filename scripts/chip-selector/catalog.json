@@ -10,14 +10,6 @@
       "coremark": 984,
       "sramKB": 576,
       "epaper": null,
-      "datasheet": {
-        "code": "DS5201",
-        "version": "2.5.7",
-        "page": 51,
-        "pdfPage": 62,
-        "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf",
-        "status": "发布版"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "3.2–4.7 V",
@@ -37,8 +29,7 @@
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "19 dBm",
-          "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5201 EN V2.5.7 · PDF 4–5"
+          "最大发射功率 (EDR2/3)": "13 dBm"
         },
         "图形": {
           "GPU": "ePicasso 2.0 Lite，2D/2.5D GPU",
@@ -58,7 +49,7 @@
           "蓝牙发射峰值电流 (0dBm)": "2.6mA@3.3V",
           "BLE 连接态功耗 (500ms间隔)": "Δ8.7 µA @ 0 dBm",
           "BR Sniff功耗 (500ms间隔)": "Δ17.8 µA @ 0 dBm, attempt=4",
-          "睡眠功耗": "Sleep 18 µA · DS5201 EN 4-6",
+          "睡眠功耗": "Sleep 18 µA",
           "RTC功耗": "2uA"
         },
         "音频": {
@@ -237,14 +228,6 @@
       ],
       "resources": [
         [
-          "DS5201 English V2.5.7",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf#page=62"
-        ],
-        [
-          "DS5201 中文规格书 V2.5.5",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V2p5p5.pdf#page=4"
-        ],
-        [
           "官方产品页",
           "https://www.sifli.com/zh/products/chips/sf32lb52x-bat"
         ],
@@ -264,17 +247,11 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
-      "interfacePages": "29–30",
       "supplyType": "battery",
       "usbRole": "both",
-      "usbPage": 33,
-      "ratePage": 40,
-      "debugPage": 54,
-      "manual": {
-        "code": "UM5201",
-        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf",
-        "usbPage": 174,
-        "i2sPage": 283
+      "docSection": {
+        "zh": "sf32lb52x",
+        "en": "sf32lb52x-lithium-battery-powered-version"
       }
     },
     {
@@ -287,14 +264,6 @@
       "coremark": 984,
       "sramKB": 576,
       "epaper": null,
-      "datasheet": {
-        "code": "DS5202",
-        "version": "0.2.7",
-        "page": 50,
-        "pdfPage": 60,
-        "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf",
-        "status": "草稿"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "1.8 V / 3.3 V，按料号",
@@ -314,8 +283,7 @@
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "19 dBm",
-          "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5202 EN V0.2.7 · PDF 4–5"
+          "最大发射功率 (EDR2/3)": "13 dBm"
         },
         "图形": {
           "GPU": "ePicasso 2.0 Lite，2D/2.5D GPU",
@@ -334,7 +302,7 @@
           "BLE 连接态功耗 (500ms间隔)": "Δ8.7 µA @ 0 dBm",
           "BR Sniff功耗 (500ms间隔)": "Δ20.1 µA @ 0 dBm, attempt=4",
           "RTC功耗": "2uA",
-          "睡眠功耗": "Sleep 18 µA · DS5202 EN 4-7"
+          "睡眠功耗": "Sleep 18 µA"
         },
         "音频": {
           "ADC": "1x, 24-bit, SNR 99dB",
@@ -532,17 +500,9 @@
       "notes": [
         "请按订购表区分 1.8 V 和 3.3 V 型号。",
         "Δ 为相对 Sleep 的电流增量。52D 使用 1.8 V 系统供电，模拟、音频和射频供电需单独核对。",
-        "DS5202 表 4-6 的测试电压标注不一致，未沿用锂电版的处理器电流。"
+        "SF32LB52X 系列芯片规格书中的测试电压标注不一致，未沿用锂电版的处理器电流。"
       ],
       "resources": [
-        [
-          "DS5202 English V0.2.7",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf#page=60"
-        ],
-        [
-          "DS5202 中文规格书 V0.2.6",
-          "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p6.pdf#page=4"
-        ],
         [
           "硬件设计指南",
           "https://wiki.sifli.com/hardware/SF32LB52B-E-G-J-HW-Application.html"
@@ -555,17 +515,11 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
-      "interfacePages": "26–27",
       "supplyType": "regulated",
       "usbRole": "both",
-      "usbPage": 30,
-      "ratePage": 38,
-      "debugPage": 52,
-      "manual": {
-        "code": "UM5201",
-        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB52x/UM5201-SF32LB52x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p8p8.pdf",
-        "usbPage": 174,
-        "i2sPage": 283
+      "docSection": {
+        "zh": "sf32lb52x-3-3v",
+        "en": "sf32lb52x-3-3-v-supply-version"
       }
     },
     {
@@ -578,14 +532,6 @@
       "coremark": 1158,
       "sramKB": 1312,
       "epaper": null,
-      "datasheet": {
-        "code": "DS5501",
-        "version": "1.7.2",
-        "page": 66,
-        "pdfPage": 78,
-        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf",
-        "status": "发布版"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
@@ -605,8 +551,7 @@
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
           "灵敏度 (EDR 2Mbps)": "-",
           "最大发射功率 (BR/BLE)": "10 dBm",
-          "最大发射功率 (EDR2/3)": "-",
-          "版本依据": "DS5501 V1.7.2 · PDF 3–5"
+          "最大发射功率 (EDR2/3)": "-"
         },
         "图形": {
           "GPU": "ePicasso 1.0，2D/2.5D GPU",
@@ -624,9 +569,9 @@
           "小核 （While Loop）": "7.9uA/MHz @3.3V",
           "蓝牙接收峰值电流": "BLE 2.0 mA @ 3.3 V",
           "蓝牙发射峰值电流 (0dBm)": "2.6mA@3.3V",
-          "BLE 连接态功耗 (500ms间隔)": "14.7 µA @ 3.3 V, 0 dBm · DS5501 4-10",
+          "BLE 连接态功耗 (500ms间隔)": "14.7 µA @ 3.3 V, 0 dBm",
           "BR Sniff功耗 (500ms间隔)": "-",
-          "睡眠功耗": "ISLEEP 2.7 µA @ 3.3 V · DS5501 4-8",
+          "睡眠功耗": "ISLEEP 2.7 µA @ 3.3 V",
           "RTC功耗": "600nA"
         },
         "音频": {
@@ -864,24 +809,12 @@
       ],
       "notes": [
         "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
-        "DS5501 概览与 USB 专章的角色标注不同。按 USB 专章及 UM5501 第 7.5 节，仅支持设备模式。",
-        "DS5501 表 0-1 按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。",
-        "551 的 Sigma-Delta ADC 在中英文表 0-1 中标注不同，数量未录入。",
+        "依据 SF32LB55x 系列用户手册，USB 仅支持设备模式。",
+        "SF32LB55x 系列芯片规格书按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。",
+        "551 的 Sigma-Delta ADC 数量未录入。",
         "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。"
       ],
       "resources": [
-        [
-          "DS5501 中文规格书 V1.7.2",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=78"
-        ],
-        [
-          "DS5501 English",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-Datasheet%20V1p7p2.pdf"
-        ],
-        [
-          "DS5501 · PDF 8 (0-1)",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf#page=8"
-        ],
         [
           "官方产品页",
           "https://www.sifli.com/zh/products/chips/sf32lb55x"
@@ -894,19 +827,13 @@
       "btVersion": "5.2",
       "btMode": "le",
       "i2sMode": "master",
-      "interfacePages": "33–34",
       "supplyType": "regulated",
       "usbRole": "device",
-      "usbPage": 37,
-      "ratePage": 43,
-      "debugPage": 74,
-      "manual": {
-        "code": "UM5501",
-        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB55x/UM5501-SF32LB55x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p3p4.pdf",
-        "usbPage": 199,
-        "i2sPage": 276
-      },
-      "i2sRestriction": "I²S1 仅接收，I²S2 支持收发，需核对具体型号引出"
+      "i2sRestriction": "I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
+      "docSection": {
+        "zh": "sf32lb55x",
+        "en": "sf32lb55x-series"
+      }
     },
     {
       "id": "56",
@@ -918,14 +845,6 @@
       "coremark": 1378,
       "sramKB": 960,
       "epaper": null,
-      "datasheet": {
-        "code": "DS5601",
-        "version": "1.9.4",
-        "page": 71,
-        "pdfPage": 81,
-        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf",
-        "status": "发布版"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
@@ -945,8 +864,7 @@
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "19 dBm",
-          "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5601 V1.9.4 · PDF 4–5"
+          "最大发射功率 (EDR2/3)": "13 dBm"
         },
         "图形": {
           "GPU": "ePicasso 2.0，2D/2.5D GPU",
@@ -1228,19 +1146,11 @@
       "notes": [
         "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
         "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "566 子系列的启动 NOR 按订购表 5-8 取 512 KB，使用模组时请核实具体配置。",
+        "依据 SF32LB56x 系列芯片规格书，566 子系列的启动 NOR 为 512 KB，使用模组时请核实具体配置。",
         "QFN68L 按型号指南仅筛选 QSPI，DPI、8080 和 JDI 请选 WBBGA175 并核对引脚。",
         "CAN1 已由规格书内存映射与中断表确认。GPIO 随 QFN68L 与 WBBGA175 封装变化。"
       ],
       "resources": [
-        [
-          "DS5601 中文规格书 V1.9.4",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf#page=81"
-        ],
-        [
-          "DS5601 English",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-Datasheet%20V1p9p4.pdf"
-        ],
         [
           "官方产品页",
           "https://www.sifli.com/zh/products/chips/sf32lb56x"
@@ -1261,17 +1171,11 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
-      "interfacePages": "33–34",
       "supplyType": "regulated",
       "usbRole": "both",
-      "usbPage": 37,
-      "ratePage": 45,
-      "debugPage": 62,
-      "manual": {
-        "code": "UM5601",
-        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB56x/UM5601-SF32LB56x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V1p0p5.pdf",
-        "usbPage": 221,
-        "i2sPage": 332
+      "docSection": {
+        "zh": "sf32lb56x",
+        "en": "sf32lb56x-series"
       }
     },
     {
@@ -1285,14 +1189,6 @@
       "coremark": 1968,
       "sramKB": 592,
       "epaper": true,
-      "datasheet": {
-        "code": "DS5701",
-        "version": "0.2.3",
-        "page": 73,
-        "pdfPage": 83,
-        "url": "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf",
-        "status": "草稿"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "3–4.7 V",
@@ -1307,7 +1203,6 @@
           "SRAM": "512KB + 80KB"
         },
         "蓝牙": {
-          "版本依据": "DS5701 V0.2.3 · PDF 4–5",
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
           "灵敏度 (EDR 2Mbps)": "-95 dBm",
           "最大发射功率 (BR/BLE)": "17 dBm",
@@ -1510,18 +1405,10 @@
       ],
       "notes": [
         "VCC 系统输入范围为 3.0–4.7 V，开机电压为 3.5 V ±10%。",
-        "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
+        "Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
         "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
       ],
       "resources": [
-        [
-          "DS5701 中文规格书 V0.2.3",
-          "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf#page=83"
-        ],
-        [
-          "DS5701 English",
-          "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-Datasheet%20V0p2p3.pdf"
-        ],
         [
           "电子纸开发板",
           "https://www.sifli.com/zh/products/devkits/sf32lb57-devkit-epd"
@@ -1542,17 +1429,11 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "tdm",
-      "interfacePages": "26–27",
       "supplyType": "battery",
       "usbRole": "both",
-      "usbPage": 30,
-      "ratePage": 37,
-      "debugPage": 56,
-      "manual": {
-        "code": "UM5701",
-        "url": "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf",
-        "usbPage": 198,
-        "i2sPage": 334
+      "docSection": {
+        "zh": "sf32lb57x",
+        "en": "sf32lb57x-lithium-battery-powered-version"
       }
     },
     {
@@ -1566,14 +1447,6 @@
       "coremark": 1968,
       "sramKB": 592,
       "epaper": true,
-      "datasheet": {
-        "code": "DS5702",
-        "version": "0.2.3",
-        "page": 73,
-        "pdfPage": 83,
-        "url": "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf",
-        "status": "草稿"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "2.97–3.63 V",
@@ -1588,7 +1461,6 @@
           "SRAM": "512KB + 80KB"
         },
         "蓝牙": {
-          "版本依据": "DS5702 V0.2.3 · PDF 4–5",
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
           "灵敏度 (EDR 2Mbps)": "-95 dBm",
           "最大发射功率 (BR/BLE)": "17 dBm",
@@ -1790,20 +1662,12 @@
         "图形加速"
       ],
       "notes": [
-        "订购表标称供电 3.3 V，PVDD 工作范围见 DS5702 表 4-1。",
-        "接收峰值电流按产品特性的 BR 条目填写。草稿框图另标 2.0 mA。",
-        "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
+        "订购表标称供电 3.3 V，PVDD 工作范围见 SF32LB57X 系列芯片规格书。",
+        "接收峰值电流按产品特性的 BR 条目填写。框图另标 2.0 mA。",
+        "Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
         "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
       ],
       "resources": [
-        [
-          "DS5702 中文规格书 V0.2.3",
-          "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf#page=83"
-        ],
-        [
-          "DS5702 English",
-          "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-Datasheet%20V0p2p3.pdf"
-        ],
         [
           "SF32LB57X 硬件设计指南",
           "https://wiki.sifli.com/hardware/SF32LB57x-HW-Application.html"
@@ -1816,17 +1680,11 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "tdm",
-      "interfacePages": "25–26",
       "supplyType": "regulated",
       "usbRole": "both",
-      "usbPage": 29,
-      "ratePage": 36,
-      "debugPage": 55,
-      "manual": {
-        "code": "UM5701",
-        "url": "https://downloads.sifli.com/docs/user%20manual/57/UM5701-SF32LB57x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p1p1.pdf",
-        "usbPage": 198,
-        "i2sPage": 334
+      "docSection": {
+        "zh": "sf32lb57x-3-3v",
+        "en": "sf32lb57x-3-3-v-supply-version"
       }
     },
     {
@@ -1839,14 +1697,6 @@
       "coremark": 2362,
       "sramKB": 3744,
       "epaper": null,
-      "datasheet": {
-        "code": "DS5801",
-        "version": "1.8.9",
-        "page": 78,
-        "pdfPage": 88,
-        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf",
-        "status": "发布版"
-      },
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
@@ -1866,8 +1716,7 @@
           "灵敏度 (BLE 1Mbps)": "-100 dBm",
           "灵敏度 (EDR 2Mbps)": "-95.5 dBm",
           "最大发射功率 (BR/BLE)": "17 dBm",
-          "最大发射功率 (EDR2/3)": "13 dBm",
-          "版本依据": "DS5801 V1.8.9 · PDF 4–5"
+          "最大发射功率 (EDR2/3)": "13 dBm"
         },
         "图形": {
           "GPU": "ePicasso 2.0，2D/2.5D GPU\nVivante GCNanoUltraV，支持矢量绘图",
@@ -2079,14 +1928,6 @@
       ],
       "resources": [
         [
-          "DS5801 中文规格书 V1.8.9",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf#page=88"
-        ],
-        [
-          "DS5801 English",
-          "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-Datasheet%20V1p8p9.pdf"
-        ],
-        [
           "官方产品页",
           "https://www.sifli.com/zh/products/chips/sf32lb58x"
         ],
@@ -2106,19 +1947,13 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "master",
-      "interfacePages": "39–40",
       "supplyType": "regulated",
       "usbRole": "both",
-      "usbPage": 42,
-      "ratePage": 50,
-      "debugPage": 70,
-      "manual": {
-        "code": "UM5801",
-        "url": "https://downloads.sifli.com/docs/user%20manual/SF32LB58x/UM5801-SF32LB58x-%E7%94%A8%E6%88%B7%E6%89%8B%E5%86%8C%20V0p4p6.pdf",
-        "usbPage": 233,
-        "i2sPage": 370
-      },
-      "i2sRestriction": "I²S1 仅接收，I²S2/3 支持收发"
+      "i2sRestriction": "I²S1 仅接收，I²S2/3 支持收发",
+      "docSection": {
+        "zh": "sf32lb58x",
+        "en": "sf32lb58x-series"
+      }
     }
   ],
   "categories": [
@@ -2183,9 +2018,6 @@
         },
         {
           "name": "蓝牙模式"
-        },
-        {
-          "name": "版本依据"
         },
         {
           "name": "灵敏度 (BLE 1Mbps)"
@@ -2344,9 +2176,6 @@
         },
         {
           "name": "调试接口"
-        },
-        {
-          "name": "接口速率依据"
         }
       ]
     }
@@ -2358,7 +2187,8 @@
       "id": "index",
       "name": "思澈官方产品资料汇总",
       "url": "https://wiki.sifli.com/docs/product-index.html",
-      "scope": "芯片规格书、产品简介及用户手册。"
+      "scope": "芯片规格书、产品简介及用户手册。",
+      "enUrl": "https://wiki.sifli.com/en/docs/product-index.html"
     },
     {
       "id": "lcdc",

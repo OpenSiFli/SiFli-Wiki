@@ -82,13 +82,8 @@ function createComparison(context) {
       { group: "系列概览", name: "处理器核心数", get: (p) => String(p.cores) },
       {
         group: "系列概览",
-        name: "料号来源",
-        get: (p) => p.partDataNote,
-      },
-      {
-        group: "系列概览",
-        name: "系列规格书",
-        get: (p) => `${p.datasheet.code} V${p.datasheet.version} · ${p.datasheet.status}`,
+        name: "资料依据",
+        get: sourceName,
       },
       ...DATA.peripherals.map((x) => ({
         group: "外设数量",
@@ -114,19 +109,19 @@ function createComparison(context) {
         name: "参数说明",
         get: (p) => p.notes.join("\n"),
       },
-      { group: "资料与核对", name: "产品资料", get: (p) => p.datasheet.url + "#page=" + p.datasheet.pdfPage },
+      { group: "资料与核对", name: "产品资料", get: (p) => p.docs[context.i18n.language] },
     ];
   }
 
   // Show the common buses next to the protocol, before the full controller list.
   const connectionFields = [
-    ["蓝牙", "协议"], ["蓝牙", "蓝牙模式"], ["蓝牙", "版本依据"],
+    ["蓝牙", "协议"], ["蓝牙", "蓝牙模式"],
     ["外设数量", "I²C"], ["外设", "I²C 模式与速率"],
     ["外设数量", "I²S"], ["外设", "I²S 模式与格式"],
     ...["UART", "SPI", "PDM", "CAN", "SD / SDIO / eMMC"].map(name => ["外设数量", name]),
     ["外设数量", "FS USB"], ["外设数量", "HS USB"], ["外设", "USB 角色"],
     ["外设", "UART 波特率"], ["外设", "SPI 时钟"], ["外设", "SPI 数据宽度"],
-    ["外设", "SDMMC 时钟"], ["外设", "接口速率依据"], ["外设", "调试接口"], ["图形", "显示接口"],
+    ["外设", "SDMMC 时钟"], ["外设", "调试接口"], ["图形", "显示接口"],
   ];
   function visibleRows() {
     let rows = allRows();
@@ -157,7 +152,7 @@ function createComparison(context) {
   function cellContent(row, p) {
     const value = row.get(p);
     if (row.name === "产品资料") {
-      const label = p.datasheet.code + " · PDF " + p.datasheet.pdfPage;
+      const label = sourceName(p);
       return `<a href="${esc(value)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
     }
     return value == null ? "未录入" : esc(value);
@@ -181,7 +176,7 @@ function createComparison(context) {
     $("compareHint").textContent =
       `${ps.length} 个料号 · 当前显示 ${rows.length} 项 · 浅蓝色标出差异 · 缺失字段显示为“未录入”`;
     $("compareTable").innerHTML =
-      `<table class="data-table compare-table"><thead><tr><th>参数 / 条件</th>${ps.map((p) => `<th>${esc(p.name)}<span class="source-line">${esc(p.seriesName)} · ${esc(sourceName(p))}</span><button class="remove-compare" data-remove-selected="${p.id}">从对比移除 ×</button></th>`).join("")}</tr></thead><tbody>${body || `<tr><td colspan="${ps.length + 1}">当前分组没有可显示的差异项。</td></tr>`}</tbody></table>`;
+      `<table class="data-table compare-table"><thead><tr><th>参数 / 条件</th>${ps.map((p) => `<th>${esc(p.name)}<span class="source-line">${esc(p.seriesName)}</span><button class="remove-compare" data-remove-selected="${p.id}">从对比移除 ×</button></th>`).join("")}</tr></thead><tbody>${body || `<tr><td colspan="${ps.length + 1}">当前分组没有可显示的差异项。</td></tr>`}</tbody></table>`;
     context.i18n?.apply();
   }
 
