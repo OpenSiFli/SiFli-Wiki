@@ -1,0 +1,298 @@
+"""Small bilingual documentation bundles. Firmware bytes stay outside the Wiki."""
+import base64
+import binascii
+from datetime import datetime
+import difflib
+import hashlib
+import io
+import json
+from pathlib import Path
+import re
+import secrets
+from urllib.parse import urlsplit
+import zipfile
+
+from links import FIRMWARE, atomic_write, ensure, read
+
+ENTRIES = "_static/demo/entries.json"
+LANGS = {"zh_CN": "zh", "en": "en"}
+MEMBERS = {"demo.json", "guide.zh.md", "guide.en.md"}
+KEY = r"[a-z0-9][a-z0-9_-]{0,63}"
+BACKUP = r"\d{8}-\d{6}-[a-f0-9]{8}"
+RESERVED = {"index", "power", "core-power", "core-power-52", "xiaozhi", "ble-range",
+            "constructor", "prototype", "con", "prn", "aux", "nul"}
+
+
+def dump(obj):
+    return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
+
+
+def digest(text):
+    return None if text is None else hashlib.sha256(text.encode()).hexdigest()
+
+
+def identifier(value):
+    ensure(isinstance(value, str) and re.fullmatch(KEY, value) and
+           value not in {"constructor", "prototype"} and not re.fullmatch("(com|lpt)[0-9]", value),
+           "标识应使用小写英文、数字、下划线或短横线。")
+    return value
+
+
+def label(value):
+    ensure(isinstance(value, str) and 0 < len(value.strip()) <= 240 and
+           not re.search(r"[\x00-\x1f<>]", value), "名称和说明应是简短的纯文本。")
+    return value.strip()
+
+
+def bilingual(obj):
+    return {lang: label(obj[lang]) for lang in LANGS.values()}
+
+
+def url(value):
+    ensure(isinstance(value, str), "请填写 HTTPS 地址或留空。")
+    value = value.strip()
+    if value:
+        u = urlsplit(value)
+        ensure(u.scheme == "https" and u.hostname and not u.username and not u.password
+               and not re.search(r'[\s<>"\\\x00-\x1f]', value) and len(value) <= 2048,
+               "请使用完整的公开 HTTPS 下载地址，或留空。")
+        _ = u.port
+    return value
+
+
+def manifest(raw):
+    ensure(raw["schema"] == 1, "需要 schema 1 的 Demo 导入包。")
+    name = identifier(raw["id"])
+    ensure(name not in RESERVED, "该标识已由现有页面或系统保留。")
+    board = raw["board"]
+    board = {k: label(board[k]) for k in ("id", "family", "model", "chip")}
+    ensure(re.fullmatch(r"SF32LB(52|57)", board["family"]) and
+           identifier(board["id"]).startswith(board["family"].lower()+"-"),
+           "当前网页烧录支持 SF32LB52、SF32LB57，板型标识需与芯片系列一致。")
+    if raw["board"].get("variant"):
+        board["variant"] = label(raw["board"]["variant"])
+    ensure(re.fullmatch(r"[a-zA-Z0-9][\w.+-]{0,62}", raw["version"]), "请核对版本号。")
+    info = dict(id=name, board=board, version=raw["version"], icon=identifier(raw.get("icon","pulse")),
+                title=bilingual(raw["title"]), summary=bilingual(raw["summary"]), firmware=[], files=[])
+    ensure(1 <= len(raw["files"]) <= 32, "导入包应包含 1 至 32 项上传文件。")
+    seen = set()
+    names = set()
+    for item in raw["files"]:
+        fid = identifier(item["id"])
+        filename = item["name"]
+        ensure(fid not in seen and re.fullmatch(r"[\w-][\w.+-]{0,150}\.[\w]{1,12}", filename)
+               and filename.casefold() not in names, "文件标识或文件名重复、含目录或格式无效。")
+        seen.add(fid)
+        names.add(filename.casefold())
+        ensure(item["kind"] in ("firmware", "asset") and type(item["size"]) is int and
+               item["size"] > 0 and re.fullmatch("[a-f0-9]{64}", item["sha256"]),
+               "请核对文件分类、字节数和 SHA-256。")
+        row = {k: item[k] for k in ("id", "kind", "name", "size", "sha256")}
+        row["title"] = bilingual(item["title"])
+        if item["kind"] == "firmware":
+            ensure(filename.lower().endswith((".zip", ".7z")) and item["size"] <= 128*1024*1024,
+                   "固件应为 128 MiB 以内的 ZIP 或 7z。")
+            fw = dict(id=fid, title=row["title"], summary=bilingual(item["summary"]))
+            if "warning" in item:
+                fw["warning"] = bilingual(item["warning"])
+            info["firmware"].append(fw)
+        info["files"].append(row)
+    ensure(info["firmware"], "至少需要一个固件包。")
+    return info
+
+
+def unpack(encoded):
+    try:
+        payload = base64.b64decode(encoded, validate=True)
+        ensure(0 < len(payload) <= 1048576, "管理包需小于等于 1 MiB，上传文件请单独保管。")
+        with zipfile.ZipFile(io.BytesIO(payload)) as z:
+            ensure(len(z.infolist()) == 3 and set(z.namelist()) == MEMBERS,
+                   "ZIP 根目录只放 demo.json、guide.zh.md、guide.en.md。")
+            ensure(all(i.file_size <= 512*1024 and not (i.flag_bits & 1) and
+                       i.compress_type in (0,8) for i in z.infolist()), "单文件上限 512 KiB，请勿加密。")
+            docs = {key: z.read(key).decode("utf-8-sig").replace("\r\n","\n") for key in MEMBERS}
+        return manifest(json.loads(docs.pop("demo.json"))), docs
+    except (zipfile.BadZipFile, binascii.Error, UnicodeError, EOFError, RuntimeError, RecursionError) as exc:
+        raise ValueError("导入包损坏，请重新打包。") from exc
+
+
+def render(text, name, lang):
+    ensure(text.startswith("# ") and text.count("{{demo-resources}}") == 1,
+           "双语文档需要一级标题及一个 {{demo-resources}} 下载区。")
+    ensure(not re.search(r"(?im)^\s*(?:\x60{3,}|:{3,}|~{3,})\s*\{|<\s*[a-z!/][^>\n]*>|(?:javascript|data|file|vbscript)\s*:|^\s*\.\.\s+\w+::", text),
+           "请使用普通 Markdown，去掉 HTML、外部指令或嵌入代码。")
+    ensure("{{audio-flow}}" not in text or name == "audio-recorder", "录音卡演示仅用于 audio-recorder。")
+    def block(tag):
+        return "\x60\x60\x60{raw} html\n"+tag+"\n\x60\x60\x60"
+    text = text.replace("{{demo-resources}}",block('<div data-demo-resources></div>'))
+    loc = "zh-CN" if lang=="zh" else "en"
+    text = text.replace("{{audio-flow}}",block(f'<div data-audio-flow lang="{loc}"></div>'))
+    ensure("{{" not in text, "指南中有未解析的模板标记。")
+    return text.rstrip()+"\n"
+
+
+def register(text, name):
+    nav = re.search(r"(?ms)^\x60{3}\{toctree\}[^\n]*\n(.*?)^\x60{3}[ \t]*\r?$", text)
+    ensure(nav, "找不到 Demo 目录的 toctree。")
+    if name in nav[1].splitlines():
+        return text
+    pos = nav.end(1)
+    return text[:pos]+name+("\r\n" if "\r\n" in text else "\n")+text[pos:]
+
+
+def release(info, row, fw):
+    board = info["board"]["id"]
+    records = fw[info["id"]][row["id"]]
+    return next(r["files"][board] for r in records if r["version"] == info["version"])
+
+
+def rows(info, fw):
+    result = []
+    for item in info["files"]:
+        source = release(info, item, fw) if item["kind"] == "firmware" else item
+        result.append(dict(item, url=source.get("url","")))
+    return result
+
+
+class DemoStore:
+    def __init__(self, catalogue):
+        self.source = catalogue.source
+        self.archive = catalogue.backups / "demos"
+
+    def path(self, key):
+        ensure(key in (FIRMWARE, ENTRIES) or re.fullmatch(r"(zh_CN|en)/demo/"+KEY+r"\.md", key),
+               "只允许修改应用 Demo 的目录、指南和清单。")
+        p = self.source / key
+        ensure(p.resolve() == p and not p.is_symlink(), "请检查目标文件位置。")
+        return p
+
+    def current(self, key):
+        path = self.path(key)
+        return read(path) if path.is_file() else None
+
+    def index(self):
+        entries = json.loads(self.current(ENTRIES) or "{}")
+        fw = json.loads(self.current(FIRMWARE) or "{}")
+        items = [dict(id=v["id"], title=v["title"]["zh"], board=v["board"]["id"],
+                      version=v["version"], files=rows(v,fw)) for v in entries.values()]
+        history = []
+        for p in sorted(self.archive.glob("*.json"), reverse=True):
+            if re.fullmatch(BACKUP, p.stem) and not p.is_symlink():
+                history.append(dict(key=p.stem,title=json.loads(read(p))["title"]))
+        return dict(items=items,history=history)
+
+    def plan(self, op):
+        kind = op["kind"]
+        before, after, warnings, files = {}, {}, [], []
+        def get(key):
+            if key not in before:
+                before[key] = self.current(key)
+            return before[key]
+        if kind == "undo":
+            key = op["key"]
+            ensure(re.fullmatch(BACKUP, key), "未知备份。")
+            saved = self.archive / (key+".json")
+            ensure(saved.is_file() and not saved.is_symlink(), "备份不存在。")
+            rec = json.loads(read(saved))
+            for p,old in rec["before"].items():
+                ensure(digest(get(p)) == rec["after"][p], f"{p} 已有后续改动，无法直接撤销。")
+                after[p] = old
+            title = "撤销 · " + rec["title"]
+        else:
+            entries = json.loads(get(ENTRIES) or "{}")
+            fw = json.loads(get(FIRMWARE) or "{}")
+            if kind == "import":
+                info, docs = unpack(op["archive"])
+                name = info["id"]
+                old = entries.get(name)
+                board = info["board"]["id"]
+                ensure(old or name not in fw, "固件标识与已有 Demo 冲突。")
+                for other in entries.values():
+                    if other["board"]["id"] == board:
+                        ensure(other["board"] == info["board"], "同板型的定义不一致。")
+                if old:
+                    ensure(old["board"] == info["board"], "板型变更请使用新的 Demo 标识。")
+                    ensure({x["id"] for x in old["firmware"]} <= {x["id"] for x in info["firmware"]},
+                           "请保留已有固件类型以保留历史版本。")
+                for loc,lang in LANGS.items():
+                    guide = f"{loc}/demo/{name}.md"
+                    nav = f"{loc}/demo/index.md"
+                    ensure(old or get(guide) is None, "已有同名 Wiki 页面，请更换标识。")
+                    get(guide)
+                    after[guide] = render(docs[f"guide.{lang}.md"], name,lang)
+                    after[nav] = register(get(nav), name)
+                for item in info["files"]:
+                    fid = item["id"]
+                    if item["kind"] == "firmware":
+                        versions = fw.setdefault(name,{}).setdefault(fid,[])
+                        existing = next((r for r in versions if r["version"] == info["version"]), None)
+                        if existing:
+                            f = existing["files"][board]
+                            ensure(f.get("sha256") == item["sha256"] and f.get("name",item["name"])==item["name"],
+                                   "同版本固件的文件或校验值不同，请更新版本号。")
+                        else:
+                            versions.insert(0,dict(version=info["version"],files={board:dict(name=item["name"],sha256=item["sha256"])}))
+                    elif old:
+                        match = next((x for x in old["files"] if x["id"]==fid and
+                                     x["sha256"]==item["sha256"] and x["name"]==item["name"]), None)
+                        if match and match.get("url"):
+                            item["url"] = match["url"]
+                entries[name] = info
+                title = "导入 · "+info["title"]["zh"]+" · "+info["version"]
+            elif kind == "urls":
+                info = entries[identifier(op["id"])]
+                links = op["urls"]
+                ensure(set(links) == {x["id"] for x in info["files"]}, "文件清单已变化，请重新打开。")
+                for item in info["files"]:
+                    target = item if item["kind"] == "asset" else release(info,item,fw)
+                    value = url(links[item["id"]])
+                    if value:
+                        target["url"] = value
+                    else:
+                        target.pop("url", None)
+                title = "更新资源 · "+info["title"]["zh"]
+            else:
+                raise ValueError("未知 Demo 操作。")
+            files = rows(info,fw)
+            missing = [f["name"] for f in files if not f["url"]]
+            if missing:
+                warnings.append("待上传或补链接 · "+"、".join(missing))
+            for key,value in [(FIRMWARE,fw),(ENTRIES,entries)]:
+                if json.loads(before[key] or "{}") != value:
+                    after[key] = dump(value)
+        after = {k:v for k,v in after.items() if before[k] != v}
+        fingerprint = digest(dump([dict(sorted(before.items())),dict(sorted(after.items()))]))
+        changes = [dict(path=k, diff="\n".join(difflib.unified_diff((before[k] or "").splitlines(),
+                   (v or "").splitlines(), fromfile=k if before[k]!=None else "/dev/null",
+                   tofile=k if v!=None else "/dev/null", n=2,lineterm=""))) for k,v in after.items()]
+        return dict(title=title, fingerprint=fingerprint,changes=changes,files=files,warnings=warnings),before,after
+
+    def write(self, key, value):
+        path = self.path(key)
+        if value is None:
+            path.unlink()
+        else:
+            atomic_write(path, value)
+
+    def save(self, op, fingerprint):
+        plan, before, after = self.plan(op)
+        ensure(plan["fingerprint"]==fingerprint, "预览后文件已变化，请重新预览。")
+        ensure(after, "内容已经一致，无需保存。")
+        key = datetime.now().strftime("%Y%m%d-%H%M%S-")+secrets.token_hex(4)
+        self.archive.mkdir(exist_ok=True, parents=True)
+        file = self.archive/(key+".json")
+        atomic_write(file,dump(dict(title=plan["title"], before={k:before[k] for k in after},
+                                    after={k:digest(v) for k,v in after.items()})))
+        written = []
+        try:
+            for k,v in after.items():
+                ensure(self.current(k)==before[k], "文件已变化，已终止写入。")
+                self.write(k,v)
+                written.append(k)
+        except Exception:
+            for k in reversed(written):
+                if self.current(k)==after[k]:
+                    self.write(k,before[k])
+            file.unlink(missing_ok=True)
+            raise
+        return dict(backup=key)

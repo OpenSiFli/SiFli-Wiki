@@ -1,0 +1,2 @@
+# Windows batch launchers must also work with core.autocrlf disabled.
+/*.bat text eol=crlf

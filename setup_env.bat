@@ -1,15 +1,17 @@
 @echo off
-chcp 936 >nul 2>&1
+chcp 65001 >nul 2>&1
+setlocal
+cd /d "%~dp0"
 echo ================================
 echo SiFli-Wiki 开发环境设置脚本
 echo ================================
 echo.
 
 REM 检查Python是否安装
-python --version >nul 2>&1
+python -c "import sys; sys.exit(sys.version_info < (3, 11))" >nul 2>&1
 if %errorlevel% neq 0 (
-    echo 错误: 请先安装 Python 3.7+ 版本
-    echo 下载地址: https://mirrors.ustc.edu.cn/python/3.12.0/python-3.12.0.exe
+    echo 错误: 请先安装 Python 3.11 或更新版本并添加到 PATH
+    echo 下载地址: https://www.python.org/downloads/windows/
     pause
     exit /b 1
 )
@@ -47,7 +49,7 @@ echo ================================
 echo.
 echo 使用说明：
 echo 1. 运行 start_dev.bat 启动开发服务器
-echo 2. 运行 build_docs.bat 构建文档
-echo 3. 运行 clean.bat 清理构建文件
+echo 2. 运行 启动Wiki管理.bat 打开管理工作台
+echo 3. 运行 同步英文.bat 检查或同步英文文档
 echo.
 pause

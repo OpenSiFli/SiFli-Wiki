@@ -1,0 +1,199 @@
+<!doctype html>
+<!-- SiFli Wiki local locator -->
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>链接定位 · SiFli Wiki</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 'Segoe UI','Microsoft YaHei',sans-serif;background:#f6f9fe;color:#203755;display:flex;flex-direction:column;height:100dvh}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 2%;border-bottom:1px solid #cfdae9;background:white}header b{color:#1062c2}header div{flex:1 1 280px;min-width:0}strong,small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}small{font-size:13px;color:#536985}button,a{font:inherit;text-decoration:none;border:1px solid #c6d5e7;border-radius:7px;padding:6px 11px;background:white;color:#1159ae;cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover:not(:disabled),a:hover{background:#eef6ff}iframe{width:100%;border:0;flex:1}#note{margin:12px 2%;color:#794d00;overflow-wrap:anywhere}#result{font-variant-numeric:tabular-nums}#heading{font-size:15px}#target{color:#736122}#page[hidden]{display:none}@media(max-width:640px){header{gap:7px;padding:9px 12px}header b{display:none}header div{flex-basis:100%}button,a{font-size:13px;padding:5px 7px}}
+</style></head>
+<body>
+<header><b>SiFli Wiki</b><div><strong id="heading">定位链接</strong><small id="target"></small></div>
+<span id="result" role="status">加载中…</span>
+<button id="prev" disabled>上一处</button><button id="next" disabled>下一处</button>
+<button id="retry">刷新</button><a id="page" hidden target="_blank" rel="noopener">打开原页 ↗</a></header>
+<p id="note" hidden></p><iframe title="本机 Wiki 网页" id="wiki" referrerpolicy="no-referrer"></iframe>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const query = new URLSearchParams(location.hash.slice(1));
+const frame = $("wiki");
+const source = query.get("page") || "";
+const raw = query.get("url") || "";
+const friendly = s => {try { return decodeURIComponent(s); } catch { return s; }};
+let path;
+const docURL = query.get("doc");
+const kind = query.get("kind");
+let matches=[], current=0, serial=0, lastMarked, settle;
+function display(text, warning="") {
+  $("result").textContent = text;
+  $("note").textContent = warning;
+  $("note").hidden = !warning;
+  $("prev").disabled = $("next").disabled = matches.length<2;
+}
+function highlight(n) {
+  if (!matches.length) return;
+  if(lastMarked)lastMarked.removeAttribute("data-wiki-hit");
+  current = (n + matches.length) % matches.length;
+  const item = matches[current];
+  const hit = item.closest(".sd-stretched-link,.sd-card-stretched-link")?.closest(".sd-card") || item;
+  for(const p of [hit, ...parents(hit)]) {
+    if(p.tagName==="DETAILS")p.open=true;
+    if(p.classList.contains("sd-tab-content") && p.previousElementSibling?.previousElementSibling?.type==="radio")p.previousElementSibling.previousElementSibling.checked=true;
+  }
+  lastMarked=hit;
+  hit.setAttribute("data-wiki-hit","true");
+  const scroll=()=>{
+    if(kind!=="tool")hit.scrollIntoView({block:"center",inline:"nearest",behavior:"instant"});
+  };
+  scroll();
+  clearTimeout(settle);
+  settle=setTimeout(()=>{if(lastMarked===hit && hit.isConnected)scroll()},320);
+  display((current+1)+" / "+matches.length,hit.getClientRects().length?"":"该位置在折叠内容或导航栏中，请展开对应区域查看。");
+}
+function* parents(n){while(n.parentElement)yield n=n.parentElement}
+function equivalent(a,b){
+  if(a===b)return true;
+  if(!a || !b)return false;
+  const escaped=s=>s.replace(/%[0-9a-f]{2}/gi,t=>t.toUpperCase());
+  try{
+    const x=new URL(a,path), y=new URL(b,path);
+    if(x.origin!==y.origin || x.search!==y.search || x.hash!==y.hash) return false;
+    if(x.origin!==location.origin) return escaped(x.href)===escaped(y.href);
+    return friendly(x.pathname).replace(/\.(md|rst|html)$/,"")===friendly(y.pathname).replace(/\.(md|rst|html)$/,"");
+  }catch{return false;}
+}
+function findTool(doc) {
+  const button = [...doc.querySelectorAll(".tool-dl > a[href]")].find(a=>
+    equivalent(a.getAttribute("href"),query.get("anchor")))?.parentElement.querySelector(".tool-dl-toggle");
+  if(!button)return [];
+  // The Wiki closes the menu on scroll. Move into view before opening the actual menu.
+  if(!button.dataset.wikiCentered){
+    button.scrollIntoView({block:"center",behavior:"instant"});
+    button.dataset.wikiCentered="true";
+    return [];
+  }
+  if(button.getAttribute("aria-expanded")!=="true")button.click();
+  return [...doc.querySelectorAll(".tool-dl-menu:not([hidden]) a")].filter(a=>
+    equivalent(a.getAttribute("href"),raw) && a.querySelector(".tool-dl-ver")?.firstChild?.textContent===query.get("version"));
+}
+function find(doc) {
+  if(kind==="tool")return findTool(doc);
+  if(kind==="firmware"){
+    const a=doc.getElementById("demo-"+query.get("control"));
+    if(!a || !doc.querySelector("#demo-catalog.ready") || a.hidden || a.closest("[hidden]"))return [];
+    return equivalent(a.href,raw)?[a]:[];
+  }
+  const all=[...doc.querySelectorAll("a[href]:not(.headerlink)")];
+  const slug=s=>friendly(s).toLowerCase().replace(/[_\s-]+/g,"-").replace(/^-|-$/g,"");
+  const named=/^#?[\w-]+$/.test(raw) && !docURL;
+  let hits=all.filter(a=>{
+    const href=a.getAttribute("href");
+    if(equivalent(href,raw)||docURL&&equivalent(href,docURL))return true;
+    if((named||/^#[\w-]+$/.test(raw)) && a.hash &&
+       slug(a.hash.slice(1))===slug(raw.replace(/^#/,"")) &&
+       (!raw.startsWith("#") || equivalent(href.split("#")[0]||path.pathname,path.pathname)))return true;
+    if(href.startsWith("_downloads/")||href.includes("/_downloads/"))
+      return friendly(href.split("/").pop())===friendly(raw.split("/").pop());
+    if(raw==="index.md"&&href.startsWith("index.html?")&&source.includes("/demo/"))return true;
+    return false;
+  });
+  const article=hits.filter(a=>a.closest("article"));
+  const body=hits.filter(a=>a.closest("main"));
+  if(article.length)hits=article;
+  else if(body.length)hits=body;
+  if(!hits.length && !/^https?:/.test(raw)){
+    const label=query.get("label");
+    const byLabel=all.filter(a=>a.closest("article") && label && a.textContent.trim()===label);
+    if(byLabel.length===1){
+      hits=byLabel;
+      hits[0].dataset.wikiLabelOnly="yes";
+    }
+  }
+  if(!hits.length && /^https?:/.test(raw)){
+    const block=[...doc.querySelectorAll("article p,article li")].filter(p=>!p.querySelector("a") && p.textContent.includes(raw));
+    if(block.length)hits=[block.at(-1)];
+  }
+  return hits;
+}
+function loaded(){
+  const run=++serial;
+  const doc=frame.contentDocument;
+  if(!doc?.body || doc.URL==="about:blank")return;
+  if(doc.URL!=="about:srcdoc" && new URL(doc.URL).pathname!==path.pathname){
+    matches=[];
+    display("已离开来源页","点击刷新可回到原始链接的位置。");
+    return;
+  }
+  const sheet=doc.createElement("style");
+  sheet.textContent='[data-wiki-hit]{outline:3px solid #f09915!important;outline-offset:4px!important;background:#fff2a0!important;box-shadow:0 0 0 7px #ffbd323d!important;color:#17325c!important;border-radius:3px;scroll-margin:100px}';
+  doc.head.append(sheet);
+  matches=[];
+  const start=performance.now();
+  function scan(){
+    if(run!==serial || doc!==frame.contentDocument)return;
+    if(kind==="firmware" && doc.URL==="about:srcdoc" && doc.querySelector("#demo-catalog.ready") && !doc.body.dataset.selected){
+      doc.body.dataset.selected="yes";
+      const p=path.searchParams;
+      const select=(id,k)=>{
+        const el=doc.getElementById("demo-"+id);
+        if(el&&[...el.options].some(o=>o.value===p.get(k))){
+          el.value=p.get(k);
+          el.dispatchEvent(new Event("change",{bubbles:true}));
+        }
+      };
+      [...doc.querySelectorAll("button[data-demo]")].find(b=>b.dataset.demo===p.get("demo"))?.click();
+      select("board","board");
+      [...doc.querySelectorAll("#demo-variants input")].find(t=>t.value===p.get("firmware"))?.click();
+      select("version","version");select("sdk","sdk");
+    }
+    matches=find(doc);
+    if(matches.length) {
+      const label=query.get("label");
+      let n=Number(query.get("nth"))||0;
+      if(!query.has("nth") && label)n=Math.max(0,matches.findIndex(a=>a.textContent.trim()===label));
+      highlight(n<matches.length?n:0);
+      if(matches[current]?.dataset.wikiLabelOnly)display("按文字定位","站点构建后链接已改写，请核对高亮文字和实际目标。");
+      else if(n>=matches.length)display("已定位 "+matches.length+" 处","部分源码引用合并显示或用于自动跳转，请结合行号核对。");
+      if(kind==="tool")setTimeout(()=>{
+        if(run===serial && !matches[0]?.getClientRects().length && performance.now()-start<3200)scan();
+      },350);
+    }else if(performance.now()-start<(["firmware","tool"].includes(kind)?8000:1300))setTimeout(scan,180);
+    else display("未找到匹配位置",kind==="tool"?"该版本未出现在下载菜单中，请核对工具的匹配前缀、版本与地址，等重建后刷新。":"已打开来源页。链接可能在隐藏导航中，或本地站点仍在重建。请稍后刷新，也可根据页名和行号核对。");
+  }
+  scan();
+}
+async function openPage(){
+  ++serial;matches=[];display("加载中…");
+  path=new URL(source||"/",location.origin);
+  if(location.hostname!=="127.0.0.1" || path.origin!==location.origin || !/^\/(?!\/)/.test(source) ||
+     path.username || path.password || /[\\\x00-\x1f]|(?:^|\/)\.{1,2}(?:\/|$)|^\/(?:en\/)?_/.test(friendly(source.split("?")[0])) ||
+     /%2f|%5c/i.test(path.pathname) || !path.pathname.endsWith(".html") || path.pathname===location.pathname || !raw)throw Error("请从本机 Wiki 链接管理页选择需要定位的位置。");
+  $("page").href=path.href;$("page").hidden=false;
+  $("heading").textContent=query.get("title")||friendly(path.pathname);
+  document.title=$("heading").textContent+" · 链接定位";
+  $("target").textContent=friendly(raw);$("target").title=raw;
+  const result=await fetch(path,{cache:"no-store",redirect:"error"});
+  if(!result.ok)throw Error("预览页暂不可用（"+result.status+"）。请等待构建完成，检查来源页后刷新。");
+  const html=await result.text();
+  if(!/<title>[^<]*SiFli Wiki[^<]*<\/title>/i.test(html))throw Error("此地址没有返回本机 Wiki 文档，请检查预览站。");
+  // Stop redirect-only pages from leaving the local preview. Preserve the real URLs for all other pages.
+  let pref;try{pref=localStorage.getItem("preferredLanguage");}catch{}
+  const switchLang=pref==="en"&&!path.pathname.startsWith("/en/") || pref==="zh-CN"&&path.pathname.startsWith("/en/");
+  const redirect=/<meta\b[^>]*http-equiv\s*=\s*["']?refresh/i.test(html);
+  const isRoot=path.pathname==="/index.html";
+  frame.onload=loaded;
+  if(redirect||switchLang||isRoot){
+    let snapshot=html.replace(/<meta\b[^>]*http-equiv\s*=\s*["']?refresh[^>]*>/gi,"")
+      .replace(/<script>\s*const ws = new WebSocket[\s\S]*?<\/script>/gi,"");
+    const base=document.createElement("base");base.href=path.href;
+    // Isolate automatic language detection inside this frame. Never change the saved preference.
+    const setup='<script>(()=>{const read=Storage.prototype.getItem;Storage.prototype.getItem=function(key){if(key==="preferredLanguage")return null;if(key==="languageRedirected")return "true";return read.call(this,key)};history.replaceState=()=>{};})();<\/script>';
+    frame.srcdoc=snapshot.replace(/<head\b[^>]*>/i,m=>m+base.outerHTML+setup);
+  }else{frame.removeAttribute("srcdoc");frame.src=path.href;}
+}
+$("prev").onclick=()=>highlight(current-1);
+$("next").onclick=()=>highlight(current+1);
+$("retry").onclick=()=>location.reload();
+openPage().catch(err=>display("无法定位",err.message));
+</script></body></html>

@@ -1,0 +1,43 @@
+#chip-manage{margin-left:8px;box-shadow:0 2px 6px #1260cb21}
+#chip-manager{width:min(1020px,96%);max-width:96vw}
+#chip-manager section{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 24px}
+#chip-manager .bar a{font-size:14px}
+#chip-manager .chip-filters{gap:8px}
+#chip-query{flex:1;min-width:170px}
+#chip-message{flex:1 1 200px;max-height:14dvh;overflow:auto}
+#chip-message[data-status=error],#chip-manager .chip-remove{color:#ae2030}
+#chip-message[data-status=done]{color:#166a56}
+#chip-manager .chip-danger{background:#ad2030;border-color:#ad2030;color:white}
+#chip-results{min-height:120px}
+#chip-manager .chip-row{display:grid;grid-template-columns:minmax(155px,1.35fr) minmax(110px,1fr) minmax(105px,1fr) auto;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--edge);font-size:14px}
+#chip-manager .chip-row .row{gap:6px;min-width:150px;justify-content:flex-end}
+#chip-manager .chip-row:hover{background:#f8fbff}
+#chip-manager .chip-row p{font-size:13px}
+#chip-manager .chip-row .chip-private{color:#935500}
+#chip-manager .chip-columns{color:var(--dim);background:#f3f6fa;font-size:13px;border-radius:6px;margin-bottom:-12px}
+#chip-manager .chip-columns span:last-child{min-width:150px;text-align:center}
+#chip-manager .chip-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:12px;align-items:end}
+#chip-manager label{min-width:0}
+#chip-manager .chip-slot{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:10px}
+#chip-manager input:disabled,#chip-manager select:disabled{background:#eef2f6}
+#chip-manager details h3{margin-top:12px}
+#chip-manager .chip-diff{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;gap:6px;overflow-wrap:anywhere;font-size:14px}
+#chip-manager .chip-diff>*{padding:7px;border-radius:6px;white-space:pre-wrap}
+#chip-manager code{font-size:13px;overflow-wrap:anywhere}
+@media(max-width:760px){
+  #chip-manage{margin-left:0}
+  #chip-manager section{padding:14px}
+  #chip-manager .chip-columns{display:none}
+  #chip-manager .chip-row{grid-template-columns:1fr 1fr;padding:12px 0;gap:7px}
+  #chip-manager .chip-row>div:first-child,#chip-manager .chip-row .row{grid-column:1/-1}
+  #chip-manager .chip-row .row{justify-content:flex-start}
+  #chip-manager .chip-row .row button{flex:1;min-height:36px}
+  #chip-manager .chip-diff{grid-template-columns:minmax(0,1fr)}
+  #chip-manager .chip-filters select{flex:1;padding-inline:5px}
+  #chip-manager .chip-filters button{padding-inline:7px;flex:auto}
+  #chip-query,#chip-message{flex-basis:100%}
+  #chip-manager .bar a{font-size:12px}
+  #chip-manager h2{font-size:16px}
+  #chip-manager .bar{gap:5px;padding:9px}
+  #chip-manager .chip-slot select{padding-inline:4px}
+}
