@@ -64,7 +64,7 @@ function createResultsView(context) {
       <div class="product-head">
         <div>
           <div class="series-kicker">
-            ${p.datasheet.code} · ${matches.length} / ${options} 个料号匹配
+            ${matches.length} / ${options} 个料号匹配
           </div>
           <h3>${esc(p.name)}</h3>
         </div>
@@ -117,7 +117,7 @@ function createResultsView(context) {
         ${partsTable(p, matches)}
       </details>
       <div class="product-alert">
-        ${icon("info")}<span>${esc(p.partDataNote)}</span>
+        ${icon("info")}<span>依据 ${esc(formatters.sourceName(p))}。</span>
       </div>
       <div class="product-bottom">
         <button class="detail-button" data-detail="${p.id}">

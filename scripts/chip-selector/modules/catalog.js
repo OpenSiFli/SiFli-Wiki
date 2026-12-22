@@ -103,10 +103,10 @@ function createCatalog(DATA, config, getState) {
       else {
         const searchable = [
           p.name, p.label, p.summary, ...p.tags, part.number, part.package, part.embedded,
-          p.datasheet.code, "Bluetooth", p.btMode === "dual" ? "dual-mode" : "BLE only",
+          "Bluetooth", p.btMode === "dual" ? "dual-mode" : "BLE only",
           p.epaper ? "EPD e-paper" : "", display,
           ...Object.values(p.specs).flatMap(g => Object.entries(g)
-            .filter(([k]) => k !== "显示接口" && k !== "版本依据" && k !== "封装")
+            .filter(([k]) => k !== "显示接口" && k !== "封装")
             .map(([,v]) => v)),
         ];
         test("search", searchable.join(" ").normalize("NFKC").toLowerCase().includes(q));
