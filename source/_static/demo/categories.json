@@ -1,0 +1,64 @@
+{
+  "functions": [
+    {
+      "id": "performance",
+      "title": {
+        "zh": "性能测试",
+        "en": "Performance"
+      },
+      "children": [
+        {
+          "id": "bluetooth",
+          "title": {
+            "zh": "蓝牙性能测试",
+            "en": "Bluetooth performance"
+          }
+        },
+        {
+          "id": "consumption",
+          "title": {
+            "zh": "功耗性能测试",
+            "en": "Power consumption"
+          }
+        }
+      ]
+    },
+    {
+      "id": "audio",
+      "title": {
+        "zh": "音频测试",
+        "en": "Audio"
+      },
+      "children": []
+    }
+  ],
+  "assignments": {
+    "power": "consumption",
+    "core-power": "consumption",
+    "ble-range": "bluetooth",
+    "xiaozhi": "audio",
+    "audio-recorder": "audio"
+  },
+  "series": [
+    {
+      "id": "52",
+      "title": {
+        "zh": "52 系列",
+        "en": "52 series"
+      },
+      "families": [
+        "SF32LB52"
+      ]
+    },
+    {
+      "id": "57",
+      "title": {
+        "zh": "57 系列",
+        "en": "57 series"
+      },
+      "families": [
+        "SF32LB57"
+      ]
+    }
+  ]
+}

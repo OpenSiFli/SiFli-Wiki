@@ -26,7 +26,7 @@
         <button id="reload" type="button">重新扫描</button>
         <button id="add" type="button" disabled>添加链接</button>
         <button id="newTool" type="button" disabled>新增工具版本</button>
-        <button id="demo-manage" type="button" aria-haspopup="dialog" aria-controls="demo-manager">Demo 导入与资源</button>
+        <button id="demo-manage" type="button" aria-haspopup="dialog" aria-controls="demo-manager">Demo 导入、资源与分类</button>
         <button id="release" type="button" class="primary" disabled>新增固件版本</button>
       </div>
     </div>
@@ -74,13 +74,14 @@
   <dialog id="demo-manager" aria-labelledby="demo-title">
     <form id="demo-form">
       <div class="row bar">
-        <h2 id="demo-title">Demo 导入与资源</h2>
+        <h2 id="demo-title">Demo 导入、资源与分类</h2>
         <button class="push flat" type="button" id="demo-close" aria-label="关闭">✕</button>
       </div>
       <div id="demo-input">
         <nav class="row" aria-label="Demo 操作">
           <button type="button" data-pane="import" aria-pressed="true">导入管理包</button>
           <button type="button" data-pane="urls" aria-pressed="false">资源链接</button>
+          <button type="button" data-pane="categories" aria-pressed="false">分类管理</button>
           <button type="button" data-pane="undo" aria-pressed="false">恢复备份</button>
         </nav>
         <section id="demo-import">
@@ -96,6 +97,26 @@
             <p>用 COSBrowser 上传下列文件，核对文件名和 SHA-256，再粘贴公开的 HTTPS 下载地址。可分批保存。留空会在 Wiki 显示待上传状态，清空已有地址会移除下载链接。</p>
             <div id="demo-files" class="boards"></div>
           </div>
+        </section>
+        <section id="demo-categories" hidden>
+          <p id="demo-category-error" role="alert" class="warning" hidden></p>
+          <div>
+            <h3>Demo 归类</h3>
+            <p>为每个 Demo 选择一级或二级功能分类。支持的开发板由固件清单决定，调整分类不会改变适配范围。</p>
+          </div>
+          <div id="demo-assignments"></div>
+          <details class="change">
+            <summary>功能分类 · 编辑名称与层级</summary>
+            <p>删除前，请先移走该分类中的 Demo，并移除下级分类。</p>
+            <div id="demo-functions" class="boards"></div>
+            <button type="button" id="demo-add-function">添加一级分类</button>
+          </details>
+          <details class="change">
+            <summary>开发板系列 · 编辑名称与分组</summary>
+            <p>多个系列代码用逗号分隔，例如 SF32LB52, SF32LB57。未指定分组的开发板归入「其他系列」。</p>
+            <div id="demo-series" class="boards"></div>
+            <button type="button" id="demo-add-series">添加系列分组</button>
+          </details>
         </section>
         <section id="demo-undo" hidden>
           <p id="demo-no-backup" hidden>首次保存后会在这里显示备份。</p>

@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from links import Catalogue, LANGUAGES, FIRMWARE, TOOLS, MIRRORS
-from demos import DemoStore
+from demos import CATEGORIES, ENTRIES, DemoStore
 from chips import ChipStore
 from preview_site import PreviewSite
 
@@ -57,7 +57,7 @@ def desk_version(server):
         return server.version_cache
     source = server.catalogue.source
     root = source.parent
-    paths = [source / name for name in (FIRMWARE, TOOLS, *MIRRORS, "_static/demo/entries.json")]
+    paths = [source / name for name in (FIRMWARE, TOOLS, *MIRRORS, ENTRIES, CATEGORIES)]
     for lang in LANGUAGES:
         paths.append(source / lang / "conf.py")
         paths.extend(p for p in (source / lang).rglob("*") if p.suffix in (".md", ".rst"))
