@@ -105,7 +105,6 @@ function plan({catalog, private: hidden, zh, en, operation:op}) {
   assert(p,"请选择芯片系列。");
   for (const [key,parts] of Object.entries(hidden))
     assert(catalog.products.some(f => f.id === key) && parts.every(x => x.wiki === true), "内部数据格式错误。");
-  const prev = structuredClone(p);
   const internal = hidden[p.id] ?? [];
   const before = op.action === "add" ? null : [...p.orderingParts,...internal].find(x => x.number === op.number);
   assert(op.action === "add" || before,"原料号不存在，请刷新。");
@@ -128,12 +127,12 @@ function plan({catalog, private: hidden, zh, en, operation:op}) {
   const oldPart = before?.wiki ? null : before;
   const newPart = after?.wiki ? null : after;
   if (oldPart || newPart) {
-    zh = updateGuide(zh,false,prev,p,oldPart,newPart);
-    en = updateGuide(en,true,prev,p,oldPart,newPart);
+    zh = updateGuide(zh,false,oldPart,newPart);
+    en = updateGuide(en,true,oldPart,newPart);
     catalog.date = new Intl.DateTimeFormat("sv-SE").format(new Date());
   }
-  verifyGuide(zh,catalog,false);
-  verifyGuide(en,catalog,true);
+  verifyGuide(zh,catalog,false,hidden);
+  verifyGuide(en,catalog,true,hidden);
   const html = bundle(catalog);
   const outputs = [zh, en, html, serialize(catalog)];
   for (const part of Object.values(hidden).flat())
