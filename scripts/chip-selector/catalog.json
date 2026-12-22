@@ -2054,9 +2054,9 @@
       "note": "智能卡接口，按规格书列出的实例计",
       "noteEn": "Smart card interfaces listed in the datasheet",
       "group": "communication",
-      "filter": true,
-      "detail": true,
-      "compare": true
+      "filter": false,
+      "detail": false,
+      "compare": false
     },
     {
       "key": "LCD",
@@ -2219,7 +2219,7 @@
       "note": "实时时钟实例",
       "noteEn": "Real-time clock instances",
       "group": "timers",
-      "filter": true,
+      "filter": false,
       "detail": true,
       "compare": true
     },
@@ -2435,7 +2435,7 @@
         "key": "usbRole",
         "label": "USB 角色",
         "en": "USB role",
-        "enabled": true,
+        "enabled": false,
         "builtin": true,
         "options": [
           {
@@ -2458,7 +2458,7 @@
         "key": "i2sMode",
         "label": "I²S 模式",
         "en": "I²S mode",
-        "enabled": true,
+        "enabled": false,
         "builtin": true,
         "options": [
           {
@@ -2486,8 +2486,15 @@
         "options": [
           {
             "value": "dual",
-            "label": "需要经典蓝牙 + BLE",
+            "label": "Classic Bluetooth + BLE",
             "en": "Classic Bluetooth + BLE",
+            "enabled": true,
+            "builtin": true
+          },
+          {
+            "value": "le",
+            "label": "BLE only",
+            "en": "BLE only",
             "enabled": true,
             "builtin": true
           },
@@ -2495,15 +2502,9 @@
             "value": "ble",
             "label": "支持 BLE 即可",
             "en": "BLE supported",
-            "enabled": true,
-            "builtin": true
-          },
-          {
-            "value": "le",
-            "label": "仅低功耗蓝牙",
-            "en": "BLE only",
-            "enabled": true,
-            "builtin": true
+            "enabled": false,
+            "builtin": true,
+            "removed": true
           }
         ]
       },
@@ -2511,7 +2512,7 @@
         "key": "btVersion",
         "label": "蓝牙版本",
         "en": "Bluetooth version",
-        "enabled": true,
+        "enabled": false,
         "builtin": true,
         "options": [
           {
@@ -2849,7 +2850,7 @@
         "key": "adc",
         "label": "SAR ADC",
         "en": "",
-        "enabled": true,
+        "enabled": false,
         "builtin": true
       },
       {
