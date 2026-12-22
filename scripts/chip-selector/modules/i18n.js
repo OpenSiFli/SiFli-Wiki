@@ -47,11 +47,6 @@ function createI18n(storage) {
           `DS${id} V${v}, ordering table p. ${page} (PDF p. ${pdf}).`,
       ],
       [
-        /^订购表第 (\d+) 页，PDF 第 (\d+) 页。(.+)。$/,
-        (_, page, pdf, status) =>
-          `Ordering table p. ${page}, PDF p. ${pdf}. ${t(status)}.`,
-      ],
-      [
         /^整理日期 (.*?)。(\d+) 个 MCU 系列、(\d+) 个完整料号依据产品索引中各自独立规格书组织。$/,
         (_, date, f, n) =>
           `Compiled on ${date}. ${f} MCU families and ${n} part numbers, organized by their separate datasheets in the product index.`,

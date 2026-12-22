@@ -15,8 +15,7 @@
         "version": "2.5.7",
         "page": 51,
         "pdfPage": 62,
-        "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf",
-        "status": "发布版"
+        "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52x/DS5201-SF32LB52x-Datasheet%20V2p5p7.pdf"
       },
       "specs": {
         "电源管理": {
@@ -292,8 +291,7 @@
         "version": "0.2.7",
         "page": 50,
         "pdfPage": 60,
-        "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf",
-        "status": "草稿"
+        "url": "https://downloads.sifli.com/docs/Datasheet/SF32LB52X/DS5202-SF32LB52X-Datasheet%20%20V0p2p7.pdf"
       },
       "specs": {
         "电源管理": {
@@ -583,8 +581,7 @@
         "version": "1.7.2",
         "page": 66,
         "pdfPage": 78,
-        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf",
-        "status": "发布版"
+        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb55/DS5501-SF32LB55x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p7p2.pdf"
       },
       "specs": {
         "电源管理": {
@@ -923,8 +920,7 @@
         "version": "1.9.4",
         "page": 71,
         "pdfPage": 81,
-        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf",
-        "status": "发布版"
+        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb56/DS5601-SF32LB56x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p9p4.pdf"
       },
       "specs": {
         "电源管理": {
@@ -1290,8 +1286,7 @@
         "version": "0.2.3",
         "page": 73,
         "pdfPage": 83,
-        "url": "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf",
-        "status": "草稿"
+        "url": "https://downloads.sifli.com/docs/Datasheet/57x/DS5701-SF32LB57x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p2p3.pdf"
       },
       "specs": {
         "电源管理": {
@@ -1571,8 +1566,7 @@
         "version": "0.2.3",
         "page": 73,
         "pdfPage": 83,
-        "url": "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf",
-        "status": "草稿"
+        "url": "https://downloads.sifli.com/docs/Datasheet/57X/DS5702-SF32LB57X-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20%20V0p2p3.pdf"
       },
       "specs": {
         "电源管理": {
@@ -1791,7 +1785,7 @@
       ],
       "notes": [
         "订购表标称供电 3.3 V，PVDD 工作范围见 DS5702 表 4-1。",
-        "接收峰值电流按产品特性的 BR 条目填写。草稿框图另标 2.0 mA。",
+        "接收峰值电流按产品特性的 BR 条目填写。框图另标 2.0 mA。",
         "表 4-6 中 Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
         "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
       ],
@@ -1844,8 +1838,7 @@
         "version": "1.8.9",
         "page": 78,
         "pdfPage": 88,
-        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf",
-        "status": "发布版"
+        "url": "https://downloads.sifli.com/docs/Datasheet/sf32lb58/DS5801-SF32LB58x-%E8%8A%AF%E7%89%87%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V1p8p9.pdf"
       },
       "specs": {
         "电源管理": {

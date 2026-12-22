@@ -88,7 +88,7 @@ function createComparison(context) {
       {
         group: "系列概览",
         name: "系列规格书",
-        get: (p) => `${p.datasheet.code} V${p.datasheet.version} · ${p.datasheet.status}`,
+        get: sourceName,
       },
       ...DATA.peripherals.map((x) => ({
         group: "外设数量",

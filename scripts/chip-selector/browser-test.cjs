@@ -7,6 +7,7 @@ const { chromium } = require("playwright");
 
 const target = process.argv[2] || pathToFileURL(resolve(__dirname, "../../source/_static/芯片选型对比.html"));
 const publicParts = require("./catalog.json").products.flatMap(p => p.orderingParts.map(x => x.number)).sort();
+const editionStatus = /草稿|发布版|\b(?:draft|released|undefined)\b/i;
 const pair = ["SF32LB573UB7N6", "SF32LB57GVD776"];
 
 async function exercise(browser, lang) {
@@ -168,12 +169,15 @@ async function exercise(browser, lang) {
   const comparison = await csv("#compareCsv");
   for (const part of pair) assert(comparison.includes(part));
   assert.match(comparison, /6\.3/);
+  assert.doesNotMatch(comparison, editionStatus);
+  assert.doesNotMatch(await page.innerText("#compareTable"), editionStatus);
   await page.evaluate(() => window.addEventListener("beforeprint", () => document.body.dataset.printed = "yes"));
   await page.click("#print");
   assert.equal(await page.getAttribute("body", "data-printed"), "yes");
   assert.deepEqual(await page.locator("#printReport thead strong").allTextContents(), pair);
   assert.match(await page.textContent("#printReport thead"), /SF32LB57x.*DS5701.*SF32LB57X.*DS5702/);
   if (lang === "en") assert.doesNotMatch(await page.textContent("#printReport"), /[\u4e00-\u9fff]/);
+  assert.doesNotMatch(await page.textContent("#printReport"), editionStatus);
   await page.click("#share");
   const share = await page.inputValue("#shareValue");
   assert.match(share, /(?:^|#)s=/);
@@ -181,6 +185,10 @@ async function exercise(browser, lang) {
   await page.click("#clearCompare");
   await page.click("#reset");
   await page.click("#sources");
+  const references = await page.innerText("#dialogContent");
+  for (const reference of ["DS5202 V0.2.7", "DS5701 V0.2.3", "DS5702 V0.2.3"])
+    assert(references.includes(reference));
+  assert.doesNotMatch(references, editionStatus);
   await page.fill("#importValue", share);
   await page.click("#importState");
   assert.equal(await page.inputValue("#btVersion"), "6.3");

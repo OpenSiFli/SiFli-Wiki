@@ -46,7 +46,7 @@ function compile(input = JSON.parse(read("catalog.json"))) {
     specs.外设["接口速率依据"] = `${ds.code} · PDF ${p.ratePage}`;
     p.partDataNote = `${ds.code} V${ds.version}，订购表第 ${ds.page} 页（PDF 第 ${ds.pdfPage} 页）。`;
     data.sources.push({id: ds.code, name: p.name + " · " + ds.code + " V" + ds.version,
-      url: ds.url + "#page=" + ds.pdfPage, scope: p.partDataNote + " " + ds.status});
+      url: ds.url + "#page=" + ds.pdfPage, scope: p.partDataNote});
     const edition = ds.url.includes("-Datasheet") ? "EN" : "CN";
     p.resources.splice(2, 0, [`I²C / I²S · ${edition} PDF ${p.interfacePages}`,
       ds.url + "#page=" + p.interfacePages.split("–")[0]]);

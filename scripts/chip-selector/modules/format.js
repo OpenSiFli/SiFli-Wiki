@@ -15,7 +15,7 @@ function createFormat(getState) {
   const icon = (name) =>
     `<svg class="icon" aria-hidden="true"><use href="#i-${name}"/></svg>`;
   const format = (n) => Number(n).toLocaleString("en-US");
-  const sourceName = (p) => `${p.datasheet.code} V${p.datasheet.version} · ${p.datasheet.status}`;
+  const sourceName = (p) => `${p.datasheet.code} V${p.datasheet.version}`;
   function capacity(n, unit = getState().filters.memoryUnit) {
     return n == null
       ? "未录入"
