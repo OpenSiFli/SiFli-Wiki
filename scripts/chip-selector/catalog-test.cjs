@@ -17,10 +17,9 @@ const numbers = (...families) => data.products.filter(p => !families.length || f
   .flatMap(p => p.orderingParts.map(x => x.number)).sort();
 
 // Exercise optional filters independently of the current workbench visibility settings.
-function withOptionalFilters() {
-  const sample = structuredClone(data);
+function withOptionalFilters(sample = structuredClone(data)) {
   for (const filter of sample.settings.filters) {
-    if (["usbRole","i2sMode","btVersion","bluetooth"].includes(filter.key)) {
+    if (["usbRole","i2sMode","i2sTdm","btVersion","bluetooth"].includes(filter.key)) {
       filter.enabled = true;
       for (const option of filter.options) option.enabled = true;
     }
@@ -58,10 +57,118 @@ test("57 supply, storage, interface counts and case-sensitive family suffix", ()
   assert.deepEqual(ids({series:"57", voltage:"3.3"}), []);
   assert.deepEqual(ids({series:"57X", voltage:"lithium"}), []);
   const optional = withOptionalFilters();
-  assert.deepEqual(optional.ids({i2sMode:"tdm", i2cMin:4, i2sMin:2, btVersion:"6.3"}), numbers("57","57X"));
+  assert.deepEqual(optional.ids({i2sTdm:"yes", i2cMin:4, i2sMin:2, btVersion:"6.3"}), numbers("57","57X"));
   assert.deepEqual(optional.ids({btVersion:"5.2", bluetooth:"ble"}), numbers("55"));
   assert.deepEqual(ids({series:"57X", norMin:32, psramMin:16}), ["SF32LB57GVD776"]);
   assert.deepEqual(ids({series:"57X", memoryUnit:"Mbit", norMin:256, psramMin:128}), ["SF32LB57GVD776"]);
+});
+
+test("I²S clock roles and TDM are independent and old shares require explicit support", () => {
+  const optional = withOptionalFilters();
+  const old = optional.store.sanitize({filters:{i2sMode:"tdm"}}).filters;
+  assert.equal(old.i2sMode,"any");
+  assert.equal(old.i2sTdm,"yes");
+  assert.deepEqual(optional.ids(old),numbers("57","57X"));
+  assert.deepEqual(optional.ids({i2sMode:"slave",i2sTdm:"yes"}),numbers("57","57X"));
+  const sample = structuredClone(require("./catalog.json"));
+  const family = sample.products.find(p => p.id === "57");
+  family.i2sMode = "slave";
+  const other = sample.products.find(p => p.id === "57X");
+  other.i2sMode = "master";
+  const missing = sample.products.find(p => p.id === "52");
+  missing.i2sTdm = null;
+  const disabled = sample.products.find(p => p.id === "52X");
+  disabled.i2sTdm = false;
+  sample.settings.filters.push({key:"includeUnknown",enabled:true});
+  const compiled = compile(sample);
+  assert(!compiled.settings.filters.some(f=>f.key==="includeUnknown"));
+  const {ids:matches,store} = withOptionalFilters(compiled);
+  assert(!Object.hasOwn(store.sanitize({filters:{includeUnknown:true}}).filters,"includeUnknown"));
+  assert.deepEqual(matches({i2sMode:"slave",i2sTdm:"yes"}),numbers("57"));
+  assert.deepEqual(matches({i2sMode:"master",i2sTdm:"yes"}),numbers("57X"));
+  assert.deepEqual(matches({series:"52",i2sTdm:"yes"}),[]);
+  assert.deepEqual(matches({series:"52",i2sTdm:"yes",includeUnknown:true}),[]);
+  assert.deepEqual(matches({series:"52X",i2sTdm:"yes",includeUnknown:true}),[]);
+  for (const search of ["TDM","I²S TDM","时分复用","支持 TDM"])
+    assert.deepEqual(matches({search}),numbers("57","57X"));
+  const details = id => compiled.products.find(p => p.id === id).specs.外设["I²S 模式与格式"];
+  assert.match(details("57"),/仅从模式.*全双工.*支持 TDM/);
+  assert.match(details("57X"),/仅主模式.*全双工.*支持 TDM/);
+  assert.match(details("52X"),/不支持 TDM/);
+  assert.match(details("52"),/不支持 TDM/);
+});
+
+test("I²C automatic tasks require explicit support even for legacy catalogs", () => {
+  const sample = structuredClone(require("./catalog.json"));
+  const set = (id, value) => {sample.products.find(p=>p.id===id).i2cAutoTask=value;};
+  set("52",null);
+  set("52X",false);
+  const compiled = compile(sample);
+  const details = id => compiled.products.find(p=>p.id===id).specs.外设["I²C 模式与速率"];
+  assert.match(details("52"),/不支持自动任务模式/);
+  assert.match(details("52X"),/不支持自动任务模式/);
+  for (const id of ["57","57X"]) assert.match(details(id),/，支持自动任务模式/);
+  const {ids:matches} = withOptionalFilters(compiled);
+  for (const search of ["AT","I²C AT","I2C 自动任务","自动任务模式","支持自动任务"])
+    assert.deepEqual(matches({search,includeUnknown:true}),numbers("57","57X"));
+  assert.deepEqual(matches({search:"I²C AT",series:"52X"}),[]);
+  assert.deepEqual(matches({search:"自动任务",series:"57X"}),numbers("57X"));
+});
+
+test("Counts are nonnegative, legacy null means zero and omitted overrides inherit", () => {
+  for (const p of require("./catalog.json").products) {
+    for (const attr of ["epaper","i2sTdm","i2cAutoTask"]) assert.equal(typeof p[attr],"boolean");
+    for (const part of p.orderingParts) {
+      for (const [key,n] of Object.entries({...p.peripheralCounts,...part.peripheralCounts,GPIO:part.gpio,GPO:part.gpo}))
+        assert(Number.isInteger(n) && n>=0,part.number+" "+key);
+    }
+  }
+  const sample=structuredClone(require("./catalog.json"));
+  const p=sample.products.find(p=>p.id==="57");
+  p.peripheralCounts.SPI=null;
+  p.epaper=null;
+  const [first,second]=p.orderingParts;
+  first.gpo=null;
+  first.peripheralCounts={I2C:null,I2S:null};
+  const compiled=compile(sample);
+  const family=compiled.products.find(p=>p.id==="57");
+  assert.equal(family.peripheralCounts.SPI,0);
+  assert.equal(family.epaper,false);
+  assert.equal(family.orderingParts[0].gpo,0);
+  assert.equal(catalog.peripheral(family,"I2C",family.orderingParts[0]),0);
+  assert.equal(catalog.peripheral(family,"I2C",family.orderingParts[1]),p.peripheralCounts.I2C);
+  const {createComparison}=require("./modules/comparison");
+  const {comparisonRaw}=createComparison({catalog,config,formatters:require("./modules/format").createFormat()});
+  const part={...family,part:family.orderingParts[0]};
+  for(const name of ["I²C 模式与速率","I²S 模式与格式","SPI 时钟","SPI 数据宽度"])
+    assert.equal(comparisonRaw(part,"外设",name),"不支持");
+  const {ids:matches}=withOptionalFilters(compiled);
+  for (const filter of [{i2cMin:1},{i2sTdm:"yes"},{i2sMode:"master"},{search:"TDM"},{search:"AT"}]) {
+    const selected=matches({series:"57",includeUnknown:true,...filter});
+    assert(!selected.includes(first.number));
+    assert(selected.includes(second.number));
+  }
+});
+
+test("Two-digit family search handles a new x or X variant and leaves unrelated numbers searchable", () => {
+  const sample = structuredClone(data);
+  const variant = (id, family) => {
+    const p = sample.products.find(p=>p.id===id);
+    p.name = "SF32LB" + family;
+    p.id = family.replace(/x$/,"");
+    p.tags.push("98");
+  };
+  variant("52","61x");
+  variant("52X","61X");
+  variant("55","62X");
+  variant("56","63x");
+  const {ids:matches} = withOptionalFilters(sample);
+  for (const search of ["61","SF32LB61"]) assert.deepEqual(matches({search}),numbers("52","52X"));
+  assert.deepEqual(matches({search:"61X"}),numbers("52X"));
+  assert.deepEqual(matches({search:"sf32lb61x"}),numbers("52"));
+  assert.deepEqual(matches({search:"62x"}),numbers("55"));
+  assert.deepEqual(matches({search:"63X"}),numbers("56"));
+  assert(matches({search:"98"}).includes(numbers("56")[0]));
 });
 
 test("Use exact 55x parts and 56x packages instead of family maximums", () => {
@@ -76,17 +183,15 @@ test("Use exact 55x parts and 56x packages instead of family maximums", () => {
   assert.deepEqual(ids({search:"CAN"}),ids({canMin:1}));
 });
 
-test("Unknown conditions follow each part and cannot override a failed condition", () => {
+test("Unlisted displays and peripheral counts never satisfy a request", () => {
   assert.deepEqual(ids({display:"QSPI"}),numbers());
   assert.deepEqual(ids({display:"QSPI-DDR"}),numbers("52","52X","56","57","57X"));
   assert.equal(find({series:"57X",display:"QSPI-DDR"}).length,4);
   assert.equal(find({series:"58",display:"QSPI-DDR"}).length,0);
   assert.equal(find({display:"EPD"}).length,8);
-  const candidates = find({display:"EPD", includeUnknown:true});
-  assert.deepEqual(candidates.filter(r => r.unknown.includes("display")).map(r => r.part.number).sort(),
-    numbers("52","52X","55","56","58"));
+  assert.deepEqual(ids({display:"EPD",includeUnknown:true}),numbers("57","57X"));
   assert.equal(find({series:"55",sdadcMin:1}).length,3);
-  assert.equal(find({series:"55",sdadcMin:1,includeUnknown:true}).length,4);
+  assert.equal(find({series:"55",sdadcMin:1,includeUnknown:true}).length,3);
   assert.equal(find({series:"55",i2sMin:3,includeUnknown:true}).length,0);
 });
 
@@ -115,7 +220,7 @@ test("All peripheral filters are grouped once and respect the selected part", ()
   for (const key of keys) {
     const field = key.toLowerCase() + "Min";
     const expected = data.products.flatMap(p => p.orderingParts
-      .filter(x => catalog.peripheral(p,key,x) >= 1).map(x => x.number));
+      .filter(x => catalog.peripheral(p,key === "USBFS" ? "USB" : key,x) >= 1).map(x => x.number));
     assert.deepEqual(ids({[field]:1}),expected.sort(),key);
   }
   assert.equal(ids({adcchMin:12}).length,8);
@@ -128,25 +233,52 @@ test("All peripheral filters are grouped once and respect the selected part", ()
   assert.deepEqual(ids({sdioMin:2,series:"55"}),["SF32LB557VD3A6"]);
 });
 
-test("FS and HS count distinct controllers, with legacy speed and role filtering", () => {
+test("HS satisfies FS but a single controller cannot meet two simultaneous requirements", () => {
   const fs = ids({usbfsMin:1}), hs = ids({usbhsMin:1});
-  assert.deepEqual(fs,numbers("52","52X","55","56","57","57X"));
+  assert.deepEqual(fs,numbers());
+  assert.deepEqual(ids({series:"58",usbfsMin:"1",usbhsMin:"0"}),numbers("58"));
   assert.deepEqual(hs,ids({series:"58"}));
   assert.deepEqual(ids({usbhsMin:1,usbfsMin:1}),[]);
+  assert.deepEqual(ids({usbfsMin:2}),[]);
   assert.deepEqual(ids({usbMin:1}),numbers());
   assert.equal(ids({usbMin:2}).length,0);
   const optional = withOptionalFilters();
   assert.deepEqual(optional.ids({usbRole:"device"}),ids({series:"55"}));
   assert.deepEqual(optional.ids({usbRole:"host"}),numbers("52","52X","56","57","57X","58"));
-  assert.deepEqual(optional.ids({usbRole:"host", usbfsMin:1}),numbers("52","52X","56","57","57X"));
+  assert.deepEqual(optional.ids({usbRole:"host", usbfsMin:1}),numbers("52","52X","56","57","57X","58"));
   for (const p of data.products) {
     assert.equal(p.peripheralCounts.USBFS + p.peripheralCounts.USBHS, p.peripheralCounts.USB);
   }
   for(const query of ["USB HS","hs usb","USBHS","USB 2.0 HS"]) assert.deepEqual(ids({search:query}),hs);
-  assert.deepEqual(ids({search:"FS USB"}),fs);
+  for(const query of ["USB FS","fs usb","USBFS","USB 2.0 FS"]) assert.deepEqual(ids({search:query}),fs);
   const store = createStore(data,config,catalog,{},()=>{});
   assert.deepEqual(ids(store.sanitize({filters:{usb:"HS"}}).filters),hs);
-  assert.deepEqual(ids(store.sanitize({filters:{usb:"FS"}}).filters),ids({}));
+  assert.deepEqual(ids(store.sanitize({filters:{usb:"FS"}}).filters),fs);
+  assert.equal(store.sanitize({filters:{usb:"FS"}}).filters.usbfsMin,"1");
+  assert.deepEqual(ids(store.sanitize({filters:{usb:"FS",usbhsMin:1}}).filters),hs);
+});
+
+test("FS can use spare HS controllers even with the HS and total filters hidden", () => {
+  const sample = structuredClone(require("./catalog.json"));
+  const family = sample.products.find(p => p.id === "58");
+  family.peripheralCounts.USB = 2;
+  function matches(filters) {
+    const data = compile(sample), cfg = createConfig(data);
+    const api = createCatalog(data,cfg,() => ({sort:"series"}));
+    const store = createStore(data,cfg,api,{},()=>{});
+    return api.results(store.sanitize({filters:{series:"58",...filters}}).filters)
+      .flatMap(row => row.matches.map(m => m.part.number)).sort();
+  }
+  assert.deepEqual(matches({usbfsMin:"1",usbhsMin:"1"}),numbers("58"));
+  assert.deepEqual(matches({usbfsMin:"2",usbhsMin:"1"}),[]);
+  for (const item of sample.peripherals) if (["USB","USBHS"].includes(item.key)) item.filter = false;
+  assert.deepEqual(matches({usbfsMin:"2",usbhsMin:"1"}),numbers("58"));
+  family.peripheralCounts.USB = 0;
+  assert.deepEqual(matches({usbfsMin:1}),[]);
+  family.peripheralCounts.USB = null;
+  assert.deepEqual(matches({usbfsMin:1}),[]);
+  assert.deepEqual(matches({usbfsMin:1,includeUnknown:true}),[]);
+  assert.deepEqual(withOptionalFilters(compile(sample)).ids({series:"58",usbRole:"host"}),[]);
 });
 
 test("Family sources use the Wiki index and both guides retain the numbering rules and comparison chart", () => {

@@ -9,7 +9,7 @@
       "cores": 2,
       "coremark": 984,
       "sramKB": 576,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "3.2–4.7 V",
@@ -19,7 +19,7 @@
           "大核": "CM33+ @240MHz",
           "大核 Cache": "32KB I$+16KB D$",
           "小核": "CM33+ @24MHz",
-          "小核 Cache": "-"
+          "小核 Cache": "不支持"
         },
         "存储": {
           "SRAM": "512KB + 64KB",
@@ -40,7 +40,7 @@
           "推屏帧率": "512*512，60fps",
           "原生动画": "支持，eZip-A，60fps",
           "无损压缩": "eZip 2.0，压缩率1/10~1/5",
-          "有损压缩": "-"
+          "有损压缩": "不支持"
         },
         "功耗": {
           "大核（While Loop）": "18~27uA/MHz @3.8V",
@@ -58,9 +58,9 @@
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "未录入",
-          "DCMI": "未录入",
-          "Free IO": "-",
+          "PWM": "0",
+          "DCMI": "0",
+          "Free IO": "不支持",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "48 MHz",
           "SPI 数据宽度": "8–32 bit",
@@ -79,7 +79,7 @@
           "norFlashMbit": 0,
           "psramMbit": 32,
           "gpio": 44,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3.2,
             4.7
@@ -102,7 +102,7 @@
           "norFlashMbit": 0,
           "psramMbit": 64,
           "gpio": 44,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3.2,
             4.7
@@ -125,7 +125,7 @@
           "norFlashMbit": 0,
           "psramMbit": 128,
           "gpio": 44,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3.2,
             4.7
@@ -147,19 +147,19 @@
         "SPI": 2,
         "I2S": 1,
         "PDM": 1,
-        "CAN": null,
+        "CAN": 0,
         "USB": 1,
         "SDIO": 1,
         "ADC": 1,
-        "SDADC": null,
+        "SDADC": 0,
         "AUDIOADC": 1,
         "AUDIODAC": 1,
-        "COMP": null,
+        "COMP": 0,
         "LCD": 1,
-        "DCMI": null,
-        "PTM": null,
+        "DCMI": 0,
+        "PTM": 0,
         "PTC": 1,
-        "PWM": null,
+        "PWM": 0,
         "GPTIM": 2,
         "BTIM": 2,
         "ATIM": 1,
@@ -169,17 +169,14 @@
         "IWDT": 1,
         "ADCCH": 8,
         "TEMP": 1,
-        "ISO7816": null
+        "ISO7816": 0
       },
       "tags": [
         "紧凑封装",
         "双模蓝牙",
         "图形加速"
       ],
-      "notes": [
-        "QFN68L 按 44 个 GPIO 统计。",
-        "Δ 为相对 Sleep 的电流增量。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -201,12 +198,15 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": false,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "battery",
       "usbRole": "both",
       "docSection": {
         "zh": "sf32lb52x",
         "en": "sf32lb52x-lithium-battery-powered-version"
-      }
+      },
+      "i2cAutoTask": false
     },
     {
       "id": "52X",
@@ -217,17 +217,17 @@
       "cores": 2,
       "coremark": 984,
       "sramKB": 576,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.8 V / 3.3 V，按料号",
-          "充电": "未录入"
+          "充电": "不支持"
         },
         "处理器": {
           "大核": "CM33+ @240MHz",
           "大核 Cache": "32KB I$+16KB D$",
           "小核": "CM33+ @24MHz",
-          "小核 Cache": "-"
+          "小核 Cache": "不支持"
         },
         "存储": {
           "SRAM": "512KB + 64KB",
@@ -248,7 +248,7 @@
           "推屏帧率": "512*512，60fps",
           "原生动画": "支持，eZip-A，60fps",
           "无损压缩": "eZip 2.0，压缩率1/10~1/5",
-          "有损压缩": "-"
+          "有损压缩": "不支持"
         },
         "功耗": {
           "蓝牙接收峰值电流": "BR 2.4 mA @ 3.3 V",
@@ -264,9 +264,9 @@
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "未录入",
-          "DCMI": "未录入",
-          "Free IO": "-",
+          "PWM": "0",
+          "DCMI": "0",
+          "Free IO": "不支持",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "48 MHz",
           "SPI 数据宽度": "8–32 bit",
@@ -285,7 +285,7 @@
           "norFlashMbit": 0,
           "psramMbit": 32,
           "gpio": 45,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.8,
             1.8
@@ -308,7 +308,7 @@
           "norFlashMbit": 0,
           "psramMbit": 128,
           "gpio": 45,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3.3,
             3.3
@@ -330,19 +330,19 @@
         "SPI": 2,
         "I2S": 1,
         "PDM": 1,
-        "CAN": null,
+        "CAN": 0,
         "USB": 1,
         "SDIO": 1,
         "ADC": 1,
-        "SDADC": null,
+        "SDADC": 0,
         "AUDIOADC": 1,
         "AUDIODAC": 1,
-        "COMP": null,
+        "COMP": 0,
         "LCD": 1,
-        "DCMI": null,
-        "PTM": null,
+        "DCMI": 0,
+        "PTM": 0,
         "PTC": 1,
-        "PWM": null,
+        "PWM": 0,
         "GPTIM": 2,
         "BTIM": 2,
         "ATIM": 1,
@@ -352,18 +352,14 @@
         "IWDT": 1,
         "ADCCH": 8,
         "TEMP": 1,
-        "ISO7816": null
+        "ISO7816": 0
       },
       "tags": [
         "紧凑封装",
         "双模蓝牙",
         "图形加速"
       ],
-      "notes": [
-        "请按订购表区分 1.8 V 和 3.3 V 型号。",
-        "Δ 为相对 Sleep 的电流增量。52D 使用 1.8 V 系统供电，模拟、音频和射频供电需单独核对。",
-        "SF32LB52X 系列芯片规格书中的测试电压标注不一致，未沿用锂电版的处理器电流。"
-      ],
+      "notes": [],
       "resources": [
         [
           "硬件设计指南",
@@ -377,12 +373,15 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": false,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
         "zh": "sf32lb52x-3-3v",
         "en": "sf32lb52x-3-3-v-supply-version"
-      }
+      },
+      "i2cAutoTask": false
     },
     {
       "id": "55",
@@ -393,11 +392,11 @@
       "cores": 2,
       "coremark": 1158,
       "sramKB": 1312,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
-          "充电": "-"
+          "充电": "不支持"
         },
         "处理器": {
           "大核": "CM33+ @240MHz",
@@ -424,7 +423,7 @@
           "推屏帧率": "1024*600，60fps",
           "原生动画": "支持，GIF，40fps",
           "无损压缩": "eZip 1.0，压缩率1/10~1/5",
-          "有损压缩": "-"
+          "有损压缩": "不支持"
         },
         "功耗": {
           "大核（While Loop）": "20uA/MHz @3.3V",
@@ -437,14 +436,14 @@
           "RTC功耗": "600nA"
         },
         "音频": {
-          "ADC": "-",
-          "DAC": "-"
+          "ADC": "不支持",
+          "DAC": "不支持"
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "未录入",
-          "DCMI": "-",
-          "Free IO": "-",
+          "PWM": "0",
+          "DCMI": "0",
+          "Free IO": "不支持",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 8 MHz",
           "SPI 数据宽度": "8–32 bit",
@@ -463,7 +462,7 @@
           "norFlashMbit": 32,
           "psramMbit": 32,
           "gpio": 49,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -475,7 +474,7 @@
             "SPI": 2,
             "PDM": 1,
             "SDIO": 1,
-            "SDADC": null
+            "SDADC": 0
           },
           "display": "SPI / DSPI / QSPI / 8080",
           "spiClock": "HPSYS · 48 MHz / LPSYS · 8 MHz",
@@ -513,7 +512,7 @@
           "norFlashMbit": 32,
           "psramMbit": 32,
           "gpio": 95,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -558,7 +557,7 @@
           "norFlashMbit": 32,
           "psramMbit": 64,
           "gpio": 95,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -603,7 +602,7 @@
           "norFlashMbit": 8,
           "psramMbit": 144,
           "gpio": 113,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -640,42 +639,36 @@
         "SPI": 4,
         "I2S": 2,
         "PDM": 2,
-        "CAN": null,
+        "CAN": 0,
         "USB": 1,
         "SDIO": 2,
         "ADC": 1,
         "SDADC": 1,
-        "AUDIOADC": null,
-        "AUDIODAC": null,
+        "AUDIOADC": 0,
+        "AUDIODAC": 0,
         "COMP": 2,
         "LCD": 2,
-        "DCMI": null,
-        "PTM": null,
+        "DCMI": 0,
+        "PTM": 0,
         "PTC": 2,
-        "PWM": null,
+        "PWM": 0,
         "GPTIM": 5,
         "BTIM": 4,
-        "ATIM": null,
+        "ATIM": 0,
         "LPTIM": 3,
         "RTC": 1,
         "WDT": 2,
         "IWDT": 1,
         "ADCCH": 8,
         "TEMP": 1,
-        "ISO7816": null
+        "ISO7816": 0
       },
       "tags": [
         "BLE 5.2",
         "多封装",
         "MIPI / RGB"
       ],
-      "notes": [
-        "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
-        "依据 SF32LB55x 系列用户手册，USB 仅支持设备模式。",
-        "SF32LB55x 系列芯片规格书按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。",
-        "551 的 Sigma-Delta ADC 数量未录入。",
-        "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -689,13 +682,16 @@
       "btVersion": "5.2",
       "btMode": "le",
       "i2sMode": "master",
+      "i2sTdm": false,
+      "i2sFormat": "PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "device",
       "i2sRestriction": "I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
       "docSection": {
         "zh": "sf32lb55x",
         "en": "sf32lb55x-series"
-      }
+      },
+      "i2cAutoTask": false
     },
     {
       "id": "56",
@@ -706,11 +702,11 @@
       "cores": 2,
       "coremark": 1378,
       "sramKB": 960,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
-          "充电": "-"
+          "充电": "不支持"
         },
         "处理器": {
           "大核": "CM33+ @240MHz",
@@ -737,7 +733,7 @@
           "推屏帧率": "1024*600，60fps",
           "原生动画": "支持，eZip-A，60fps",
           "无损压缩": "eZip 2.0，压缩率1/10~1/5",
-          "有损压缩": "-"
+          "有损压缩": "不支持"
         },
         "功耗": {
           "大核（While Loop）": "20uA/MHz @3.8V",
@@ -754,9 +750,9 @@
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "未录入",
-          "DCMI": "未录入",
-          "Free IO": "-",
+          "PWM": "0",
+          "DCMI": "0",
+          "Free IO": "不支持",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 8 MHz",
           "SPI 数据宽度": "8–32 bit",
@@ -775,7 +771,7 @@
           "norFlashMbit": 8,
           "psramMbit": 128,
           "gpio": 120,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -808,7 +804,7 @@
           "norFlashMbit": 4,
           "psramMbit": 96,
           "gpio": 120,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -841,7 +837,7 @@
           "norFlashMbit": 4,
           "psramMbit": 64,
           "gpio": 44,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -878,15 +874,15 @@
         "USB": 1,
         "SDIO": 2,
         "ADC": 1,
-        "SDADC": null,
+        "SDADC": 0,
         "AUDIOADC": 1,
         "AUDIODAC": 1,
         "COMP": 2,
         "LCD": 1,
-        "DCMI": null,
-        "PTM": null,
+        "DCMI": 0,
+        "PTM": 0,
         "PTC": 2,
-        "PWM": null,
+        "PWM": 0,
         "GPTIM": 5,
         "BTIM": 4,
         "ATIM": 1,
@@ -903,13 +899,7 @@
         "RGB 显示",
         "CAN"
       ],
-      "notes": [
-        "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
-        "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "依据 SF32LB56x 系列芯片规格书，566 子系列的启动 NOR 为 512 KB，使用模组时请核实具体配置。",
-        "QFN68L 按型号指南仅筛选 QSPI，DPI、8080 和 JDI 请选 WBBGA175 并核对引脚。",
-        "CAN1 已由规格书内存映射与中断表确认。GPIO 随 QFN68L 与 WBBGA175 封装变化。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -931,12 +921,15 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": false,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
         "zh": "sf32lb56x",
         "en": "sf32lb56x-series"
-      }
+      },
+      "i2cAutoTask": false
     },
     {
       "id": "57",
@@ -1007,7 +1000,7 @@
           "norFlashMbit": 128,
           "psramMbit": 32,
           "gpio": 46,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3,
             4.7
@@ -1039,7 +1032,7 @@
           "norFlashMbit": 0,
           "psramMbit": 64,
           "gpio": 46,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3,
             4.7
@@ -1071,7 +1064,7 @@
           "norFlashMbit": 0,
           "psramMbit": 128,
           "gpio": 46,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3,
             4.7
@@ -1138,14 +1131,14 @@
         "USB": 1,
         "SDIO": 2,
         "ADC": 1,
-        "SDADC": null,
+        "SDADC": 0,
         "AUDIOADC": 2,
         "AUDIODAC": 1,
-        "COMP": null,
+        "COMP": 0,
         "LCD": 1,
         "DCMI": 1,
         "PTM": 1,
-        "PTC": null,
+        "PTC": 0,
         "PWM": 1,
         "GPTIM": 2,
         "BTIM": 4,
@@ -1156,18 +1149,14 @@
         "IWDT": 1,
         "ADCCH": 12,
         "TEMP": 1,
-        "ISO7816": null
+        "ISO7816": 0
       },
       "tags": [
         "电子纸接口",
         "三核架构",
         "图形加速"
       ],
-      "notes": [
-        "VCC 系统输入范围为 3.0–4.7 V，开机电压为 3.5 V ±10%。",
-        "Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
-        "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
-      ],
+      "notes": [],
       "resources": [
         [
           "电子纸开发板",
@@ -1188,7 +1177,9 @@
       ],
       "btVersion": "6.3",
       "btMode": "dual",
-      "i2sMode": "tdm",
+      "i2sMode": "both",
+      "i2sTdm": true,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "battery",
       "usbRole": "both",
       "docSection": {
@@ -1210,7 +1201,7 @@
       "specs": {
         "电源管理": {
           "供电电压": "2.97–3.63 V",
-          "充电": "未录入"
+          "充电": "不支持"
         },
         "处理器": {
           "大核": "2 × Cortex-M33 STAR-MC1，最高 240 MHz",
@@ -1265,7 +1256,7 @@
           "norFlashMbit": 8,
           "psramMbit": 0,
           "gpio": 47,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             2.97,
             3.63
@@ -1297,7 +1288,7 @@
           "norFlashMbit": 0,
           "psramMbit": 64,
           "gpio": 58,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             2.97,
             3.63
@@ -1329,7 +1320,7 @@
           "norFlashMbit": 128,
           "psramMbit": 128,
           "gpio": 58,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             2.97,
             3.63
@@ -1396,14 +1387,14 @@
         "USB": 1,
         "SDIO": 2,
         "ADC": 1,
-        "SDADC": null,
+        "SDADC": 0,
         "AUDIOADC": 2,
         "AUDIODAC": 1,
-        "COMP": null,
+        "COMP": 0,
         "LCD": 1,
         "DCMI": 1,
         "PTM": 1,
-        "PTC": null,
+        "PTC": 0,
         "PWM": 1,
         "GPTIM": 2,
         "BTIM": 4,
@@ -1414,19 +1405,14 @@
         "IWDT": 1,
         "ADCCH": 12,
         "TEMP": 1,
-        "ISO7816": null
+        "ISO7816": 0
       },
       "tags": [
         "电子纸接口",
         "三核架构",
         "图形加速"
       ],
-      "notes": [
-        "订购表标称供电 3.3 V，PVDD 工作范围见 SF32LB57X 系列芯片规格书。",
-        "接收峰值电流按产品特性的 BR 条目填写。框图另标 2.0 mA。",
-        "Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
-        "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
-      ],
+      "notes": [],
       "resources": [
         [
           "SF32LB57X 硬件设计指南",
@@ -1439,7 +1425,9 @@
       ],
       "btVersion": "6.3",
       "btMode": "dual",
-      "i2sMode": "tdm",
+      "i2sMode": "both",
+      "i2sTdm": true,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
@@ -1456,11 +1444,11 @@
       "cores": 3,
       "coremark": 2362,
       "sramKB": 3744,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
-          "充电": "-"
+          "充电": "不支持"
         },
         "处理器": {
           "大核": "2 x CM33+ @240MHz",
@@ -1504,9 +1492,9 @@
         },
         "外设": {
           "USB": "USB 2.0 HS",
-          "PWM": "未录入",
-          "DCMI": "未录入",
-          "Free IO": "-",
+          "PWM": "0",
+          "DCMI": "0",
+          "Free IO": "不支持",
           "UART 波特率": "6 Mbaud",
           "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 24 MHz",
           "SPI 数据宽度": "8–32 bit",
@@ -1629,10 +1617,10 @@
         "AUDIODAC": 2,
         "COMP": 3,
         "LCD": 2,
-        "DCMI": null,
-        "PTM": null,
+        "DCMI": 0,
+        "PTM": 0,
         "PTC": 2,
-        "PWM": null,
+        "PWM": 0,
         "GPTIM": 5,
         "BTIM": 4,
         "ATIM": 2,
@@ -1642,18 +1630,14 @@
         "IWDT": 1,
         "ADCCH": 8,
         "TEMP": 1,
-        "ISO7816": null
+        "ISO7816": 0
       },
       "tags": [
         "双图形引擎",
         "USB HS",
         "MIPI 显示"
       ],
-      "notes": [
-        "单路 HS USB 也支持全速模式，按最高速率计为 1 路 HS USB。",
-        "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -1675,13 +1659,16 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "master",
+      "i2sTdm": false,
+      "i2sFormat": "PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "i2sRestriction": "I²S1 仅接收，I²S2/3 支持收发",
       "docSection": {
         "zh": "sf32lb58x",
         "en": "sf32lb58x-series"
-      }
+      },
+      "i2cAutoTask": false
     }
   ],
   "categories": [
@@ -1908,7 +1895,7 @@
       ]
     }
   ],
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "version": "2.11",
   "sources": [
     {
@@ -1972,10 +1959,10 @@
     },
     {
       "key": "USBFS",
-      "label": "FS USB",
+      "label": "USB FS",
       "en": "",
-      "note": "最高速率为全速的控制器，12 Mbit/s",
-      "noteEn": "Full-speed controllers, 12 Mbit/s",
+      "note": "全速 12 Mbit/s。筛选时包含兼容 FS 的 HS 控制器，详情按最高速率计数。",
+      "noteEn": "Full speed, 12 Mbit/s. The FS filter includes HS controllers. Details count each controller at its highest speed.",
       "group": "common",
       "filter": true,
       "detail": true,
@@ -1983,7 +1970,7 @@
     },
     {
       "key": "USBHS",
-      "label": "HS USB",
+      "label": "USB HS",
       "en": "",
       "note": "最高速率为高速的控制器，480 Mbit/s，兼容全速",
       "noteEn": "High-speed controllers, 480 Mbit/s, FS compatible",
@@ -2272,15 +2259,19 @@
     "peripherals": [
       [
         "USB",
-        "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。"
+        "USB FS 为全速（12 Mbit/s），USB HS 为高速（480 Mbit/s）。58x 的一路 HS 兼容 FS，单独要求一路 FS 时也能匹配。FS 和 HS 各填 1 时需要两路独立控制器。详情和对比按最高速率计数。55x 仅支持设备模式。"
       ],
       [
         "SPI / UART",
         "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。"
       ],
       [
-        "I²C / I²S / PDM",
-        "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。"
+        "I²C / AT",
+        "I²C 用于控制外设，不同地址的器件可共用总线。支持自动任务（AT）的 I²C 主设备可在配置地址、读写方向和长度后，由一次触发完成一次寄存器读写，结束时产生中断或事件。"
+      ],
+      [
+        "I²S / TDM / PDM",
+        "I²S 主设备提供位时钟（BCLK）和帧时钟（LRCK），从设备接收时钟。TDM（时分复用）用一帧中的不同时隙传输多个声道，与时钟角色分开选择。PDM 是独立的麦克风接口。"
       ],
       [
         "CAN / CAN FD",
@@ -2456,20 +2447,36 @@
       },
       {
         "key": "i2sMode",
-        "label": "I²S 模式",
-        "en": "I²S mode",
+        "label": "I²S 时钟角色",
+        "en": "I²S clock role",
         "enabled": false,
         "builtin": true,
         "options": [
+          {
+            "value": "master",
+            "label": "支持主模式",
+            "en": "Master mode supported",
+            "enabled": true,
+            "builtin": true
+          },
           {
             "value": "slave",
             "label": "支持从模式",
             "en": "Slave mode supported",
             "enabled": true,
             "builtin": true
-          },
+          }
+        ]
+      },
+      {
+        "key": "i2sTdm",
+        "label": "I²S 时分复用（TDM）",
+        "en": "I²S time-division multiplexing (TDM)",
+        "enabled": false,
+        "builtin": true,
+        "options": [
           {
-            "value": "tdm",
+            "value": "yes",
             "label": "支持 TDM",
             "en": "TDM supported",
             "enabled": true,
@@ -2694,7 +2701,7 @@
           },
           {
             "value": "QSPI-DDR",
-            "label": "QSPI-DDR (SDK)",
+            "label": "QSPI-DDR",
             "en": "",
             "enabled": true
           },
@@ -2771,13 +2778,6 @@
         "key": "psramMin",
         "label": "PSRAM",
         "en": "",
-        "enabled": true,
-        "builtin": true
-      },
-      {
-        "key": "includeUnknown",
-        "label": "包含参数未录入的料号",
-        "en": "Include parts with missing data",
         "enabled": true,
         "builtin": true
       },

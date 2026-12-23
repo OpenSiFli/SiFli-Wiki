@@ -3,12 +3,14 @@
 function createCatalog(DATA, config, getState) {
   const selectable = config.peripheralGroups.flatMap(g => g.items);
   const peripheralKeys = selectable.map(x => x.key);
+  const familyNames = new Set(DATA.products.map(p => p.name));
   const searchToken = value => value.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, "");
   const searchKeys = new Map();
   for (const {key,label,en} of selectable)
     for (const name of [label,en]) if (name) searchKeys.set(searchToken(name),key);
   for (const [alias,key] of Object.entries({fsusb:"USBFS", hsusb:"USBHS", usb20fs:"USBFS",
-    usb20hs:"USBHS", sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}))
+    usb20hs:"USBHS", "usb2.0fs":"USBFS", "usb2.0hs":"USBHS",
+    sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}))
     if (peripheralKeys.includes(key)) searchKeys.set(alias,key);
   for (const key of peripheralKeys) searchKeys.set(searchToken(key),key);
   // Explicit lists are part-level rules even when attached to a family filter.
@@ -51,10 +53,10 @@ function createCatalog(DATA, config, getState) {
     );
   }
   function lowerBound(n, minimum) {
-    return n == null ? null : n >= +minimum;
+    return n != null && n >= +minimum;
   }
   function supportedVoltage(p, part, target) {
-    if (!part.voltage) return null;
+    if (!part.voltage) return false;
     const [lo, hi] = part.voltage;
     // A battery input range alone does not guarantee cold start at 3.3 V.
     if (target === "lithium") return p.supplyType === "battery";
@@ -67,22 +69,41 @@ function createCatalog(DATA, config, getState) {
     }
     if (key === "GPIO") return part.gpio;
     if (part?.peripheralCounts && Object.hasOwn(part.peripheralCounts, key))
-      return part.peripheralCounts[key];
-    return p.peripheralCounts[key] ?? null;
+      return part.peripheralCounts[key] ?? 0;
+    return p.peripheralCounts[key] ?? 0;
+  }
+  function hasPeripheral(p, key, part) {
+    return part ? peripheral(p,key,part)>0 : p.orderingParts.some(x => peripheral(p,key,x)>0);
+  }
+  // A family can specify an interface speed or mode even when a given part lacks the controller.
+  const specControllers = new Map([
+    ["USB","USB"],["USB 角色","USB"],["UART 波特率","UART"],
+    ["I²C 模式与速率","I2C"],["I²S 模式与格式","I2S"],
+    ["SPI 时钟","SPI"],["SPI 数据宽度","SPI"],["SDMMC 时钟","SDIO"],
+    ["通用 ADC 分辨率","ADC"],["PWM","PWM"],["DCMI","DCMI"],
+  ]);
+  function specSupported(p, group, name, part) {
+    const key = group === "外设" ? specControllers.get(name) :
+      group === "音频" && ["ADC","DAC"].includes(name) ? "AUDIO"+name : null;
+    return !key || hasPeripheral(p,key,part);
   }
   function displayFor(p, part) {
     return part?.display ?? raw(p, "图形", "显示接口");
   }
-  function partEvaluation(p, part, f, familyFail = [], familyUnknown = []) {
-    const fail = [...familyFail], unknown = [...familyUnknown];
-    const test = (key, v) => {
-      if (v === null) unknown.push(key);
-      else if (!v) fail.push(key);
-    };
+  function partEvaluation(p, part, f, familyFail = []) {
+    const fail = [...familyFail];
+    const test = (key, v) => { if (!v) fail.push(key); };
     const display = displayFor(p, part);
+    // Every HS controller can run at FS. Reserve dedicated HS requests first.
+    // Search only checks support. Details and exports keep the physical counts.
+    function meetsMinimum(key, minimum, reservedHS = 0) {
+      if (key === "USBFS")
+        return lowerBound(peripheral(p, "USB", part), minimum + reservedHS);
+      return lowerBound(peripheral(p, key, part), minimum);
+    }
     function supportsDisplay(key) {
       if (key === "EPD") return p.epaper;
-      if (display == null) return null;
+      if (display == null) return false;
       return ["RGB","DPI"].includes(key) ? /RGB|DPI/.test(display) :
         display.toLowerCase().includes(key.toLowerCase());
     }
@@ -93,30 +114,34 @@ function createCatalog(DATA, config, getState) {
     if (nativeChoice(f, "display")) test("display", supportsDisplay(f.display));
     const query = config.fields.has("search") && f.search?.trim().normalize("NFKC");
     if (query) {
-      // Keep suffix case only when both supply variants exist.
-      const family = /^(?:SF32LB)?(5\d)([xX])$/i.exec(query);
+      // Only registered families reserve a two-digit query. Preserve x/X when both exist.
+      const family = /^(?:SF32LB)?(\d{2})([xX]?)$/i.exec(query);
+      const prefix = family && "SF32LB" + family[1];
+      const lower = family && familyNames.has(prefix + "x");
+      const upper = family && familyNames.has(prefix + "X");
       const q = query.toLowerCase();
       const compact = searchToken(q);
       const peripheralKey = searchKeys.get(compact);
-      if (family) {
-        const suffix = DATA.products.some(x => x.id === family[1] + "X") ? family[2] : "x";
-        test("search", p.name === "SF32LB" + family[1] + suffix);
-      } else if (/^(sf32lb)?5\d$/i.test(query))
-        test("search", p.name.slice(6,8) === query.slice(-2));
+      if (lower || upper)
+        test("search", lower && upper && family[2] ? p.name === prefix + family[2] : p.name.startsWith(prefix));
       else if (/^(mipi|mipi-dsi|jdi|dpi|rgb|8080|dspi|qspi|qspi-ddr|epd)$/i.test(query))
         test("search", supportsDisplay(query.toUpperCase()));
+      else if (["tdm","i2stdm","时分复用","支持tdm"].includes(compact))
+        test("search", p.i2sTdm && hasPeripheral(p,"I2S",part));
+      else if (["at","i2cat","i2c自动任务","自动任务","自动任务模式","支持自动任务"].includes(compact))
+        test("search", p.i2cAutoTask && hasPeripheral(p,"I2C",part));
       else if (peripheralKey)
-        test("search", lowerBound(peripheral(p, peripheralKey, part), 1));
+        test("search", meetsMinimum(peripheralKey, 1));
       else if (["i3c","canfd","lin","jlink"].includes(compact))
-        test("search", compact === "canfd" && p.peripheralCounts.CAN ? false : null);
+        test("search", false);
       else {
         const searchable = [
           p.name, p.label, p.summary, ...p.tags, part.number, part.package, part.embedded,
           "Bluetooth", p.btMode === "dual" ? "dual-mode" : "BLE only",
           p.epaper ? "EPD e-paper" : "", display,
-          ...Object.values(p.specs).flatMap(g => Object.entries(g)
-            .filter(([k]) => k !== "显示接口" && k !== "封装")
-            .map(([,v]) => v)),
+          ...Object.entries(p.specs).flatMap(([group,g]) => Object.entries(g)
+            .filter(([k]) => k !== "显示接口" && k !== "封装" && specSupported(p,group,k,part))
+            .map(([,v]) => String(v).replace(/不支持自动任务模式（AT）|不支持 TDM|不支持/g,""))),
         ];
         test("search", searchable.join(" ").normalize("NFKC").toLowerCase().includes(q));
       }
@@ -136,61 +161,41 @@ function createCatalog(DATA, config, getState) {
             : part[field] / (f.memoryUnit === "MB" ? 8 : 1);
         test(key + "Min", lowerBound(value, f[key + "Min"]));
       }
+    const reservedHS = peripheralKeys.includes("USBHS") ? Number(f.usbhsMin || 0) : 0;
     for (const key of peripheralKeys) {
-      const k = key.toLowerCase();
-      if (+f[k + "Min"] > 0)
-        test(key, lowerBound(peripheral(p, key, part), f[k + "Min"]));
+      const minimum = Number(f[key.toLowerCase() + "Min"]);
+      if (minimum > 0) test(key, meetsMinimum(key, minimum, reservedHS));
     }
-    return {
-      part,
-      fail,
-      unknown,
-      visible: !fail.length && (!unknown.length || config.fields.has("includeUnknown") && f.includeUnknown),
-    };
+    if (nativeChoice(f,"i2sMode") || nativeChoice(f,"i2sTdm"))
+      test("I2S",hasPeripheral(p,"I2S",part));
+    if (nativeChoice(f,"usbRole")) test("USB",hasPeripheral(p,"USB",part));
+    return {part, fail, visible:!fail.length};
   }
   function evaluate(p, f = getState().filters) {
-    const fail = [],
-      unknown = [];
-    const test = (key, v) => {
-      if (v === null) unknown.push(key);
-      else if (!v) fail.push(key);
-    };
+    const fail = [];
+    const test = (key, v) => { if (!v) fail.push(key); };
     if (nativeChoice(f, "series")) test("series", p.id === f.series);
     if (nativeChoice(f, "bluetooth"))
       test("bluetooth", f.bluetooth === "ble" || p.btMode === f.bluetooth);
     if (nativeChoice(f, "btVersion")) test("btVersion", p.btVersion === f.btVersion);
     if (nativeChoice(f, "i2sMode"))
-      test("i2sMode", f.i2sMode === "tdm" ? p.i2sMode === "tdm" : ["both","tdm"].includes(p.i2sMode));
+      test("i2sMode", p.i2sMode === "both" || p.i2sMode === f.i2sMode);
+    if (nativeChoice(f, "i2sTdm")) test("i2sTdm",p.i2sTdm);
     if (nativeChoice(f, "coremark"))
-      test("coremark", p.coremark == null ? null : p.coremark >= +f.coremark);
+      test("coremark", lowerBound(p.coremark,f.coremark));
     if (nativeChoice(f, "usbRole"))
       test("usbRole", p.usbRole === (f.usbRole === "host" ? "both" : "device"));
     if (config.fields.has("sramMin") && +f.sramMin > 0) test("sramMin", lowerBound(memory(p), f.sramMin));
-    const partStates = p.orderingParts.map((part) =>
-      partEvaluation(p, part, f, fail, unknown),
-    );
-    const matches = partStates
-      .filter((x) => x.visible)
-      .sort((a, b) => a.unknown.length - b.unknown.length);
-    if (!matches.length) {
-      fail.push("parts");
-      unknown.push(...partStates.flatMap((x) => x.unknown));
-    } else unknown.push(...new Set(matches.flatMap((x) => x.unknown)));
-    return {
-      fail,
-      unknown: [...new Set(unknown)],
-      matches,
-      partStates,
-      visible: !fail.length && (!unknown.length || config.fields.has("includeUnknown") && f.includeUnknown),
-    };
+    const partStates = p.orderingParts.map(part => partEvaluation(p,part,f,fail));
+    const matches = partStates.filter(x => x.visible);
+    if (!matches.length) fail.push("parts");
+    return {fail,matches,partStates,visible:!fail.length};
   }
   function results(f = getState().filters) {
     return DATA.products
       .map((p) => ({ p, ...evaluate(p, f) }))
       .filter((v) => v.visible)
       .sort((a, b) => {
-        if (a.unknown.length !== b.unknown.length)
-          return a.unknown.length - b.unknown.length;
         if (getState().sort === "perf") return b.p.coremark - a.p.coremark;
         if (getState().sort === "memory") return memory(b.p) - memory(a.p);
         return a.p.id.localeCompare(b.p.id);
@@ -204,7 +209,7 @@ function createCatalog(DATA, config, getState) {
         );
         if (!p) return null;
         const part = p.orderingParts.find((x) => x.number === number);
-        return { ...p, part, seriesName: p.name, id: number, name: number };
+        return { ...p, part, seriesId: p.id, seriesName: p.name, id: number, name: number };
       })
       .filter(Boolean);
   }
@@ -222,6 +227,8 @@ function createCatalog(DATA, config, getState) {
     lowerBound,
     supportedVoltage,
     peripheral,
+    hasPeripheral,
+    specSupported,
     partEvaluation,
     evaluate,
     results,

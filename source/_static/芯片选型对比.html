@@ -522,25 +522,6 @@ details[open] summary span {
   gap: 0 10px;
 }
 
-.unknown-control {
-  margin-top: 16px;
-}
-
-.unknown-control label {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 10px;
-  color: var(--text);
-}
-
-.unknown-control p {
-  font-size: 9px;
-  line-height: 1.7;
-  color: var(--muted);
-  margin: 8px 0 0 22px;
-}
-
 .filter-note {
   font-size: 9px;
   color: var(--muted);
@@ -975,16 +956,6 @@ input::placeholder {
   height: 13px;
 }
 
-.status-warning {
-  display: inline-block;
-  color: #916c28;
-  background: #faf2e2;
-  border-radius: 5px;
-  padding: 4px 7px;
-  font-size: 9px;
-  margin: 8px 0;
-}
-
 .data-banner {
   display: flex;
   align-items: center;
@@ -1135,11 +1106,6 @@ input::placeholder {
   color: var(--text);
   font-size: 10px;
   font-weight: 700;
-}
-
-.data-table .unknown-cell {
-  color: #9b854f;
-  font-size: 10px;
 }
 
 .data-table .detail-button {
@@ -1856,7 +1822,6 @@ footer .text-btn {
   }
 
   details,
-  .unknown-control,
   .filter-note {
     grid-column: 1/-1;
   }
@@ -1879,18 +1844,6 @@ footer .text-btn {
   .field > input {
     font-size: 12px;
     height: 38px;
-  }
-
-  .unknown-control {
-    margin-top: 13px;
-  }
-
-  .unknown-control p {
-    font-size: 10px;
-  }
-
-  .unknown-control label {
-    font-size: 11px;
   }
 
   .filter-note {
@@ -2290,15 +2243,6 @@ footer .text-btn {
 
 .compare-controls select {
   font-size: 11px;
-}
-
-.unknown-control label {
-  font-size: 11px;
-}
-
-.unknown-control p {
-  font-size: 10px;
-  color: var(--muted);
 }
 
 .select-product,
@@ -2940,13 +2884,6 @@ footer .text-btn {
   margin-top: 2px;
 }
 
-.sku-warning {
-  display: block;
-  color: #947537;
-  font-size: 9px;
-  margin-top: 4px;
-}
-
 .sku-results td:last-child {
   min-width: 86px;
   padding-right: 16px;
@@ -3328,7 +3265,7 @@ html[lang="en"] .field {
 .sku-results .sku-package, .sku-results .source-line { font-size:12px; }
 .sku-results .sku-number, .sku-results td.sku-numeric,
 legend, .header nav a, .header .text-btn { font-size:13px; }
-.sku-results .sku-dimensions, .sku-results .sku-warning { font-size:11px; }
+.sku-results .sku-dimensions { font-size:11px; }
 .sku-results .source-line { white-space:nowrap; }
 .sku-results tbody td { padding-block:10px; }
 .sku-results th:first-child, .sku-results td:first-child { min-width:180px; }
@@ -3476,7 +3413,6 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
 }
 .count-grid dt { font-weight: 550; }
 .count-grid dd { color: var(--primary-hover); font-size: 15px; font-weight: 700; margin: 0; font-variant-numeric: tabular-nums; }
-.count-grid .unconfirmed dd { color: var(--muted); font-size: 12px; font-weight: 400; }
 .interface-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .interface-facts > div { background: var(--paper); justify-content: flex-start; }
 .interface-facts dt { min-width: 76px; font-weight: 650; }
@@ -3692,7 +3628,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
               <legend><span id="busTitle"></span><button id="morePeripherals" type="button" class="text-btn" aria-controls="peripheralSection">更多外设 ↓</button></legend>
               <p class="count-note" id="countNote">填写所需的最少数量，0 表示不限。</p>
               <div id="busControls"></div>
-              <p class="count-note" id="usbNote">USB 按最高速率计数，HS 兼容 FS。</p>
+              <p class="count-note" id="usbNote">筛选 FS 时也匹配 HS。FS 和 HS 各填 1 需要两路 USB。</p>
               <div id="roleControls"></div>
             </fieldset>
             <details id="peripheralSection">
@@ -3722,10 +3658,6 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
               <p class="filter-note" id="memoryNote">拖动滑块设置最小容量，0 表示不限。8 Mbit = 1 MB。</p>
               <div id="memoryControls"></div>
             </fieldset>
-            <div class="unknown-control">
-              <label><input type="checkbox" id="includeUnknown" /><span id="unknownLabel"></span></label>
-              <p>结果会标出缺少哪些参数。</p>
-            </div>
             <p class="filter-note" id="jointNote">封装、电压、合封内存与 GPIO 在同一料号上联合筛选。</p>
             <button class="button primary" id="resultsJump">查看结果</button>
           </div>
@@ -3798,7 +3730,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
               <svg class="icon"><use href="#i-search" /></svg>
             </div>
             <h3>暂时没有匹配料号</h3>
-            <p>尝试移除一个条件，或允许显示参数未录入的料号。</p>
+            <p>请降低数量下限或移除筛选条件。</p>
             <div id="relaxations"></div>
             <button class="button primary" id="emptyReset">
               清除筛选，查看全部
@@ -3863,7 +3795,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
           <b>SiFli 芯片选型工作台</b>
         </div>
         <div>
-          <span>资料整理于 2026-12-22</span
+          <span>资料整理于 2026-12-23</span
           ><button class="text-btn" id="sourceBottom">
             数据来源与使用说明 ↗
           </button>
@@ -3910,7 +3842,7 @@ window.SIFLI_DATA = {
       "cores": 2,
       "coremark": 984,
       "sramKB": 576,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "3.2–4.7 V",
@@ -3920,7 +3852,7 @@ window.SIFLI_DATA = {
           "大核": "CM33+ @240MHz",
           "大核 Cache": "32KB I$+16KB D$",
           "小核": "CM33+ @24MHz",
-          "小核 Cache": "-"
+          "小核 Cache": "不支持"
         },
         "存储": {
           "SRAM": "512KB + 64KB",
@@ -3945,7 +3877,7 @@ window.SIFLI_DATA = {
           "推屏帧率": "512*512，60fps",
           "原生动画": "支持，eZip-A，60fps",
           "无损压缩": "eZip 2.0，压缩率1/10~1/5",
-          "有损压缩": "-"
+          "有损压缩": "不支持"
         },
         "功耗": {
           "大核（While Loop）": "18~27uA/MHz @3.8V",
@@ -3963,9 +3895,9 @@ window.SIFLI_DATA = {
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "未录入",
-          "DCMI": "未录入",
-          "Free IO": "-",
+          "PWM": "0",
+          "DCMI": "0",
+          "Free IO": "不支持",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "48 MHz",
           "SPI 数据宽度": "8–32 bit",
@@ -3973,18 +3905,18 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "12 bit",
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
-          "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
+          "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，不支持自动任务模式（AT）",
+          "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位 · 不支持 TDM",
           "GPIO": "44",
           "UART": "3",
           "I2C": "4",
           "SPI": "2",
           "I2S": "1",
           "PDM": "1",
-          "CAN": "未录入",
+          "CAN": "0",
           "ADC": "1",
           "SDIO": "1",
-          "PTM": "未录入"
+          "PTM": "0"
         },
         "封装": {
           "封装": "QFN68L · 7×7×0.85 mm · P0.35"
@@ -4000,7 +3932,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 0,
           "psramMbit": 32,
           "gpio": 44,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3.2,
             4.7
@@ -4024,7 +3956,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 0,
           "psramMbit": 64,
           "gpio": 44,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3.2,
             4.7
@@ -4048,7 +3980,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 0,
           "psramMbit": 128,
           "gpio": 44,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3.2,
             4.7
@@ -4071,19 +4003,19 @@ window.SIFLI_DATA = {
         "SPI": 2,
         "I2S": 1,
         "PDM": 1,
-        "CAN": null,
+        "CAN": 0,
         "USB": 1,
         "SDIO": 1,
         "ADC": 1,
-        "SDADC": null,
+        "SDADC": 0,
         "AUDIOADC": 1,
         "AUDIODAC": 1,
-        "COMP": null,
+        "COMP": 0,
         "LCD": 1,
-        "DCMI": null,
-        "PTM": null,
+        "DCMI": 0,
+        "PTM": 0,
         "PTC": 1,
-        "PWM": null,
+        "PWM": 0,
         "GPTIM": 2,
         "BTIM": 2,
         "ATIM": 1,
@@ -4093,7 +4025,7 @@ window.SIFLI_DATA = {
         "IWDT": 1,
         "ADCCH": 8,
         "TEMP": 1,
-        "ISO7816": null,
+        "ISO7816": 0,
         "USBFS": 1,
         "USBHS": 0
       },
@@ -4102,10 +4034,7 @@ window.SIFLI_DATA = {
         "双模蓝牙",
         "图形加速"
       ],
-      "notes": [
-        "QFN68L 按 44 个 GPIO 统计。",
-        "Δ 为相对 Sleep 的电流增量。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -4127,12 +4056,15 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": false,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "battery",
       "usbRole": "both",
       "docSection": {
         "zh": "sf32lb52x",
         "en": "sf32lb52x-lithium-battery-powered-version"
       },
+      "i2cAutoTask": false,
       "docs": {
         "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb52x",
         "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb52x-lithium-battery-powered-version"
@@ -4147,17 +4079,17 @@ window.SIFLI_DATA = {
       "cores": 2,
       "coremark": 984,
       "sramKB": 576,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.8 V / 3.3 V，按料号",
-          "充电": "未录入"
+          "充电": "不支持"
         },
         "处理器": {
           "大核": "CM33+ @240MHz",
           "大核 Cache": "32KB I$+16KB D$",
           "小核": "CM33+ @24MHz",
-          "小核 Cache": "-"
+          "小核 Cache": "不支持"
         },
         "存储": {
           "SRAM": "512KB + 64KB",
@@ -4182,7 +4114,7 @@ window.SIFLI_DATA = {
           "推屏帧率": "512*512，60fps",
           "原生动画": "支持，eZip-A，60fps",
           "无损压缩": "eZip 2.0，压缩率1/10~1/5",
-          "有损压缩": "-"
+          "有损压缩": "不支持"
         },
         "功耗": {
           "蓝牙接收峰值电流": "BR 2.4 mA @ 3.3 V",
@@ -4198,9 +4130,9 @@ window.SIFLI_DATA = {
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "未录入",
-          "DCMI": "未录入",
-          "Free IO": "-",
+          "PWM": "0",
+          "DCMI": "0",
+          "Free IO": "不支持",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "48 MHz",
           "SPI 数据宽度": "8–32 bit",
@@ -4208,18 +4140,18 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "12 bit",
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
-          "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
+          "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，不支持自动任务模式（AT）",
+          "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位 · 不支持 TDM",
           "GPIO": "45",
           "UART": "3",
           "I2C": "4",
           "SPI": "2",
           "I2S": "1",
           "PDM": "1",
-          "CAN": "未录入",
+          "CAN": "0",
           "ADC": "1",
           "SDIO": "1",
-          "PTM": "未录入"
+          "PTM": "0"
         },
         "封装": {
           "封装": "QFN68L · 7×7×0.85 mm · P0.35"
@@ -4235,7 +4167,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 0,
           "psramMbit": 32,
           "gpio": 45,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.8,
             1.8
@@ -4259,7 +4191,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 0,
           "psramMbit": 128,
           "gpio": 45,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3.3,
             3.3
@@ -4282,19 +4214,19 @@ window.SIFLI_DATA = {
         "SPI": 2,
         "I2S": 1,
         "PDM": 1,
-        "CAN": null,
+        "CAN": 0,
         "USB": 1,
         "SDIO": 1,
         "ADC": 1,
-        "SDADC": null,
+        "SDADC": 0,
         "AUDIOADC": 1,
         "AUDIODAC": 1,
-        "COMP": null,
+        "COMP": 0,
         "LCD": 1,
-        "DCMI": null,
-        "PTM": null,
+        "DCMI": 0,
+        "PTM": 0,
         "PTC": 1,
-        "PWM": null,
+        "PWM": 0,
         "GPTIM": 2,
         "BTIM": 2,
         "ATIM": 1,
@@ -4304,7 +4236,7 @@ window.SIFLI_DATA = {
         "IWDT": 1,
         "ADCCH": 8,
         "TEMP": 1,
-        "ISO7816": null,
+        "ISO7816": 0,
         "USBFS": 1,
         "USBHS": 0
       },
@@ -4313,11 +4245,7 @@ window.SIFLI_DATA = {
         "双模蓝牙",
         "图形加速"
       ],
-      "notes": [
-        "请按订购表区分 1.8 V 和 3.3 V 型号。",
-        "Δ 为相对 Sleep 的电流增量。52D 使用 1.8 V 系统供电，模拟、音频和射频供电需单独核对。",
-        "SF32LB52X 系列芯片规格书中的测试电压标注不一致，未沿用锂电版的处理器电流。"
-      ],
+      "notes": [],
       "resources": [
         [
           "硬件设计指南",
@@ -4331,12 +4259,15 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": false,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
         "zh": "sf32lb52x-3-3v",
         "en": "sf32lb52x-3-3-v-supply-version"
       },
+      "i2cAutoTask": false,
       "docs": {
         "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb52x-3-3v",
         "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb52x-3-3-v-supply-version"
@@ -4351,11 +4282,11 @@ window.SIFLI_DATA = {
       "cores": 2,
       "coremark": 1158,
       "sramKB": 1312,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
-          "充电": "-"
+          "充电": "不支持"
         },
         "处理器": {
           "大核": "CM33+ @240MHz",
@@ -4386,7 +4317,7 @@ window.SIFLI_DATA = {
           "推屏帧率": "1024*600，60fps",
           "原生动画": "支持，GIF，40fps",
           "无损压缩": "eZip 1.0，压缩率1/10~1/5",
-          "有损压缩": "-"
+          "有损压缩": "不支持"
         },
         "功耗": {
           "大核（While Loop）": "20uA/MHz @3.3V",
@@ -4399,14 +4330,14 @@ window.SIFLI_DATA = {
           "RTC功耗": "600nA"
         },
         "音频": {
-          "ADC": "-",
-          "DAC": "-"
+          "ADC": "不支持",
+          "DAC": "不支持"
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "未录入",
-          "DCMI": "-",
-          "Free IO": "-",
+          "PWM": "0",
+          "DCMI": "0",
+          "Free IO": "不支持",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 8 MHz",
           "SPI 数据宽度": "8–32 bit",
@@ -4414,18 +4345,18 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "10 bit",
           "调试接口": "SWD",
           "USB 角色": "仅设备 Device",
-          "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "仅主模式，PCM 最高 24 位 · I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
+          "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，不支持自动任务模式（AT）",
+          "I²S 模式与格式": "仅主模式 · PCM 最高 24 位 · 不支持 TDM · I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
           "GPIO": "49 / 95 / 113",
           "UART": "2 / 5",
           "I2C": "3 / 5 / 6",
           "SPI": "2 / 4",
           "I2S": "1 / 2",
           "PDM": "1 / 2",
-          "CAN": "未录入",
+          "CAN": "0",
           "ADC": "1",
           "SDIO": "1 / 2",
-          "PTM": "未录入"
+          "PTM": "0"
         },
         "封装": {
           "封装": "QFN68L · 7×7×0.75 mm · P0.35\nBGA145 · 7×7×0.94 mm · P0.5\nBGA169 · 7×7×0.94 mm · P0.5"
@@ -4441,7 +4372,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 32,
           "psramMbit": 32,
           "gpio": 49,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -4453,7 +4384,7 @@ window.SIFLI_DATA = {
             "SPI": 2,
             "PDM": 1,
             "SDIO": 1,
-            "SDADC": null
+            "SDADC": 0
           },
           "display": "SPI / DSPI / QSPI / 8080",
           "spiClock": "HPSYS · 48 MHz / LPSYS · 8 MHz",
@@ -4492,7 +4423,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 32,
           "psramMbit": 32,
           "gpio": 95,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -4538,7 +4469,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 32,
           "psramMbit": 64,
           "gpio": 95,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -4584,7 +4515,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 8,
           "psramMbit": 144,
           "gpio": 113,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -4622,29 +4553,29 @@ window.SIFLI_DATA = {
         "SPI": 4,
         "I2S": 2,
         "PDM": 2,
-        "CAN": null,
+        "CAN": 0,
         "USB": 1,
         "SDIO": 2,
         "ADC": 1,
         "SDADC": 1,
-        "AUDIOADC": null,
-        "AUDIODAC": null,
+        "AUDIOADC": 0,
+        "AUDIODAC": 0,
         "COMP": 2,
         "LCD": 2,
-        "DCMI": null,
-        "PTM": null,
+        "DCMI": 0,
+        "PTM": 0,
         "PTC": 2,
-        "PWM": null,
+        "PWM": 0,
         "GPTIM": 5,
         "BTIM": 4,
-        "ATIM": null,
+        "ATIM": 0,
         "LPTIM": 3,
         "RTC": 1,
         "WDT": 2,
         "IWDT": 1,
         "ADCCH": 8,
         "TEMP": 1,
-        "ISO7816": null,
+        "ISO7816": 0,
         "USBFS": 1,
         "USBHS": 0
       },
@@ -4653,13 +4584,7 @@ window.SIFLI_DATA = {
         "多封装",
         "MIPI / RGB"
       ],
-      "notes": [
-        "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
-        "依据 SF32LB55x 系列用户手册，USB 仅支持设备模式。",
-        "SF32LB55x 系列芯片规格书按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。",
-        "551 的 Sigma-Delta ADC 数量未录入。",
-        "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -4673,6 +4598,8 @@ window.SIFLI_DATA = {
       "btVersion": "5.2",
       "btMode": "le",
       "i2sMode": "master",
+      "i2sTdm": false,
+      "i2sFormat": "PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "device",
       "i2sRestriction": "I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
@@ -4680,6 +4607,7 @@ window.SIFLI_DATA = {
         "zh": "sf32lb55x",
         "en": "sf32lb55x-series"
       },
+      "i2cAutoTask": false,
       "docs": {
         "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb55x",
         "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb55x-series"
@@ -4694,11 +4622,11 @@ window.SIFLI_DATA = {
       "cores": 2,
       "coremark": 1378,
       "sramKB": 960,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
-          "充电": "-"
+          "充电": "不支持"
         },
         "处理器": {
           "大核": "CM33+ @240MHz",
@@ -4729,7 +4657,7 @@ window.SIFLI_DATA = {
           "推屏帧率": "1024*600，60fps",
           "原生动画": "支持，eZip-A，60fps",
           "无损压缩": "eZip 2.0，压缩率1/10~1/5",
-          "有损压缩": "-"
+          "有损压缩": "不支持"
         },
         "功耗": {
           "大核（While Loop）": "20uA/MHz @3.8V",
@@ -4746,9 +4674,9 @@ window.SIFLI_DATA = {
         },
         "外设": {
           "USB": "USB 2.0 FS",
-          "PWM": "未录入",
-          "DCMI": "未录入",
-          "Free IO": "-",
+          "PWM": "0",
+          "DCMI": "0",
+          "Free IO": "不支持",
           "UART 波特率": "3 Mbaud",
           "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 8 MHz",
           "SPI 数据宽度": "8–32 bit",
@@ -4756,8 +4684,8 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "12 bit",
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
-          "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
+          "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，不支持自动任务模式（AT）",
+          "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位 · 不支持 TDM",
           "GPIO": "120 / 44",
           "UART": "6",
           "I2C": "7",
@@ -4767,7 +4695,7 @@ window.SIFLI_DATA = {
           "CAN": "1",
           "ADC": "1",
           "SDIO": "2",
-          "PTM": "未录入"
+          "PTM": "0"
         },
         "封装": {
           "封装": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4\nQFN68L · 7×7×0.75 mm · P0.35"
@@ -4783,7 +4711,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 8,
           "psramMbit": 128,
           "gpio": 120,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -4817,7 +4745,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 4,
           "psramMbit": 96,
           "gpio": 120,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -4851,7 +4779,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 4,
           "psramMbit": 64,
           "gpio": 44,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             1.7,
             3.6
@@ -4889,15 +4817,15 @@ window.SIFLI_DATA = {
         "USB": 1,
         "SDIO": 2,
         "ADC": 1,
-        "SDADC": null,
+        "SDADC": 0,
         "AUDIOADC": 1,
         "AUDIODAC": 1,
         "COMP": 2,
         "LCD": 1,
-        "DCMI": null,
-        "PTM": null,
+        "DCMI": 0,
+        "PTM": 0,
         "PTC": 2,
-        "PWM": null,
+        "PWM": 0,
         "GPTIM": 5,
         "BTIM": 4,
         "ATIM": 1,
@@ -4916,13 +4844,7 @@ window.SIFLI_DATA = {
         "RGB 显示",
         "CAN"
       ],
-      "notes": [
-        "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
-        "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "依据 SF32LB56x 系列芯片规格书，566 子系列的启动 NOR 为 512 KB，使用模组时请核实具体配置。",
-        "QFN68L 按型号指南仅筛选 QSPI，DPI、8080 和 JDI 请选 WBBGA175 并核对引脚。",
-        "CAN1 已由规格书内存映射与中断表确认。GPIO 随 QFN68L 与 WBBGA175 封装变化。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -4944,12 +4866,15 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": false,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
         "zh": "sf32lb56x",
         "en": "sf32lb56x-series"
       },
+      "i2cAutoTask": false,
       "docs": {
         "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb56x",
         "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb56x-series"
@@ -5011,7 +4936,7 @@ window.SIFLI_DATA = {
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）",
-          "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位，支持 TDM",
+          "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位 · 支持 TDM",
           "GPIO": "46 / 58",
           "UART": "3",
           "I2C": "4",
@@ -5044,7 +4969,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 128,
           "psramMbit": 32,
           "gpio": 46,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3,
             4.7
@@ -5077,7 +5002,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 0,
           "psramMbit": 64,
           "gpio": 46,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3,
             4.7
@@ -5110,7 +5035,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 0,
           "psramMbit": 128,
           "gpio": 46,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             3,
             4.7
@@ -5179,14 +5104,14 @@ window.SIFLI_DATA = {
         "USB": 1,
         "SDIO": 2,
         "ADC": 1,
-        "SDADC": null,
+        "SDADC": 0,
         "AUDIOADC": 2,
         "AUDIODAC": 1,
-        "COMP": null,
+        "COMP": 0,
         "LCD": 1,
         "DCMI": 1,
         "PTM": 1,
-        "PTC": null,
+        "PTC": 0,
         "PWM": 1,
         "GPTIM": 2,
         "BTIM": 4,
@@ -5197,7 +5122,7 @@ window.SIFLI_DATA = {
         "IWDT": 1,
         "ADCCH": 12,
         "TEMP": 1,
-        "ISO7816": null,
+        "ISO7816": 0,
         "USBFS": 1,
         "USBHS": 0
       },
@@ -5206,11 +5131,7 @@ window.SIFLI_DATA = {
         "三核架构",
         "图形加速"
       ],
-      "notes": [
-        "VCC 系统输入范围为 3.0–4.7 V，开机电压为 3.5 V ±10%。",
-        "Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
-        "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
-      ],
+      "notes": [],
       "resources": [
         [
           "电子纸开发板",
@@ -5231,7 +5152,9 @@ window.SIFLI_DATA = {
       ],
       "btVersion": "6.3",
       "btMode": "dual",
-      "i2sMode": "tdm",
+      "i2sMode": "both",
+      "i2sTdm": true,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "battery",
       "usbRole": "both",
       "docSection": {
@@ -5257,7 +5180,7 @@ window.SIFLI_DATA = {
       "specs": {
         "电源管理": {
           "供电电压": "2.97–3.63 V",
-          "充电": "未录入"
+          "充电": "不支持"
         },
         "处理器": {
           "大核": "2 × Cortex-M33 STAR-MC1，最高 240 MHz",
@@ -5299,7 +5222,7 @@ window.SIFLI_DATA = {
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）",
-          "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位，支持 TDM",
+          "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位 · 支持 TDM",
           "GPIO": "47 / 58",
           "UART": "3",
           "I2C": "4",
@@ -5332,7 +5255,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 8,
           "psramMbit": 0,
           "gpio": 47,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             2.97,
             3.63
@@ -5365,7 +5288,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 0,
           "psramMbit": 64,
           "gpio": 58,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             2.97,
             3.63
@@ -5398,7 +5321,7 @@ window.SIFLI_DATA = {
           "norFlashMbit": 128,
           "psramMbit": 128,
           "gpio": 58,
-          "gpo": null,
+          "gpo": 0,
           "voltage": [
             2.97,
             3.63
@@ -5467,14 +5390,14 @@ window.SIFLI_DATA = {
         "USB": 1,
         "SDIO": 2,
         "ADC": 1,
-        "SDADC": null,
+        "SDADC": 0,
         "AUDIOADC": 2,
         "AUDIODAC": 1,
-        "COMP": null,
+        "COMP": 0,
         "LCD": 1,
         "DCMI": 1,
         "PTM": 1,
-        "PTC": null,
+        "PTC": 0,
         "PWM": 1,
         "GPTIM": 2,
         "BTIM": 4,
@@ -5485,7 +5408,7 @@ window.SIFLI_DATA = {
         "IWDT": 1,
         "ADCCH": 12,
         "TEMP": 1,
-        "ISO7816": null,
+        "ISO7816": 0,
         "USBFS": 1,
         "USBHS": 0
       },
@@ -5494,12 +5417,7 @@ window.SIFLI_DATA = {
         "三核架构",
         "图形加速"
       ],
-      "notes": [
-        "订购表标称供电 3.3 V，PVDD 工作范围见 SF32LB57X 系列芯片规格书。",
-        "接收峰值电流按产品特性的 BR 条目填写。框图另标 2.0 mA。",
-        "Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
-        "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
-      ],
+      "notes": [],
       "resources": [
         [
           "SF32LB57X 硬件设计指南",
@@ -5512,7 +5430,9 @@ window.SIFLI_DATA = {
       ],
       "btVersion": "6.3",
       "btMode": "dual",
-      "i2sMode": "tdm",
+      "i2sMode": "both",
+      "i2sTdm": true,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
@@ -5533,11 +5453,11 @@ window.SIFLI_DATA = {
       "cores": 3,
       "coremark": 2362,
       "sramKB": 3744,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
-          "充电": "-"
+          "充电": "不支持"
         },
         "处理器": {
           "大核": "2 x CM33+ @240MHz",
@@ -5585,9 +5505,9 @@ window.SIFLI_DATA = {
         },
         "外设": {
           "USB": "USB 2.0 HS",
-          "PWM": "未录入",
-          "DCMI": "未录入",
-          "Free IO": "-",
+          "PWM": "0",
+          "DCMI": "0",
+          "Free IO": "不支持",
           "UART 波特率": "6 Mbaud",
           "SPI 时钟": "SPI1/2 · 48 MHz / SPI3/4 · 24 MHz",
           "SPI 数据宽度": "8–32 bit",
@@ -5595,8 +5515,8 @@ window.SIFLI_DATA = {
           "通用 ADC 分辨率": "12 bit",
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
-          "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "仅主模式，PCM 最高 24 位 · I²S1 仅接收，I²S2/3 支持收发",
+          "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，不支持自动任务模式（AT）",
+          "I²S 模式与格式": "仅主模式 · PCM 最高 24 位 · 不支持 TDM · I²S1 仅接收，I²S2/3 支持收发",
           "GPIO": "154",
           "UART": "6",
           "I2C": "7",
@@ -5606,7 +5526,7 @@ window.SIFLI_DATA = {
           "CAN": "2",
           "ADC": "1",
           "SDIO": "2",
-          "PTM": "未录入"
+          "PTM": "0"
         },
         "封装": {
           "封装": "BGA256 · 8.5×6.5×0.94 mm · P0.4"
@@ -5729,10 +5649,10 @@ window.SIFLI_DATA = {
         "AUDIODAC": 2,
         "COMP": 3,
         "LCD": 2,
-        "DCMI": null,
-        "PTM": null,
+        "DCMI": 0,
+        "PTM": 0,
         "PTC": 2,
-        "PWM": null,
+        "PWM": 0,
         "GPTIM": 5,
         "BTIM": 4,
         "ATIM": 2,
@@ -5742,7 +5662,7 @@ window.SIFLI_DATA = {
         "IWDT": 1,
         "ADCCH": 8,
         "TEMP": 1,
-        "ISO7816": null,
+        "ISO7816": 0,
         "USBFS": 0,
         "USBHS": 1
       },
@@ -5751,11 +5671,7 @@ window.SIFLI_DATA = {
         "USB HS",
         "MIPI 显示"
       ],
-      "notes": [
-        "单路 HS USB 也支持全速模式，按最高速率计为 1 路 HS USB。",
-        "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -5777,6 +5693,8 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "master",
+      "i2sTdm": false,
+      "i2sFormat": "PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "i2sRestriction": "I²S1 仅接收，I²S2/3 支持收发",
@@ -5784,6 +5702,7 @@ window.SIFLI_DATA = {
         "zh": "sf32lb58x",
         "en": "sf32lb58x-series"
       },
+      "i2cAutoTask": false,
       "docs": {
         "zh": "https://wiki.sifli.com/docs/product-index.html#sf32lb58x",
         "en": "https://wiki.sifli.com/en/docs/product-index.html#sf32lb58x-series"
@@ -6014,7 +5933,7 @@ window.SIFLI_DATA = {
       ]
     }
   ],
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "version": "2.11",
   "sources": [
     {
@@ -6078,10 +5997,10 @@ window.SIFLI_DATA = {
     },
     {
       "key": "USBFS",
-      "label": "FS USB",
+      "label": "USB FS",
       "en": "",
-      "note": "最高速率为全速的控制器，12 Mbit/s",
-      "noteEn": "Full-speed controllers, 12 Mbit/s",
+      "note": "全速 12 Mbit/s。筛选时包含兼容 FS 的 HS 控制器，详情按最高速率计数。",
+      "noteEn": "Full speed, 12 Mbit/s. The FS filter includes HS controllers. Details count each controller at its highest speed.",
       "group": "common",
       "filter": true,
       "detail": true,
@@ -6089,7 +6008,7 @@ window.SIFLI_DATA = {
     },
     {
       "key": "USBHS",
-      "label": "HS USB",
+      "label": "USB HS",
       "en": "",
       "note": "最高速率为高速的控制器，480 Mbit/s，兼容全速",
       "noteEn": "High-speed controllers, 480 Mbit/s, FS compatible",
@@ -6378,15 +6297,19 @@ window.SIFLI_DATA = {
     "peripherals": [
       [
         "USB",
-        "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。"
+        "USB FS 为全速（12 Mbit/s），USB HS 为高速（480 Mbit/s）。58x 的一路 HS 兼容 FS，单独要求一路 FS 时也能匹配。FS 和 HS 各填 1 时需要两路独立控制器。详情和对比按最高速率计数。55x 仅支持设备模式。"
       ],
       [
         "SPI / UART",
         "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。"
       ],
       [
-        "I²C / I²S / PDM",
-        "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。"
+        "I²C / AT",
+        "I²C 用于控制外设，不同地址的器件可共用总线。支持自动任务（AT）的 I²C 主设备可在配置地址、读写方向和长度后，由一次触发完成一次寄存器读写，结束时产生中断或事件。"
+      ],
+      [
+        "I²S / TDM / PDM",
+        "I²S 主设备提供位时钟（BCLK）和帧时钟（LRCK），从设备接收时钟。TDM（时分复用）用一帧中的不同时隙传输多个声道，与时钟角色分开选择。PDM 是独立的麦克风接口。"
       ],
       [
         "CAN / CAN FD",
@@ -6562,20 +6485,36 @@ window.SIFLI_DATA = {
       },
       {
         "key": "i2sMode",
-        "label": "I²S 模式",
-        "en": "I²S mode",
+        "label": "I²S 时钟角色",
+        "en": "I²S clock role",
         "enabled": false,
         "builtin": true,
         "options": [
+          {
+            "value": "master",
+            "label": "支持主模式",
+            "en": "Master mode supported",
+            "enabled": true,
+            "builtin": true
+          },
           {
             "value": "slave",
             "label": "支持从模式",
             "en": "Slave mode supported",
             "enabled": true,
             "builtin": true
-          },
+          }
+        ]
+      },
+      {
+        "key": "i2sTdm",
+        "label": "I²S 时分复用（TDM）",
+        "en": "I²S time-division multiplexing (TDM)",
+        "enabled": false,
+        "builtin": true,
+        "options": [
           {
-            "value": "tdm",
+            "value": "yes",
             "label": "支持 TDM",
             "en": "TDM supported",
             "enabled": true,
@@ -6792,7 +6731,7 @@ window.SIFLI_DATA = {
           },
           {
             "value": "QSPI-DDR",
-            "label": "QSPI-DDR (SDK)",
+            "label": "QSPI-DDR",
             "en": "",
             "enabled": true
           },
@@ -6869,13 +6808,6 @@ window.SIFLI_DATA = {
         "key": "psramMin",
         "label": "PSRAM",
         "en": "",
-        "enabled": true,
-        "builtin": true
-      },
-      {
-        "key": "includeUnknown",
-        "label": "包含参数未录入的料号",
-        "en": "Include parts with missing data",
         "enabled": true,
         "builtin": true
       },
@@ -6982,12 +6914,14 @@ window.SIFLI_DATA = {
 function createCatalog(DATA, config, getState) {
   const selectable = config.peripheralGroups.flatMap(g => g.items);
   const peripheralKeys = selectable.map(x => x.key);
+  const familyNames = new Set(DATA.products.map(p => p.name));
   const searchToken = value => value.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, "");
   const searchKeys = new Map();
   for (const {key,label,en} of selectable)
     for (const name of [label,en]) if (name) searchKeys.set(searchToken(name),key);
   for (const [alias,key] of Object.entries({fsusb:"USBFS", hsusb:"USBHS", usb20fs:"USBFS",
-    usb20hs:"USBHS", sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}))
+    usb20hs:"USBHS", "usb2.0fs":"USBFS", "usb2.0hs":"USBHS",
+    sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}))
     if (peripheralKeys.includes(key)) searchKeys.set(alias,key);
   for (const key of peripheralKeys) searchKeys.set(searchToken(key),key);
   // Explicit lists are part-level rules even when attached to a family filter.
@@ -7030,10 +6964,10 @@ function createCatalog(DATA, config, getState) {
     );
   }
   function lowerBound(n, minimum) {
-    return n == null ? null : n >= +minimum;
+    return n != null && n >= +minimum;
   }
   function supportedVoltage(p, part, target) {
-    if (!part.voltage) return null;
+    if (!part.voltage) return false;
     const [lo, hi] = part.voltage;
     // A battery input range alone does not guarantee cold start at 3.3 V.
     if (target === "lithium") return p.supplyType === "battery";
@@ -7046,22 +6980,41 @@ function createCatalog(DATA, config, getState) {
     }
     if (key === "GPIO") return part.gpio;
     if (part?.peripheralCounts && Object.hasOwn(part.peripheralCounts, key))
-      return part.peripheralCounts[key];
-    return p.peripheralCounts[key] ?? null;
+      return part.peripheralCounts[key] ?? 0;
+    return p.peripheralCounts[key] ?? 0;
+  }
+  function hasPeripheral(p, key, part) {
+    return part ? peripheral(p,key,part)>0 : p.orderingParts.some(x => peripheral(p,key,x)>0);
+  }
+  // A family can specify an interface speed or mode even when a given part lacks the controller.
+  const specControllers = new Map([
+    ["USB","USB"],["USB 角色","USB"],["UART 波特率","UART"],
+    ["I²C 模式与速率","I2C"],["I²S 模式与格式","I2S"],
+    ["SPI 时钟","SPI"],["SPI 数据宽度","SPI"],["SDMMC 时钟","SDIO"],
+    ["通用 ADC 分辨率","ADC"],["PWM","PWM"],["DCMI","DCMI"],
+  ]);
+  function specSupported(p, group, name, part) {
+    const key = group === "外设" ? specControllers.get(name) :
+      group === "音频" && ["ADC","DAC"].includes(name) ? "AUDIO"+name : null;
+    return !key || hasPeripheral(p,key,part);
   }
   function displayFor(p, part) {
     return part?.display ?? raw(p, "图形", "显示接口");
   }
-  function partEvaluation(p, part, f, familyFail = [], familyUnknown = []) {
-    const fail = [...familyFail], unknown = [...familyUnknown];
-    const test = (key, v) => {
-      if (v === null) unknown.push(key);
-      else if (!v) fail.push(key);
-    };
+  function partEvaluation(p, part, f, familyFail = []) {
+    const fail = [...familyFail];
+    const test = (key, v) => { if (!v) fail.push(key); };
     const display = displayFor(p, part);
+    // Every HS controller can run at FS. Reserve dedicated HS requests first.
+    // Search only checks support. Details and exports keep the physical counts.
+    function meetsMinimum(key, minimum, reservedHS = 0) {
+      if (key === "USBFS")
+        return lowerBound(peripheral(p, "USB", part), minimum + reservedHS);
+      return lowerBound(peripheral(p, key, part), minimum);
+    }
     function supportsDisplay(key) {
       if (key === "EPD") return p.epaper;
-      if (display == null) return null;
+      if (display == null) return false;
       return ["RGB","DPI"].includes(key) ? /RGB|DPI/.test(display) :
         display.toLowerCase().includes(key.toLowerCase());
     }
@@ -7072,30 +7025,34 @@ function createCatalog(DATA, config, getState) {
     if (nativeChoice(f, "display")) test("display", supportsDisplay(f.display));
     const query = config.fields.has("search") && f.search?.trim().normalize("NFKC");
     if (query) {
-      // Keep suffix case only when both supply variants exist.
-      const family = /^(?:SF32LB)?(5\d)([xX])$/i.exec(query);
+      // Only registered families reserve a two-digit query. Preserve x/X when both exist.
+      const family = /^(?:SF32LB)?(\d{2})([xX]?)$/i.exec(query);
+      const prefix = family && "SF32LB" + family[1];
+      const lower = family && familyNames.has(prefix + "x");
+      const upper = family && familyNames.has(prefix + "X");
       const q = query.toLowerCase();
       const compact = searchToken(q);
       const peripheralKey = searchKeys.get(compact);
-      if (family) {
-        const suffix = DATA.products.some(x => x.id === family[1] + "X") ? family[2] : "x";
-        test("search", p.name === "SF32LB" + family[1] + suffix);
-      } else if (/^(sf32lb)?5\d$/i.test(query))
-        test("search", p.name.slice(6,8) === query.slice(-2));
+      if (lower || upper)
+        test("search", lower && upper && family[2] ? p.name === prefix + family[2] : p.name.startsWith(prefix));
       else if (/^(mipi|mipi-dsi|jdi|dpi|rgb|8080|dspi|qspi|qspi-ddr|epd)$/i.test(query))
         test("search", supportsDisplay(query.toUpperCase()));
+      else if (["tdm","i2stdm","时分复用","支持tdm"].includes(compact))
+        test("search", p.i2sTdm && hasPeripheral(p,"I2S",part));
+      else if (["at","i2cat","i2c自动任务","自动任务","自动任务模式","支持自动任务"].includes(compact))
+        test("search", p.i2cAutoTask && hasPeripheral(p,"I2C",part));
       else if (peripheralKey)
-        test("search", lowerBound(peripheral(p, peripheralKey, part), 1));
+        test("search", meetsMinimum(peripheralKey, 1));
       else if (["i3c","canfd","lin","jlink"].includes(compact))
-        test("search", compact === "canfd" && p.peripheralCounts.CAN ? false : null);
+        test("search", false);
       else {
         const searchable = [
           p.name, p.label, p.summary, ...p.tags, part.number, part.package, part.embedded,
           "Bluetooth", p.btMode === "dual" ? "dual-mode" : "BLE only",
           p.epaper ? "EPD e-paper" : "", display,
-          ...Object.values(p.specs).flatMap(g => Object.entries(g)
-            .filter(([k]) => k !== "显示接口" && k !== "封装")
-            .map(([,v]) => v)),
+          ...Object.entries(p.specs).flatMap(([group,g]) => Object.entries(g)
+            .filter(([k]) => k !== "显示接口" && k !== "封装" && specSupported(p,group,k,part))
+            .map(([,v]) => String(v).replace(/不支持自动任务模式（AT）|不支持 TDM|不支持/g,""))),
         ];
         test("search", searchable.join(" ").normalize("NFKC").toLowerCase().includes(q));
       }
@@ -7115,61 +7072,41 @@ function createCatalog(DATA, config, getState) {
             : part[field] / (f.memoryUnit === "MB" ? 8 : 1);
         test(key + "Min", lowerBound(value, f[key + "Min"]));
       }
+    const reservedHS = peripheralKeys.includes("USBHS") ? Number(f.usbhsMin || 0) : 0;
     for (const key of peripheralKeys) {
-      const k = key.toLowerCase();
-      if (+f[k + "Min"] > 0)
-        test(key, lowerBound(peripheral(p, key, part), f[k + "Min"]));
+      const minimum = Number(f[key.toLowerCase() + "Min"]);
+      if (minimum > 0) test(key, meetsMinimum(key, minimum, reservedHS));
     }
-    return {
-      part,
-      fail,
-      unknown,
-      visible: !fail.length && (!unknown.length || config.fields.has("includeUnknown") && f.includeUnknown),
-    };
+    if (nativeChoice(f,"i2sMode") || nativeChoice(f,"i2sTdm"))
+      test("I2S",hasPeripheral(p,"I2S",part));
+    if (nativeChoice(f,"usbRole")) test("USB",hasPeripheral(p,"USB",part));
+    return {part, fail, visible:!fail.length};
   }
   function evaluate(p, f = getState().filters) {
-    const fail = [],
-      unknown = [];
-    const test = (key, v) => {
-      if (v === null) unknown.push(key);
-      else if (!v) fail.push(key);
-    };
+    const fail = [];
+    const test = (key, v) => { if (!v) fail.push(key); };
     if (nativeChoice(f, "series")) test("series", p.id === f.series);
     if (nativeChoice(f, "bluetooth"))
       test("bluetooth", f.bluetooth === "ble" || p.btMode === f.bluetooth);
     if (nativeChoice(f, "btVersion")) test("btVersion", p.btVersion === f.btVersion);
     if (nativeChoice(f, "i2sMode"))
-      test("i2sMode", f.i2sMode === "tdm" ? p.i2sMode === "tdm" : ["both","tdm"].includes(p.i2sMode));
+      test("i2sMode", p.i2sMode === "both" || p.i2sMode === f.i2sMode);
+    if (nativeChoice(f, "i2sTdm")) test("i2sTdm",p.i2sTdm);
     if (nativeChoice(f, "coremark"))
-      test("coremark", p.coremark == null ? null : p.coremark >= +f.coremark);
+      test("coremark", lowerBound(p.coremark,f.coremark));
     if (nativeChoice(f, "usbRole"))
       test("usbRole", p.usbRole === (f.usbRole === "host" ? "both" : "device"));
     if (config.fields.has("sramMin") && +f.sramMin > 0) test("sramMin", lowerBound(memory(p), f.sramMin));
-    const partStates = p.orderingParts.map((part) =>
-      partEvaluation(p, part, f, fail, unknown),
-    );
-    const matches = partStates
-      .filter((x) => x.visible)
-      .sort((a, b) => a.unknown.length - b.unknown.length);
-    if (!matches.length) {
-      fail.push("parts");
-      unknown.push(...partStates.flatMap((x) => x.unknown));
-    } else unknown.push(...new Set(matches.flatMap((x) => x.unknown)));
-    return {
-      fail,
-      unknown: [...new Set(unknown)],
-      matches,
-      partStates,
-      visible: !fail.length && (!unknown.length || config.fields.has("includeUnknown") && f.includeUnknown),
-    };
+    const partStates = p.orderingParts.map(part => partEvaluation(p,part,f,fail));
+    const matches = partStates.filter(x => x.visible);
+    if (!matches.length) fail.push("parts");
+    return {fail,matches,partStates,visible:!fail.length};
   }
   function results(f = getState().filters) {
     return DATA.products
       .map((p) => ({ p, ...evaluate(p, f) }))
       .filter((v) => v.visible)
       .sort((a, b) => {
-        if (a.unknown.length !== b.unknown.length)
-          return a.unknown.length - b.unknown.length;
         if (getState().sort === "perf") return b.p.coremark - a.p.coremark;
         if (getState().sort === "memory") return memory(b.p) - memory(a.p);
         return a.p.id.localeCompare(b.p.id);
@@ -7183,7 +7120,7 @@ function createCatalog(DATA, config, getState) {
         );
         if (!p) return null;
         const part = p.orderingParts.find((x) => x.number === number);
-        return { ...p, part, seriesName: p.name, id: number, name: number };
+        return { ...p, part, seriesId: p.id, seriesName: p.name, id: number, name: number };
       })
       .filter(Boolean);
   }
@@ -7201,6 +7138,8 @@ function createCatalog(DATA, config, getState) {
     lowerBound,
     supportedVoltage,
     peripheral,
+    hasPeripheral,
+    specSupported,
     partEvaluation,
     evaluate,
     results,
@@ -7219,8 +7158,10 @@ function createComparison(context) {
   const { compareCounts, compareSpecs, textFor, groupLabel } = context.config;
 
   const { raw, normal, memory, peripheral, selection } = catalog;
-  const { esc, sourceName, capacity, voltageLabel } = formatters;
+  const { esc, sourceName, capacity, voltageLabel, countLabel } = formatters;
   function comparisonRaw(p, g, k) {
+    if (!catalog.specSupported(p,g,k,p.part))
+      return ["PWM","DCMI"].includes(k) ? "0" : "不支持";
     if (p.part) {
       if (g === "封装" && k === "封装") return p.part.packageDetail;
       if (g === "电源管理" && k === "供电电压") return voltageLabel(p.part);
@@ -7228,15 +7169,22 @@ function createComparison(context) {
         return capacity(p.part.psramMbit);
       if (g === "存储" && k === "合封Flash容量")
         return capacity(p.part.norFlashMbit);
-      if (g === "外设" && k === "I²S 模式与格式" && p.part.i2sNote) return p.part.i2sNote;
-      if (g === "外设" && k === "SPI 时钟" && p.part.spiClock) return p.part.spiClock;
-      if (g === "图形" && k === "显示接口") return catalog.displayFor(p, p.part);
-      if (g === "外设" && (configurableCount(k) || Object.hasOwn(p.part.peripheralCounts ?? {}, k))) {
-        const n = peripheral(p, k, p.part);
-        return n == null ? null : String(n);
+      if (g === "外设" && k === "I²S 模式与格式" && p.part.i2sNote) {
+        const note = p.part.i2sNote;
+        if (/TDM|时分复用/i.test(note)) return note;
+        return note + (p.i2sTdm ? " · 支持 TDM" : " · 不支持 TDM");
       }
+      if (g === "外设" && k === "SPI 时钟" && p.part.spiClock) return p.part.spiClock;
+      if (g === "图形" && k === "显示接口") return catalog.displayFor(p, p.part) || "不支持";
     }
-    return raw(p, g, k);
+    const value = raw(p, g, k);
+    if (g === "外设") {
+      // Preserve documented PWM and DCMI modes, but use the current count for numeric entries.
+      const numeric = ["PWM", "DCMI"].includes(k) && (value == null || value === "-" || /^\d+$/.test(value));
+      if (numeric || configurableCount(k) || Object.hasOwn(p.part?.peripheralCounts ?? {}, k))
+        return countLabel(peripheral(p, k, p.part));
+    }
+    return value == null || value === "" || value === "-" ? "不支持" : value;
   }
   function configurableCount(name) {
     return context.config.peripheralKeys.includes(name) && !["USB", "PWM", "DCMI"].includes(name);
@@ -7281,7 +7229,7 @@ function createComparison(context) {
       ...(compareCounts.some(x => x.key === "GPIO") ? [{
         group: "料号与存储",
         name: "GPIO 数量",
-        get: (p) => (p.part?.gpio == null ? null : String(p.part.gpio)),
+        get: (p) => countLabel(peripheral(p, "GPIO", p.part)),
       }] : []),
       {
         group: "料号与存储",
@@ -7294,6 +7242,9 @@ function createComparison(context) {
         get: (p) => p.coremark == null ? null : String(p.coremark),
       },
       { group: "系列概览", name: "处理器核心数", get: (p) => String(p.cores) },
+      ...context.config.compareSeries.map(item=>({
+        group:"系列概览",key:item.key,name:textFor(item),get:p=>context.config.seriesValue(item,p) ?? "不支持",
+      })),
       {
         group: "系列概览",
         name: "资料依据",
@@ -7303,14 +7254,7 @@ function createComparison(context) {
         group: "外设数量",
         key: x.key,
         name: textFor(x),
-        get: (p) => {
-          const n = peripheral(p, x.key, p.part);
-          return Array.isArray(n)
-            ? n.map((v) => v ?? "未录入").join(" / ")
-            : n == null
-              ? "未录入"
-              : String(n);
-        },
+        get: (p) => countLabel(peripheral(p, x.key, p.part)),
       })),
       ...compareSpecs.flatMap((g) =>
         g.specs.map((s) => ({
@@ -7361,7 +7305,7 @@ function createComparison(context) {
     const ps = selection();
     if (store.state.diffOnly)
       rows = rows.filter(
-        (r) => new Set(ps.map((p) => normal(r.get(p) ?? "未录入"))).size > 1,
+        (r) => new Set(ps.map((p) => normal(r.get(p) ?? "—"))).size > 1,
       );
     return rows;
   }
@@ -7371,7 +7315,7 @@ function createComparison(context) {
       const label = sourceName(p);
       return `<a href="${esc(value)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
     }
-    return value == null ? "未录入" : esc(value);
+    return esc(value ?? "—");
   }
   function renderCompare() {
     const ps = selection();
@@ -7380,17 +7324,17 @@ function createComparison(context) {
     const body = rows
       .map((row) => {
         const values = ps.map((p) => row.get(p));
-        const diff = new Set(values.map((v) => normal(v ?? "未录入"))).size > 1;
+        const diff = new Set(values.map((v) => normal(v ?? "—"))).size > 1;
         let heading = "";
         if (group !== row.group) {
           group = row.group;
           heading = `<tr class="group-row"><th colspan="${ps.length + 1}">${esc(groupLabel(group))}</th></tr>`;
         }
-        return `${heading}<tr><td>${esc(row.name)}</td>${values.map((v,i) => `<td class="${diff ? "changed " : ""}${v === null ? "unknown-cell" : ""}">${cellContent(row,ps[i])}</td>`).join("")}</tr>`;
+        return `${heading}<tr><td>${esc(row.name)}</td>${ps.map(p => `<td class="${diff ? "changed" : ""}">${cellContent(row,p)}</td>`).join("")}</tr>`;
       })
       .join("");
     $("compareHint").textContent =
-      `${ps.length} 个料号 · 当前显示 ${rows.length} 项 · 浅蓝色标出差异 · 缺失字段显示为“未录入”`;
+      `${ps.length} 个料号 · 当前显示 ${rows.length} 项 · 浅蓝色标出差异`;
     $("compareTable").innerHTML =
       `<table class="data-table compare-table"><thead><tr><th>参数 / 条件</th>${ps.map((p) => `<th>${esc(p.name)}<span class="source-line">${esc(p.seriesName)}</span><button class="remove-compare" data-remove-selected="${p.id}">从对比移除 ×</button></th>`).join("")}</tr></thead><tbody>${body || `<tr><td colspan="${ps.length + 1}">当前分组没有可显示的差异项。</td></tr>`}</tbody></table>`;
     context.i18n?.apply();
@@ -7422,6 +7366,15 @@ function createConfig(DATA, i18n) {
   const peripheralGroups = groupsFor("filter");
   const detailGroups = groupsFor("detail");
   const compareCounts = DATA.peripherals.filter(x => x.compare);
+  const seriesFields = DATA.settings.seriesFields ?? [];
+  const detailSeries = seriesFields.filter(item => item.detail);
+  const compareSeries = seriesFields.filter(item => item.compare);
+  function seriesValue(item, p) {
+    const id = p.seriesId ?? p.id;
+    const value = item.values[id];
+    if (!value) return null;
+    return i18n?.language === "en" ? item.valuesEn[id] || translate(value) : value;
+  }
   const countId = x => x.key.toLowerCase() + "Min";
   const quickKeys = peripheralGroups.filter(g => g.quick).flatMap(g => g.items.map(countId));
   const memoryKeys = enabled.map(f => f.key).filter(key => Object.hasOwn(steps, key));
@@ -7434,7 +7387,6 @@ function createConfig(DATA, i18n) {
   for (const field of enabled) {
     const key = field.key;
     if (key === "search") defaultFilters[key] = "";
-    else if (key === "includeUnknown") defaultFilters[key] = false;
     else if (memoryKeys.includes(key)) defaultFilters[key] = "0";
     else {
       const byValue = new Map(field.options.map(o => [o.value, o]));
@@ -7459,7 +7411,7 @@ function createConfig(DATA, i18n) {
     return textFor(item) + (item.key === key ? "" : " " + translate("下限"));
   }
   const activeKeys = filters => filterKeys.filter(key =>
-    !["includeUnknown", "memoryUnit"].includes(key) && filters[key] != null &&
+    key !== "memoryUnit" && filters[key] != null &&
     String(filters[key]) !== String(defaultFilters[key]));
 
   // Do not reintroduce a removed count through an identically named legacy spec.
@@ -7479,7 +7431,7 @@ function createConfig(DATA, i18n) {
   }
   return {
     MAX_COMPARE, steps, fields, options, textFor, labelFor, groupLabel,
-    peripheralGroups, detailGroups, compareCounts, detailSpecs, compareSpecs,
+    peripheralGroups, detailGroups, compareCounts, detailSpecs, compareSpecs, detailSeries, compareSeries, seriesValue,
     quickKeys, comparisonGroups, peripheralKeys, memoryKeys, peripheralFilterKeys,
     numericKeys, defaultFilters, filterKeys, allowed, activeKeys,
   };
@@ -7524,6 +7476,9 @@ function createDialogs(context) {
     const part = p.orderingParts.find(x => x.number === number);
     const target = part ? { ...p, part } : p;
     const { textFor, detailSpecs, peripheralKeys } = context.config;
+    const familyRows = context.config.detailSeries.map(item =>
+      `<div><dt>${esc(textFor(item))}</dt><dd>${esc(context.config.seriesValue(item,p) ?? "不支持")}</dd></div>`
+    ).join("");
     const detailGroups = showSection("counts") ? context.config.detailGroups : [];
     const rows = (showSection("specs") ? detailSpecs : [])
       .map(g => g.name === "外设" && !showSection("counts")
@@ -7536,11 +7491,7 @@ function createDialogs(context) {
               const v = ui.comparisonRaw(target, g.name, s.name);
               return /* HTML */ `<tr>
                 <td>${esc(textFor(s,"name"))}</td>
-                <td>
-                  ${v === null
-                    ? '<span class="unknown-cell">未录入</span>'
-                    : esc(v)}
-                </td>
+                <td>${esc(v)}</td>
               </tr>`;
             })
             .join("")}`,
@@ -7549,8 +7500,8 @@ function createDialogs(context) {
     function counts(group) {
       return `<h3>${esc(textFor(group))}</h3><dl class="count-grid">${group.items.map(item => {
         const {key} = item;
-        const value = [].concat(peripheral(p,key,part)).map(n => n ?? "未录入").join(" / ");
-        return `<div data-count="${esc(key)}" class="${value.includes("未录入") ? "unconfirmed" : ""}" title="${esc(textFor(item,"note"))}"><dt>${esc(textFor(item))}</dt><dd>${esc(value)}</dd></div>`;
+        const value = formatters.countLabel(peripheral(p,key,part));
+        return `<div data-count="${esc(key)}" title="${esc(textFor(item,"note"))}"><dt>${esc(textFor(item))}</dt><dd>${esc(value)}</dd></div>`;
       }).join("")}</dl>`;
     }
     const io = p.specs.外设;
@@ -7562,13 +7513,15 @@ function createDialogs(context) {
       i2c: io["I²C 模式与速率"],
       i2s: ui.comparisonRaw(target, "外设", "I²S 模式与格式"),
       sdmmc: io["SDMMC 时钟"] && io["SDMMC 时钟"] + " · SDIO 3.0 / eMMC 4.51",
-      can: peripheral(p,"CAN",part) ? "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD" : null,
+      can: "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD",
       adc: io["通用 ADC 分辨率"],
       debug: io.调试接口,
     };
+    const controllers = {usb:"USB",spi:"SPI",uart:"UART",i2c:"I2C",i2s:"I2S",sdmmc:"SDIO",can:"CAN",adc:"ADC"};
     const facts = (showSection("facts") ? DATA.settings.facts : []).filter(f => f.enabled).map(f => {
-      const value = f.values?.[p.id] || (f.builtin ? builtin[f.key] : null);
-      return `<div><dt>${esc(textFor(f))}</dt><dd>${esc(value || "未录入")}</dd></div>`;
+      const key = f.builtin && controllers[f.key];
+      const value = (!key || catalog.hasPeripheral(p,key,part)) && (f.values?.[p.id] || (f.builtin ? builtin[f.key] : null));
+      return `<div><dt>${esc(textFor(f))}</dt><dd>${esc(value || "不支持")}</dd></div>`;
     });
     const resources = p.resources.map(([label, url]) =>
       `<a class="resource-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("ext")}</a>`
@@ -7578,10 +7531,11 @@ function createDialogs(context) {
       `<div class="detail-heading"><h2>${esc(number || p.name)}</h2>${part ? ui.selectedHtml(p,part) : ""}</div>
        <p>${part ? esc([p.name,part.packageDetail,formatters.voltageLabel(part),part.embedded].join(" · ")) : esc(p.summary)}</p>
        <p>依据 ${esc(sourceName(p))}。</p>
+       ${familyRows ? `<h3>系列概览</h3><dl class="interface-facts family-parameters">${familyRows}</dl>` : ""}
        ${detailGroups.filter(g => g.quick).map(counts).join("")}
        ${facts.length ? `<h3>接口模式与速率</h3><dl class="interface-facts">${facts.join("")}</dl>` : ""}
        ${detailGroups.filter(g => !g.quick).map(counts).join("")}
-       ${detailGroups.length ? "<p>数量为实例或标明的通道数。GPIO 按封装分别列值。未录入与 0 分开显示。</p>" : ""}
+       ${detailGroups.length ? "<p>数量为实例或标明的通道数。GPIO 按封装分别列值。手册未列出的外设按 0 计，功能按不支持处理。</p>" : ""}
        ${showSection("notes") && p.notes.length ? `<div class="notice">${p.notes.map(esc).join("<br>")}</div>` : ""}
        ${showSection("resources") ? `<h3>官方资料与开发资源</h3><div class="resource-grid">${documentationLink(p)}${resources}</div>` : ""}
        ${evaluated ? `<details ${part ? "" : "open"}><summary>完整料号 · ${evaluated.matches.length} / ${p.orderingParts.length} 个匹配 <span>+</span></summary>
@@ -7599,7 +7553,7 @@ function createDialogs(context) {
   function sources() {
     showDialog(
       "DATA & METHODOLOGY",
-      `<h2>数据与口径</h2><p>资料整理于 ${DATA.date}</p><h3>筛选口径</h3><ul><li>系列筛选可区分 SF32LB52x / 52X、57x / 57X，订购表中完整料号逐行保留。</li><li>稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。</li><li>存储通过滑块仅设置最小容量，达到下限的料号会显示，0 表示不限。SRAM 单位 KB，NOR Flash 和 PSRAM 默认 MB，可切换 Mbit，8 Mbit = 1 MB。筛选容量仅统计合封存储，0 表示该订购行未列合封该类存储，不表示无法外接。</li><li>封装、供电、NOR Flash、PSRAM、GPIO 和外设数量在同一料号上联合判断。GPIO 采用离散封装数量，部分封装还含仅输出引脚，这些引脚不计入 GPIO 数量，也不作为筛选项。</li><li>具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。默认排除缺少所筛参数的料号，勾选后可一并查看。</li><li>引脚复用、合封存储和板级连接会影响可同时使用的接口数量。</li><li>SRAM 为不同系统分项总和，未重复计算共享 TCM。55x 的 1312 KB SRAM 与另列的 96 KB 专用 TCM 分开。</li></ul><h3>官方资料与开发资源</h3><div class="resource-grid">${DATA.products.map(documentationLink).join("")}</div>${DATA.sources.map((s) => `<div class="source-card"><a href="${esc(context.i18n.language === "en" && s.enUrl || s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a><p>${esc(s.scope)}</p></div>`).join("")}<h3>本地保存与分享</h3><p>筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量和系列资料链接。</p><h3>导入选型条件</h3><textarea id="importValue" aria-label="粘贴分享链接或条件码" placeholder="粘贴链接、s= 开头的条件码或 JSON"></textarea><button class="button primary" id="importState">恢复这组选型条件</button>`,
+      `<h2>数据与口径</h2><p>资料整理于 ${DATA.date}</p><h3>筛选口径</h3><ul><li>系列筛选可区分 SF32LB52x / 52X、57x / 57X，订购表中完整料号逐行保留。</li><li>稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。</li><li>存储通过滑块仅设置最小容量，达到下限的料号会显示，0 表示不限。SRAM 单位 KB，NOR Flash 和 PSRAM 默认 MB，可切换 Mbit，8 Mbit = 1 MB。筛选容量仅统计合封存储，0 表示该订购行未列合封该类存储，不表示无法外接。</li><li>封装、供电、NOR Flash、PSRAM、GPIO 和外设数量在同一料号上联合判断。GPIO 采用离散封装数量，部分封装还含仅输出引脚，这些引脚不计入 GPIO 数量，也不作为筛选项。</li><li>具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。仅匹配手册明确支持的功能。</li><li>引脚复用、合封存储和板级连接会影响可同时使用的接口数量。</li><li>SRAM 为不同系统分项总和，未重复计算共享 TCM。55x 的 1312 KB SRAM 与另列的 96 KB 专用 TCM 分开。</li></ul><h3>官方资料与开发资源</h3><div class="resource-grid">${DATA.products.map(documentationLink).join("")}</div>${DATA.sources.map((s) => `<div class="source-card"><a href="${esc(context.i18n.language === "en" && s.enUrl || s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.name)} ↗</a><p>${esc(s.scope)}</p></div>`).join("")}<h3>本地保存与分享</h3><p>筛选和对比保存在当前浏览器本地。页面没有服务端上传、询价、库存或生命周期接口。离线分享时发送同一 HTML 文件和条件码。CSV 导出逐料号列出容量、外设数量和系列资料链接。</p><h3>导入选型条件</h3><textarea id="importValue" aria-label="粘贴分享链接或条件码" placeholder="粘贴链接、s= 开头的条件码或 JSON"></textarea><button class="button primary" id="importState">恢复这组选型条件</button>`,
     );
   }
   const helpTexts = DATA.help.topics;
@@ -7629,19 +7583,21 @@ function createFormat(getState) {
   const format = (n) => Number(n).toLocaleString("en-US");
   const sourceName = (p) => `${p.seriesName ?? p.name} 系列芯片规格书和用户手册`;
   function capacity(n, unit = getState().filters.memoryUnit) {
-    return n == null
-      ? "未录入"
-      : format(n / (unit === "MB" ? 8 : 1)) + " " + unit;
+    return format((n ?? 0) / (unit === "MB" ? 8 : 1)) + " " + unit;
   }
   function voltageLabel(part) {
     return !part.voltage
-      ? "未录入"
+      ? "—"
       : part.voltage[0] === part.voltage[1]
         ? part.voltage[0] + " V"
         : part.voltage.join("–") + " V";
   }
 
-  return { esc, icon, format, sourceName, capacity, voltageLabel };
+  function countLabel(value) {
+    return [].concat(value).map(n => n ?? 0).join(" / ");
+  }
+
+  return { esc, icon, format, sourceName, capacity, voltageLabel, countLabel };
 }
 module.exports = { createFormat };
 
@@ -7677,14 +7633,14 @@ function createI18n(storage, translations = {}) {
           `${prefix ? "Based on the " : ""}${family} datasheet and user manual${suffix === "。" ? "." : suffix}`,
       ],
       [
-        /^(\d+) 个料号匹配 · (\d+) 项筛选条件(.*?) · 最多对比 (\d+) 个料号$/,
-        (_, n, f, u, max) =>
-          `${count(n, "matching part")} · ${count(f, "active filter")}${u.replace(/ · (\d+) 个系列含未录入参数/, (_, k) => ` · ${count(k, "family", "families")} with missing data`)} · Compare up to ${max} parts`,
+        /^(\d+) 个料号匹配 · (\d+) 项筛选条件 · 最多对比 (\d+) 个料号$/,
+        (_, n, f, max) =>
+          `${count(n, "matching part")} · ${count(f, "active filter")} · Compare up to ${max} parts`,
       ],
       [
-        /^(\d+) 个料号 · 当前显示 (\d+) 项 · 浅蓝色标出差异.*$/,
+        /^(\d+) 个料号 · 当前显示 (\d+) 项 · 浅蓝色标出差异$/,
         (_, n, r) =>
-          `${count(n, "part")} · ${count(r, "parameter")} shown · Differences highlighted in light blue · Missing fields are marked “Not recorded”.`,
+          `${count(n, "part")} · ${count(r, "parameter")} shown · Differences highlighted in light blue`,
       ],
       [
         /^最多对比 (\d+) 个料号，请先移除一个候选$/,
@@ -7798,27 +7754,20 @@ module.exports = {
   "料号依据各系列芯片规格书的订购表，外设工作模式参见相应系列的用户手册。": "Part numbers follow each family’s datasheet ordering table. See the corresponding user manual for peripheral operating modes.",
   "点击详情查看外设与接口。": "Open Details to view interfaces and peripherals.",
   "参数说明": "Specification notes",
-  "包含参数未录入的料号": "Include parts with missing data",
-  "结果会标出缺少哪些参数。": "Results identify any missing parameters.",
-  "尝试移除一个条件，或允许显示参数未录入的料号。": "Remove a filter or include parts with missing data.",
-  "包含未录入参数": "Include missing data",
-  "含未录入参数": "Missing data",
-  "未录入参数": "Missing parameters",
-  "候选 · 未录入": "Candidate · Not recorded",
+  "请降低数量下限或移除筛选条件。": "Lower a minimum count or remove a filter.",
   "容量为合封存储，各类外设为实例或指定通道数": "Capacities refer to in-package memory. Peripherals are counted by instance or specified channel.",
-  "数量为实例或标明的通道数。GPIO 按封装分别列值。未录入与 0 分开显示。": "Counts refer to instances or specified channels. GPIO counts vary by package. Missing counts appear as “Not recorded”.",
+  "数量为实例或标明的通道数。GPIO 按封装分别列值。手册未列出的外设按 0 计，功能按不支持处理。": "Counts refer to instances or specified channels. GPIO counts vary by package. Peripherals not listed in the manual count as zero. Unlisted features are treated as unsupported.",
   "外设数量与存储容量按同一料号筛选。": "Peripheral counts and memory capacities must match the same part.",
   "引脚复用、合封存储和板级连接会影响可同时使用的接口数量。": "Pin multiplexing, in-package memory and board connections affect how many interfaces can operate at once.",
-  "具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。默认排除缺少所筛参数的料号，勾选后可一并查看。": "Packages are listed by name, dimensions, thickness and pitch. Enter 0 for no limit or 2 for at least two instances. Peripheral controllers, ADCs and audio paths are counted separately. Select “Include parts with missing data” to see parts missing a filtered value.",
+  "具体封装按名称、尺寸、厚度和引脚间距分别列出。外设仅保留数量下限，默认 0 表示不限，设置为 2 时显示数量 ≥ 2 的料号。外设控制器、ADC 转换器实例与音频通路独立列出。仅匹配手册明确支持的功能。": "Packages are listed by name, dimensions, thickness and pitch. Enter 0 for no limit or 2 for at least two instances. Peripheral controllers, ADCs and audio paths are counted separately. Only features documented in the manual match.",
   "封装、合封存储、供电和 GPIO 按料号列出。外设与显示接口优先使用料号数据，未单列时采用系列规格。": "Package, in-package memory, supply and GPIO are part-specific. Peripheral and display values use family specifications when part-specific data is unavailable.",
   "55x 仅支持 BLE 5.2。其余系列支持双模蓝牙 6.3，包含经典蓝牙 BR/EDR 和低功耗蓝牙 BLE。双模系列的规格书列有 LE Audio，实际功能取决于 SDK、协议栈配置和对端设备。": "The 55x supports BLE 5.2 only. Other families support dual-mode Bluetooth 6.3, including Classic Bluetooth (BR/EDR) and BLE. Their datasheets list LE Audio. Available features depend on the SDK, stack configuration and peer device.",
   "BGA112 的 6 个仅输出引脚不计入 GPIO 数。": "The six output-only pins on BGA112 are excluded from GPIO counts.",
-  "551 的 Sigma-Delta ADC 数量未录入。": "The Sigma-Delta ADC count for the 551 is not recorded.",
   "更多外设 ↓": "More ↓",
   "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚": "Master only, up to 24-bit PCM. Verify TX and RX against the pinout.",
   "常用外设": "Common peripherals",
   "填写所需的最少数量，0 表示不限。": "Set minimum counts. Zero means any.",
-  "USB 按最高速率计数，HS 兼容 FS。": "Count USB ports by top speed. HS also supports FS.",
+  "筛选 FS 时也匹配 HS。FS 和 HS 各填 1 需要两路 USB。": "The FS filter includes HS. Entering 1 for both requires two USB controllers.",
   "USB 角色": "USB role",
   "支持主机 Host": "Host support",
   "仅设备 Device": "Device only",
@@ -7828,7 +7777,7 @@ module.exports = {
   "模拟与音频": "Analog & audio",
   "定时器与任务控制": "Timers & task control",
   "USB 总数": "Total USB",
-  "最高速率为全速的控制器，12 Mbit/s": "Full-speed controllers, 12 Mbit/s",
+  "全速 12 Mbit/s。筛选时包含兼容 FS 的 HS 控制器，详情按最高速率计数。": "Full speed, 12 Mbit/s. The FS filter includes HS controllers. Details count each controller at its highest speed.",
   "最高速率为高速的控制器，480 Mbit/s，兼容全速": "High-speed controllers, 480 Mbit/s, FS compatible",
   "FS USB 与 HS USB 的合计": "Sum of FS USB and HS USB",
   "双向通用 I/O，不含仅输出的 GPO": "Bidirectional I/O pins, excluding output-only GPOs",
@@ -7858,9 +7807,10 @@ module.exports = {
   "外设与接口说明": "Peripheral guide",
   "HS · 480 Mbit/s · 兼容 FS": "HS · 480 Mbit/s · FS compatible",
   "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD": "CAN 2.0B · 1 Mbit/s · no CAN FD",
-  "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。": "FS USB runs at 12 Mbit/s and HS USB at 480 Mbit/s. Count each controller at its highest speed. The single 58x HS controller also supports FS. The 55x supports device mode only.",
+  "USB FS 为全速（12 Mbit/s），USB HS 为高速（480 Mbit/s）。58x 的一路 HS 兼容 FS，单独要求一路 FS 时也能匹配。FS 和 HS 各填 1 时需要两路独立控制器。详情和对比按最高速率计数。55x 仅支持设备模式。": "USB FS runs at 12 Mbit/s and USB HS at 480 Mbit/s. The single HS controller on the 58x also supports FS, so it meets a request for one FS controller. Entering 1 for both FS and HS requires two separate controllers. Details and comparisons count each controller at its highest speed. The 55x supports device mode only.",
   "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。": "SPI supports master and slave modes and full duplex. Only general SPI controllers count. UART handles asynchronous serial communication. Clock and baud rates follow the datasheet interface rates table.",
-  "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。": "I²C controls peripherals with distinct addresses on a shared bus. I²S carries digital audio. The master supplies the clocks and the slave receives them. PDM is a separate microphone interface.",
+  "I²C 用于控制外设，不同地址的器件可共用总线。支持自动任务（AT）的 I²C 主设备可在配置地址、读写方向和长度后，由一次触发完成一次寄存器读写，结束时产生中断或事件。": "I²C controls peripherals with distinct addresses on a shared bus. In autonomous task (AT) mode, configure the addresses, direction and length. A single trigger lets the I²C controller complete one register read or write and signal an interrupt or event.",
+  "I²S 主设备提供位时钟（BCLK）和帧时钟（LRCK），从设备接收时钟。TDM（时分复用）用一帧中的不同时隙传输多个声道，与时钟角色分开选择。PDM 是独立的麦克风接口。": "The I²S master supplies the bit clock (BCLK) and frame clock (LRCK). The slave receives them. Time-division multiplexing (TDM) carries multiple audio channels in separate slots within a frame. Select it independently of the clock role. PDM is a separate microphone interface.",
   "56x、57x/X 和 58x 的 CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。当前资料未列独立的 I3C、LIN 控制器。": "The 56x, 57x/X and 58x support CAN 2.0B at up to 1 Mbit/s and exclude CAN FD. The cited documents list no dedicated I3C or LIN controllers.",
   "SD、SDIO 和 eMMC 共用控制器，按控制器计数。": "SD, SDIO and eMMC share controllers. Each controller counts once.",
   "GPIO 按封装列出，不含仅输出的 GPO。SWD 是芯片调试接口，J-Link 是外部调试器。": "GPIO counts are package-specific and exclude output-only GPOs. SWD is the debug interface. J-Link is an external probe.",
@@ -7880,7 +7830,9 @@ module.exports = {
   "蓝牙版本说明": "Bluetooth versions",
   "查看结果": "Show results",
   "选型结果": "Results",
+  "支持主模式": "Master mode supported",
   "支持从模式": "Slave mode supported",
+  "不支持 TDM": "TDM unsupported",
   "支持 TDM": "TDM supported",
   "52 / 57 系列中，x 为锂电供电，X 为稳压供电。": "For the 52 and 57 series, x indicates a Li-ion battery and X a regulated supply.",
   "料号来源": "Part source",
@@ -7890,12 +7842,17 @@ module.exports = {
   "版本与模式": "Version and mode",
   "控制器数量": "Controllers",
   "仅低功耗蓝牙": "BLE only",
-  "I²S 模式": "I²S mode",
+  "I²S 时钟角色": "I²S clock role",
+  "I²S 时分复用（TDM）": "I²S time-division multiplexing (TDM)",
   "I²C 模式与速率": "I²C modes and speed",
   "I²S 模式与格式": "I²S modes and format",
-  "主从模式，全双工，PCM 最高 24 位": "Master and slave, full duplex, up to 24-bit PCM",
-  "主从模式，全双工，PCM 最高 24 位，支持 TDM": "Master and slave, full duplex, up to 24-bit PCM, TDM",
+  "仅主模式": "Master only",
+  "仅从模式": "Slave only",
+  "主从模式": "Master and slave",
+  "全双工": "Full duplex",
+  "PCM 最高 24 位": "Up to 24-bit PCM",
   "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）": "Controller and target, multi-controller, DMA, up to 3.4 Mbit/s, autonomous task mode (AT)",
+  "主从、多主、DMA，最高 3.4 Mbit/s，不支持自动任务模式（AT）": "Controller and target, multi-controller, DMA, up to 3.4 Mbit/s, no autonomous task mode (AT)",
   "稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。": "Regulated supply filters use the system input voltage and exclude battery variants. Even when the operating range includes 3.3 V, check the startup voltage and other power domains separately.",
   "主从、多主、DMA，最高 3.4 Mbit/s": "Controller and target, multi-controller, DMA, up to 3.4 Mbit/s",
   "双线控制总线，按控制器计": "Two-wire control buses",
@@ -8250,11 +8207,11 @@ module.exports = {
   压缩率: "compression ratio ",
   "支持，GIF，40fps": "Supported, GIF, 40fps",
   "支持，eZip-A，60fps": "Supported, eZip-A, 60fps",
+  不支持: "Not supported",
   支持: "Supported",
   最高: "up to",
   按料号: "part-specific",
   扩展资料: "additional sources",
-  未录入: "Not recorded",
   供电: "Supply",
   数量下限: "minimum count",
   下限: "minimum",
@@ -8356,10 +8313,9 @@ function render() {
   const list = results();
   $("resultCount").textContent = list.length + " 系列";
   $("resultsJump").textContent = "查看结果" + " (" + list.reduce((n, r) => n + r.matches.length, 0) + ")";
-  const unknownCount = list.filter((v) => v.unknown.length).length;
   const active = activeKeys();
   $("resultSummary").textContent =
-    `${list.reduce((sum, x) => sum + x.matches.length, 0)} 个料号匹配 · ${active.length} 项筛选条件${unknownCount ? " · " + unknownCount + " 个系列含未录入参数" : ""} · 最多对比 ${MAX_COMPARE} 个料号`;
+    `${list.reduce((sum, x) => sum + x.matches.length, 0)} 个料号匹配 · ${active.length} 项筛选条件 · 最多对比 ${MAX_COMPARE} 个料号`;
   $("activeFilters").innerHTML = active
     .map(
       (k) =>
@@ -8477,13 +8433,11 @@ function initializeControls() {
   selects("connectControls", ["bluetooth","btVersion","coremark"]);
   selects("packageControls", ["package","voltage"]);
   selects("displayControls", ["display"]);
-  selects("roleControls", ["usbRole","i2sMode"]);
+  selects("roleControls", ["usbRole","i2sMode","i2sTdm"]);
   selects("unitControls", ["memoryUnit"]);
   selects("customControls", [...fields.keys()].filter(k => k.startsWith("x_")));
   $("displayNote").hidden = !options.get("display")?.has("QSPI") || !options.get("display")?.has("EPD");
   $("jointNote").hidden = !["package", "voltage", "gpioMin"].every(k => filterKeys.includes(k)) || !memoryKeys.length;
-  $("includeUnknown").closest(".unknown-control").hidden = !fields.has("includeUnknown");
-  $("unknownLabel").textContent = labelFor("includeUnknown");
   const search = $("search");
   search.closest(".search").hidden = !fields.has("search");
   if (fields.has("search")) {
@@ -8551,20 +8505,11 @@ function bindFilterInputs() {
             ),
           );
       }
-      store.state.filters[key] =
-        key === "includeUnknown"
-          ? el.checked
-          : memoryKeys.includes(key)
-            ? String(
-                snapSliderValue(
-                  key,
-                  el.value,
-                  store.state.filters.memoryUnit,
-                ),
-              )
-            : numericKeys.includes(key)
-              ? el.value || "0"
-              : el.value;
+      store.state.filters[key] = memoryKeys.includes(key)
+        ? String(snapSliderValue(key, el.value, store.state.filters.memoryUnit))
+        : numericKeys.includes(key)
+          ? el.value || "0"
+          : el.value;
       render();
     };
     if (peripheralFilterKeys.includes(key))
@@ -8720,7 +8665,6 @@ function createResultsView(context) {
     peripheralFilterKeys,
     numericKeys,
     filterKeys,
-    labelFor,
   } = config;
   const { memory, results, selection, isCapacity, sliderStep, memoryLimit } =
     catalog;
@@ -8754,15 +8698,15 @@ function createResultsView(context) {
         <tbody>
           ${states
             .map(
-              ({ part: x, visible, unknown }) =>
-                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 未录入 " + unknown.map((k) => esc(labelFor(k))).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
+              ({ part: x, visible }) =>
+                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? "匹配" : "未匹配"}</td>` : ""}</tr>`,
             )
             .join("")}
         </tbody>
       </table>
     </div>`;
   }
-  function card({ p, unknown, matches }) {
+  function card({ p, matches }) {
     const options = p.orderingParts.length;
     return /* HTML */ `<article
       class="product ${p.orderingParts.some((x) =>
@@ -8782,13 +8726,10 @@ function createResultsView(context) {
         <span class="product-badge">${esc(p.label)}</span>
       </div>
       <p class="product-desc">${esc(p.summary)}</p>
-      ${unknown.length
-        ? `<div class="status-warning">未录入参数 · ${unknown.map((k) => esc(labelFor(k))).join("、")}</div>`
-        : ""}
       <div class="metric-grid">
         <div>
           <span class="metric-label">CoreMark 公开值</span>
-          <div class="metric-value">${p.coremark == null ? "未录入" : format(p.coremark)}</div>
+          <div class="metric-value">${p.coremark == null ? "—" : format(p.coremark)}</div>
         </div>
         <div>
           <span class="metric-label">片上 SRAM</span>
@@ -8860,8 +8801,7 @@ function createResultsView(context) {
         el.max = String(memoryLimit(key));
         el.step = sliderStep(key, store.state.filters.memoryUnit);
       }
-      if (key === "includeUnknown") el.checked = store.state.filters[key];
-      else if (el.value !== String(store.state.filters[key]))
+      if (el.value !== String(store.state.filters[key]))
         el.value = store.state.filters[key];
     }
     for (const id of peripheralFilterKeys) $(id).classList.toggle("active-input", +store.state.filters[id] > 0);
@@ -8951,13 +8891,12 @@ function createResultsView(context) {
           ${list
             .flatMap(({ p, matches }) =>
               matches.map(
-                ({ part: x, unknown }, i) =>
+                ({ part: x }, i) =>
                   `<tr data-part="${esc(x.number)}" data-series="${esc(p.id)}"
                        class="${i === 0 ? "series-start " : ""}${store.state.selected.includes(x.number) ? "row-selected" : ""}">
                     <td data-label="完整料号 / 系列">
                       <button class="detail-button sku-number" data-detail="${p.id}">${esc(x.number)}</button>
                       <span class="sku-family">${esc(p.name)}</span>
-                      ${unknown.length ? `<span class="sku-warning">未录入 · ${unknown.map(k => esc(labelFor(k))).join("、")}</span>` : ""}
                     </td>
                     ${cells(p,x)}
                     <td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>
@@ -9034,7 +8973,6 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
     const unit = allowed.memoryUnit?.includes(f.memoryUnit) ? f.memoryUnit : defaultFilters.memoryUnit;
     for (const k of filterKeys) {
       if (k === "search") out.filters[k] = String(f[k] ?? "").slice(0, 120);
-      else if (k === "includeUnknown") out.filters[k] = f[k] === true;
       else if (numericKeys.includes(k)) {
         const n = Number(f[k]);
         if (f[k] !== "" && f[k] != null && Number.isFinite(n) && n >= 0) {
@@ -9048,9 +8986,15 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
       } else if (allowed[k]?.includes(String(f[k])))
         out.filters[k] = String(f[k]);
     }
-    // Earlier versions used a minimum speed. All current parts support FS.
+    // Earlier shares encoded a TDM requirement as an I²S clock role.
+    if (f.i2sMode === "tdm" && f.i2sTdm == null && allowed.i2sTdm?.includes("yes"))
+      out.filters.i2sTdm = "yes";
+    // Legacy speed is a capability, not an additional controller requirement.
     if (f.usb === "HS" && out.filters.usbhsMin === "0") out.filters.usbhsMin = "1";
-    if (f.usb === "FS" && out.filters.usbMin === "0") out.filters.usbMin = "1";
+    if (f.usb === "FS" && !(+out.filters.usbhsMin > 0)) {
+      const key = "usbfsMin" in out.filters ? "usbfsMin" : "usbMin";
+      if (out.filters[key] === "0") out.filters[key] = "1";
+    }
     out.selected = Array.isArray(input.selected)
       ? [...new Set(input.selected)]
           .filter((id) =>
@@ -9145,7 +9089,7 @@ function createTransfers(context) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   function csvValue(value) {
-    let s = context.i18n?.t(value ?? "未录入") ?? String(value ?? "未录入");
+    let s = context.i18n?.t(value ?? "—") ?? String(value ?? "—");
     if (/^[=+@-]/.test(s)) s = "'" + s;
     return '"' + s.replace(/"/g, '""') + '"';
   }
@@ -9153,9 +9097,8 @@ function createTransfers(context) {
     rows.map((row) => row.map(csvValue).join(",")).join("\r\n");
   function filterDescription() {
     const keys = activeKeys();
-    if (store.state.filters.includeUnknown) keys.push("includeUnknown");
     return keys.length
-      ? keys.map((k) => k === "includeUnknown" ? labelFor(k) : labelFor(k) + " " + optionLabel(k)).join(" / ")
+      ? keys.map((k) => labelFor(k) + " " + optionLabel(k)).join(" / ")
       : "全部系列";
   }
   function exportResults() {
@@ -9187,7 +9130,6 @@ function createTransfers(context) {
         "完整料号",
         "资料依据",
         "状态",
-        "未录入参数",
         "封装",
         "电压_V",
         "SRAM_KB",
@@ -9196,18 +9138,18 @@ function createTransfers(context) {
         "NOR_Flash_Mbit",
         "PSRAM_Mbit",
         "蓝牙版本",
+        ...config.compareSeries.map(item => textFor(item)),
         ...fields.map(({spec}) => textFor(spec,"name")),
         ...compareCounts.map(x => textFor(x)),
         "合封描述",
         "产品资料",
       ],
       ...rs.flatMap(({ p, matches }) =>
-        matches.map(({ part: x, unknown }) => [
+        matches.map(({ part: x }) => [
           p.name,
           x.number,
           sourceName(p),
-          unknown.length ? "含未录入参数" : "匹配",
-          unknown.map((k) => labelFor(k)).join("、"),
+          "匹配",
           x.packageDetail,
           voltageLabel(x),
           memory(p),
@@ -9216,8 +9158,9 @@ function createTransfers(context) {
           x.norFlashMbit,
           x.psramMbit,
           p.btVersion,
+          ...config.compareSeries.map(item => config.seriesValue(item,p) ?? "不支持"),
           ...fields.map(({group,spec}) => ui.comparisonRaw({...p, part:x}, group, spec.name)),
-          ...compareCounts.map(item => peripheral(p, item.key, x)),
+          ...compareCounts.map(item => formatters.countLabel(peripheral(p, item.key, x))),
           x.embedded,
           p.docs[context.i18n.language],
         ]),

@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const {isDeepStrictEqual: equal} = require("node:util");
 const {bundle} = require("./build.cjs");
 const {configure, syncPartReferences, syncChoices} = require("./settings.cjs");
+const {changeSeries} = require("./series.cjs");
 const {boot, slotLabel, updateGuide, verifyGuide} = require("./guides.cjs");
 const integer = n => Number.isSafeInteger(n) && n >= 0;
 const positive = n => Number.isFinite(n) && n > 0;
@@ -14,7 +15,7 @@ const serialize = data => JSON.stringify(data,null,2) + "\n";
 function readPart(p, input, before) {
   assert(record(input) && typeof input.number === "string", "请填写料号。");
   const number = input.number.trim().toUpperCase();
-  assert(/^SF32LB5\d[A-Z0-9]{4,14}$/.test(number) && number.startsWith(p.name.slice(0,8)),
+  assert(/^SF32LB\d{2}[A-Z0-9]{4,14}$/.test(number) && number.startsWith(p.name.slice(0,8)),
     "请填写所属系列的完整 SF32LB 料号。");
   if (["52","52X","57","57X"].includes(p.id))
     assert(/[A-Z]/.test(number[8]) === p.id.endsWith("X"), "供电系列与子型号不符，锂电池用数字，稳压供电用字母。");
@@ -52,7 +53,7 @@ function readPart(p, input, before) {
     x.slots.filter(s => s.type).map(s => s.name + " " + slotLabel(s) + (boot(s.name) ? " NOR" : "")).join(" + ") || "—";
   assert(integer(input.gpio) && (input.gpo == null || integer(input.gpo)), "GPIO 和 GPO 须为非负整数。");
   x.gpio = input.gpio;
-  x.gpo = input.gpo ?? null;
+  x.gpo = input.gpo ?? 0;
   if (["55","56"].includes(p.id)) {
     assert(integer(input.hcpuGpio) && input.hcpuGpio <= x.gpio, "HCPU 的 GPIO 数不能超过总数。");
     x.hcpuGpio = input.hcpuGpio;
@@ -73,8 +74,9 @@ function readPart(p, input, before) {
     assert(record(input.peripheralCounts),"请核对外设数量。");
     for (const [k,v] of Object.entries(input.peripheralCounts)) {
       assert(Object.hasOwn(p.peripheralCounts,k) && !["GPIO","USB","USBFS","USBHS"].includes(k), "无法修改该项外设。");
-      assert(v === null || integer(v), k + " 数量须为非负整数或未录入。");
-      (x.peripheralCounts ??= {})[k] = v;
+      assert(v === null || integer(v), k + " 数量须为非负整数。");
+      // Explicit legacy null overrides must not inherit a positive family count.
+      (x.peripheralCounts ??= {})[k] = v ?? 0;
     }
   }
   return x;
@@ -85,12 +87,12 @@ function fields(x) {
   return {
     完整料号:x.number, 展示范围:x.wiki ? "仅工作台" : "公开 · 规格书订购表",
     封装:x.package, "尺寸 (mm)":x.packageDimensionsMM, "间距 (mm)":x.packagePitchMM,
-    GPIO:x.gpio, GPO:x.gpo ?? "未录入", "HCPU GPIO":x.hcpuGpio,
+    GPIO:x.gpio, GPO:x.gpo ?? 0, "HCPU GPIO":x.hcpuGpio,
     "供电 (V)":x.voltage.join("–"), "I/O 电压 (V)":x.ioVoltage,
     ...Object.fromEntries(x.slots.map(s => [s.name,slotLabel(s)])),
     "NOR (MB)":x.norFlashMbit / 8, "PSRAM (MB)":x.psramMbit / 8,
     显示接口:x.display, "SPI 时钟":x.spiClock, "I²S 说明":x.i2sNote,
-    ...Object.fromEntries(Object.entries(x.peripheralCounts ?? {}).map(([k,n]) => [k,n ?? "未录入"])),
+    ...Object.fromEntries(Object.entries(x.peripheralCounts ?? {}).map(([k,n]) => [k,n ?? 0])),
   };
 }
 function changesFor(a,b) {
@@ -135,8 +137,10 @@ function changePart(catalog, hidden, zh, en, op) {
   if (oldPart || newPart) {
     syncPartReferences(catalog,oldPart,newPart,changes);
     syncChoices(catalog,changes);
-    zh = updateGuide(zh,false,oldPart,newPart);
-    en = updateGuide(en,true,oldPart,newPart);
+    if (!p.selectorOnly) {
+      zh = updateGuide(zh,false,oldPart,newPart);
+      en = updateGuide(en,true,oldPart,newPart);
+    }
   }
   const verb = {edit:"修改",add:"新增",delete:"删除"}[op.action];
   const summary = verb + " " + (after ?? before).number + " · " +
@@ -149,9 +153,11 @@ function plan({catalog, private: hidden, zh, en, operation:op}) {
   for (const [key,parts] of Object.entries(hidden))
     assert(catalog.products.some(f => f.id === key) && Array.isArray(parts) && parts.every(x => x.wiki === true),
       "内部数据格式错误。");
-  const result = op.action === "configure"
-    ? {...configure(catalog,op),zh,en,publicChange:true}
-    : changePart(catalog,hidden,zh,en,op);
+  let result;
+  if (op.action === "configure") result = {...configure(catalog,op),zh,en,publicChange:true};
+  else if (op.action === "addSeries" || op.action === "deleteSeries")
+    result = changeSeries(catalog,hidden,zh,en,op,readPart,changesFor);
+  else result = changePart(catalog,hidden,zh,en,op);
   ({zh,en} = result);
   if (result.publicChange) catalog.date = new Intl.DateTimeFormat("sv-SE").format(new Date());
   verifyGuide(zh,catalog,false,hidden);

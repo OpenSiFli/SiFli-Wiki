@@ -28,14 +28,14 @@ function createI18n(storage, translations = {}) {
           `${prefix ? "Based on the " : ""}${family} datasheet and user manual${suffix === "。" ? "." : suffix}`,
       ],
       [
-        /^(\d+) 个料号匹配 · (\d+) 项筛选条件(.*?) · 最多对比 (\d+) 个料号$/,
-        (_, n, f, u, max) =>
-          `${count(n, "matching part")} · ${count(f, "active filter")}${u.replace(/ · (\d+) 个系列含未录入参数/, (_, k) => ` · ${count(k, "family", "families")} with missing data`)} · Compare up to ${max} parts`,
+        /^(\d+) 个料号匹配 · (\d+) 项筛选条件 · 最多对比 (\d+) 个料号$/,
+        (_, n, f, max) =>
+          `${count(n, "matching part")} · ${count(f, "active filter")} · Compare up to ${max} parts`,
       ],
       [
-        /^(\d+) 个料号 · 当前显示 (\d+) 项 · 浅蓝色标出差异.*$/,
+        /^(\d+) 个料号 · 当前显示 (\d+) 项 · 浅蓝色标出差异$/,
         (_, n, r) =>
-          `${count(n, "part")} · ${count(r, "parameter")} shown · Differences highlighted in light blue · Missing fields are marked “Not recorded”.`,
+          `${count(n, "part")} · ${count(r, "parameter")} shown · Differences highlighted in light blue`,
       ],
       [
         /^最多对比 (\d+) 个料号，请先移除一个候选$/,

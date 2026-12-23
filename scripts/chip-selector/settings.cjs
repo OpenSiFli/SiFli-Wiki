@@ -77,7 +77,23 @@ function validateOptions(filter, old, publicParts) {
   }
 }
 function validateSettings(settings, catalog) {
-  shape(settings,["filters","groups","facts","maxCompare","steps"],"选型配置");
+  shape(settings,["filters","groups","facts","maxCompare","steps","seriesFields"],"选型配置");
+  const seriesFields = settings.seriesFields === undefined ? [] : settings.seriesFields;
+  const labels = new Set(["系列定位","处理器核心数","CoreMark","SRAM 合计 (KB)","简介","蓝牙模式","蓝牙版本","供电方式",
+    "USB 最高速率","USB 角色","I²S 时钟角色","I²S 时分复用（TDM）","I²S 收发与位宽","I²S 限制","I²C 自动任务（AT）","电子纸专用接口"]);
+  const families = catalog.products.map(p => p.id);
+  for (const [key,item] of indexed(seriesFields,"系列参数")) {
+    shape(item,["key","label","en","detail","compare","values","valuesEn"],"系列参数");
+    booleans(item,["detail","compare"],item.label);
+    assert(custom.test(key),"系列参数标识无效。");
+    assert(!labels.has(item.label),"系列参数名称重复，请更换名称。");
+    labels.add(item.label);
+    for (const values of [item.values,item.valuesEn]) {
+      shape(values,families,item.label);
+      assert(Object.values(values).every(v=>text(v,500)),item.label+" 请填写 500 字以内的单行文本。");
+    }
+    assert(Object.keys(item.valuesEn).every(id=>item.values[id]),item.label+" 请先填写对应系列的参数值。");
+  }
   const {filters,groups,facts,maxCompare,steps} = settings;
   assert(Number.isInteger(maxCompare) && maxCompare >= 2 && maxCompare <= 16,"对比数量上限须为 2 到 16 的整数。");
   const sliders = ["sramMin","norMin","psramMin"];
@@ -133,7 +149,7 @@ function validateCounts(catalog, peripherals, counts, groups) {
     shape(draft,[...Object.keys(old),...items.keys(),...derived],p.name + " 外设数量");
     for (const [key,v] of Object.entries(draft)) {
       assert(v === null || Number.isInteger(v) && v >= 0 && v <= 1024,
-        p.name + " " + key + " 数量须为 0 到 1024 的整数或未录入。");
+        p.name + " " + key + " 数量须为 0 到 1024 的整数。");
       if (derived.has(key)) assert(v === old[key] || v === null,p.name + " " + key + " 数量为自动计算值。");
     }
   }
@@ -142,7 +158,7 @@ function validateCounts(catalog, peripherals, counts, groups) {
 
 function note(changes,field,before,after) {
   if (same(before,after)) return;
-  const display = value => value === undefined ? "—" : value === null ? "未录入" :
+  const display = value => value == null ? "—" :
     typeof value === "boolean" ? (value ? "是" : "否") :
     Array.isArray(value) ? value.join("、") || "无" : String(value) || "（空）";
   changes.push({field,before:display(before),after:display(after)});
@@ -170,8 +186,11 @@ function diffRows(changes,name,old,rows,id = "key") {
     }
     if (prev?.options || next?.options)
       diffRows(changes,prefix + "选项",prev?.options ?? [],next?.options ?? [],"value");
-    const names = new Set([...Object.keys(prev?.values ?? {}),...Object.keys(next?.values ?? {})]);
-    for (const n of names) note(changes,prefix + "系列 " + n,prev?.values?.[n],next?.values?.[n]);
+    for (const field of ["values","valuesEn"]) {
+      const names = new Set([...Object.keys(prev?.[field] ?? {}),...Object.keys(next?.[field] ?? {})]);
+      for (const n of names) note(changes,prefix + "系列 " + n + (field==="valuesEn"?" 英文值":""),
+        prev?.[field]?.[n],next?.[field]?.[n]);
+    }
   }
 }
 
@@ -197,15 +216,16 @@ function configure(catalog, op) {
   diffRows(changes,"外设",catalog.peripherals,peripherals);
   diffRows(changes,"筛选",old.filters,settings.filters);
   diffRows(changes,"接口说明",old.facts,settings.facts);
+  diffRows(changes,"系列参数",old.seriesFields ?? [],settings.seriesFields ?? []);
   // Removing a peripheral hides its definition, not the historical measurements.
   for (const p of catalog.products) {
     const input = counts[p.id] ?? {};
     for (const [key,item] of items) {
       if (derived.has(key)) continue;
       const prev = p.peripheralCounts[key];
-      const next = Object.hasOwn(input,key) ? input[key] : prev ?? null;
-      if (prev !== undefined || next !== null)
-        note(changes,p.name + " · " + item.label + " 数量",prev,next);
+      const next = (Object.hasOwn(input,key) ? input[key] : prev) ?? 0;
+      if (prev !== undefined || next !== 0)
+        note(changes,p.name + " · " + item.label + " 数量",prev ?? 0,next);
       p.peripheralCounts[key] = next;
     }
   }

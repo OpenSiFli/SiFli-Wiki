@@ -37,7 +37,6 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
     const unit = allowed.memoryUnit?.includes(f.memoryUnit) ? f.memoryUnit : defaultFilters.memoryUnit;
     for (const k of filterKeys) {
       if (k === "search") out.filters[k] = String(f[k] ?? "").slice(0, 120);
-      else if (k === "includeUnknown") out.filters[k] = f[k] === true;
       else if (numericKeys.includes(k)) {
         const n = Number(f[k]);
         if (f[k] !== "" && f[k] != null && Number.isFinite(n) && n >= 0) {
@@ -51,9 +50,15 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
       } else if (allowed[k]?.includes(String(f[k])))
         out.filters[k] = String(f[k]);
     }
-    // Earlier versions used a minimum speed. All current parts support FS.
+    // Earlier shares encoded a TDM requirement as an I²S clock role.
+    if (f.i2sMode === "tdm" && f.i2sTdm == null && allowed.i2sTdm?.includes("yes"))
+      out.filters.i2sTdm = "yes";
+    // Legacy speed is a capability, not an additional controller requirement.
     if (f.usb === "HS" && out.filters.usbhsMin === "0") out.filters.usbhsMin = "1";
-    if (f.usb === "FS" && out.filters.usbMin === "0") out.filters.usbMin = "1";
+    if (f.usb === "FS" && !(+out.filters.usbhsMin > 0)) {
+      const key = "usbfsMin" in out.filters ? "usbfsMin" : "usbMin";
+      if (out.filters[key] === "0") out.filters[key] = "1";
+    }
     out.selected = Array.isArray(input.selected)
       ? [...new Set(input.selected)]
           .filter((id) =>

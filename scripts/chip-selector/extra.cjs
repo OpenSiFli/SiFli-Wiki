@@ -36,7 +36,8 @@ function pair(a,url=false) {
 }
 function familyField(k,v) {
   const enums = {supplyType:["battery","regulated"], usb:["FS","HS"],usbRole:["both","device"],
-    btMode:["dual","le"], i2sMode:["master","both","tdm"],epaper:[true,false,null],i2cAutoTask:[true,false]};
+    btMode:["dual","le"], i2sMode:["master","slave","both"],i2sTdm:[true,false],
+    epaper:[true,false],i2cAutoTask:[true,false]};
   if (Object.hasOwn(enums,k)) assert(enums[k].includes(v),"请核对系列参数 " + k);
   else if (["sramKB","cores","coremark"].includes(k))
     assert((k === "coremark" && v === null) || (Number.isSafeInteger(v) && v > 0), k + " 应为正整数。");
@@ -47,7 +48,7 @@ function familyField(k,v) {
   } else if (["tags","notes","resources"].includes(k)) {
     assert(Array.isArray(v) && v.length <= 80, "系列内容条目过多。");
     for (const entry of v) k === "resources" ? pair(entry,true) : text(entry,"系列内容",600);
-  } else text(v,"系列参数",500,k === "i2sRestriction");
+  } else text(v,"系列参数",500,["i2sFormat","i2sRestriction"].includes(k));
 }
 function applyExtra(data,extra,changes) {
   only(extra,["families","categories","specs","sources","version","help","translations","presentation"]);
@@ -63,15 +64,24 @@ function applyExtra(data,extra,changes) {
   };
   const names = {label:"定位",summary:"简介",usb:"USB 速率",cores:"核心数",coremark:"CoreMark",sramKB:"SRAM (KB)",
     epaper:"电子纸接口",tags:"标签",notes:"备注",resources:"开发资源",btVersion:"蓝牙版本",btMode:"蓝牙模式",
-    i2sMode:"I²S 模式",i2sRestriction:"I²S 限制",i2cAutoTask:"I²C 自动任务",supplyType:"供电",usbRole:"USB 角色",docSection:"资料章节"};
+    i2sMode:"I²S 时钟角色",i2sTdm:"I²S 时分复用（TDM）",i2sFormat:"I²S 收发与位宽",i2sRestriction:"I²S 限制",
+    i2cAutoTask:"I²C 自动任务（AT）",supplyType:"供电",usbRole:"USB 角色",docSection:"资料章节"};
   for (const [id,patch] of Object.entries(extra.families ?? {})) {
     const p = family(id);
     only(patch,Object.keys(names));
-    for (const [k,v] of Object.entries(patch)) {
+    for (const [k,value] of Object.entries(patch)) {
+      const capability = ["i2cAutoTask","i2sTdm","epaper"].includes(k);
+      const v = capability && value === null ? false : value;
       familyField(k,v);
       if (k==="resources") {
         for (let i=0; i<Math.max(p.resources.length,v.length); i++)
           change(p.name+" · 开发资源 "+(i+1),p.resources[i]?.join(" · "),v[i]?.join(" · "));
+      } else if (capability) {
+        const support=x=>x===true?"支持":"不支持";
+        change(p.name+" · "+names[k],support(p[k]),support(v));
+      } else if (k==="i2sMode") {
+        const roles={master:"仅主模式",slave:"仅从模式",both:"主、从模式均支持"};
+        change(p.name+" · "+names[k],roles[p[k]],roles[v]);
       } else change(p.name+" · "+names[k],p[k],v);
       p[k]=v;
       if(k==="usb") p.specs.外设.USB="USB 2.0 "+v;
@@ -148,11 +158,15 @@ function applyExtra(data,extra,changes) {
         const p=family(id);
         assert(spec.custom || Object.hasOwn(p.specs[group]??{},name),"自动生成的字段请在对应设置中修改。");
         const v=text(value,"扩展参数",1000,true);
+        const count=group==="外设" && ["PWM","DCMI"].includes(name);
+        const measurement=["功耗","蓝牙","存储"].includes(group) ||
+          ["供电电压","推屏帧率","UART 波特率","SPI 时钟","SPI 数据宽度","SDMMC 时钟","通用 ADC 分辨率"].includes(name);
+        const fallback=count?"0":measurement?"—":"不支持";
         const target=p.specs[group]??={};
-        change([p.name,group,name].join(" · "),target[name],v || null);
-        if (v) target[name]=v;
-        else if (spec.custom) delete target[name];
-        else target[name]="未录入";
+        const next=v || (spec.custom ? undefined : fallback);
+        change([p.name,group,name].join(" · "),target[name],next);
+        if (next === undefined) delete target[name];
+        else target[name]=next;
       }
     }
   }

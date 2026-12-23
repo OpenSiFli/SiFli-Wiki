@@ -52,7 +52,10 @@ function fields(x) {
 }
 
 function verifyGuide(text, catalog, en, hidden = {}) {
-  const parts = new Map(catalog.products.flatMap(p => p.orderingParts.map(x => [short(x.number),x])));
+  const linked = catalog.products.filter(p => !p.selectorOnly);
+  const parts = new Map(linked.flatMap(p => p.orderingParts.map(x => [short(x.number),x])));
+  const detached = new Set(catalog.detachedGuideSeries ?? []);
+  for (const p of linked) detached.delete(p.id);
   const internal = new Set(Object.values(hidden).flat().map(x => short(x.number)));
   const error = (en ? "英文" : "中文") + "型号指南与选型数据不一致，请先核对 ";
   for (const {rows,names} of tables(text.split(/\r?\n/),en).values()) {
@@ -60,7 +63,9 @@ function verifyGuide(text, catalog, en, hidden = {}) {
     names.forEach((name,i) => {
       const part = parts.get(name);
       assert(!internal.has(name), "型号指南仍引用内部料号 " + name);
-      if (!part) return assert(guideOnly.has(name), error + name);
+      // The mixed 52 table has independent lithium and regulated supply columns.
+      const owner = /^52[A-Z]/.test(name) ? "52X" : series(name);
+      if (!part) return assert(guideOnly.has(name) || detached.has(owner), error + name);
       parts.delete(name);
       const values = fields(part);
       const keys = part.hcpuGpio != null ? ["HCPU GPIOs","LCPU GPIOs"]

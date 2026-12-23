@@ -125,7 +125,7 @@ class ChipStore:
         if op["action"] == "restore":
             summary, changes, after = self.restore(op["backup"], revision)
         else:
-            ensure(op["action"] in ("add", "edit", "delete", "configure"), "未知芯片操作。")
+            ensure(op["action"] in ("add", "edit", "delete", "configure", "addSeries", "deleteSeries"), "未知芯片操作。")
             summary, changes, after = self.generate(op, before)
         ensure(all(isinstance(v, str) and v.strip() for v in after.values()), "选型输出不完整。")
         changed = [key for key in FILES if before[key] != after[key]]

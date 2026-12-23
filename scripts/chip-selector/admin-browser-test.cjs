@@ -53,9 +53,10 @@ async function exercise(browser,origin) {
   const edit=page.locator("#chip-editor");
   const last=edit.locator(".chip-setting").last();
   await tab("filters");
+  assert.equal(await edit.locator('[data-key="includeUnknown"]').count(),0);
   // Explicitly enable these filters in the disposable catalog to exercise
   // their behavior even when they are disabled on the published site.
-  for (const key of ["btVersion","usbRole"])
+  for (const key of ["btVersion","usbRole","i2sMode","i2sTdm"])
     await field(edit.locator('[data-key="'+key+'"]'),"enabled").check();
   const bluetooth=edit.locator('[data-key="bluetooth"]');
   await bluetooth.getByText("移除",{exact:true}).click();
@@ -73,6 +74,9 @@ async function exercise(browser,origin) {
   await field(choice,"en").fill("Test parts");
   await choice.locator(".chip-family").first().locator("input").first().check();
   await tab("peripherals");
+  const uart=edit.locator('[data-key="UART"]');
+  await uart.locator("button.edit").click();
+  await field(uart,"57").fill("");
   await page.click("#chip-settings-add");
   await field(last,"key").fill("TESTBUS");
   await field(last,"label").fill("测试总线");
@@ -86,6 +90,26 @@ async function exercise(browser,origin) {
   await field(fact,first.id).fill("UART EXAMPLE");
   await tab("series");
   await edit.getByLabel("蓝牙版本",{exact:true}).fill("9.9");
+  const busSetting=name=>edit.getByRole("combobox",{name,exact:true});
+  for (const name of ["I²S 时分复用（TDM）","I²C 自动任务（AT）","电子纸专用接口"])
+    assert.deepEqual(await busSetting(name).locator("option").allTextContents(),["支持","不支持"]);
+  await busSetting("I²S 时钟角色").selectOption("slave");
+  await busSetting("I²S 时分复用（TDM）").selectOption("true");
+  await busSetting("I²C 自动任务（AT）").selectOption("false");
+  await page.click("#chip-add-series-field");
+  const extra=edit.locator(".chip-family-field").last();
+  await extra.getByLabel("参数名称",{exact:true}).fill("麦克风阵列");
+  await extra.getByLabel("英文名称",{exact:true}).fill("Mic array");
+  await extra.getByLabel(first.name+" 参数值",{exact:true}).fill("四通道");
+  await extra.getByLabel(first.name+" 英文值",{exact:true}).fill("Four channels");
+  await page.selectOption("#chip-family-edit","57");
+  assert.equal(await extra.getByLabel("SF32LB57x 参数值",{exact:true}).inputValue(),"");
+  await extra.getByLabel("SF32LB57x 参数值",{exact:true}).fill("双通道");
+  await page.selectOption("#chip-family-edit",first.id);
+  assert.equal(await extra.getByLabel(first.name+" 参数值",{exact:true}).inputValue(),"四通道");
+  await page.click("#chip-add-series-field");
+  await extra.getByText("删除",{exact:true}).click();
+  assert.equal(await edit.locator(".chip-family-field").count(),(baseline.settings.seriesFields?.length??0)+1);
   await tab("specs");
   await edit.getByPlaceholder("填写中文名称").first().fill("附加测试组");
   await edit.getByText("新增分类",{exact:true}).click();
@@ -102,6 +126,8 @@ async function exercise(browser,origin) {
   await field(edit,"maxCompare").fill("3");
   await submit();
   assert.match(await page.innerText("#chip-preview"),/测试总线/);
+  assert.match(await page.innerText("#chip-preview"),/四通道/);
+  assert.match(await page.innerText("#chip-preview"),/双通道/);
   assert.doesNotMatch(await page.innerText("#chip-preview"),/芯片型号指南\.md/);
   await submit(true);
   const tool=await browser.newPage();
@@ -111,6 +137,13 @@ async function exercise(browser,origin) {
   assert.equal(await tool.inputValue("#sort"),"perf");
   assert.equal(await tool.locator("#bluetooth option[value=dual]").count(),0);
   assert.equal(await tool.locator("#tableResults th[data-column=psram]").count(),0);
+  await tool.selectOption("#series",first.id);
+  await tool.selectOption("#i2sTdm","yes");
+  await tool.selectOption("#i2sMode","master");
+  assert.equal(await tool.locator(rows).count(),0);
+  await tool.selectOption("#i2sMode","slave");
+  assert.equal(await tool.locator(rows).count(),visible.length);
+  await tool.click("#reset");
   await tool.selectOption("#usbRole","device");
   assert.equal(await tool.locator(rows).count(),4);
   await tool.click("#reset");
@@ -128,11 +161,34 @@ async function exercise(browser,origin) {
   assert.equal(await tool.locator("#dialogContent .resource-grid").count(),0);
   assert.match(await tool.textContent("#dialogContent"),/UART EXAMPLE/);
   assert.match(await tool.textContent("#dialogContent"),/VALUE-52/);
+  assert.match(await tool.innerText(".family-parameters"),/四通道/);
+  assert.match(await tool.innerText("#dialogContent"),/不支持自动任务/);
   await tool.click("#closeDialog");
   await tool.click('[data-language="en"]');
   assert.equal(await tool.innerText('#customControls label'),"Test group");
   await tool.locator(rows+" .part-detail").first().click();
   assert.equal(await tool.innerText('[data-count="TESTBUS"] dt'),"Test bus");
+  assert.match(await tool.innerText(".family-parameters"),/Four channels/);
+  await tool.click("#closeDialog");
+  await tool.click("#reset");
+  await tool.locator('#tableResults tr[data-series="57"] .part-detail').first().click();
+  assert.equal(await tool.innerText('[data-count="UART"] dd'),"0");
+  const uartFact=tool.locator(".interface-facts div").filter({has:tool.getByText("UART",{exact:true})});
+  assert.equal(await uartFact.locator("dd").innerText(),"Not supported");
+  await tool.click("#closeDialog");
+  await tool.fill("#uartMin","1");
+  assert.equal(await tool.locator('#tableResults tr[data-series="57"]').count(),0);
+  await tool.click("#reset");
+  for(const id of [first.id,"57"]) await tool.locator('#tableResults tr[data-series="'+id+'"] input[data-select]').first().check();
+  await tool.click("#compareNow");
+  await tool.selectOption("#category","系列概览");
+  assert.match(await tool.innerText("#compareTable"),/Mic array/);
+  assert.match(await tool.innerText("#compareTable"),/Four channels/);
+  const pending=tool.waitForEvent("download");
+  await tool.click("#export");
+  const csv=require("node:fs").readFileSync(await (await pending).path(),"utf8");
+  assert.match(csv,/Mic array/);
+  assert.match(csv,/Four channels/);
   await tool.close();
   await tab("parts");
   await page.click("#chip-restore");

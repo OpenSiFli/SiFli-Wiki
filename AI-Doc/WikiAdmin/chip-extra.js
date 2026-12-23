@@ -64,10 +64,55 @@
   }
   function series(host,ctx) {
     const {draft,state,touch,field}=ctx;
-    const {root,box,input,section}=pane(host,ctx);
+    const {root,box,input,section,actions,flag}=pane(host,ctx);
     const fields=draft.extra.families;
-    const sel=field(root,"family-edit","选择系列",state.products[0].id,choices(state.products.map(p=>[p.id,p.name])));
+    const tools=box(root,"row chip-extra-select");
+    const sel=field(tools,"family-edit","选择系列",state.products[0].id,choices(state.products.map(p=>[p.id,p.name])));
+    for (const [id,caption,style] of [["add","新增系列","primary"],["delete","移除系列","chip-remove"]]) {
+      const op=button(caption,undefined,style);
+      op.id="chip-"+id+"-series";
+      tools.append(op);
+    }
     const content=box(root);
+    function seriesFields(parent,p) {
+      const area=box(parent,"board chip-family-fields");
+      const title=box(area,"row");
+      title.append(node("h3","自定义系列参数"));
+      const add=button("新增参数",()=>{
+        const item={key:"x_"+crypto.randomUUID().replaceAll("-","").slice(0,12),
+          label:"",en:"",values:{},valuesEn:{},detail:true,compare:true};
+        (draft.settings.seriesFields??=[]).push(item);
+        touch();
+        render(item);
+      },"small edit push");
+      add.id="chip-add-series-field";
+      title.append(add);
+      area.append(node("p","参数名称和顺序供所有系列共用。切换系列可分别填写参数值，数量为零请填 0，功能留空表示不支持。删除参数会同时移除所有系列的值。"));
+      const list=box(area);
+      function render(focus) {
+        list.replaceChildren();
+        const items=draft.settings.seriesFields??[];
+        for (const item of items) {
+          const card=box(list,"board chip-family-field");
+          const names=box(card,"chip-pair");
+          const name=input(names,"参数名称",item.label,v=>item.label=v,{hint:"例如 音频采样率"});
+          input(names,"英文名称",item.en,v=>item.en=v,{optional:true,hint:"可选"});
+          const values=box(card,"chip-pair");
+          for (const [key,label,hint] of [["values","参数值","不支持"],["valuesEn","英文值","可选，默认沿用参数值"]]) {
+            input(values,p.name+" "+label,item[key]?.[p.id],v=>{
+              if (v) (item[key]??={})[p.id]=v;
+              else if (item[key]) delete item[key][p.id];
+            },{optional:true,hint});
+          }
+          const options=box(card,"row");
+          flag(options,item,"detail","展示在详情");
+          flag(options,item,"compare","对比与导出");
+          actions(box(options,"row push"),items,item,()=>render(),()=>{});
+          if (item===focus) name.focus();
+        }
+      }
+      render();
+    }
     function draw() {
       content.replaceChildren();
       const p=state.products.find(p=>p.id===sel.value);
@@ -79,7 +124,7 @@
       const top=box(box1,"chip-grid");
       edit(top,"label","系列定位");
       edit(top,"cores","处理器核心数",{numeric:true}).min=1;
-      edit(top,"coremark","CoreMark",{numeric:true,optional:true,hint:"未录入"}).min=1;
+      edit(top,"coremark","CoreMark",{numeric:true,optional:true,hint:"—"}).min=1;
       edit(top,"sramKB","SRAM 合计 (KB)",{numeric:true}).min=1;
       edit(box1,"summary","简介");
       const mid=box(content,"board");
@@ -90,12 +135,29 @@
       edit(grid,"supplyType","供电方式",choices([["battery","锂电池"],["regulated","稳压"]]));
       edit(grid,"usb","USB 最高速率",choices([["FS","FS 全速"],["HS","HS 高速"]]));
       edit(grid,"usbRole","USB 角色",choices([["both","主机与设备"],["device","仅设备"]]));
-      edit(grid,"i2sMode","I²S 模式",choices([["master","仅主模式"],["both","主从模式"],["tdm","主从模式与 TDM"]]));
-      input(grid,"I²C 自动任务",String(!!current().i2cAutoTask),v=>set("i2cAutoTask",v==="true"),
-        choices([["true","支持"],["false","未标明支持"]]));
-      input(grid,"电子纸专用接口",String(current().epaper??null),v=>set("epaper",JSON.parse(v)),
-        choices([["null","未录入"],["true","支持"],["false","不支持"]]));
-      edit(mid,"i2sRestriction","I²S 限制",{optional:true,hint:"可选"});
+      const support=(to,key,title)=>input(to,title,String(current()[key]===true),v=>set(key,v==="true"),
+        choices([["true","支持"],["false","不支持"]]));
+      support(grid,"epaper","电子纸专用接口");
+      const audio=box(content,"board");
+      audio.append(node("h3","I²S 与 I²C"));
+      const bus=box(audio,"chip-grid");
+      edit(bus,"i2sMode","I²S 时钟角色",choices([["master","仅主模式"],["slave","仅从模式"],["both","主、从模式均支持"]]));
+      support(bus,"i2sTdm","I²S 时分复用（TDM）");
+      support(bus,"i2cAutoTask","I²C 自动任务（AT）");
+      const formats=box(audio,"chip-pair");
+      edit(formats,"i2sFormat","I²S 收发与位宽",{optional:true,hint:"例如 全双工，PCM 最高 24 位"});
+      edit(formats,"i2sRestriction","I²S 限制",{optional:true,hint:"可选"});
+      audio.append(node("p","仅在手册明确说明时选择「支持」。主模式提供位时钟 BCLK 和帧时钟 LRCK，从模式接收外部时钟。TDM 将一帧分成多个时隙传送不同声道，与时钟角色分开配置。"),
+        node("p","I²C 主设备在自动任务模式下，每次触发完成一次寻址和读写，结束后产生中断或事件。可在 57 系列用户手册中搜索「自动任务」。"));
+      const source=state.sources.find(s=>s.id==="index");
+      if (source && p.docSection?.zh) {
+        const link=node("a","查看 "+p.name+" 用户手册和规格书 ↗");
+        link.href=source.url+"#"+p.docSection.zh;
+        link.target="_blank";
+        link.rel="noopener noreferrer";
+        audio.append(link);
+      }
+      seriesFields(content,p);
       const notes=section(content,"标签与详情备注");
       for (const [k,title] of [["tags","标签"],["notes","备注"]])
         input(notes,title+"（每行一条）",current()[k].join("\n"),v=>set(k,v.split("\n").map(x=>x.trim()).filter(Boolean)),{multi:true,optional:true});
@@ -177,7 +239,7 @@
           input(grid,p.name,old,v=>{
             if (!getEntry(g,s)) specs.push({group:g.name,name:s.name,values:{}});
             getEntry(g,s).values[p.id]=v;
-          },{multi:true,optional:true,hint:"未录入"});
+          },{multi:true,optional:true,hint:generated?"0":s.custom?"不支持":"可留空"});
         }
         if (!grid.children.length) area.append(node("p",generated?"外设数量由外设和料号页维护。":"此项取自系列、料号或存储设置。"));
       }

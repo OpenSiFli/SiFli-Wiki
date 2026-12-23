@@ -32,6 +32,8 @@ test("An internal record never reaches the public catalog, bundle or bilingual g
     assert.equal(added.en,init.en);
     const edit = {action:"edit", series, number};
     const visible = apply(added,{...edit,part:{...part,wiki:false,peripheralCounts:{I2C:0,SPI:null}}});
+    const saved = visible.catalog.products.find(p=>p.id===series).orderingParts.find(x=>x.number===number);
+    assert.deepEqual(saved.peripheralCounts,{I2C:0,SPI:0});
     for (const key of ["zh","en","html"]) assert(visible[key].includes(number));
     assert(!JSON.stringify(visible.private).includes(number));
     const hidden = apply(visible,{...edit,part});

@@ -9,7 +9,7 @@ const target = process.argv[2] || pathToFileURL(resolve(__dirname, "../../source
 const data = require("./catalog.json");
 const publicParts = data.products.flatMap(p => p.orderingParts.map(x => x.number)).sort();
 const size = where => data.products.filter(where).reduce((n,p) => n+p.orderingParts.length,0);
-const editionStatus = /草稿|发布版|\b(?:draft|released|undefined)\b|(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i;
+const editionStatus = /未录入|Not recorded|草稿|发布版|\b(?:draft|released|undefined)\b|(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i;
 const pair = ["SF32LB573UB7N6", "SF32LB57GVD776"];
 
 async function exercise(browser, lang) {
@@ -33,6 +33,7 @@ async function exercise(browser, lang) {
     const file = await pending;
     assert.match(file.suggestedFilename(), /\.csv$/i);
     const text = await readFile(await file.path(), "utf8");
+    assert.doesNotMatch(text, editionStatus);
     if (lang === "en") assert.doesNotMatch(text, /[\u4e00-\u9fff]/);
     return text;
   }
@@ -51,13 +52,15 @@ async function exercise(browser, lang) {
   assert.equal(new Set(parts).size, publicParts.length);
   assert.deepEqual([...parts].sort(), publicParts);
   assert.equal(await page.locator("#origin, .part-source").count(), 0);
+  const enabled = key => data.settings.filters.some(f=>f.key===key && f.enabled && !f.removed);
   await page.selectOption("#display", "EPD");
   assert.equal(await rows.count(), 8);
-  await page.check("#includeUnknown");
-  assert.equal(await rows.count(), publicParts.length);
-  assert.equal(await rows.locator(".sku-warning").count(), size(p=>p.epaper==null));
-  assert.match(await rows.locator(".sku-warning").first().innerText(), lang === "en" ? /Not recorded/ : /未录入/);
+  assert.equal(await page.locator("#includeUnknown, .sku-warning").count(),0);
   await page.click("#reset");
+  assert.doesNotMatch(await page.innerText("body"),editionStatus);
+  const allParts = await csv("#export");
+  assert.match(allParts,lang==="en" ? /TDM unsupported/ : /不支持 TDM/);
+  assert.match(allParts,lang==="en" ? /no autonomous task mode/ : /不支持自动任务模式/);
   await page.click('[data-help="bluetooth"]');
   const bluetooth = await page.innerText("#dialogContent");
   assert.match(bluetooth, /BLE 5\.2/);
@@ -74,35 +77,49 @@ async function exercise(browser, lang) {
   const peripheralIds = data.peripherals.filter(x=>x.filter).map(x=>x.key.toLowerCase()+"Min");
   const inputs = await page.locator(".filters input[type=number]").evaluateAll(els=>els.map(el=>el.id));
   assert.deepEqual(inputs.sort(),peripheralIds.sort());
-  const enabled = key => data.settings.filters.some(f=>f.key===key && f.enabled && !f.removed);
-  for (const key of ["usbRole","i2sMode","btVersion","bluetooth"])
+  for (const key of ["usbRole","i2sMode","i2sTdm","btVersion","bluetooth"])
     assert.equal(await page.locator("#"+key).count(),Number(enabled(key)),key);
   await page.click('[data-help="buses"]');
   assert.match(await page.innerText("#dialogContent"), /CAN FD/);
+  assert.doesNotMatch(await page.innerText("#dialogContent"),editionStatus);
   if (english) assert.doesNotMatch(await page.innerText("#dialogContent"), /[\u4e00-\u9fff]/);
   await page.click("#closeDialog");
-  for (const [key, n, family, fs, hs] of [["usbhsMin",size(p=>p.usb==="HS"),"58","0","1"],["usbfsMin",size(p=>p.usb==="FS"),"52","1","0"]]) {
+  for (const [key, n, family, fs, hs] of [["usbhsMin",size(p=>p.usb==="HS"),"58","0","1"],["usbfsMin",publicParts.length,"52","1","0"]]) {
     await page.fill("#" + key, "1");
     assert.equal(await rows.count(),n);
-    if (family === "58") assert.equal(await count(family),n);
-    else assert.equal(await count("58"),0);
-    await rows.first().locator(".part-detail").click();
+    assert.equal(await count("58"),size(p=>p.id==="58"));
+    await page.locator('#tableResults tr[data-series="'+family+'"] .part-detail').first().click();
     const details = page.locator("#dialogContent");
     assert.equal(await details.locator("[data-count]").count(),data.peripherals.filter(x=>x.detail).length);
     assert.equal(await details.locator("[data-count=USBFS] dd").innerText(), fs);
     assert.equal(await details.locator("[data-count=USBHS] dd").innerText(), hs);
     assert.equal(await details.locator("[data-count=USB] dd").innerText(), "1");
     assert.match(await details.innerText(),/SWD/);
+    assert.doesNotMatch(await details.textContent(),editionStatus);
+    assert.match(await details.innerText(),english ? /TDM unsupported/ : /不支持 TDM/);
+    assert.match(await details.innerText(),english ? /no autonomous task mode/ : /不支持自动任务模式/);
     assert.doesNotMatch(await details.textContent(), /待确认|较早|旧版|5\.3|Wiki 补充|TBC/i);
     await details.locator("details").last().locator("summary").click();
     const cell = details.locator("details").last().locator("tr").filter({
       has: page.locator("td:first-child", {hasText:/^DCMI$/}),
     });
-    assert.equal((await cell.locator("td").last().innerText()).trim(), english ? "Not recorded" : "未录入");
+    assert.equal((await cell.locator("td").last().innerText()).trim(), "0");
     if (english) assert.doesNotMatch(await details.innerText(), /[\u4e00-\u9fff]/);
     await page.click("#closeDialog");
     await page.click("#reset");
   }
+  await page.selectOption("#series","58");
+  await page.fill("#usbfsMin","1");
+  assert.equal(await rows.count(),size(p=>p.id==="58"));
+  await page.fill("#usbhsMin","1");
+  assert.equal(await rows.count(),0);
+  await page.fill("#usbhsMin","0");
+  await page.fill("#usbfsMin","2");
+  assert.equal(await rows.count(),0);
+  await page.click("#reset");
+  await page.fill("#search","USB 2.0 FS");
+  assert.equal(await count("58"),size(p=>p.id==="58"));
+  await page.click("#reset");
   // The published selector can hide the USB role filter. Use the same device-only
   // family to exercise the SPI/I²S combination under that configuration.
   if (enabled("usbRole")) await page.selectOption("#usbRole","device");
@@ -115,6 +132,7 @@ async function exercise(browser, lang) {
   await rows.first().locator(".part-detail").click();
   assert.equal(await page.innerText("#dialogContent h2"), "SF32LB557VD3A6");
   assert.equal(await page.innerText("#dialogContent [data-count=GPIO] dd"), "113");
+  assert.match(await page.innerText("#dialogContent .interface-facts"),english ? /TDM unsupported/ : /不支持 TDM/);
   assert.match(await page.innerText("#dialogContent"),/仅设备 Device|Device only/);
   await page.click("#closeDialog");
   await page.click("#reset");
@@ -163,16 +181,17 @@ async function exercise(browser, lang) {
   const results = await csv("#export");
   for (const part of pair) assert(results.includes(part), part);
   assert(!results.includes("SF32LB551U4O5"));
-  assert.doesNotMatch(results, editionStatus);
   assert(results.includes(english ? "/en/docs/product-index.html#sf32lb57x" : "/docs/product-index.html#sf32lb57x"));
   assert.match(results, /I[²2]C/);
   assert.match(results, /I[²2]S/);
-  for (const label of ["FS USB","HS USB","UART","SPI","GPIO","CAN","PDM","SWD"]) assert(results.includes(label));
+  const usbLabels = data.peripherals.filter(p=>["USBFS","USBHS"].includes(p.key))
+    .map(p=>english && p.en || p.label);
+  for (const label of [...usbLabels,"UART","SPI","GPIO","CAN","PDM","SWD"]) assert(results.includes(label));
   for (const part of pair) await select(part).check();
   await page.click("#compareNow");
   await page.selectOption("#category", "蓝牙与接口");
   const radios = await page.innerText("#compareTable");
-  for (const value of ["6.3", "I²C", "I²S", "TDM", "AT", "BR/EDR", "3.4 Mbit/s","FS USB","HS USB","Host","SPI","SDMMC","SWD"])
+  for (const value of ["6.3", "I²C", "I²S", "TDM", "AT", "BR/EDR", "3.4 Mbit/s",...usbLabels,"Host","SPI","SDMMC","SWD"])
     assert(radios.includes(value), value);
   await page.selectOption("#category", "重点参数");
   await page.check("#diffOnly");
@@ -184,7 +203,6 @@ async function exercise(browser, lang) {
   const comparison = await csv("#compareCsv");
   for (const part of pair) assert(comparison.includes(part));
   assert.match(comparison, /6\.3/);
-  assert.doesNotMatch(comparison, editionStatus);
   assert.doesNotMatch(await page.innerText("#compareTable"), editionStatus);
   await page.evaluate(() => window.addEventListener("beforeprint", () => document.body.dataset.printed = "yes"));
   await page.click("#print");

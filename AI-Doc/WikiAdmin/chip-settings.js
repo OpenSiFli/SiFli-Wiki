@@ -252,12 +252,12 @@ function createChipSettings(host, state, extensions, field, touch) {
         counts.append(node("p",item.key === "GPIO" ? "数量由各料号的 GPIO 总数决定。" : "根据系列的 USB 总数及最高速率自动计算。"));
         return;
       }
-      counts.append(node("h3","系列默认数量"), node("p","留空表示未录入，填 0 表示没有。单个料号的独立设置优先。"));
+      counts.append(node("h3","系列默认数量"), node("p","手册未列出的外设按 0 计，留空也按 0 保存。单个料号的独立设置优先。"));
       const cells = grid(counts,"chip-grid");
       if (defaults.get(item)?.key !== item.key)
-        defaults.set(item,{key:item.key, values:Object.fromEntries(state.products.map(p => [p.id, draft.counts[p.id][item.key] ?? null]))});
+        defaults.set(item,{key:item.key, values:Object.fromEntries(state.products.map(p => [p.id, draft.counts[p.id][item.key] ?? 0]))});
       for (const p of state.products) {
-        const input = textField(cells,defaults.get(item).values,p.id,p.name,{numeric:true,optional:true,hint:"未录入"});
+        const input = textField(cells,defaults.get(item).values,p.id,p.name,{numeric:true,optional:true,hint:"0"});
         input.max = 1024;
       }
     }
@@ -278,10 +278,10 @@ function createChipSettings(host, state, extensions, field, touch) {
     if (view === "filters" && item.options) optionsEditor(box,item,refresh);
     if (view === "facts") {
       box.append(node("h3","各系列接口说明"),node("p",item.builtin ?
-        "留空时按芯片参数自动显示。填写后，此系列的详情使用这里的文字，清空即可恢复自动显示。" : "留空表示未录入。"));
+        "留空时按芯片参数自动显示。填写后，此系列的详情使用这里的文字，清空即可恢复自动显示。" : "留空表示不支持。"));
       const values = grid(box);
       for (const p of state.products) {
-        const input = field(values,id(),p.name,item.values?.[p.id],{optional:true,hint:item.builtin?"自动显示":"未录入"});
+        const input = field(values,id(),p.name,item.values?.[p.id],{optional:true,hint:item.builtin?"自动显示":"不支持"});
         input.dataset.field=p.id;
         input.oninput=()=>{
           const value=input.value.trim();
@@ -455,8 +455,8 @@ function createChipSettings(host, state, extensions, field, touch) {
       const entries = defaults.get(item);
       for (const p of state.products) {
         const row = result.counts[p.id];
-        if (entries?.key === item.key) row[item.key] = entries.values[p.id];
-        else if (!(item.key in row)) row[item.key] = null;
+        if (entries?.key === item.key) row[item.key] = entries.values[p.id] ?? 0;
+        else if (!(item.key in row)) row[item.key] = 0;
       }
     }
     return result;

@@ -6,8 +6,10 @@ function createComparison(context) {
   const { compareCounts, compareSpecs, textFor, groupLabel } = context.config;
 
   const { raw, normal, memory, peripheral, selection } = catalog;
-  const { esc, sourceName, capacity, voltageLabel } = formatters;
+  const { esc, sourceName, capacity, voltageLabel, countLabel } = formatters;
   function comparisonRaw(p, g, k) {
+    if (!catalog.specSupported(p,g,k,p.part))
+      return ["PWM","DCMI"].includes(k) ? "0" : "不支持";
     if (p.part) {
       if (g === "封装" && k === "封装") return p.part.packageDetail;
       if (g === "电源管理" && k === "供电电压") return voltageLabel(p.part);
@@ -15,15 +17,22 @@ function createComparison(context) {
         return capacity(p.part.psramMbit);
       if (g === "存储" && k === "合封Flash容量")
         return capacity(p.part.norFlashMbit);
-      if (g === "外设" && k === "I²S 模式与格式" && p.part.i2sNote) return p.part.i2sNote;
-      if (g === "外设" && k === "SPI 时钟" && p.part.spiClock) return p.part.spiClock;
-      if (g === "图形" && k === "显示接口") return catalog.displayFor(p, p.part);
-      if (g === "外设" && (configurableCount(k) || Object.hasOwn(p.part.peripheralCounts ?? {}, k))) {
-        const n = peripheral(p, k, p.part);
-        return n == null ? null : String(n);
+      if (g === "外设" && k === "I²S 模式与格式" && p.part.i2sNote) {
+        const note = p.part.i2sNote;
+        if (/TDM|时分复用/i.test(note)) return note;
+        return note + (p.i2sTdm ? " · 支持 TDM" : " · 不支持 TDM");
       }
+      if (g === "外设" && k === "SPI 时钟" && p.part.spiClock) return p.part.spiClock;
+      if (g === "图形" && k === "显示接口") return catalog.displayFor(p, p.part) || "不支持";
     }
-    return raw(p, g, k);
+    const value = raw(p, g, k);
+    if (g === "外设") {
+      // Preserve documented PWM and DCMI modes, but use the current count for numeric entries.
+      const numeric = ["PWM", "DCMI"].includes(k) && (value == null || value === "-" || /^\d+$/.test(value));
+      if (numeric || configurableCount(k) || Object.hasOwn(p.part?.peripheralCounts ?? {}, k))
+        return countLabel(peripheral(p, k, p.part));
+    }
+    return value == null || value === "" || value === "-" ? "不支持" : value;
   }
   function configurableCount(name) {
     return context.config.peripheralKeys.includes(name) && !["USB", "PWM", "DCMI"].includes(name);
@@ -68,7 +77,7 @@ function createComparison(context) {
       ...(compareCounts.some(x => x.key === "GPIO") ? [{
         group: "料号与存储",
         name: "GPIO 数量",
-        get: (p) => (p.part?.gpio == null ? null : String(p.part.gpio)),
+        get: (p) => countLabel(peripheral(p, "GPIO", p.part)),
       }] : []),
       {
         group: "料号与存储",
@@ -81,6 +90,9 @@ function createComparison(context) {
         get: (p) => p.coremark == null ? null : String(p.coremark),
       },
       { group: "系列概览", name: "处理器核心数", get: (p) => String(p.cores) },
+      ...context.config.compareSeries.map(item=>({
+        group:"系列概览",key:item.key,name:textFor(item),get:p=>context.config.seriesValue(item,p) ?? "不支持",
+      })),
       {
         group: "系列概览",
         name: "资料依据",
@@ -90,14 +102,7 @@ function createComparison(context) {
         group: "外设数量",
         key: x.key,
         name: textFor(x),
-        get: (p) => {
-          const n = peripheral(p, x.key, p.part);
-          return Array.isArray(n)
-            ? n.map((v) => v ?? "未录入").join(" / ")
-            : n == null
-              ? "未录入"
-              : String(n);
-        },
+        get: (p) => countLabel(peripheral(p, x.key, p.part)),
       })),
       ...compareSpecs.flatMap((g) =>
         g.specs.map((s) => ({
@@ -148,7 +153,7 @@ function createComparison(context) {
     const ps = selection();
     if (store.state.diffOnly)
       rows = rows.filter(
-        (r) => new Set(ps.map((p) => normal(r.get(p) ?? "未录入"))).size > 1,
+        (r) => new Set(ps.map((p) => normal(r.get(p) ?? "—"))).size > 1,
       );
     return rows;
   }
@@ -158,7 +163,7 @@ function createComparison(context) {
       const label = sourceName(p);
       return `<a href="${esc(value)}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
     }
-    return value == null ? "未录入" : esc(value);
+    return esc(value ?? "—");
   }
   function renderCompare() {
     const ps = selection();
@@ -167,17 +172,17 @@ function createComparison(context) {
     const body = rows
       .map((row) => {
         const values = ps.map((p) => row.get(p));
-        const diff = new Set(values.map((v) => normal(v ?? "未录入"))).size > 1;
+        const diff = new Set(values.map((v) => normal(v ?? "—"))).size > 1;
         let heading = "";
         if (group !== row.group) {
           group = row.group;
           heading = `<tr class="group-row"><th colspan="${ps.length + 1}">${esc(groupLabel(group))}</th></tr>`;
         }
-        return `${heading}<tr><td>${esc(row.name)}</td>${values.map((v,i) => `<td class="${diff ? "changed " : ""}${v === null ? "unknown-cell" : ""}">${cellContent(row,ps[i])}</td>`).join("")}</tr>`;
+        return `${heading}<tr><td>${esc(row.name)}</td>${ps.map(p => `<td class="${diff ? "changed" : ""}">${cellContent(row,p)}</td>`).join("")}</tr>`;
       })
       .join("");
     $("compareHint").textContent =
-      `${ps.length} 个料号 · 当前显示 ${rows.length} 项 · 浅蓝色标出差异 · 缺失字段显示为“未录入”`;
+      `${ps.length} 个料号 · 当前显示 ${rows.length} 项 · 浅蓝色标出差异`;
     $("compareTable").innerHTML =
       `<table class="data-table compare-table"><thead><tr><th>参数 / 条件</th>${ps.map((p) => `<th>${esc(p.name)}<span class="source-line">${esc(p.seriesName)}</span><button class="remove-compare" data-remove-selected="${p.id}">从对比移除 ×</button></th>`).join("")}</tr></thead><tbody>${body || `<tr><td colspan="${ps.length + 1}">当前分组没有可显示的差异项。</td></tr>`}</tbody></table>`;
     context.i18n?.apply();
