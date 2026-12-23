@@ -12,36 +12,16 @@
       },
       {
         "version": "v2.5.2",
-        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.2/example/pm/bt",
+        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.2/example/pm",
         "files": {
-          "sf32lb52-core_n16r16": {},
-          "sf32lb52-core_n4": {}
+          "sf32lb52-core_n16r16": {}
         }
       },
       {
         "version": "v2.5.1",
-        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.1/example/pm/bt",
+        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.1/example/pm",
         "files": {
-          "sf32lb52-core_n16r16": {},
-          "sf32lb52-core_n4": {}
-        }
-      }
-    ],
-    "coremark": [
-      {
-        "version": "v2.5.2",
-        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.2/example/pm/coremark",
-        "files": {
-          "sf32lb52-core_n16r16": {},
-          "sf32lb52-core_n4": {}
-        }
-      },
-      {
-        "version": "v2.5.1",
-        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.1/example/pm/coremark",
-        "files": {
-          "sf32lb52-core_n16r16": {},
-          "sf32lb52-core_n4": {}
+          "sf32lb52-core_n16r16": {}
         }
       }
     ]

@@ -30,9 +30,9 @@ export async function loadCategories() {
     }
 }
 
-export function createFilters(container, config, params, onChange) {
-    if (!config) return null;
-    const {functions, assignments, series} = config;
+export function createFilters(container, search, config, params, onChange) {
+    // Keep keyword search available even if the optional category file is missing.
+    const {functions = [], assignments = new Map(), series = []} = config || {};
     const allBoards = [...new Set(demos.flatMap(targets))];
     const other = "_other";
     const unassigned = "_unassigned";
@@ -41,11 +41,19 @@ export function createFilters(container, config, params, onChange) {
     if (demos.some(item => !groupFor(assignments.get(item.id)))) {
         functions.push({id: unassigned, name: t("未分类", "Uncategorized"), children: []});
     }
-    const group = groupFor(params.get("category"));
+    // Old links to Xiaozhi may still include its previous audio category.
+    const category = params.get("demo") === "xiaozhi" && params.get("category") === "audio"
+        ? assignments.get("xiaozhi") : params.get("category");
+    const group = groupFor(category);
     let primary = group?.id || "";
-    let secondary = group?.children.find(item => item.id === params.get("category"))?.id || "";
+    let secondary = group?.children.find(item => item.id === category)?.id || "";
     let family = series.find(item => item.id === params.get("series"))?.id ||
-        (params.get("series") === other ? other : "");
+        (config && params.get("series") === other ? other : "");
+    const keywords = new Map(demos.map(item => [item, [
+        item.id, item.title, categoryName(item), item.summary, ...item.firmware.flatMap(fw => [fw.title, fw.summary]),
+    ].join(" ").toLowerCase()]));
+    search.value = params.get("q") || "";
+    search.oninput = onChange;
 
     container.innerHTML = `
         <div class="demo-filter-row">
@@ -105,10 +113,11 @@ export function createFilters(container, config, params, onChange) {
             showModels();
         });
     showChildren();
-    showModels(params.get("model"));
+    showModels(config && params.get("model"));
     model.onchange = onChange;
     el("clear").onclick = () => {
         primary = secondary = family = "";
+        search.value = "";
         showChildren();
         showModels();
         onChange();
@@ -119,12 +128,19 @@ export function createFilters(container, config, params, onChange) {
         return (!family || seriesFor(id) === family) && (!model.value || id === model.value);
     }
 
+    function categoryName(item) {
+        const key = assignments.get(item.id);
+        const parent = groupFor(key);
+        return parent?.children.find(child => child.id === key)?.name || parent?.name || (config ? t("未分类", "Uncategorized") : "");
+    }
+
     return {
-        matchesBoard,
+        matchesBoard, categoryName,
         matches(item) {
             const key = assignments.get(item.id);
             const parent = groupFor(key)?.id || unassigned;
-            return (!primary || primary === parent) && (!secondary || secondary === key) && targets(item).some(matchesBoard);
+            return (!primary || primary === parent) && (!secondary || secondary === key) &&
+                targets(item).some(matchesBoard) && keywords.get(item).includes(search.value.trim().toLowerCase());
         },
         // The firmware panel still lets users switch to any compatible board.
         followBoard(id) {
@@ -139,12 +155,13 @@ export function createFilters(container, config, params, onChange) {
                 }
             }
             count.textContent = t(`${total} 个 Demo`, `${total} demo${total === 1 ? "" : "s"}`);
-            el("clear").hidden = !primary && !family && !model.value;
+            el("clear").hidden = !primary && !family && !model.value && !search.value;
         },
         write(state) {
             if (primary) state.set("category", secondary || primary);
             if (family) state.set("series", family);
             if (model.value) state.set("model", model.value);
+            if (search.value.trim()) state.set("q", search.value.trim());
         },
     };
 }

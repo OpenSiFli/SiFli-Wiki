@@ -17,6 +17,8 @@
 #demo-message[data-status=error]{color:#ae2030}
 #demo-message[data-status=done]{color:#166a56}
 #demo-preview details pre{max-height:40dvh;overflow:auto}
+#demo-assignment-search{flex:1 1 200px;min-height:34px;padding:5px 10px;font-size:14px}
+#demo-assignments{max-height:min(40dvh,385px);overflow:auto;padding-right:5px}
 #demo-assignments label{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
 #demo-assignments .meta{display:block;font-weight:400}
 #demo-categories details>p{margin:10px 0}

@@ -186,7 +186,7 @@ export function createPanel(root, panel, official, local) {
         bootButton.disabled = !connected || locked || !!task || manualBoot.checked;
         bootButton.textContent = bootReady ? t("重新进入 BOOT", "Re-enter BOOT") : t("进入 BOOT", "Enter BOOT");
         manualBoot.disabled = !connected || locked || bootReady;
-        for (const input of root.querySelectorAll(".demo-list button, select, .demo-config input, #demo-flash, #demo-local, .flash-local button, #flash-retry")) {
+        for (const input of root.querySelectorAll(".demo-filters button, .demo-list button, #demo-search, select, .demo-config input, #demo-flash, #demo-local, .flash-local button, #flash-retry")) {
             input.disabled = locked;
         }
         start.disabled = !connected || !images?.length || !!task || locked || (writesFiles && !confirmData.checked) ||

@@ -12,22 +12,19 @@ export const demos = [
     {
         id: "power", icon: "pulse",
         title: t("52 平台功耗测试", "SF32LB52 Power"),
-        summary: t("对比蓝牙与处理器的工作电流。", "Measure Bluetooth and CPU current in different operating modes."),
-        firmware: [
-            {
-                id: "bt", title: t("蓝牙功耗", "Bluetooth power"), section: "bluetooth-test",
-                summary: t("测试 BLE 广播、连接和经典蓝牙 Scan、Sniff 功耗。", "Measure BLE advertising and connections, or classic Bluetooth Scan and Sniff."),
-            },
-            {
-                id: "coremark", title: t("处理器功耗 · CoreMark", "CPU power"), section: "processor-test",
-                summary: t("运行 CoreMark 和循环负载，测量关机电流并验证唤醒。", "Run CoreMark and loop workloads, measure shutdown current and check wake-up."),
-            },
-        ],
+        summary: t("调整 BLE 广播间隔，观察电流峰的间距如何变化。比较蓝牙连接、处理器空闲和运行 CoreMark 时的电流。",
+            "Vary the BLE advertising interval and watch the spacing between current peaks. Compare current during a Bluetooth connection, at idle and under a CoreMark workload."),
+        firmware: [{
+            id: "bt", title: t("52 平台功耗固件", "SF32LB52 power firmware"),
+            summary: t("仅适用于 R16N16。2026-06-25 版未启用 CoreMark。测处理器功耗前，请按测试说明核对串口命令，必要时导入自编译固件。",
+                "For R16N16 only. The 2026-06-25 build has CoreMark disabled. Before testing CPU power, follow the guide to check the available commands and import a local build if needed."),
+        }],
     },
     {
         id: "core-power", icon: "battery",
         title: t("52 / 57 Core 低功耗", "52 / 57 Core Power"),
-        summary: t("对比定时读 IO、BLE 广播和连接电流。", "Compare current during GPIO reads, BLE advertising and connections."),
+        summary: t("开发板每秒唤醒一次读取 IO。分别在仅读 IO、BLE 广播和手机连接时，比较 Standby 与 DeepSleep 的平均电流。",
+            "The board wakes once a second to read GPIO. Compare average current in Standby and DeepSleep with GPIO reads alone, BLE advertising and a phone connection."),
         externalUart: true,
         firmware: [{
             id: "standby", title: t("Standby · 定时读 IO 与 BLE", "Standby · GPIO and BLE"),
@@ -46,7 +43,8 @@ export const demos = [
     {
         id: "ble-range", icon: "bluetooth",
         title: t("BLE 拉距测试", "BLE Range"),
-        summary: t("测量双板通信距离，验证自动重连。", "Measure BLE range and automatic reconnection with two boards."),
+        summary: t("拉开两块 N4 开发板的距离，记录 LED 从常亮变为闪烁时的断连距离。再将两块板靠近，检查能否自动重连。",
+            "Move two N4 boards apart and record the distance when the LEDs start blinking. Bring the boards back together to check automatic reconnection."),
         firmware: [{
             id: "range", title: t("收发一体固件", "TX / RX firmware"),
             summary: t("两块 N4 烧录同一固件，启动前用 PA27 设置发射端和接收端。", "Flash both N4 boards with the same image. Set PA27 for TX or RX before startup."),
@@ -55,7 +53,8 @@ export const demos = [
     {
         id: "xiaozhi", icon: "mic",
         title: t("AI 小智语音助手", "Xiaozhi Voice Assistant"),
-        summary: t("通过手机蓝牙联网，体验连续对话。", "Use Bluetooth tethering to test a voice assistant across multiple turns."),
+        summary: t("小智通过手机蓝牙共享网络连接语音服务。连续提问并追问，检查小智能否听清问题、理解上文并用语音回答。",
+            "Connect Xiaozhi to the voice service through your phone’s Bluetooth tethering. Ask a follow-up question to check whether the spoken reply uses the earlier context."),
         firmware: [{
             id: "voice", title: t("语音对话固件", "Voice firmware"),
             summary: t("通过蓝牙 PAN 联网，使用麦克风和喇叭进行语音对话。", "Connect over Bluetooth PAN and talk through the microphone and speaker."),
