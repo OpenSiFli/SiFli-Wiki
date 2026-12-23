@@ -1908,7 +1908,7 @@
       ]
     }
   ],
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "version": "2.11",
   "sources": [
     {
@@ -1972,7 +1972,7 @@
     },
     {
       "key": "USBFS",
-      "label": "FS USB",
+      "label": "USB FS",
       "en": "",
       "note": "最高速率为全速的控制器，12 Mbit/s",
       "noteEn": "Full-speed controllers, 12 Mbit/s",
@@ -1983,7 +1983,7 @@
     },
     {
       "key": "USBHS",
-      "label": "HS USB",
+      "label": "USB HS",
       "en": "",
       "note": "最高速率为高速的控制器，480 Mbit/s，兼容全速",
       "noteEn": "High-speed controllers, 480 Mbit/s, FS compatible",
