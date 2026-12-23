@@ -93,6 +93,19 @@
     controls();
   }
 
+  function filterAssignments() {
+    const query = ui("assignment-search").value.trim().toLowerCase();
+    const list = ui("assignments");
+    let count = 0;
+    for (const row of list.children) {
+      row.hidden = !row.dataset.search.includes(query);
+      if (!row.hidden) count++;
+    }
+    ui("assignment-count").textContent = query && !count ? "没有匹配的 Demo" :
+      (query ? count + " / " : "") + list.children.length + " 个 Demo";
+    list.scrollTop = 0;
+  }
+
   function showAssignments() {
     const {functions, assignments} = categories;
     const choices = [["未分类", ""]];
@@ -104,7 +117,8 @@
     ui("assignments").replaceChildren(...state.categoryDemos.map(demo => {
       const row = node("label");
       const title = node("span", demo.title);
-      title.append(node("span", demo.families.join(" · "), "meta"));
+      title.append(node("span", [demo.id, ...demo.families].join(" · "), "meta"));
+      row.dataset.search = [demo.title, demo.id, ...demo.families].join(" ").toLowerCase();
       const select = node("select");
       select.dataset.demo = demo.id;
       select.append(...choices.map(([text, id]) => option(text, id)));
@@ -117,6 +131,7 @@
       row.append(title, select);
       return row;
     }));
+    filterAssignments();
   }
 
   function showCategories(focus) {
@@ -283,6 +298,7 @@
 
   ui("manage").onclick = () => {
     state = null;
+    ui("assignment-search").value = "";
     ui("files").replaceChildren();
     ui("item").replaceChildren();
     ui("history").replaceChildren();
@@ -297,6 +313,10 @@
   ui("archive").onchange = () => { message(); controls(); };
   ui("item").onchange = showResources;
   ui("history").onchange = () => message();
+  ui("assignment-search").oninput = filterAssignments;
+  ui("assignment-search").onkeydown = event => {
+    if (event.key === "Enter" && !event.isComposing) event.preventDefault();
+  };
   ui("categories").addEventListener("invalid", event => {
     event.target.closest("details").open = true;
   }, true);

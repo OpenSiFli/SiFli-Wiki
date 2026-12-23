@@ -14,8 +14,8 @@
       "en": "Audio Recorder and Echo Cancellation"
     },
     "summary": {
-      "zh": "录制单麦、双麦或四麦声音，导出 WAV 并对比实时与离线 AEC。",
-      "en": "Record one, two or four microphones, export WAV files and compare real-time and offline AEC."
+      "zh": "播放提示音时用单麦、双麦或四麦录音。导出麦克风原声、播放参考和处理后的 WAV，试听并比较实时与离线回声消除（AEC）的效果。",
+      "en": "Record one, two or four microphones while playing a test tone. Export the microphone, playback reference and processed WAV files to compare real-time and offline echo cancellation (AEC)."
     },
     "firmware": [
       {

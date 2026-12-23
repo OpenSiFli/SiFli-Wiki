@@ -2079,17 +2079,6 @@
       "compare": true
     },
     {
-      "key": "ADCCH",
-      "label": "SAR ADC 通道",
-      "en": "SAR ADC channels",
-      "note": "含内部通道，外部引脚数需另查",
-      "noteEn": "Includes internal channels. Check external pins separately.",
-      "group": "analog",
-      "filter": true,
-      "detail": true,
-      "compare": true
-    },
-    {
       "key": "SDADC",
       "label": "Sigma-Delta ADC",
       "en": "",

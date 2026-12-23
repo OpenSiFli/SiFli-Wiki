@@ -24,6 +24,14 @@
       ]
     },
     {
+      "id": "ai",
+      "title": {
+        "zh": "AI 应用",
+        "en": "AI applications"
+      },
+      "children": []
+    },
+    {
       "id": "audio",
       "title": {
         "zh": "音频测试",
@@ -36,7 +44,7 @@
     "power": "consumption",
     "core-power": "consumption",
     "ble-range": "bluetooth",
-    "xiaozhi": "audio",
+    "xiaozhi": "ai",
     "audio-recorder": "audio"
   },
   "series": [

@@ -8,7 +8,7 @@ const node = (tag, text = "", className = "") => {
 };
 const option = (text, value) => new Option(text, value);
 const langName = {zh_CN: "中文", en: "英文", _static: "中英共用", _extra:"AI 检索索引"};
-const titles = {"core-power":"52 / 57 Core 低功耗", standby:"Standby", deepsleep:"DeepSleep", power: "52 平台功耗测试", bt: "蓝牙功耗", coremark: "处理器功耗",
+const titles = {"core-power":"52 / 57 Core 低功耗", standby:"Standby", deepsleep:"DeepSleep", power: "52 平台功耗测试", bt: "52 平台功耗固件",
   "ble-range": "BLE 拉距测试", range: "收发一体固件", xiaozhi: "AI 小智", voice: "语音对话固件"};
 const title = id => titles[id] || id;
 const other = page => page.replace(/^(zh_CN|en)\//, key => key === "en/" ? "zh_CN/" : "en/");
