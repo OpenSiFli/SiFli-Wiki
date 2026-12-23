@@ -51,9 +51,12 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
       } else if (allowed[k]?.includes(String(f[k])))
         out.filters[k] = String(f[k]);
     }
-    // Earlier versions used a minimum speed. All current parts support FS.
+    // Legacy speed is a capability, not an additional controller requirement.
     if (f.usb === "HS" && out.filters.usbhsMin === "0") out.filters.usbhsMin = "1";
-    if (f.usb === "FS" && out.filters.usbMin === "0") out.filters.usbMin = "1";
+    if (f.usb === "FS" && !(+out.filters.usbhsMin > 0)) {
+      const key = "usbfsMin" in out.filters ? "usbfsMin" : "usbMin";
+      if (out.filters[key] === "0") out.filters[key] = "1";
+    }
     out.selected = Array.isArray(input.selected)
       ? [...new Set(input.selected)]
           .filter((id) =>

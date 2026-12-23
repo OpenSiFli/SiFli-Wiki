@@ -29,6 +29,6 @@ node scripts/chip-selector/admin-browser-test.cjs
 
 完整料号、内存和封装依据各系列芯片规格书中的订购表。蓝牙版本和接口速率依据系列芯片规格书，接口模式和方向结合系列用户手册核对。双模系列标注 6.3，SF32LB55x 标注 BLE 5.2，并按子型号区分外设数量。对于 SF32LB52 和 SF32LB57，分别核对锂电池供电与稳压供电系列。供货情况、板级引脚复用和协议栈功能须另行确认。
 
-外设分组、筛选选项和详情条目由 `catalog.json` 中的 `settings` 和 `peripherals` 定义。`presentation` 控制默认视图、列表列和详情区块。FS USB 和 HS USB 按控制器最高速率分别计数，58x 兼容 FS。依据 SF32LB55x 系列用户手册，55x 仅支持设备模式。接口分组、料号详情、导出和对比应使用相同的料号级数据。
+外设分组、筛选选项和详情条目由 `catalog.json` 中的 `settings` 和 `peripherals` 定义。`presentation` 控制默认视图、列表列和详情区块。USB 筛选先满足 HS 数量要求，剩余的 HS 控制器也可满足 FS 需求。58x 只有一路 HS，单独筛选一路 FS 时可匹配，FS 和 HS 各要求一路时无法匹配。详情、对比和导出按每路控制器的最高速率计数。依据 SF32LB55x 系列用户手册，55x 仅支持设备模式。
 
 筛选和对比交互参考 [Espressif Product Selector](https://products.espressif.com/en/product-selector) 和 [Telink 产品选型](https://products.telink-semi.cn/#/)。芯片参数来自思澈资料。

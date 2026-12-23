@@ -3692,7 +3692,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
               <legend><span id="busTitle"></span><button id="morePeripherals" type="button" class="text-btn" aria-controls="peripheralSection">更多外设 ↓</button></legend>
               <p class="count-note" id="countNote">填写所需的最少数量，0 表示不限。</p>
               <div id="busControls"></div>
-              <p class="count-note" id="usbNote">USB 按最高速率计数，HS 兼容 FS。</p>
+              <p class="count-note" id="usbNote">筛选 FS 时也匹配 HS。FS 和 HS 各填 1 需要两路 USB。</p>
               <div id="roleControls"></div>
             </fieldset>
             <details id="peripheralSection">
@@ -6080,8 +6080,8 @@ window.SIFLI_DATA = {
       "key": "USBFS",
       "label": "USB FS",
       "en": "",
-      "note": "最高速率为全速的控制器，12 Mbit/s",
-      "noteEn": "Full-speed controllers, 12 Mbit/s",
+      "note": "全速 12 Mbit/s。筛选时包含兼容 FS 的 HS 控制器，详情按最高速率计数。",
+      "noteEn": "Full speed, 12 Mbit/s. The FS filter includes HS controllers. Details count each controller at its highest speed.",
       "group": "common",
       "filter": true,
       "detail": true,
@@ -6378,7 +6378,7 @@ window.SIFLI_DATA = {
     "peripherals": [
       [
         "USB",
-        "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。"
+        "USB FS 为全速（12 Mbit/s），USB HS 为高速（480 Mbit/s）。58x 的一路 HS 兼容 FS，单独要求一路 FS 时也能匹配。FS 和 HS 各填 1 时需要两路独立控制器。详情和对比按最高速率计数。55x 仅支持设备模式。"
       ],
       [
         "SPI / UART",
@@ -6987,7 +6987,8 @@ function createCatalog(DATA, config, getState) {
   for (const {key,label,en} of selectable)
     for (const name of [label,en]) if (name) searchKeys.set(searchToken(name),key);
   for (const [alias,key] of Object.entries({fsusb:"USBFS", hsusb:"USBHS", usb20fs:"USBFS",
-    usb20hs:"USBHS", sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}))
+    usb20hs:"USBHS", "usb2.0fs":"USBFS", "usb2.0hs":"USBHS",
+    sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}))
     if (peripheralKeys.includes(key)) searchKeys.set(alias,key);
   for (const key of peripheralKeys) searchKeys.set(searchToken(key),key);
   // Explicit lists are part-level rules even when attached to a family filter.
@@ -7059,6 +7060,13 @@ function createCatalog(DATA, config, getState) {
       else if (!v) fail.push(key);
     };
     const display = displayFor(p, part);
+    // Every HS controller can run at FS. Reserve dedicated HS requests first.
+    // Search only checks support. Details and exports keep the physical counts.
+    function meetsMinimum(key, minimum, reservedHS = 0) {
+      if (key === "USBFS")
+        return lowerBound(peripheral(p, "USB", part), minimum + reservedHS);
+      return lowerBound(peripheral(p, key, part), minimum);
+    }
     function supportsDisplay(key) {
       if (key === "EPD") return p.epaper;
       if (display == null) return null;
@@ -7085,7 +7093,7 @@ function createCatalog(DATA, config, getState) {
       else if (/^(mipi|mipi-dsi|jdi|dpi|rgb|8080|dspi|qspi|qspi-ddr|epd)$/i.test(query))
         test("search", supportsDisplay(query.toUpperCase()));
       else if (peripheralKey)
-        test("search", lowerBound(peripheral(p, peripheralKey, part), 1));
+        test("search", meetsMinimum(peripheralKey, 1));
       else if (["i3c","canfd","lin","jlink"].includes(compact))
         test("search", compact === "canfd" && p.peripheralCounts.CAN ? false : null);
       else {
@@ -7115,10 +7123,10 @@ function createCatalog(DATA, config, getState) {
             : part[field] / (f.memoryUnit === "MB" ? 8 : 1);
         test(key + "Min", lowerBound(value, f[key + "Min"]));
       }
+    const reservedHS = peripheralKeys.includes("USBHS") ? Number(f.usbhsMin || 0) : 0;
     for (const key of peripheralKeys) {
-      const k = key.toLowerCase();
-      if (+f[k + "Min"] > 0)
-        test(key, lowerBound(peripheral(p, key, part), f[k + "Min"]));
+      const minimum = Number(f[key.toLowerCase() + "Min"]);
+      if (minimum > 0) test(key, meetsMinimum(key, minimum, reservedHS));
     }
     return {
       part,
@@ -7818,7 +7826,7 @@ module.exports = {
   "仅主模式，PCM 最高 24 位，收发方向需核对具体引脚": "Master only, up to 24-bit PCM. Verify TX and RX against the pinout.",
   "常用外设": "Common peripherals",
   "填写所需的最少数量，0 表示不限。": "Set minimum counts. Zero means any.",
-  "USB 按最高速率计数，HS 兼容 FS。": "Count USB ports by top speed. HS also supports FS.",
+  "筛选 FS 时也匹配 HS。FS 和 HS 各填 1 需要两路 USB。": "The FS filter includes HS. Entering 1 for both requires two USB controllers.",
   "USB 角色": "USB role",
   "支持主机 Host": "Host support",
   "仅设备 Device": "Device only",
@@ -7828,7 +7836,7 @@ module.exports = {
   "模拟与音频": "Analog & audio",
   "定时器与任务控制": "Timers & task control",
   "USB 总数": "Total USB",
-  "最高速率为全速的控制器，12 Mbit/s": "Full-speed controllers, 12 Mbit/s",
+  "全速 12 Mbit/s。筛选时包含兼容 FS 的 HS 控制器，详情按最高速率计数。": "Full speed, 12 Mbit/s. The FS filter includes HS controllers. Details count each controller at its highest speed.",
   "最高速率为高速的控制器，480 Mbit/s，兼容全速": "High-speed controllers, 480 Mbit/s, FS compatible",
   "FS USB 与 HS USB 的合计": "Sum of FS USB and HS USB",
   "双向通用 I/O，不含仅输出的 GPO": "Bidirectional I/O pins, excluding output-only GPOs",
@@ -7858,7 +7866,7 @@ module.exports = {
   "外设与接口说明": "Peripheral guide",
   "HS · 480 Mbit/s · 兼容 FS": "HS · 480 Mbit/s · FS compatible",
   "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD": "CAN 2.0B · 1 Mbit/s · no CAN FD",
-  "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。": "FS USB runs at 12 Mbit/s and HS USB at 480 Mbit/s. Count each controller at its highest speed. The single 58x HS controller also supports FS. The 55x supports device mode only.",
+  "USB FS 为全速（12 Mbit/s），USB HS 为高速（480 Mbit/s）。58x 的一路 HS 兼容 FS，单独要求一路 FS 时也能匹配。FS 和 HS 各填 1 时需要两路独立控制器。详情和对比按最高速率计数。55x 仅支持设备模式。": "USB FS runs at 12 Mbit/s and USB HS at 480 Mbit/s. The single HS controller on the 58x also supports FS, so it meets a request for one FS controller. Entering 1 for both FS and HS requires two separate controllers. Details and comparisons count each controller at its highest speed. The 55x supports device mode only.",
   "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。": "SPI supports master and slave modes and full duplex. Only general SPI controllers count. UART handles asynchronous serial communication. Clock and baud rates follow the datasheet interface rates table.",
   "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。": "I²C controls peripherals with distinct addresses on a shared bus. I²S carries digital audio. The master supplies the clocks and the slave receives them. PDM is a separate microphone interface.",
   "56x、57x/X 和 58x 的 CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。当前资料未列独立的 I3C、LIN 控制器。": "The 56x, 57x/X and 58x support CAN 2.0B at up to 1 Mbit/s and exclude CAN FD. The cited documents list no dedicated I3C or LIN controllers.",
@@ -9048,9 +9056,12 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
       } else if (allowed[k]?.includes(String(f[k])))
         out.filters[k] = String(f[k]);
     }
-    // Earlier versions used a minimum speed. All current parts support FS.
+    // Legacy speed is a capability, not an additional controller requirement.
     if (f.usb === "HS" && out.filters.usbhsMin === "0") out.filters.usbhsMin = "1";
-    if (f.usb === "FS" && out.filters.usbMin === "0") out.filters.usbMin = "1";
+    if (f.usb === "FS" && !(+out.filters.usbhsMin > 0)) {
+      const key = "usbfsMin" in out.filters ? "usbfsMin" : "usbMin";
+      if (out.filters[key] === "0") out.filters[key] = "1";
+    }
     out.selected = Array.isArray(input.selected)
       ? [...new Set(input.selected)]
           .filter((id) =>

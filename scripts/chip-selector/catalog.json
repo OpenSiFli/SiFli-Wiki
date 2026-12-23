@@ -1974,8 +1974,8 @@
       "key": "USBFS",
       "label": "USB FS",
       "en": "",
-      "note": "最高速率为全速的控制器，12 Mbit/s",
-      "noteEn": "Full-speed controllers, 12 Mbit/s",
+      "note": "全速 12 Mbit/s。筛选时包含兼容 FS 的 HS 控制器，详情按最高速率计数。",
+      "noteEn": "Full speed, 12 Mbit/s. The FS filter includes HS controllers. Details count each controller at its highest speed.",
       "group": "common",
       "filter": true,
       "detail": true,
@@ -2272,7 +2272,7 @@
     "peripherals": [
       [
         "USB",
-        "FS USB 为全速（12 Mbit/s），HS USB 为高速（480 Mbit/s）。两者按最高速率分别计数。58x 的单路 HS 兼容 FS，55x 仅支持设备模式。"
+        "USB FS 为全速（12 Mbit/s），USB HS 为高速（480 Mbit/s）。58x 的一路 HS 兼容 FS，单独要求一路 FS 时也能匹配。FS 和 HS 各填 1 时需要两路独立控制器。详情和对比按最高速率计数。55x 仅支持设备模式。"
       ],
       [
         "SPI / UART",

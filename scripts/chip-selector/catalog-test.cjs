@@ -83,10 +83,13 @@ test("Unknown conditions follow each part and cannot override a failed condition
   assert.equal(find({series:"58",display:"QSPI-DDR"}).length,0);
   assert.equal(find({display:"EPD"}).length,8);
   const candidates = find({display:"EPD", includeUnknown:true});
+  const includeUnknown = config.fields.has("includeUnknown");
+  const unknownParts = data.products.filter(p => p.epaper == null)
+    .flatMap(p => p.orderingParts.map(x => x.number)).sort();
   assert.deepEqual(candidates.filter(r => r.unknown.includes("display")).map(r => r.part.number).sort(),
-    numbers("52","52X","55","56","58"));
+    includeUnknown ? unknownParts : []);
   assert.equal(find({series:"55",sdadcMin:1}).length,3);
-  assert.equal(find({series:"55",sdadcMin:1,includeUnknown:true}).length,4);
+  assert.equal(find({series:"55",sdadcMin:1,includeUnknown:true}).length,includeUnknown ? 4 : 3);
   assert.equal(find({series:"55",i2sMin:3,includeUnknown:true}).length,0);
 });
 
@@ -115,7 +118,7 @@ test("All peripheral filters are grouped once and respect the selected part", ()
   for (const key of keys) {
     const field = key.toLowerCase() + "Min";
     const expected = data.products.flatMap(p => p.orderingParts
-      .filter(x => catalog.peripheral(p,key,x) >= 1).map(x => x.number));
+      .filter(x => catalog.peripheral(p,key === "USBFS" ? "USB" : key,x) >= 1).map(x => x.number));
     assert.deepEqual(ids({[field]:1}),expected.sort(),key);
   }
   assert.equal(ids({adcchMin:12}).length,8);
@@ -128,25 +131,56 @@ test("All peripheral filters are grouped once and respect the selected part", ()
   assert.deepEqual(ids({sdioMin:2,series:"55"}),["SF32LB557VD3A6"]);
 });
 
-test("FS and HS count distinct controllers, with legacy speed and role filtering", () => {
+test("HS satisfies FS but a single controller cannot meet two simultaneous requirements", () => {
   const fs = ids({usbfsMin:1}), hs = ids({usbhsMin:1});
-  assert.deepEqual(fs,numbers("52","52X","55","56","57","57X"));
+  assert.deepEqual(fs,numbers());
+  assert.deepEqual(ids({series:"58",usbfsMin:"1",usbhsMin:"0"}),numbers("58"));
   assert.deepEqual(hs,ids({series:"58"}));
   assert.deepEqual(ids({usbhsMin:1,usbfsMin:1}),[]);
+  assert.deepEqual(ids({usbfsMin:2}),[]);
   assert.deepEqual(ids({usbMin:1}),numbers());
   assert.equal(ids({usbMin:2}).length,0);
   const optional = withOptionalFilters();
   assert.deepEqual(optional.ids({usbRole:"device"}),ids({series:"55"}));
   assert.deepEqual(optional.ids({usbRole:"host"}),numbers("52","52X","56","57","57X","58"));
-  assert.deepEqual(optional.ids({usbRole:"host", usbfsMin:1}),numbers("52","52X","56","57","57X"));
+  assert.deepEqual(optional.ids({usbRole:"host", usbfsMin:1}),numbers("52","52X","56","57","57X","58"));
   for (const p of data.products) {
     assert.equal(p.peripheralCounts.USBFS + p.peripheralCounts.USBHS, p.peripheralCounts.USB);
   }
   for(const query of ["USB HS","hs usb","USBHS","USB 2.0 HS"]) assert.deepEqual(ids({search:query}),hs);
-  assert.deepEqual(ids({search:"FS USB"}),fs);
+  for(const query of ["USB FS","fs usb","USBFS","USB 2.0 FS"]) assert.deepEqual(ids({search:query}),fs);
   const store = createStore(data,config,catalog,{},()=>{});
   assert.deepEqual(ids(store.sanitize({filters:{usb:"HS"}}).filters),hs);
-  assert.deepEqual(ids(store.sanitize({filters:{usb:"FS"}}).filters),ids({}));
+  assert.deepEqual(ids(store.sanitize({filters:{usb:"FS"}}).filters),fs);
+  assert.equal(store.sanitize({filters:{usb:"FS"}}).filters.usbfsMin,"1");
+  assert.deepEqual(ids(store.sanitize({filters:{usb:"FS",usbhsMin:1}}).filters),hs);
+});
+
+test("FS can use spare HS controllers even with the HS and total filters hidden", () => {
+  const sample = structuredClone(require("./catalog.json"));
+  const family = sample.products.find(p => p.id === "58");
+  family.peripheralCounts.USB = 2;
+  function matches(filters) {
+    const data = compile(sample), cfg = createConfig(data);
+    const api = createCatalog(data,cfg,() => ({sort:"series"}));
+    const store = createStore(data,cfg,api,{},()=>{});
+    return api.results(store.sanitize({filters:{series:"58",...filters}}).filters)
+      .flatMap(row => row.matches.map(m => m.part.number)).sort();
+  }
+  assert.deepEqual(matches({usbfsMin:"1",usbhsMin:"1"}),numbers("58"));
+  assert.deepEqual(matches({usbfsMin:"2",usbhsMin:"1"}),[]);
+  for (const item of sample.peripherals) if (["USB","USBHS"].includes(item.key)) item.filter = false;
+  assert.deepEqual(matches({usbfsMin:"2",usbhsMin:"1"}),numbers("58"));
+  family.peripheralCounts.USB = 0;
+  assert.deepEqual(matches({usbfsMin:1}),[]);
+  family.peripheralCounts.USB = null;
+  assert.deepEqual(matches({usbfsMin:1}),[]);
+  const unknown = sample.settings.filters.find(f => f.key === "includeUnknown");
+  delete unknown.removed;
+  unknown.enabled = false;
+  assert.deepEqual(matches({usbfsMin:1,includeUnknown:true}),[]);
+  unknown.enabled = true;
+  assert.deepEqual(matches({usbfsMin:1,includeUnknown:true}),numbers("58"));
 });
 
 test("Family sources use the Wiki index and both guides retain the numbering rules and comparison chart", () => {

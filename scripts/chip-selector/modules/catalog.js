@@ -8,7 +8,8 @@ function createCatalog(DATA, config, getState) {
   for (const {key,label,en} of selectable)
     for (const name of [label,en]) if (name) searchKeys.set(searchToken(name),key);
   for (const [alias,key] of Object.entries({fsusb:"USBFS", hsusb:"USBHS", usb20fs:"USBFS",
-    usb20hs:"USBHS", sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}))
+    usb20hs:"USBHS", "usb2.0fs":"USBFS", "usb2.0hs":"USBHS",
+    sdmmc:"SDIO", emmc:"SDIO", gpadc:"ADC", usart:"UART"}))
     if (peripheralKeys.includes(key)) searchKeys.set(alias,key);
   for (const key of peripheralKeys) searchKeys.set(searchToken(key),key);
   // Explicit lists are part-level rules even when attached to a family filter.
@@ -80,6 +81,13 @@ function createCatalog(DATA, config, getState) {
       else if (!v) fail.push(key);
     };
     const display = displayFor(p, part);
+    // Every HS controller can run at FS. Reserve dedicated HS requests first.
+    // Search only checks support. Details and exports keep the physical counts.
+    function meetsMinimum(key, minimum, reservedHS = 0) {
+      if (key === "USBFS")
+        return lowerBound(peripheral(p, "USB", part), minimum + reservedHS);
+      return lowerBound(peripheral(p, key, part), minimum);
+    }
     function supportsDisplay(key) {
       if (key === "EPD") return p.epaper;
       if (display == null) return null;
@@ -106,7 +114,7 @@ function createCatalog(DATA, config, getState) {
       else if (/^(mipi|mipi-dsi|jdi|dpi|rgb|8080|dspi|qspi|qspi-ddr|epd)$/i.test(query))
         test("search", supportsDisplay(query.toUpperCase()));
       else if (peripheralKey)
-        test("search", lowerBound(peripheral(p, peripheralKey, part), 1));
+        test("search", meetsMinimum(peripheralKey, 1));
       else if (["i3c","canfd","lin","jlink"].includes(compact))
         test("search", compact === "canfd" && p.peripheralCounts.CAN ? false : null);
       else {
@@ -136,10 +144,10 @@ function createCatalog(DATA, config, getState) {
             : part[field] / (f.memoryUnit === "MB" ? 8 : 1);
         test(key + "Min", lowerBound(value, f[key + "Min"]));
       }
+    const reservedHS = peripheralKeys.includes("USBHS") ? Number(f.usbhsMin || 0) : 0;
     for (const key of peripheralKeys) {
-      const k = key.toLowerCase();
-      if (+f[k + "Min"] > 0)
-        test(key, lowerBound(peripheral(p, key, part), f[k + "Min"]));
+      const minimum = Number(f[key.toLowerCase() + "Min"]);
+      if (minimum > 0) test(key, meetsMinimum(key, minimum, reservedHS));
     }
     return {
       part,
