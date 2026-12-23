@@ -10,7 +10,7 @@ const paths = {
     bluetooth: "M6 6l12 12-6 4V2l6 4L6 18",
     mic: "M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0z M5 11v1a7 7 0 0 0 14 0v-1M12 19v3",
     wave: "M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-10v6",
-    check: "m5 12 4 4L19 6",
+    down: "m6 9 6 6 6-6",
     search: "M18 10a8 8 0 1 1-16 0 8 8 0 1 1 16 0zm-2 6 6 6",
     guide: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
     flash: "M7 2v6m10-6v6M4 8h16v3a8 8 0 0 1-16 0V8zm8 11v3",
@@ -25,29 +25,26 @@ const icon = name => `<svg aria-hidden="true" width="18" height="18" viewBox="0 
 // Insert editable titles and descriptions as text, never as template markup.
 root.innerHTML = `
     <div class="demo-filters" ${categories ? "" : "hidden"}></div>
-    <div class="demo-browser">
     <div class="demo-list">
+        <label class="demo-choice">
+            <strong>${t("选择 Demo", "Select a demo")}</strong>
+            <span class="demo-dropdown">
+                <span class="demo-symbol"></span>
+                <select id="demo-picker" aria-label="${t("选择 Demo", "Select a demo")}"></select>
+                ${icon("down")}
+            </span>
+        </label>
         <label class="demo-search">
             ${icon("search")}
             <input id="demo-search" type="search" aria-label="${t("搜索 Demo 名称或功能", "Search demos by name or function")}"
-                placeholder="${t("搜索名称或功能", "Search demos")}" autocomplete="off">
+                placeholder="${t("搜索 Demo 名称或功能", "Search demos by name or function")}" autocomplete="off">
         </label>
-        <select id="demo-picker" aria-label="${t("选择 Demo", "Select a demo")}"></select>
-        <div class="demo-cards" role="toolbar" aria-orientation="vertical" aria-label="${t("选择 Demo", "Select a demo")}">
-        ${demos.map(item => `
-            <button type="button" aria-pressed="false">
-                <span class="demo-symbol">${icon(item.icon)}</span>
-                <strong></strong>
-                <span class="demo-check">${icon("check")}</span>
-                <span class="demo-about"></span>
-            </button>`).join("")}
-        </div>
     </div>
     <div id="demo-empty" role="status" hidden>${t("没有符合条件的 Demo，请更换关键词或调整筛选条件。", "No matching demos. Try a different keyword or change your filters.")}</div>
     <div class="demo-setup">
         <div class="demo-intro">
             <div class="demo-header">
-                <strong id="demo-title"></strong>
+                <strong>${t("测试目标", "Test objective")}</strong>
                 <div class="demo-actions">
                     <a id="demo-guide52" href="core-power-52.html" hidden>${icon("guide")}${t("52 Core 测试文档", "52 Core guide")}</a>
                     <a id="demo-guide">${icon("guide")}<span></span></a>
@@ -91,7 +88,6 @@ root.innerHTML = `
             <a id="demo-source" target="_blank" rel="noopener noreferrer">${t("查看源码","View source")}${icon("external")}</a>
             <a id="demo-build">${t("查看编译步骤","Build instructions")}</a>
         </div>
-    </div>
     </div>`;
 
 const el = name => document.getElementById("demo-" + name);
@@ -100,35 +96,26 @@ const version = el("version");
 const sdk = el("sdk");
 const save = el("save");
 const variants = el("variants");
-const cards = root.querySelector(".demo-cards");
 const picker = el("picker");
-const buttons = cards.querySelectorAll("button");
+const choice = root.querySelector(".demo-choice");
+const symbol = choice.querySelector(".demo-symbol");
 const params = new URLSearchParams(location.search);
 const filters = createFilters(root.querySelector(".demo-filters"), el("search"), categories, params, applyFilters);
-buttons.forEach((button, i) => {
-    const item = demos[i];
-    button.dataset.demo = item.id;
-    button.querySelector("strong").textContent = item.title;
-    button.querySelector(".demo-about").textContent = filters.categoryName(item);
-});
 let demo;
 let firmware, releases, sources, saveTask;
 const panel = createPanel(root, el("panel"), el("flash"), el("local"));
 
-function filterCards() {
-    const matches = demos.filter((item, i) => {
-        buttons[i].hidden = !filters.matches(item);
-        return !buttons[i].hidden;
-    });
+function updatePicker() {
+    const matches = demos.filter(filters.matches);
     filters.render(matches.length);
     picker.replaceChildren(...matches.map(item => new Option(item.title, item.id, false, item === demo)));
-    picker.hidden = cards.hidden = root.querySelector(".demo-setup").hidden = !matches.length;
+    choice.hidden = root.querySelector(".demo-setup").hidden = !matches.length;
     el("empty").hidden = !!matches.length;
     return matches;
 }
 
 function applyFilters() {
-    const matches = filterCards();
+    const matches = updatePicker();
     const current = matches.includes(demo) ? demo : matches[0];
     if (!current) {
         // Release an open serial panel before hiding it behind an empty result.
@@ -139,29 +126,14 @@ function applyFilters() {
     } else {
         selectDemo(current, targets(current).find(filters.matchesBoard), current === demo ? firmware.id : undefined);
     }
-    if (current) revealSelection();
-}
-
-// Scroll only the list, without moving the page or taking focus from the search box.
-function revealSelection() {
-    if (!cards.clientHeight) return;
-    const active = cards.querySelector('[aria-pressed="true"]');
-    const row = active.getBoundingClientRect();
-    const box = cards.getBoundingClientRect();
-    if (row.top < box.top) cards.scrollTop += row.top - box.top;
-    else if (row.bottom > box.bottom) cards.scrollTop += row.bottom - box.bottom;
 }
 
 function selectDemo(item, target, firmware, tag) {
     demo = item;
     picker.value = item.id;
-    el("title").textContent = item.title;
+    choice.dataset.demo = item.id;
+    symbol.innerHTML = icon(item.icon);
     el("summary").textContent = item.summary;
-    for (const button of buttons) {
-        const selected = button.dataset.demo === demo.id;
-        button.setAttribute("aria-pressed", selected);
-        button.tabIndex = selected ? 0 : -1;
-    }
     const ids = targets(demo);
     board.replaceChildren(...ids.map(id => new Option(boardName(id), id)));
     if (ids.includes(target)) board.value = target;
@@ -242,7 +214,7 @@ function updateLinks() {
     el("build").href = page + "#build-firmware";
     el("build").hidden = demo.id !== "power";
     // An empty result has no active demo. Do not retain a stale board or category pairing.
-    if (cards.hidden) {
+    if (choice.hidden) {
         for (const key of ["demo", "board", "firmware", "version", "sdk"]) state.delete(key);
     }
     history.replaceState(null, "", "?" + state);
@@ -326,27 +298,14 @@ save.addEventListener("click", async event => {
     }
 });
 
-function chooseDemo(item) {
+picker.addEventListener("change", () => {
+    const item = demos.find(item => item.id === picker.value);
     if (demo !== item) selectDemo(item, targets(item).find(filters.matchesBoard));
-    revealSelection();
-}
-buttons.forEach((button, i) => button.addEventListener("click", () => chooseDemo(demos[i])));
-picker.addEventListener("change", () => chooseDemo(demos.find(item => item.id === picker.value)));
-cards.addEventListener("keydown", event => {
-    if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
-    event.preventDefault();
-    const visible = [...buttons].filter(button => !button.hidden);
-    const index = visible.indexOf(event.target);
-    const next = event.key === "Home" ? 0 : event.key === "End" ? visible.length - 1 :
-        (index + (event.key === "ArrowDown" ? 1 : -1) + visible.length) % visible.length;
-    visible[next].focus();
-    visible[next].click();
 });
 board.addEventListener("change", () => {
     if (!filters.matchesBoard(board.value)) {
         filters.followBoard(board.value);
-        filterCards();
-        revealSelection();
+        updatePicker();
     }
     selectBoard(firmware.id);
 });
@@ -357,4 +316,3 @@ selectDemo(demos.find(d => d.id === params.get("demo")) || demos[0],
     params.get("board"), params.get("firmware"), params.get("version"));
 applyFilters();
 root.classList.add("ready");
-new ResizeObserver(revealSelection).observe(cards);

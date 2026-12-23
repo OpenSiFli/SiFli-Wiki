@@ -135,7 +135,7 @@ export function createFilters(container, search, config, params, onChange) {
     }
 
     return {
-        matchesBoard, categoryName,
+        matchesBoard,
         matches(item) {
             const key = assignments.get(item.id);
             const parent = groupFor(key)?.id || unassigned;

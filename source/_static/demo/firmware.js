@@ -15,9 +15,13 @@ export const demos = [
         summary: t("调整 BLE 广播间隔，观察电流峰的间距如何变化。比较蓝牙连接、处理器空闲和运行 CoreMark 时的电流。",
             "Vary the BLE advertising interval and watch the spacing between current peaks. Compare current during a Bluetooth connection, at idle and under a CoreMark workload."),
         firmware: [{
-            id: "bt", title: t("52 平台功耗固件", "SF32LB52 power firmware"),
-            summary: t("仅适用于 R16N16。2026-06-25 版未启用 CoreMark。测处理器功耗前，请按测试说明核对串口命令，必要时导入自编译固件。",
-                "For R16N16 only. The 2026-06-25 build has CoreMark disabled. Before testing CPU power, follow the guide to check the available commands and import a local build if needed."),
+            id: "bt", title: t("蓝牙功耗", "Bluetooth power"),
+            summary: t("测量 BLE 广播、连接和经典蓝牙扫描、Sniff 模式下的电流。",
+                "Measure current during BLE advertising and connections, Classic Bluetooth scanning and Sniff mode."),
+        }, {
+            id: "coremark", title: t("处理器功耗 · CoreMark", "CPU power · CoreMark"),
+            summary: t("运行 CoreMark 或循环负载，测量关机电流并验证定时唤醒。",
+                "Run CoreMark or a loop workload, measure shutdown current and check timed wake-up."),
         }],
     },
     {

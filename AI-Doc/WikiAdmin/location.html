@@ -142,7 +142,7 @@ function loaded(){
           el.dispatchEvent(new Event("change",{bubbles:true}));
         }
       };
-      [...doc.querySelectorAll("button[data-demo]")].find(b=>b.dataset.demo===p.get("demo"))?.click();
+      select("picker","demo");
       select("board","board");
       [...doc.querySelectorAll("#demo-variants input")].find(t=>t.value===p.get("firmware"))?.click();
       select("version","version");select("sdk","sdk");
