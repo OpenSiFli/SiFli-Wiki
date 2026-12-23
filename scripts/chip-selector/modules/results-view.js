@@ -9,7 +9,6 @@ function createResultsView(context) {
     peripheralFilterKeys,
     numericKeys,
     filterKeys,
-    labelFor,
   } = config;
   const { memory, results, selection, isCapacity, sliderStep, memoryLimit } =
     catalog;
@@ -43,15 +42,15 @@ function createResultsView(context) {
         <tbody>
           ${states
             .map(
-              ({ part: x, visible, unknown }) =>
-                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? (unknown.length ? "候选 · 未录入 " + unknown.map((k) => esc(labelFor(k))).join("、") : "匹配") : "未匹配"}</td>` : ""}</tr>`,
+              ({ part: x, visible }) =>
+                `<tr data-part="${esc(x.number)}" class="${x.number === focus ? "focused-part" : showAll && !visible ? "part-excluded" : ""}"><td><b>${esc(x.number)}</b>${showAll ? `<span class="source-line">${esc(x.embedded)}</span>` : ""}</td><td>${esc(x.packageDetail)}<span class="source-line">${esc(voltageLabel(x))}</span></td><td>${capacity(x.norFlashMbit)}</td><td>${capacity(x.psramMbit)}</td><td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>${showAll ? `<td>${visible ? "匹配" : "未匹配"}</td>` : ""}</tr>`,
             )
             .join("")}
         </tbody>
       </table>
     </div>`;
   }
-  function card({ p, unknown, matches }) {
+  function card({ p, matches }) {
     const options = p.orderingParts.length;
     return /* HTML */ `<article
       class="product ${p.orderingParts.some((x) =>
@@ -71,13 +70,10 @@ function createResultsView(context) {
         <span class="product-badge">${esc(p.label)}</span>
       </div>
       <p class="product-desc">${esc(p.summary)}</p>
-      ${unknown.length
-        ? `<div class="status-warning">未录入参数 · ${unknown.map((k) => esc(labelFor(k))).join("、")}</div>`
-        : ""}
       <div class="metric-grid">
         <div>
           <span class="metric-label">CoreMark 公开值</span>
-          <div class="metric-value">${p.coremark == null ? "未录入" : format(p.coremark)}</div>
+          <div class="metric-value">${p.coremark == null ? "—" : format(p.coremark)}</div>
         </div>
         <div>
           <span class="metric-label">片上 SRAM</span>
@@ -149,8 +145,7 @@ function createResultsView(context) {
         el.max = String(memoryLimit(key));
         el.step = sliderStep(key, store.state.filters.memoryUnit);
       }
-      if (key === "includeUnknown") el.checked = store.state.filters[key];
-      else if (el.value !== String(store.state.filters[key]))
+      if (el.value !== String(store.state.filters[key]))
         el.value = store.state.filters[key];
     }
     for (const id of peripheralFilterKeys) $(id).classList.toggle("active-input", +store.state.filters[id] > 0);
@@ -240,13 +235,12 @@ function createResultsView(context) {
           ${list
             .flatMap(({ p, matches }) =>
               matches.map(
-                ({ part: x, unknown }, i) =>
+                ({ part: x }, i) =>
                   `<tr data-part="${esc(x.number)}" data-series="${esc(p.id)}"
                        class="${i === 0 ? "series-start " : ""}${store.state.selected.includes(x.number) ? "row-selected" : ""}">
                     <td data-label="完整料号 / 系列">
                       <button class="detail-button sku-number" data-detail="${p.id}">${esc(x.number)}</button>
                       <span class="sku-family">${esc(p.name)}</span>
-                      ${unknown.length ? `<span class="sku-warning">未录入 · ${unknown.map(k => esc(labelFor(k))).join("、")}</span>` : ""}
                     </td>
                     ${cells(p,x)}
                     <td><div class="row-actions">${detailButton(p,x)}${selectedHtml(p, x)}</div></td>

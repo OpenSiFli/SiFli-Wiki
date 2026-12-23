@@ -32,7 +32,7 @@ function compile(input = JSON.parse(read("catalog.json"))) {
   const data = structuredClone(input);
   syncOptions(data);
   // The workbench keeps removed built-in definitions for one-click recovery.
-  data.settings.filters=data.settings.filters.filter(f=>!f.removed);
+  data.settings.filters=data.settings.filters.filter(f=>!f.removed && f.key!=="includeUnknown");
   data.settings.facts=data.settings.facts.filter(f=>!f.removed);
   for (const f of data.settings.filters) if (f.options) f.options=f.options.filter(o=>!o.removed);
   const index = data.sources.find(s => s.id === "index");
@@ -44,20 +44,30 @@ function compile(input = JSON.parse(read("catalog.json"))) {
     const items = p.orderingParts;
     assert(items.length && items.every(x => !x.wiki), "公开目录不应包含内部料号。");
     const specs = p.specs;
+    // Older catalogs used null for unlisted counts and capabilities. A missing
+    // part override still inherits the family value, an explicit null means zero.
+    for (const counts of [p.peripheralCounts,...items.map(x=>x.peripheralCounts ?? {})]) {
+      for (const key of Object.keys(counts)) if (key !== "GPIO") counts[key] ??= 0;
+    }
+    for (const key of ["epaper","i2sTdm","i2cAutoTask"]) {
+      p[key] ??= false;
+      assert.equal(typeof p[key],"boolean",p.id+" "+key);
+    }
     const distinct = field => [...new Set(items.map(item => item[field]))];
     for (const x of items) {
+      x.gpo ??= 0;
       assert(/^SF32LB[A-Z0-9]+$/.test(x.number) && !parts.has(x.number), x.number);
       parts.add(x.number);
       const total = nor => x.slots.reduce((sum, s) => sum + ((s.type === "NOR") === nor ? s.mb * 8 : 0), 0);
       assert.equal(total(true), x.norFlashMbit, x.number + " NOR");
       assert.equal(total(false), x.psramMbit, x.number + " PSRAM");
       assert(x.voltage[0] > 0 && x.voltage[0] <= x.voltage[1], x.number);
-      for (const n of [x.norFlashMbit, x.psramMbit, x.gpio])
+      for (const n of [x.norFlashMbit, x.psramMbit, x.gpio, x.gpo])
         assert(Number.isInteger(n) && n >= 0, x.number);
       for (const [key,n] of Object.entries({ ...p.peripheralCounts, ...x.peripheralCounts })) {
         // Removing a display definition leaves the original measurements intact.
         assert(/^[A-Z][A-Z0-9_]{1,23}$/.test(key), key);
-        assert(n === null || (Number.isInteger(n) && n >= 0), x.number + " " + key);
+        assert((key === "GPIO" && n === null) || (Number.isInteger(n) && n >= 0), x.number + " " + key);
       }
       x.packageDetail = packageLabel(x);
       packages.add(x.packageDetail);
@@ -78,19 +88,19 @@ function compile(input = JSON.parse(read("catalog.json"))) {
     for (const [key,name] of [["psramMbit","合封PSRAM容量"], ["norFlashMbit","合封Flash容量"]])
       specs.存储[name] = distinct(key).sort((a,b) => a-b).join(" / ") + " Mbit，按料号";
     assert(p.btMode === "le" || p.btMode === "dual");
-    assert(Object.hasOwn(roles,p.i2sMode) && [true,false,null].includes(p.i2sTdm),p.id + " I²S");
+    assert(Object.hasOwn(roles,p.i2sMode),p.id + " I²S");
     specs.蓝牙.协议 = (p.btMode === "le" ? "BLE " : "双模蓝牙 ") + p.btVersion;
     specs.蓝牙.蓝牙模式 = p.btMode === "le" ? "仅低功耗蓝牙" : "BR/EDR + BLE · LE Audio";
-    const at = p.i2cAutoTask == null ? "" : p.i2cAutoTask ? "，支持自动任务模式（AT）" : "，不支持自动任务模式（AT）";
+    const at = p.i2cAutoTask ? "，支持自动任务模式（AT）" : "，不支持自动任务模式（AT）";
     specs.外设["I²C 模式与速率"] = "主从、多主、DMA，最高 3.4 Mbit/s" + at;
-    const tdm = p.i2sTdm == null ? "" : p.i2sTdm ? "支持 TDM" : "不支持 TDM";
+    const tdm = p.i2sTdm ? "支持 TDM" : "不支持 TDM";
     specs.外设["I²S 模式与格式"] = [roles[p.i2sMode],p.i2sFormat,tdm,p.i2sRestriction].filter(Boolean).join(" · ");
     for (const { name } of data.categories.find(g => g.name === "外设").specs) {
       if (name in specs.外设) continue;
       if (!Object.hasOwn(p.peripheralCounts,name)) continue;
       const counts = items.map(x => name === "GPIO" ? x.gpio :
         Object.hasOwn(x.peripheralCounts ?? {}, name) ? x.peripheralCounts[name] : p.peripheralCounts[name]);
-      specs.外设[name] = [...new Set(counts.map(n => n ?? "未录入"))].join(" / ");
+      specs.外设[name] = [...new Set(counts.map(n => n ?? 0))].join(" / ");
     }
   }
   data.packageOptions = [...packages].sort((a,b) => a.localeCompare(b, "en", {numeric:true}));

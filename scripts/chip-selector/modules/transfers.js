@@ -25,7 +25,7 @@ function createTransfers(context) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   function csvValue(value) {
-    let s = context.i18n?.t(value ?? "未录入") ?? String(value ?? "未录入");
+    let s = context.i18n?.t(value ?? "—") ?? String(value ?? "—");
     if (/^[=+@-]/.test(s)) s = "'" + s;
     return '"' + s.replace(/"/g, '""') + '"';
   }
@@ -33,9 +33,8 @@ function createTransfers(context) {
     rows.map((row) => row.map(csvValue).join(",")).join("\r\n");
   function filterDescription() {
     const keys = activeKeys();
-    if (store.state.filters.includeUnknown) keys.push("includeUnknown");
     return keys.length
-      ? keys.map((k) => k === "includeUnknown" ? labelFor(k) : labelFor(k) + " " + optionLabel(k)).join(" / ")
+      ? keys.map((k) => labelFor(k) + " " + optionLabel(k)).join(" / ")
       : "全部系列";
   }
   function exportResults() {
@@ -67,7 +66,6 @@ function createTransfers(context) {
         "完整料号",
         "资料依据",
         "状态",
-        "未录入参数",
         "封装",
         "电压_V",
         "SRAM_KB",
@@ -83,12 +81,11 @@ function createTransfers(context) {
         "产品资料",
       ],
       ...rs.flatMap(({ p, matches }) =>
-        matches.map(({ part: x, unknown }) => [
+        matches.map(({ part: x }) => [
           p.name,
           x.number,
           sourceName(p),
-          unknown.length ? "含未录入参数" : "匹配",
-          unknown.map((k) => labelFor(k)).join("、"),
+          "匹配",
           x.packageDetail,
           voltageLabel(x),
           memory(p),
@@ -97,9 +94,9 @@ function createTransfers(context) {
           x.norFlashMbit,
           x.psramMbit,
           p.btVersion,
-          ...config.compareSeries.map(item => config.seriesValue(item,p)),
+          ...config.compareSeries.map(item => config.seriesValue(item,p) ?? "不支持"),
           ...fields.map(({group,spec}) => ui.comparisonRaw({...p, part:x}, group, spec.name)),
-          ...compareCounts.map(item => peripheral(p, item.key, x)),
+          ...compareCounts.map(item => formatters.countLabel(peripheral(p, item.key, x))),
           x.embedded,
           p.docs[context.i18n.language],
         ]),

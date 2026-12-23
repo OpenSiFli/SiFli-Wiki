@@ -54,7 +54,7 @@ test("Custom choices, numeric rules, detail facts and independent peripheral vis
   assert(first.config.compareCounts.some(x => x.key === "TEST_BUS"));
   assert(!first.config.detailGroups.some(g=>g.key === "g_test"));
   assert(first.config.allowed.coremark.includes("901"));
-  assert.equal(state.catalog.products[1].peripheralCounts.TEST_BUS,null);
+  assert.equal(state.catalog.products[1].peripheralCounts.TEST_BUS,0);
   const hide = draft(state);
   Object.assign(hide.peripherals.at(-1),{filter:false,detail:true,compare:false});
   hide.settings.filters.pop();
@@ -195,7 +195,7 @@ test("A family can configure clock role, TDM, audio format and AT independently"
   const compiled=compile(saved.catalog).products;
   const io=compiled.find(p=>p.id==="57").specs.外设;
   assert.match(io["I²S 模式与格式"],/仅主模式.*PCM 16-bit.*不支持 TDM/);
-  assert(!io["I²C 模式与速率"].includes("自动任务"));
+  assert.match(io["I²C 模式与速率"],/不支持自动任务/);
   assert.match(compiled.find(p=>p.id==="57X").specs.外设["I²C 模式与速率"],/支持自动任务/);
   assert(saved.changes.some(c=>c.field.includes("TDM") && c.after==="不支持"));
   for(const bad of [{i2sMode:"tdm"},{i2sTdm:"true"},{i2cAutoTask:1}]) {

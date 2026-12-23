@@ -87,7 +87,7 @@
       },"small edit push");
       add.id="chip-add-series-field";
       title.append(add);
-      area.append(node("p","参数名称和顺序供所有系列共用。切换系列可分别填写数值，留空表示未录入。删除参数会同时移除所有系列的值。"));
+      area.append(node("p","参数名称和顺序供所有系列共用。切换系列可分别填写参数值，数量为零请填 0，功能留空表示不支持。删除参数会同时移除所有系列的值。"));
       const list=box(area);
       function render(focus) {
         list.replaceChildren();
@@ -98,7 +98,7 @@
           const name=input(names,"参数名称",item.label,v=>item.label=v,{hint:"例如 音频采样率"});
           input(names,"英文名称",item.en,v=>item.en=v,{optional:true,hint:"可选"});
           const values=box(card,"chip-pair");
-          for (const [key,label,hint] of [["values","参数值","未录入"],["valuesEn","英文值","可选，默认沿用参数值"]]) {
+          for (const [key,label,hint] of [["values","参数值","不支持"],["valuesEn","英文值","可选，默认沿用参数值"]]) {
             input(values,p.name+" "+label,item[key]?.[p.id],v=>{
               if (v) (item[key]??={})[p.id]=v;
               else if (item[key]) delete item[key][p.id];
@@ -124,7 +124,7 @@
       const top=box(box1,"chip-grid");
       edit(top,"label","系列定位");
       edit(top,"cores","处理器核心数",{numeric:true}).min=1;
-      edit(top,"coremark","CoreMark",{numeric:true,optional:true,hint:"未录入"}).min=1;
+      edit(top,"coremark","CoreMark",{numeric:true,optional:true,hint:"—"}).min=1;
       edit(top,"sramKB","SRAM 合计 (KB)",{numeric:true}).min=1;
       edit(box1,"summary","简介");
       const mid=box(content,"board");
@@ -135,8 +135,8 @@
       edit(grid,"supplyType","供电方式",choices([["battery","锂电池"],["regulated","稳压"]]));
       edit(grid,"usb","USB 最高速率",choices([["FS","FS 全速"],["HS","HS 高速"]]));
       edit(grid,"usbRole","USB 角色",choices([["both","主机与设备"],["device","仅设备"]]));
-      const support=(to,key,title)=>input(to,title,String(current()[key]??null),v=>set(key,JSON.parse(v)),
-        choices([["null","未录入"],["true","支持"],["false","不支持"]]));
+      const support=(to,key,title)=>input(to,title,String(current()[key]===true),v=>set(key,v==="true"),
+        choices([["true","支持"],["false","不支持"]]));
       support(grid,"epaper","电子纸专用接口");
       const audio=box(content,"board");
       audio.append(node("h3","I²S 与 I²C"));
@@ -147,7 +147,7 @@
       const formats=box(audio,"chip-pair");
       edit(formats,"i2sFormat","I²S 收发与位宽",{optional:true,hint:"例如 全双工，PCM 最高 24 位"});
       edit(formats,"i2sRestriction","I²S 限制",{optional:true,hint:"可选"});
-      audio.append(node("p","主模式提供位时钟 BCLK 和帧时钟 LRCK，从模式接收外部时钟。TDM 将一帧分成多个时隙传送不同声道，与时钟角色分开配置。"),
+      audio.append(node("p","仅在手册明确说明时选择「支持」。主模式提供位时钟 BCLK 和帧时钟 LRCK，从模式接收外部时钟。TDM 将一帧分成多个时隙传送不同声道，与时钟角色分开配置。"),
         node("p","I²C 主设备在自动任务模式下，每次触发完成一次寻址和读写，结束后产生中断或事件。可在 57 系列用户手册中搜索「自动任务」。"));
       const source=state.sources.find(s=>s.id==="index");
       if (source && p.docSection?.zh) {
@@ -239,7 +239,7 @@
           input(grid,p.name,old,v=>{
             if (!getEntry(g,s)) specs.push({group:g.name,name:s.name,values:{}});
             getEntry(g,s).values[p.id]=v;
-          },{multi:true,optional:true,hint:"未录入"});
+          },{multi:true,optional:true,hint:generated?"0":s.custom?"不支持":"可留空"});
         }
         if (!grid.children.length) area.append(node("p",generated?"外设数量由外设和料号页维护。":"此项取自系列、料号或存储设置。"));
       }

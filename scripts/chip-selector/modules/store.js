@@ -37,7 +37,6 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
     const unit = allowed.memoryUnit?.includes(f.memoryUnit) ? f.memoryUnit : defaultFilters.memoryUnit;
     for (const k of filterKeys) {
       if (k === "search") out.filters[k] = String(f[k] ?? "").slice(0, 120);
-      else if (k === "includeUnknown") out.filters[k] = f[k] === true;
       else if (numericKeys.includes(k)) {
         const n = Number(f[k]);
         if (f[k] !== "" && f[k] != null && Number.isFinite(n) && n >= 0) {

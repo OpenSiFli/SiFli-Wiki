@@ -182,10 +182,6 @@
               <p class="filter-note" id="memoryNote">拖动滑块设置最小容量，0 表示不限。8 Mbit = 1 MB。</p>
               <div id="memoryControls"></div>
             </fieldset>
-            <div class="unknown-control">
-              <label><input type="checkbox" id="includeUnknown" /><span id="unknownLabel"></span></label>
-              <p>结果会标出缺少哪些参数。</p>
-            </div>
             <p class="filter-note" id="jointNote">封装、电压、合封内存与 GPIO 在同一料号上联合筛选。</p>
             <button class="button primary" id="resultsJump">查看结果</button>
           </div>
@@ -258,7 +254,7 @@
               <svg class="icon"><use href="#i-search" /></svg>
             </div>
             <h3>暂时没有匹配料号</h3>
-            <p>尝试移除一个条件，或允许显示参数未录入的料号。</p>
+            <p>请降低数量下限或移除筛选条件。</p>
             <div id="relaxations"></div>
             <button class="button primary" id="emptyReset">
               清除筛选，查看全部

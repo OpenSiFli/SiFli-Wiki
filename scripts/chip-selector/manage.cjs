@@ -53,7 +53,7 @@ function readPart(p, input, before) {
     x.slots.filter(s => s.type).map(s => s.name + " " + slotLabel(s) + (boot(s.name) ? " NOR" : "")).join(" + ") || "—";
   assert(integer(input.gpio) && (input.gpo == null || integer(input.gpo)), "GPIO 和 GPO 须为非负整数。");
   x.gpio = input.gpio;
-  x.gpo = input.gpo ?? null;
+  x.gpo = input.gpo ?? 0;
   if (["55","56"].includes(p.id)) {
     assert(integer(input.hcpuGpio) && input.hcpuGpio <= x.gpio, "HCPU 的 GPIO 数不能超过总数。");
     x.hcpuGpio = input.hcpuGpio;
@@ -74,8 +74,9 @@ function readPart(p, input, before) {
     assert(record(input.peripheralCounts),"请核对外设数量。");
     for (const [k,v] of Object.entries(input.peripheralCounts)) {
       assert(Object.hasOwn(p.peripheralCounts,k) && !["GPIO","USB","USBFS","USBHS"].includes(k), "无法修改该项外设。");
-      assert(v === null || integer(v), k + " 数量须为非负整数或未录入。");
-      (x.peripheralCounts ??= {})[k] = v;
+      assert(v === null || integer(v), k + " 数量须为非负整数。");
+      // Explicit legacy null overrides must not inherit a positive family count.
+      (x.peripheralCounts ??= {})[k] = v ?? 0;
     }
   }
   return x;
@@ -86,12 +87,12 @@ function fields(x) {
   return {
     完整料号:x.number, 展示范围:x.wiki ? "仅工作台" : "公开 · 规格书订购表",
     封装:x.package, "尺寸 (mm)":x.packageDimensionsMM, "间距 (mm)":x.packagePitchMM,
-    GPIO:x.gpio, GPO:x.gpo ?? "未录入", "HCPU GPIO":x.hcpuGpio,
+    GPIO:x.gpio, GPO:x.gpo ?? 0, "HCPU GPIO":x.hcpuGpio,
     "供电 (V)":x.voltage.join("–"), "I/O 电压 (V)":x.ioVoltage,
     ...Object.fromEntries(x.slots.map(s => [s.name,slotLabel(s)])),
     "NOR (MB)":x.norFlashMbit / 8, "PSRAM (MB)":x.psramMbit / 8,
     显示接口:x.display, "SPI 时钟":x.spiClock, "I²S 说明":x.i2sNote,
-    ...Object.fromEntries(Object.entries(x.peripheralCounts ?? {}).map(([k,n]) => [k,n ?? "未录入"])),
+    ...Object.fromEntries(Object.entries(x.peripheralCounts ?? {}).map(([k,n]) => [k,n ?? 0])),
   };
 }
 function changesFor(a,b) {

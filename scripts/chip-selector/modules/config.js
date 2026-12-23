@@ -39,7 +39,6 @@ function createConfig(DATA, i18n) {
   for (const field of enabled) {
     const key = field.key;
     if (key === "search") defaultFilters[key] = "";
-    else if (key === "includeUnknown") defaultFilters[key] = false;
     else if (memoryKeys.includes(key)) defaultFilters[key] = "0";
     else {
       const byValue = new Map(field.options.map(o => [o.value, o]));
@@ -64,7 +63,7 @@ function createConfig(DATA, i18n) {
     return textFor(item) + (item.key === key ? "" : " " + translate("下限"));
   }
   const activeKeys = filters => filterKeys.filter(key =>
-    !["includeUnknown", "memoryUnit"].includes(key) && filters[key] != null &&
+    key !== "memoryUnit" && filters[key] != null &&
     String(filters[key]) !== String(defaultFilters[key]));
 
   // Do not reintroduce a removed count through an identically named legacy spec.

@@ -177,7 +177,7 @@
     const size = field(basic, "dimensions", "长 × 宽 × 厚 (mm)", part?.packageDimensionsMM, {hint:"7×7×0.9"});
     const pitch = field(basic, "pitch", "引脚间距 (mm)", part?.packagePitchMM, decimal);
     const gpio = field(basic, "gpio", "GPIO 总数", part?.gpio, requiredNumber);
-    const gpo = field(basic, "gpo", "GPO 仅输出", part?.gpo, {numeric:true, optional:true, hint:"可留空"});
+    const gpo = field(basic, "gpo", "GPO 仅输出", part?.gpo ?? 0, {numeric:true, optional:true, hint:"0"});
     let hp, lp, io;
     if (newSeries || ["55","56"].includes(product.id)) {
       hp = field(basic, "hcpuGpio", "HCPU GPIO", part?.hcpuGpio, requiredNumber);
@@ -218,13 +218,14 @@
       "只有已列入规格书订购表的料号才可公开。补充料号仅在工作台可见。", "before"), basic);
     const readSlots = slotFields(box, product, part);
     const overrides = node("div", "", "chip-grid");
-    box.append(node("h3", "外设数量"), node("p", "留空继承系列值，填 0 表示没有，填 ? 表示未录入。USB 数量和速率由系列决定。"), overrides);
+    box.append(node("h3", "外设数量"), node("p", "留空继承系列值。手册未列出该料号的外设时，填 0 覆盖系列值。USB 数量和速率由系列决定。"), overrides);
     const counts = {};
     for (const {key,label,note} of state.peripherals) {
       if (["GPIO","USB","USBFS","USBHS"].includes(key)) continue;
       const current = part?.peripheralCounts?.[key], inherited = product.peripheralCounts[key];
-      counts[key] = field(overrides, "count-" + key, label, current === null ? "?" : current,
-        {optional:true, hint:"继承 " + (inherited ?? "?"), note, pattern:"[0-9]+|[?]"});
+      // Old explicit null overrides mean zero. Only an absent key inherits.
+      counts[key] = field(overrides, "count-" + key, label, current === null ? 0 : current,
+        {numeric:true, optional:true, hint:"继承 " + (inherited ?? 0), note});
     }
     box.append(node("h3","单料号说明（选填）"));
     const notes = {};
@@ -234,7 +235,7 @@
     return () => {
       const result = {...part, number:number.value.trim().toUpperCase(), package:pkg.value.trim(),
         packageDimensionsMM:size.value.trim().replace(/\s*[xX*×]\s*/g, "×"), packagePitchMM:Number(pitch.value),
-        gpio:Number(gpio.value), gpo:gpo.value ? Number(gpo.value) : null,
+        gpio:Number(gpio.value), gpo:Number(gpo.value),
         voltage:[Number(min.value), Number(max.value)], slots:readSlots()};
       if (hp && !hp.disabled) result.hcpuGpio = Number(hp.value);
       if (io && !io.disabled) result.ioVoltage = io.value;
@@ -247,7 +248,7 @@
       }
       const values = {};
       for (const [key,input] of Object.entries(counts)) {
-        if (input.value) values[key] = input.value === "?" ? null : Number(input.value);
+        if (input.value !== "") values[key] = Number(input.value);
       }
       if (Object.keys(values).length) result.peripheralCounts = values;
       else delete result.peripheralCounts;

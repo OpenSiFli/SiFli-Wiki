@@ -80,10 +80,9 @@ function render() {
   const list = results();
   $("resultCount").textContent = list.length + " 系列";
   $("resultsJump").textContent = "查看结果" + " (" + list.reduce((n, r) => n + r.matches.length, 0) + ")";
-  const unknownCount = list.filter((v) => v.unknown.length).length;
   const active = activeKeys();
   $("resultSummary").textContent =
-    `${list.reduce((sum, x) => sum + x.matches.length, 0)} 个料号匹配 · ${active.length} 项筛选条件${unknownCount ? " · " + unknownCount + " 个系列含未录入参数" : ""} · 最多对比 ${MAX_COMPARE} 个料号`;
+    `${list.reduce((sum, x) => sum + x.matches.length, 0)} 个料号匹配 · ${active.length} 项筛选条件 · 最多对比 ${MAX_COMPARE} 个料号`;
   $("activeFilters").innerHTML = active
     .map(
       (k) =>
@@ -206,8 +205,6 @@ function initializeControls() {
   selects("customControls", [...fields.keys()].filter(k => k.startsWith("x_")));
   $("displayNote").hidden = !options.get("display")?.has("QSPI") || !options.get("display")?.has("EPD");
   $("jointNote").hidden = !["package", "voltage", "gpioMin"].every(k => filterKeys.includes(k)) || !memoryKeys.length;
-  $("includeUnknown").closest(".unknown-control").hidden = !fields.has("includeUnknown");
-  $("unknownLabel").textContent = labelFor("includeUnknown");
   const search = $("search");
   search.closest(".search").hidden = !fields.has("search");
   if (fields.has("search")) {
@@ -275,20 +272,11 @@ function bindFilterInputs() {
             ),
           );
       }
-      store.state.filters[key] =
-        key === "includeUnknown"
-          ? el.checked
-          : memoryKeys.includes(key)
-            ? String(
-                snapSliderValue(
-                  key,
-                  el.value,
-                  store.state.filters.memoryUnit,
-                ),
-              )
-            : numericKeys.includes(key)
-              ? el.value || "0"
-              : el.value;
+      store.state.filters[key] = memoryKeys.includes(key)
+        ? String(snapSliderValue(key, el.value, store.state.filters.memoryUnit))
+        : numericKeys.includes(key)
+          ? el.value || "0"
+          : el.value;
       render();
     };
     if (peripheralFilterKeys.includes(key))

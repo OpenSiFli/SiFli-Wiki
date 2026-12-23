@@ -149,7 +149,7 @@ function validateCounts(catalog, peripherals, counts, groups) {
     shape(draft,[...Object.keys(old),...items.keys(),...derived],p.name + " 外设数量");
     for (const [key,v] of Object.entries(draft)) {
       assert(v === null || Number.isInteger(v) && v >= 0 && v <= 1024,
-        p.name + " " + key + " 数量须为 0 到 1024 的整数或未录入。");
+        p.name + " " + key + " 数量须为 0 到 1024 的整数。");
       if (derived.has(key)) assert(v === old[key] || v === null,p.name + " " + key + " 数量为自动计算值。");
     }
   }
@@ -158,7 +158,7 @@ function validateCounts(catalog, peripherals, counts, groups) {
 
 function note(changes,field,before,after) {
   if (same(before,after)) return;
-  const display = value => value === undefined ? "—" : value === null ? "未录入" :
+  const display = value => value == null ? "—" :
     typeof value === "boolean" ? (value ? "是" : "否") :
     Array.isArray(value) ? value.join("、") || "无" : String(value) || "（空）";
   changes.push({field,before:display(before),after:display(after)});
@@ -223,9 +223,9 @@ function configure(catalog, op) {
     for (const [key,item] of items) {
       if (derived.has(key)) continue;
       const prev = p.peripheralCounts[key];
-      const next = Object.hasOwn(input,key) ? input[key] : prev ?? null;
-      if (prev !== undefined || next !== null)
-        note(changes,p.name + " · " + item.label + " 数量",prev,next);
+      const next = (Object.hasOwn(input,key) ? input[key] : prev) ?? 0;
+      if (prev !== undefined || next !== 0)
+        note(changes,p.name + " · " + item.label + " 数量",prev ?? 0,next);
       p.peripheralCounts[key] = next;
     }
   }

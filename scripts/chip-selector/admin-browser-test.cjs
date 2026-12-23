@@ -53,6 +53,7 @@ async function exercise(browser,origin) {
   const edit=page.locator("#chip-editor");
   const last=edit.locator(".chip-setting").last();
   await tab("filters");
+  assert.equal(await edit.locator('[data-key="includeUnknown"]').count(),0);
   // Explicitly enable these filters in the disposable catalog to exercise
   // their behavior even when they are disabled on the published site.
   for (const key of ["btVersion","usbRole","i2sMode","i2sTdm"])
@@ -73,6 +74,9 @@ async function exercise(browser,origin) {
   await field(choice,"en").fill("Test parts");
   await choice.locator(".chip-family").first().locator("input").first().check();
   await tab("peripherals");
+  const uart=edit.locator('[data-key="UART"]');
+  await uart.locator("button.edit").click();
+  await field(uart,"57").fill("");
   await page.click("#chip-settings-add");
   await field(last,"key").fill("TESTBUS");
   await field(last,"label").fill("测试总线");
@@ -87,6 +91,8 @@ async function exercise(browser,origin) {
   await tab("series");
   await edit.getByLabel("蓝牙版本",{exact:true}).fill("9.9");
   const busSetting=name=>edit.getByRole("combobox",{name,exact:true});
+  for (const name of ["I²S 时分复用（TDM）","I²C 自动任务（AT）","电子纸专用接口"])
+    assert.deepEqual(await busSetting(name).locator("option").allTextContents(),["支持","不支持"]);
   await busSetting("I²S 时钟角色").selectOption("slave");
   await busSetting("I²S 时分复用（TDM）").selectOption("true");
   await busSetting("I²C 自动任务（AT）").selectOption("false");
@@ -164,6 +170,14 @@ async function exercise(browser,origin) {
   assert.equal(await tool.innerText('[data-count="TESTBUS"] dt'),"Test bus");
   assert.match(await tool.innerText(".family-parameters"),/Four channels/);
   await tool.click("#closeDialog");
+  await tool.click("#reset");
+  await tool.locator('#tableResults tr[data-series="57"] .part-detail').first().click();
+  assert.equal(await tool.innerText('[data-count="UART"] dd'),"0");
+  const uartFact=tool.locator(".interface-facts div").filter({has:tool.getByText("UART",{exact:true})});
+  assert.equal(await uartFact.locator("dd").innerText(),"Not supported");
+  await tool.click("#closeDialog");
+  await tool.fill("#uartMin","1");
+  assert.equal(await tool.locator('#tableResults tr[data-series="57"]').count(),0);
   await tool.click("#reset");
   for(const id of [first.id,"57"]) await tool.locator('#tableResults tr[data-series="'+id+'"] input[data-select]').first().check();
   await tool.click("#compareNow");
