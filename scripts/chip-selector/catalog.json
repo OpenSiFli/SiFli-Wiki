@@ -9,7 +9,7 @@
       "cores": 2,
       "coremark": 984,
       "sramKB": 576,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "3.2–4.7 V",
@@ -176,10 +176,7 @@
         "双模蓝牙",
         "图形加速"
       ],
-      "notes": [
-        "QFN68L 按 44 个 GPIO 统计。",
-        "Δ 为相对 Sleep 的电流增量。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -217,7 +214,7 @@
       "cores": 2,
       "coremark": 984,
       "sramKB": 576,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.8 V / 3.3 V，按料号",
@@ -359,11 +356,7 @@
         "双模蓝牙",
         "图形加速"
       ],
-      "notes": [
-        "请按订购表区分 1.8 V 和 3.3 V 型号。",
-        "Δ 为相对 Sleep 的电流增量。52D 使用 1.8 V 系统供电，模拟、音频和射频供电需单独核对。",
-        "SF32LB52X 系列芯片规格书中的测试电压标注不一致，未沿用锂电版的处理器电流。"
-      ],
+      "notes": [],
       "resources": [
         [
           "硬件设计指南",
@@ -393,7 +386,7 @@
       "cores": 2,
       "coremark": 1158,
       "sramKB": 1312,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
@@ -669,13 +662,7 @@
         "多封装",
         "MIPI / RGB"
       ],
-      "notes": [
-        "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
-        "依据 SF32LB55x 系列用户手册，USB 仅支持设备模式。",
-        "SF32LB55x 系列芯片规格书按型号列出外设。551 / 555 / 557 的 I²C 分别为 3 / 5 / 6，I²S 为 1 / 1 / 2。557 按 71 + 42 个 GPIO 统计。551 的 SDIO 按外设行计，需核对引脚和存储用途。",
-        "551 的 Sigma-Delta ADC 数量未录入。",
-        "SRAM 为 1088 + 224 = 1312 KB，专用 TCM 另有 96 KB，合计 1408 KB。共享 TCM 已在 SRAM 内，未重复计入。CoreMark 为双核公开值 965 + 193。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -706,7 +693,7 @@
       "cores": 2,
       "coremark": 1378,
       "sramKB": 960,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
@@ -903,13 +890,7 @@
         "RGB 显示",
         "CAN"
       ],
-      "notes": [
-        "SPI3/4 按规格书常用接口速率表取 8 MHz。SPI 专章另列 24 MHz，设计时请核对时钟和工作条件。",
-        "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "依据 SF32LB56x 系列芯片规格书，566 子系列的启动 NOR 为 512 KB，使用模组时请核实具体配置。",
-        "QFN68L 按型号指南仅筛选 QSPI，DPI、8080 和 JDI 请选 WBBGA175 并核对引脚。",
-        "CAN1 已由规格书内存映射与中断表确认。GPIO 随 QFN68L 与 WBBGA175 封装变化。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -1163,11 +1144,7 @@
         "三核架构",
         "图形加速"
       ],
-      "notes": [
-        "VCC 系统输入范围为 3.0–4.7 V，开机电压为 3.5 V ±10%。",
-        "Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
-        "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
-      ],
+      "notes": [],
       "resources": [
         [
           "电子纸开发板",
@@ -1421,12 +1398,7 @@
         "三核架构",
         "图形加速"
       ],
-      "notes": [
-        "订购表标称供电 3.3 V，PVDD 工作范围见 SF32LB57X 系列芯片规格书。",
-        "接收峰值电流按产品特性的 BR 条目填写。框图另标 2.0 mA。",
-        "Δ 为相对深睡的电流增量。CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。",
-        "BGA112 的 6 个仅输出引脚不计入 GPIO 数。"
-      ],
+      "notes": [],
       "resources": [
         [
           "SF32LB57X 硬件设计指南",
@@ -1456,7 +1428,7 @@
       "cores": 3,
       "coremark": 2362,
       "sramKB": 3744,
-      "epaper": null,
+      "epaper": false,
       "specs": {
         "电源管理": {
           "供电电压": "1.7–3.6 V",
@@ -1649,11 +1621,7 @@
         "USB HS",
         "MIPI 显示"
       ],
-      "notes": [
-        "单路 HS USB 也支持全速模式，按最高速率计为 1 路 HS USB。",
-        "3.8 V 处理器电流为双电源测试后的换算值，不代表芯片可直接接入 3.8 V。",
-        "GPIO 为 154 个，另有 6 个仅输出 GPO。订购表 MB 后的 ×8 / ×16 表示位宽。分立存储裸片总量不代表单核可连续访问空间。"
-      ],
+      "notes": [],
       "resources": [
         [
           "官方产品页",
@@ -2694,7 +2662,7 @@
           },
           {
             "value": "QSPI-DDR",
-            "label": "QSPI-DDR (SDK)",
+            "label": "QSPI-DDR",
             "en": "",
             "enabled": true
           },
@@ -2778,7 +2746,7 @@
         "key": "includeUnknown",
         "label": "包含参数未录入的料号",
         "en": "Include parts with missing data",
-        "enabled": true,
+        "enabled": false,
         "builtin": true
       },
       {
