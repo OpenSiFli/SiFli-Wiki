@@ -3974,7 +3974,7 @@ window.SIFLI_DATA = {
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
+          "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位",
           "GPIO": "44",
           "UART": "3",
           "I2C": "4",
@@ -4124,6 +4124,8 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": null,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "battery",
       "usbRole": "both",
       "docSection": {
@@ -4206,7 +4208,7 @@ window.SIFLI_DATA = {
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
+          "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位",
           "GPIO": "45",
           "UART": "3",
           "I2C": "4",
@@ -4324,6 +4326,8 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": null,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
@@ -4408,7 +4412,7 @@ window.SIFLI_DATA = {
           "调试接口": "SWD",
           "USB 角色": "仅设备 Device",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "仅主模式，PCM 最高 24 位 · I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
+          "I²S 模式与格式": "仅主模式 · PCM 最高 24 位 · I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
           "GPIO": "49 / 95 / 113",
           "UART": "2 / 5",
           "I2C": "3 / 5 / 6",
@@ -4660,6 +4664,8 @@ window.SIFLI_DATA = {
       "btVersion": "5.2",
       "btMode": "le",
       "i2sMode": "master",
+      "i2sTdm": null,
+      "i2sFormat": "PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "device",
       "i2sRestriction": "I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
@@ -4744,7 +4750,7 @@ window.SIFLI_DATA = {
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位",
+          "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位",
           "GPIO": "120 / 44",
           "UART": "6",
           "I2C": "7",
@@ -4925,6 +4931,8 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": null,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
@@ -4992,7 +5000,7 @@ window.SIFLI_DATA = {
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）",
-          "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位，支持 TDM",
+          "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位 · 支持 TDM",
           "GPIO": "46 / 58",
           "UART": "3",
           "I2C": "4",
@@ -5208,7 +5216,9 @@ window.SIFLI_DATA = {
       ],
       "btVersion": "6.3",
       "btMode": "dual",
-      "i2sMode": "tdm",
+      "i2sMode": "both",
+      "i2sTdm": true,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "battery",
       "usbRole": "both",
       "docSection": {
@@ -5276,7 +5286,7 @@ window.SIFLI_DATA = {
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）",
-          "I²S 模式与格式": "主从模式，全双工，PCM 最高 24 位，支持 TDM",
+          "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位 · 支持 TDM",
           "GPIO": "47 / 58",
           "UART": "3",
           "I2C": "4",
@@ -5484,7 +5494,9 @@ window.SIFLI_DATA = {
       ],
       "btVersion": "6.3",
       "btMode": "dual",
-      "i2sMode": "tdm",
+      "i2sMode": "both",
+      "i2sTdm": true,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
@@ -5568,7 +5580,7 @@ window.SIFLI_DATA = {
           "调试接口": "SWD",
           "USB 角色": "主机 / 设备 Host / Device",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s",
-          "I²S 模式与格式": "仅主模式，PCM 最高 24 位 · I²S1 仅接收，I²S2/3 支持收发",
+          "I²S 模式与格式": "仅主模式 · PCM 最高 24 位 · I²S1 仅接收，I²S2/3 支持收发",
           "GPIO": "154",
           "UART": "6",
           "I2C": "7",
@@ -5745,6 +5757,8 @@ window.SIFLI_DATA = {
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "master",
+      "i2sTdm": null,
+      "i2sFormat": "PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "i2sRestriction": "I²S1 仅接收，I²S2/3 支持收发",
@@ -6353,8 +6367,12 @@ window.SIFLI_DATA = {
         "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。"
       ],
       [
-        "I²C / I²S / PDM",
-        "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。"
+        "I²C / AT",
+        "I²C 用于控制外设，不同地址的器件可共用总线。支持自动任务（AT）的 I²C 主设备可在配置地址、读写方向和长度后，由一次触发完成一次寄存器读写，结束时产生中断或事件。"
+      ],
+      [
+        "I²S / TDM / PDM",
+        "I²S 主设备提供位时钟（BCLK）和帧时钟（LRCK），从设备接收时钟。TDM（时分复用）用一帧中的不同时隙传输多个声道，与时钟角色分开选择。PDM 是独立的麦克风接口。"
       ],
       [
         "CAN / CAN FD",
@@ -6530,20 +6548,36 @@ window.SIFLI_DATA = {
       },
       {
         "key": "i2sMode",
-        "label": "I²S 模式",
-        "en": "I²S mode",
+        "label": "I²S 时钟角色",
+        "en": "I²S clock role",
         "enabled": false,
         "builtin": true,
         "options": [
+          {
+            "value": "master",
+            "label": "支持主模式",
+            "en": "Master mode supported",
+            "enabled": true,
+            "builtin": true
+          },
           {
             "value": "slave",
             "label": "支持从模式",
             "en": "Slave mode supported",
             "enabled": true,
             "builtin": true
-          },
+          }
+        ]
+      },
+      {
+        "key": "i2sTdm",
+        "label": "I²S 时分复用（TDM）",
+        "en": "I²S time-division multiplexing (TDM)",
+        "enabled": false,
+        "builtin": true,
+        "options": [
           {
-            "value": "tdm",
+            "value": "yes",
             "label": "支持 TDM",
             "en": "TDM supported",
             "enabled": true,
@@ -6950,6 +6984,7 @@ window.SIFLI_DATA = {
 function createCatalog(DATA, config, getState) {
   const selectable = config.peripheralGroups.flatMap(g => g.items);
   const peripheralKeys = selectable.map(x => x.key);
+  const familyNames = new Set(DATA.products.map(p => p.name));
   const searchToken = value => value.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, "");
   const searchKeys = new Map();
   for (const {key,label,en} of selectable)
@@ -7048,18 +7083,22 @@ function createCatalog(DATA, config, getState) {
     if (nativeChoice(f, "display")) test("display", supportsDisplay(f.display));
     const query = config.fields.has("search") && f.search?.trim().normalize("NFKC");
     if (query) {
-      // Keep suffix case only when both supply variants exist.
-      const family = /^(?:SF32LB)?(5\d)([xX])$/i.exec(query);
+      // Only registered families reserve a two-digit query. Preserve x/X when both exist.
+      const family = /^(?:SF32LB)?(\d{2})([xX]?)$/i.exec(query);
+      const prefix = family && "SF32LB" + family[1];
+      const lower = family && familyNames.has(prefix + "x");
+      const upper = family && familyNames.has(prefix + "X");
       const q = query.toLowerCase();
       const compact = searchToken(q);
       const peripheralKey = searchKeys.get(compact);
-      if (family) {
-        const suffix = DATA.products.some(x => x.id === family[1] + "X") ? family[2] : "x";
-        test("search", p.name === "SF32LB" + family[1] + suffix);
-      } else if (/^(sf32lb)?5\d$/i.test(query))
-        test("search", p.name.slice(6,8) === query.slice(-2));
+      if (lower || upper)
+        test("search", lower && upper && family[2] ? p.name === prefix + family[2] : p.name.startsWith(prefix));
       else if (/^(mipi|mipi-dsi|jdi|dpi|rgb|8080|dspi|qspi|qspi-ddr|epd)$/i.test(query))
         test("search", supportsDisplay(query.toUpperCase()));
+      else if (compact === "tdm" || compact === "i2stdm")
+        test("search", p.i2sTdm);
+      else if (["i2cat","i2c自动任务","自动任务"].includes(compact))
+        test("search", p.i2cAutoTask ?? null);
       else if (peripheralKey)
         test("search", meetsMinimum(peripheralKey, 1));
       else if (["i3c","canfd","lin","jlink"].includes(compact))
@@ -7115,7 +7154,8 @@ function createCatalog(DATA, config, getState) {
       test("bluetooth", f.bluetooth === "ble" || p.btMode === f.bluetooth);
     if (nativeChoice(f, "btVersion")) test("btVersion", p.btVersion === f.btVersion);
     if (nativeChoice(f, "i2sMode"))
-      test("i2sMode", f.i2sMode === "tdm" ? p.i2sMode === "tdm" : ["both","tdm"].includes(p.i2sMode));
+      test("i2sMode", p.i2sMode === "both" || p.i2sMode === f.i2sMode);
+    if (nativeChoice(f, "i2sTdm")) test("i2sTdm",p.i2sTdm);
     if (nativeChoice(f, "coremark"))
       test("coremark", p.coremark == null ? null : p.coremark >= +f.coremark);
     if (nativeChoice(f, "usbRole"))
@@ -7159,7 +7199,7 @@ function createCatalog(DATA, config, getState) {
         );
         if (!p) return null;
         const part = p.orderingParts.find((x) => x.number === number);
-        return { ...p, part, seriesName: p.name, id: number, name: number };
+        return { ...p, part, seriesId: p.id, seriesName: p.name, id: number, name: number };
       })
       .filter(Boolean);
   }
@@ -7270,6 +7310,9 @@ function createComparison(context) {
         get: (p) => p.coremark == null ? null : String(p.coremark),
       },
       { group: "系列概览", name: "处理器核心数", get: (p) => String(p.cores) },
+      ...context.config.compareSeries.map(item=>({
+        group:"系列概览",key:item.key,name:textFor(item),get:p=>context.config.seriesValue(item,p),
+      })),
       {
         group: "系列概览",
         name: "资料依据",
@@ -7398,6 +7441,15 @@ function createConfig(DATA, i18n) {
   const peripheralGroups = groupsFor("filter");
   const detailGroups = groupsFor("detail");
   const compareCounts = DATA.peripherals.filter(x => x.compare);
+  const seriesFields = DATA.settings.seriesFields ?? [];
+  const detailSeries = seriesFields.filter(item => item.detail);
+  const compareSeries = seriesFields.filter(item => item.compare);
+  function seriesValue(item, p) {
+    const id = p.seriesId ?? p.id;
+    const value = item.values[id];
+    if (!value) return null;
+    return i18n?.language === "en" ? item.valuesEn[id] || translate(value) : value;
+  }
   const countId = x => x.key.toLowerCase() + "Min";
   const quickKeys = peripheralGroups.filter(g => g.quick).flatMap(g => g.items.map(countId));
   const memoryKeys = enabled.map(f => f.key).filter(key => Object.hasOwn(steps, key));
@@ -7455,7 +7507,7 @@ function createConfig(DATA, i18n) {
   }
   return {
     MAX_COMPARE, steps, fields, options, textFor, labelFor, groupLabel,
-    peripheralGroups, detailGroups, compareCounts, detailSpecs, compareSpecs,
+    peripheralGroups, detailGroups, compareCounts, detailSpecs, compareSpecs, detailSeries, compareSeries, seriesValue,
     quickKeys, comparisonGroups, peripheralKeys, memoryKeys, peripheralFilterKeys,
     numericKeys, defaultFilters, filterKeys, allowed, activeKeys,
   };
@@ -7500,6 +7552,9 @@ function createDialogs(context) {
     const part = p.orderingParts.find(x => x.number === number);
     const target = part ? { ...p, part } : p;
     const { textFor, detailSpecs, peripheralKeys } = context.config;
+    const familyRows = context.config.detailSeries.map(item =>
+      `<div><dt>${esc(textFor(item))}</dt><dd>${esc(context.config.seriesValue(item,p) ?? "未录入")}</dd></div>`
+    ).join("");
     const detailGroups = showSection("counts") ? context.config.detailGroups : [];
     const rows = (showSection("specs") ? detailSpecs : [])
       .map(g => g.name === "外设" && !showSection("counts")
@@ -7554,6 +7609,7 @@ function createDialogs(context) {
       `<div class="detail-heading"><h2>${esc(number || p.name)}</h2>${part ? ui.selectedHtml(p,part) : ""}</div>
        <p>${part ? esc([p.name,part.packageDetail,formatters.voltageLabel(part),part.embedded].join(" · ")) : esc(p.summary)}</p>
        <p>依据 ${esc(sourceName(p))}。</p>
+       ${familyRows ? `<h3>系列概览</h3><dl class="interface-facts family-parameters">${familyRows}</dl>` : ""}
        ${detailGroups.filter(g => g.quick).map(counts).join("")}
        ${facts.length ? `<h3>接口模式与速率</h3><dl class="interface-facts">${facts.join("")}</dl>` : ""}
        ${detailGroups.filter(g => !g.quick).map(counts).join("")}
@@ -7836,7 +7892,8 @@ module.exports = {
   "CAN 2.0B · 1 Mbit/s · 不支持 CAN FD": "CAN 2.0B · 1 Mbit/s · no CAN FD",
   "USB FS 为全速（12 Mbit/s），USB HS 为高速（480 Mbit/s）。58x 的一路 HS 兼容 FS，单独要求一路 FS 时也能匹配。FS 和 HS 各填 1 时需要两路独立控制器。详情和对比按最高速率计数。55x 仅支持设备模式。": "USB FS runs at 12 Mbit/s and USB HS at 480 Mbit/s. The single HS controller on the 58x also supports FS, so it meets a request for one FS controller. Entering 1 for both FS and HS requires two separate controllers. Details and comparisons count each controller at its highest speed. The 55x supports device mode only.",
   "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。": "SPI supports master and slave modes and full duplex. Only general SPI controllers count. UART handles asynchronous serial communication. Clock and baud rates follow the datasheet interface rates table.",
-  "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。": "I²C controls peripherals with distinct addresses on a shared bus. I²S carries digital audio. The master supplies the clocks and the slave receives them. PDM is a separate microphone interface.",
+  "I²C 用于控制外设，不同地址的器件可共用总线。支持自动任务（AT）的 I²C 主设备可在配置地址、读写方向和长度后，由一次触发完成一次寄存器读写，结束时产生中断或事件。": "I²C controls peripherals with distinct addresses on a shared bus. In autonomous task (AT) mode, configure the addresses, direction and length. A single trigger lets the I²C controller complete one register read or write and signal an interrupt or event.",
+  "I²S 主设备提供位时钟（BCLK）和帧时钟（LRCK），从设备接收时钟。TDM（时分复用）用一帧中的不同时隙传输多个声道，与时钟角色分开选择。PDM 是独立的麦克风接口。": "The I²S master supplies the bit clock (BCLK) and frame clock (LRCK). The slave receives them. Time-division multiplexing (TDM) carries multiple audio channels in separate slots within a frame. Select it independently of the clock role. PDM is a separate microphone interface.",
   "56x、57x/X 和 58x 的 CAN 支持 2.0B，最高 1 Mbit/s，不支持 CAN FD。当前资料未列独立的 I3C、LIN 控制器。": "The 56x, 57x/X and 58x support CAN 2.0B at up to 1 Mbit/s and exclude CAN FD. The cited documents list no dedicated I3C or LIN controllers.",
   "SD、SDIO 和 eMMC 共用控制器，按控制器计数。": "SD, SDIO and eMMC share controllers. Each controller counts once.",
   "GPIO 按封装列出，不含仅输出的 GPO。SWD 是芯片调试接口，J-Link 是外部调试器。": "GPIO counts are package-specific and exclude output-only GPOs. SWD is the debug interface. J-Link is an external probe.",
@@ -7856,7 +7913,9 @@ module.exports = {
   "蓝牙版本说明": "Bluetooth versions",
   "查看结果": "Show results",
   "选型结果": "Results",
+  "支持主模式": "Master mode supported",
   "支持从模式": "Slave mode supported",
+  "不支持 TDM": "TDM unsupported",
   "支持 TDM": "TDM supported",
   "52 / 57 系列中，x 为锂电供电，X 为稳压供电。": "For the 52 and 57 series, x indicates a Li-ion battery and X a regulated supply.",
   "料号来源": "Part source",
@@ -7866,12 +7925,17 @@ module.exports = {
   "版本与模式": "Version and mode",
   "控制器数量": "Controllers",
   "仅低功耗蓝牙": "BLE only",
-  "I²S 模式": "I²S mode",
+  "I²S 时钟角色": "I²S clock role",
+  "I²S 时分复用（TDM）": "I²S time-division multiplexing (TDM)",
   "I²C 模式与速率": "I²C modes and speed",
   "I²S 模式与格式": "I²S modes and format",
-  "主从模式，全双工，PCM 最高 24 位": "Master and slave, full duplex, up to 24-bit PCM",
-  "主从模式，全双工，PCM 最高 24 位，支持 TDM": "Master and slave, full duplex, up to 24-bit PCM, TDM",
+  "仅主模式": "Master only",
+  "仅从模式": "Slave only",
+  "主从模式": "Master and slave",
+  "全双工": "Full duplex",
+  "PCM 最高 24 位": "Up to 24-bit PCM",
   "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）": "Controller and target, multi-controller, DMA, up to 3.4 Mbit/s, autonomous task mode (AT)",
+  "主从、多主、DMA，最高 3.4 Mbit/s，不支持自动任务模式（AT）": "Controller and target, multi-controller, DMA, up to 3.4 Mbit/s, no autonomous task mode (AT)",
   "稳压筛选按系统电源输入判断，不含锂电池型号。即使工作电压范围覆盖 3.3 V，也要单独核对开机电压和其他电源域。": "Regulated supply filters use the system input voltage and exclude battery variants. Even when the operating range includes 3.3 V, check the startup voltage and other power domains separately.",
   "主从、多主、DMA，最高 3.4 Mbit/s": "Controller and target, multi-controller, DMA, up to 3.4 Mbit/s",
   "双线控制总线，按控制器计": "Two-wire control buses",
@@ -8453,7 +8517,7 @@ function initializeControls() {
   selects("connectControls", ["bluetooth","btVersion","coremark"]);
   selects("packageControls", ["package","voltage"]);
   selects("displayControls", ["display"]);
-  selects("roleControls", ["usbRole","i2sMode"]);
+  selects("roleControls", ["usbRole","i2sMode","i2sTdm"]);
   selects("unitControls", ["memoryUnit"]);
   selects("customControls", [...fields.keys()].filter(k => k.startsWith("x_")));
   $("displayNote").hidden = !options.get("display")?.has("QSPI") || !options.get("display")?.has("EPD");
@@ -9024,6 +9088,9 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
       } else if (allowed[k]?.includes(String(f[k])))
         out.filters[k] = String(f[k]);
     }
+    // Earlier shares encoded a TDM requirement as an I²S clock role.
+    if (f.i2sMode === "tdm" && f.i2sTdm == null && allowed.i2sTdm?.includes("yes"))
+      out.filters.i2sTdm = "yes";
     // Legacy speed is a capability, not an additional controller requirement.
     if (f.usb === "HS" && out.filters.usbhsMin === "0") out.filters.usbhsMin = "1";
     if (f.usb === "FS" && !(+out.filters.usbhsMin > 0)) {
@@ -9175,6 +9242,7 @@ function createTransfers(context) {
         "NOR_Flash_Mbit",
         "PSRAM_Mbit",
         "蓝牙版本",
+        ...config.compareSeries.map(item => textFor(item)),
         ...fields.map(({spec}) => textFor(spec,"name")),
         ...compareCounts.map(x => textFor(x)),
         "合封描述",
@@ -9195,6 +9263,7 @@ function createTransfers(context) {
           x.norFlashMbit,
           x.psramMbit,
           p.btVersion,
+          ...config.compareSeries.map(item => config.seriesValue(item,p)),
           ...fields.map(({group,spec}) => ui.comparisonRaw({...p, part:x}, group, spec.name)),
           ...compareCounts.map(item => peripheral(p, item.key, x)),
           x.embedded,

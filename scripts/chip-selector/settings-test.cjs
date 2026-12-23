@@ -155,6 +155,55 @@ test("Renaming, making private and deleting a part updates membership even for d
   }
 });
 
+test("Family fields round-trip with independent languages, visibility and safe removal", () => {
+  const op = draft(init);
+  const attr = {key:"x_mics",label:"麦克风阵列",en:"Mic array",values:{"57":"四路","58":"双路"},
+    valuesEn:{"57":"Four channels"},detail:true,compare:false};
+  op.settings.seriesFields = [attr];
+  const saved = apply(init,op);
+  assert.equal(saved.zh,init.zh);
+  assert.equal(saved.en,init.en);
+  const cfg = runtime(saved).config;
+  assert.equal(cfg.compareSeries.length,0);
+  assert.equal(cfg.seriesValue(cfg.detailSeries[0],{id:"57"}),"四路");
+  assert.equal(cfg.seriesValue(attr,{id:"52"}),null);
+  const edit = draft(saved);
+  Object.assign(edit.settings.seriesFields[0],{label:"阵列声道数",detail:false,compare:true});
+  edit.settings.seriesFields[0].valuesEn["57"]="Four inputs";
+  const next=apply(saved,edit);
+  assert(next.changes.some(c=>c.before==="Four channels" && c.after==="Four inputs"));
+  const en=createConfig(compile(next.catalog),{language:"en",t:s=>s});
+  assert.equal(en.detailSeries.length,0);
+  assert.equal(en.seriesValue(en.compareSeries[0],{seriesId:"57",id:"part"}),"Four inputs");
+  const remove=draft(next);
+  remove.settings.seriesFields=[];
+  const after=apply(next,remove);
+  assert(!after.html.includes("Four inputs"));
+  assert(after.changes.some(c=>c.before==="四路"));
+  for (const bad of [{label:"蓝牙版本"},{values:{unknown:"value"}},{valuesEn:{"52":"missing"}},
+    {key:"bad"},{detail:"yes"},{values:{"57":"<b>"}}]) {
+    const invalid=draft(init);
+    invalid.settings.seriesFields=[{...attr,...bad}];
+    assert.throws(()=>apply(init,invalid),assert.AssertionError);
+  }
+});
+
+test("A family can configure clock role, TDM, audio format and AT independently", () => {
+  const op=draft(init);
+  op.extra={families:{"57":{i2sMode:"master",i2sTdm:false,i2cAutoTask:null,i2sFormat:"PCM 16-bit"}}};
+  const saved=apply(init,op);
+  const compiled=compile(saved.catalog).products;
+  const io=compiled.find(p=>p.id==="57").specs.外设;
+  assert.match(io["I²S 模式与格式"],/仅主模式.*PCM 16-bit.*不支持 TDM/);
+  assert(!io["I²C 模式与速率"].includes("自动任务"));
+  assert.match(compiled.find(p=>p.id==="57X").specs.外设["I²C 模式与速率"],/支持自动任务/);
+  assert(saved.changes.some(c=>c.field.includes("TDM") && c.after==="不支持"));
+  for(const bad of [{i2sMode:"tdm"},{i2sTdm:"true"},{i2cAutoTask:1}]) {
+    op.extra.families["57"]=bad;
+    assert.throws(()=>apply(init,op),/系列参数/);
+  }
+});
+
 test("Malformed and conflicting drafts fail before bundling", () => {
   assert.throws(() => apply(init,draft(init)),/内容未变化/);
   for (const mutate of [

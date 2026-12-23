@@ -17,10 +17,9 @@ const numbers = (...families) => data.products.filter(p => !families.length || f
   .flatMap(p => p.orderingParts.map(x => x.number)).sort();
 
 // Exercise optional filters independently of the current workbench visibility settings.
-function withOptionalFilters() {
-  const sample = structuredClone(data);
+function withOptionalFilters(sample = structuredClone(data)) {
   for (const filter of sample.settings.filters) {
-    if (["usbRole","i2sMode","btVersion","bluetooth"].includes(filter.key)) {
+    if (["usbRole","i2sMode","i2sTdm","btVersion","bluetooth"].includes(filter.key)) {
       filter.enabled = true;
       for (const option of filter.options) option.enabled = true;
     }
@@ -58,10 +57,78 @@ test("57 supply, storage, interface counts and case-sensitive family suffix", ()
   assert.deepEqual(ids({series:"57", voltage:"3.3"}), []);
   assert.deepEqual(ids({series:"57X", voltage:"lithium"}), []);
   const optional = withOptionalFilters();
-  assert.deepEqual(optional.ids({i2sMode:"tdm", i2cMin:4, i2sMin:2, btVersion:"6.3"}), numbers("57","57X"));
+  assert.deepEqual(optional.ids({i2sTdm:"yes", i2cMin:4, i2sMin:2, btVersion:"6.3"}), numbers("57","57X"));
   assert.deepEqual(optional.ids({btVersion:"5.2", bluetooth:"ble"}), numbers("55"));
   assert.deepEqual(ids({series:"57X", norMin:32, psramMin:16}), ["SF32LB57GVD776"]);
   assert.deepEqual(ids({series:"57X", memoryUnit:"Mbit", norMin:256, psramMin:128}), ["SF32LB57GVD776"]);
+});
+
+test("I²S clock roles and TDM are independent, including legacy shares and unknown capabilities", () => {
+  const optional = withOptionalFilters();
+  const old = optional.store.sanitize({filters:{i2sMode:"tdm"}}).filters;
+  assert.equal(old.i2sMode,"any");
+  assert.equal(old.i2sTdm,"yes");
+  assert.deepEqual(optional.ids(old),numbers("57","57X"));
+  assert.deepEqual(optional.ids({i2sMode:"slave",i2sTdm:"yes"}),numbers("57","57X"));
+  const sample = structuredClone(require("./catalog.json"));
+  const family = sample.products.find(p => p.id === "57");
+  family.i2sMode = "slave";
+  const other = sample.products.find(p => p.id === "57X");
+  other.i2sMode = "master";
+  const missing = sample.products.find(p => p.id === "52");
+  missing.i2sTdm = null;
+  const disabled = sample.products.find(p => p.id === "52X");
+  disabled.i2sTdm = false;
+  sample.settings.filters.find(f => f.key === "includeUnknown").enabled = true;
+  const compiled = compile(sample);
+  const {ids:matches} = withOptionalFilters(compiled);
+  assert.deepEqual(matches({i2sMode:"slave",i2sTdm:"yes"}),numbers("57"));
+  assert.deepEqual(matches({i2sMode:"master",i2sTdm:"yes"}),numbers("57X"));
+  assert.deepEqual(matches({series:"52",i2sTdm:"yes"}),[]);
+  assert.deepEqual(matches({series:"52",i2sTdm:"yes",includeUnknown:true}),numbers("52"));
+  assert.deepEqual(matches({series:"52X",i2sTdm:"yes",includeUnknown:true}),[]);
+  assert.deepEqual(matches({search:"TDM"}),numbers("57","57X"));
+  const details = id => compiled.products.find(p => p.id === id).specs.外设["I²S 模式与格式"];
+  assert.match(details("57"),/仅从模式.*全双工.*支持 TDM/);
+  assert.match(details("57X"),/仅主模式.*全双工.*支持 TDM/);
+  assert.match(details("52X"),/不支持 TDM/);
+  assert.doesNotMatch(details("52"),/不支持 TDM/);
+});
+
+test("I²C automatic tasks distinguish absent data from unsupported hardware", () => {
+  const sample = structuredClone(require("./catalog.json"));
+  const set = (id, value) => {sample.products.find(p=>p.id===id).i2cAutoTask=value;};
+  set("52",null);
+  set("52X",false);
+  const compiled = compile(sample);
+  const details = id => compiled.products.find(p=>p.id===id).specs.外设["I²C 模式与速率"];
+  assert.doesNotMatch(details("52"),/自动任务/);
+  assert.match(details("52X"),/不支持自动任务模式/);
+  for (const id of ["57","57X"]) assert.match(details(id),/，支持自动任务模式/);
+  const {ids:matches} = withOptionalFilters(compiled);
+  assert.deepEqual(matches({search:"I²C AT",series:"52X"}),[]);
+  assert.deepEqual(matches({search:"自动任务",series:"57X"}),numbers("57X"));
+});
+
+test("Two-digit family search handles a new x or X variant and leaves unrelated numbers searchable", () => {
+  const sample = structuredClone(data);
+  const variant = (id, family) => {
+    const p = sample.products.find(p=>p.id===id);
+    p.name = "SF32LB" + family;
+    p.id = family.replace(/x$/,"");
+    p.tags.push("98");
+  };
+  variant("52","61x");
+  variant("52X","61X");
+  variant("55","62X");
+  variant("56","63x");
+  const {ids:matches} = withOptionalFilters(sample);
+  for (const search of ["61","SF32LB61"]) assert.deepEqual(matches({search}),numbers("52","52X"));
+  assert.deepEqual(matches({search:"61X"}),numbers("52X"));
+  assert.deepEqual(matches({search:"sf32lb61x"}),numbers("52"));
+  assert.deepEqual(matches({search:"62x"}),numbers("55"));
+  assert.deepEqual(matches({search:"63X"}),numbers("56"));
+  assert(matches({search:"98"}).includes(numbers("56")[0]));
 });
 
 test("Use exact 55x parts and 56x packages instead of family maximums", () => {

@@ -4,6 +4,7 @@ const assert = require("node:assert/strict");
 const {isDeepStrictEqual: equal} = require("node:util");
 const {bundle} = require("./build.cjs");
 const {configure, syncPartReferences, syncChoices} = require("./settings.cjs");
+const {changeSeries} = require("./series.cjs");
 const {boot, slotLabel, updateGuide, verifyGuide} = require("./guides.cjs");
 const integer = n => Number.isSafeInteger(n) && n >= 0;
 const positive = n => Number.isFinite(n) && n > 0;
@@ -14,7 +15,7 @@ const serialize = data => JSON.stringify(data,null,2) + "\n";
 function readPart(p, input, before) {
   assert(record(input) && typeof input.number === "string", "请填写料号。");
   const number = input.number.trim().toUpperCase();
-  assert(/^SF32LB5\d[A-Z0-9]{4,14}$/.test(number) && number.startsWith(p.name.slice(0,8)),
+  assert(/^SF32LB\d{2}[A-Z0-9]{4,14}$/.test(number) && number.startsWith(p.name.slice(0,8)),
     "请填写所属系列的完整 SF32LB 料号。");
   if (["52","52X","57","57X"].includes(p.id))
     assert(/[A-Z]/.test(number[8]) === p.id.endsWith("X"), "供电系列与子型号不符，锂电池用数字，稳压供电用字母。");
@@ -135,8 +136,10 @@ function changePart(catalog, hidden, zh, en, op) {
   if (oldPart || newPart) {
     syncPartReferences(catalog,oldPart,newPart,changes);
     syncChoices(catalog,changes);
-    zh = updateGuide(zh,false,oldPart,newPart);
-    en = updateGuide(en,true,oldPart,newPart);
+    if (!p.selectorOnly) {
+      zh = updateGuide(zh,false,oldPart,newPart);
+      en = updateGuide(en,true,oldPart,newPart);
+    }
   }
   const verb = {edit:"修改",add:"新增",delete:"删除"}[op.action];
   const summary = verb + " " + (after ?? before).number + " · " +
@@ -149,9 +152,11 @@ function plan({catalog, private: hidden, zh, en, operation:op}) {
   for (const [key,parts] of Object.entries(hidden))
     assert(catalog.products.some(f => f.id === key) && Array.isArray(parts) && parts.every(x => x.wiki === true),
       "内部数据格式错误。");
-  const result = op.action === "configure"
-    ? {...configure(catalog,op),zh,en,publicChange:true}
-    : changePart(catalog,hidden,zh,en,op);
+  let result;
+  if (op.action === "configure") result = {...configure(catalog,op),zh,en,publicChange:true};
+  else if (op.action === "addSeries" || op.action === "deleteSeries")
+    result = changeSeries(catalog,hidden,zh,en,op,readPart,changesFor);
+  else result = changePart(catalog,hidden,zh,en,op);
   ({zh,en} = result);
   if (result.publicChange) catalog.date = new Intl.DateTimeFormat("sv-SE").format(new Date());
   verifyGuide(zh,catalog,false,hidden);

@@ -34,6 +34,9 @@ function createDialogs(context) {
     const part = p.orderingParts.find(x => x.number === number);
     const target = part ? { ...p, part } : p;
     const { textFor, detailSpecs, peripheralKeys } = context.config;
+    const familyRows = context.config.detailSeries.map(item =>
+      `<div><dt>${esc(textFor(item))}</dt><dd>${esc(context.config.seriesValue(item,p) ?? "未录入")}</dd></div>`
+    ).join("");
     const detailGroups = showSection("counts") ? context.config.detailGroups : [];
     const rows = (showSection("specs") ? detailSpecs : [])
       .map(g => g.name === "外设" && !showSection("counts")
@@ -88,6 +91,7 @@ function createDialogs(context) {
       `<div class="detail-heading"><h2>${esc(number || p.name)}</h2>${part ? ui.selectedHtml(p,part) : ""}</div>
        <p>${part ? esc([p.name,part.packageDetail,formatters.voltageLabel(part),part.embedded].join(" · ")) : esc(p.summary)}</p>
        <p>依据 ${esc(sourceName(p))}。</p>
+       ${familyRows ? `<h3>系列概览</h3><dl class="interface-facts family-parameters">${familyRows}</dl>` : ""}
        ${detailGroups.filter(g => g.quick).map(counts).join("")}
        ${facts.length ? `<h3>接口模式与速率</h3><dl class="interface-facts">${facts.join("")}</dl>` : ""}
        ${detailGroups.filter(g => !g.quick).map(counts).join("")}

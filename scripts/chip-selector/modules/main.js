@@ -201,7 +201,7 @@ function initializeControls() {
   selects("connectControls", ["bluetooth","btVersion","coremark"]);
   selects("packageControls", ["package","voltage"]);
   selects("displayControls", ["display"]);
-  selects("roleControls", ["usbRole","i2sMode"]);
+  selects("roleControls", ["usbRole","i2sMode","i2sTdm"]);
   selects("unitControls", ["memoryUnit"]);
   selects("customControls", [...fields.keys()].filter(k => k.startsWith("x_")));
   $("displayNote").hidden = !options.get("display")?.has("QSPI") || !options.get("display")?.has("EPD");

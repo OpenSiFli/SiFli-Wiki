@@ -37,11 +37,7 @@ function compile(input = JSON.parse(read("catalog.json"))) {
   for (const f of data.settings.filters) if (f.options) f.options=f.options.filter(o=>!o.removed);
   const index = data.sources.find(s => s.id === "index");
   const parts = new Set(), packages = new Set(), families = new Set();
-  const roles = {
-    master: "仅主模式，PCM 最高 24 位",
-    both: "主从模式，全双工，PCM 最高 24 位",
-    tdm: "主从模式，全双工，PCM 最高 24 位，支持 TDM",
-  };
+  const roles = {master: "仅主模式", slave: "仅从模式", both: "主从模式"};
   for (const p of data.products) {
     assert(/^\w+$/.test(p.id) && !families.has(p.id), p.id);
     families.add(p.id);
@@ -82,11 +78,13 @@ function compile(input = JSON.parse(read("catalog.json"))) {
     for (const [key,name] of [["psramMbit","合封PSRAM容量"], ["norFlashMbit","合封Flash容量"]])
       specs.存储[name] = distinct(key).sort((a,b) => a-b).join(" / ") + " Mbit，按料号";
     assert(p.btMode === "le" || p.btMode === "dual");
-    assert(roles[p.i2sMode]);
+    assert(Object.hasOwn(roles,p.i2sMode) && [true,false,null].includes(p.i2sTdm),p.id + " I²S");
     specs.蓝牙.协议 = (p.btMode === "le" ? "BLE " : "双模蓝牙 ") + p.btVersion;
     specs.蓝牙.蓝牙模式 = p.btMode === "le" ? "仅低功耗蓝牙" : "BR/EDR + BLE · LE Audio";
-    specs.外设["I²C 模式与速率"] = "主从、多主、DMA，最高 3.4 Mbit/s" + (p.i2cAutoTask ? "，支持自动任务模式（AT）" : "");
-    specs.外设["I²S 模式与格式"] = [roles[p.i2sMode], p.i2sRestriction].filter(Boolean).join(" · ");
+    const at = p.i2cAutoTask == null ? "" : p.i2cAutoTask ? "，支持自动任务模式（AT）" : "，不支持自动任务模式（AT）";
+    specs.外设["I²C 模式与速率"] = "主从、多主、DMA，最高 3.4 Mbit/s" + at;
+    const tdm = p.i2sTdm == null ? "" : p.i2sTdm ? "支持 TDM" : "不支持 TDM";
+    specs.外设["I²S 模式与格式"] = [roles[p.i2sMode],p.i2sFormat,tdm,p.i2sRestriction].filter(Boolean).join(" · ");
     for (const { name } of data.categories.find(g => g.name === "外设").specs) {
       if (name in specs.外设) continue;
       if (!Object.hasOwn(p.peripheralCounts,name)) continue;

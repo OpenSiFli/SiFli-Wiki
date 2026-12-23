@@ -81,6 +81,9 @@ function createComparison(context) {
         get: (p) => p.coremark == null ? null : String(p.coremark),
       },
       { group: "系列概览", name: "处理器核心数", get: (p) => String(p.cores) },
+      ...context.config.compareSeries.map(item=>({
+        group:"系列概览",key:item.key,name:textFor(item),get:p=>context.config.seriesValue(item,p),
+      })),
       {
         group: "系列概览",
         name: "资料依据",

@@ -79,7 +79,7 @@ async function exercise(browser, lang) {
   const peripheralIds = data.peripherals.filter(x=>x.filter).map(x=>x.key.toLowerCase()+"Min");
   const inputs = await page.locator(".filters input[type=number]").evaluateAll(els=>els.map(el=>el.id));
   assert.deepEqual(inputs.sort(),peripheralIds.sort());
-  for (const key of ["usbRole","i2sMode","btVersion","bluetooth"])
+  for (const key of ["usbRole","i2sMode","i2sTdm","btVersion","bluetooth"])
     assert.equal(await page.locator("#"+key).count(),Number(enabled(key)),key);
   await page.click('[data-help="buses"]');
   assert.match(await page.innerText("#dialogContent"), /CAN FD/);

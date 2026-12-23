@@ -8,7 +8,9 @@ Wiki 左侧导航的[中文工具页](../../source/zh_CN/silicon/chip-selector.m
 
 双击仓库根目录的 `启动Wiki管理.bat`，选择顶部的「芯片选型管理」。新增和复制默认仅在本机工作台保存。核对现行规格书订购表后，选择「公开 · 规格书订购表」并预览变更。确认保存会更新公开目录、单文件工具及两份指南中受影响的型号列。只有工作台数据发生变化时，公开文件保持原样。保存不会提交或发布。
 
-`manage.cjs` 在内存中生成预览。`settings.cjs` 校验筛选条件、料号匹配、外设分组和数量，`extra.cjs` 校验系列、扩展参数、展示与资料设置。`guides.cjs` 核对两种语言的表格。[工作台操作说明](../../AI-Doc/WikiAdmin/使用说明.md)列出了各配置页的用途。私有料号和备份保留在本机，公开构建只读取本目录的源文件。
+`manage.cjs` 在内存中生成预览。`settings.cjs` 校验筛选条件、料号匹配、自定义系列参数、外设分组和数量，`extra.cjs` 校验系列、扩展参数、展示与资料设置。`series.cjs` 负责整个系列的新增与移除，保留中英文历史指南。`guides.cjs` 继续核对关联系列的表格。[工作台操作说明](../../AI-Doc/WikiAdmin/使用说明.md)列出了各配置页的用途。私有料号和备份保留在本机，公开构建只读取本目录的源文件。
+
+系列的 `i2sMode` 记录时钟角色，`i2sTdm` 记录时分复用能力，`i2sFormat` 记录收发和位宽。`i2cAutoTask` 表示 I²C 自动任务。TDM 和 AT 的支持状态使用 true、false 或未录入。57 系列用户手册的 I²C「自动任务」和 I²S「功能描述」分别说明一次读写和时钟来源，两种供电版本的规格书在 I²S 主要特性中单列 TDM。
 
 ## 手工维护系列与资料
 
@@ -20,9 +22,10 @@ Wiki 左侧导航的[中文工具页](../../source/zh_CN/silicon/chip-selector.m
 ```sh
 node scripts/chip-selector/build.cjs
 node scripts/chip-selector/build.cjs --check
-node --test scripts/chip-selector/catalog-test.cjs scripts/chip-selector/manage-test.cjs scripts/chip-selector/settings-test.cjs
+node --test scripts/chip-selector/catalog-test.cjs scripts/chip-selector/manage-test.cjs scripts/chip-selector/settings-test.cjs scripts/chip-selector/series-test.cjs
 node scripts/chip-selector/browser-test.cjs
 node scripts/chip-selector/admin-browser-test.cjs
+node scripts/chip-selector/series-browser-test.cjs
 ```
 
 ## 资料核对

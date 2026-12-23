@@ -18,6 +18,15 @@ function createConfig(DATA, i18n) {
   const peripheralGroups = groupsFor("filter");
   const detailGroups = groupsFor("detail");
   const compareCounts = DATA.peripherals.filter(x => x.compare);
+  const seriesFields = DATA.settings.seriesFields ?? [];
+  const detailSeries = seriesFields.filter(item => item.detail);
+  const compareSeries = seriesFields.filter(item => item.compare);
+  function seriesValue(item, p) {
+    const id = p.seriesId ?? p.id;
+    const value = item.values[id];
+    if (!value) return null;
+    return i18n?.language === "en" ? item.valuesEn[id] || translate(value) : value;
+  }
   const countId = x => x.key.toLowerCase() + "Min";
   const quickKeys = peripheralGroups.filter(g => g.quick).flatMap(g => g.items.map(countId));
   const memoryKeys = enabled.map(f => f.key).filter(key => Object.hasOwn(steps, key));
@@ -75,7 +84,7 @@ function createConfig(DATA, i18n) {
   }
   return {
     MAX_COMPARE, steps, fields, options, textFor, labelFor, groupLabel,
-    peripheralGroups, detailGroups, compareCounts, detailSpecs, compareSpecs,
+    peripheralGroups, detailGroups, compareCounts, detailSpecs, compareSpecs, detailSeries, compareSeries, seriesValue,
     quickKeys, comparisonGroups, peripheralKeys, memoryKeys, peripheralFilterKeys,
     numericKeys, defaultFilters, filterKeys, allowed, activeKeys,
   };

@@ -3,6 +3,7 @@
 function createCatalog(DATA, config, getState) {
   const selectable = config.peripheralGroups.flatMap(g => g.items);
   const peripheralKeys = selectable.map(x => x.key);
+  const familyNames = new Set(DATA.products.map(p => p.name));
   const searchToken = value => value.normalize("NFKC").toLowerCase().replace(/[\s_-]/g, "");
   const searchKeys = new Map();
   for (const {key,label,en} of selectable)
@@ -101,18 +102,22 @@ function createCatalog(DATA, config, getState) {
     if (nativeChoice(f, "display")) test("display", supportsDisplay(f.display));
     const query = config.fields.has("search") && f.search?.trim().normalize("NFKC");
     if (query) {
-      // Keep suffix case only when both supply variants exist.
-      const family = /^(?:SF32LB)?(5\d)([xX])$/i.exec(query);
+      // Only registered families reserve a two-digit query. Preserve x/X when both exist.
+      const family = /^(?:SF32LB)?(\d{2})([xX]?)$/i.exec(query);
+      const prefix = family && "SF32LB" + family[1];
+      const lower = family && familyNames.has(prefix + "x");
+      const upper = family && familyNames.has(prefix + "X");
       const q = query.toLowerCase();
       const compact = searchToken(q);
       const peripheralKey = searchKeys.get(compact);
-      if (family) {
-        const suffix = DATA.products.some(x => x.id === family[1] + "X") ? family[2] : "x";
-        test("search", p.name === "SF32LB" + family[1] + suffix);
-      } else if (/^(sf32lb)?5\d$/i.test(query))
-        test("search", p.name.slice(6,8) === query.slice(-2));
+      if (lower || upper)
+        test("search", lower && upper && family[2] ? p.name === prefix + family[2] : p.name.startsWith(prefix));
       else if (/^(mipi|mipi-dsi|jdi|dpi|rgb|8080|dspi|qspi|qspi-ddr|epd)$/i.test(query))
         test("search", supportsDisplay(query.toUpperCase()));
+      else if (compact === "tdm" || compact === "i2stdm")
+        test("search", p.i2sTdm);
+      else if (["i2cat","i2c自动任务","自动任务"].includes(compact))
+        test("search", p.i2cAutoTask ?? null);
       else if (peripheralKey)
         test("search", meetsMinimum(peripheralKey, 1));
       else if (["i3c","canfd","lin","jlink"].includes(compact))
@@ -168,7 +173,8 @@ function createCatalog(DATA, config, getState) {
       test("bluetooth", f.bluetooth === "ble" || p.btMode === f.bluetooth);
     if (nativeChoice(f, "btVersion")) test("btVersion", p.btVersion === f.btVersion);
     if (nativeChoice(f, "i2sMode"))
-      test("i2sMode", f.i2sMode === "tdm" ? p.i2sMode === "tdm" : ["both","tdm"].includes(p.i2sMode));
+      test("i2sMode", p.i2sMode === "both" || p.i2sMode === f.i2sMode);
+    if (nativeChoice(f, "i2sTdm")) test("i2sTdm",p.i2sTdm);
     if (nativeChoice(f, "coremark"))
       test("coremark", p.coremark == null ? null : p.coremark >= +f.coremark);
     if (nativeChoice(f, "usbRole"))
@@ -212,7 +218,7 @@ function createCatalog(DATA, config, getState) {
         );
         if (!p) return null;
         const part = p.orderingParts.find((x) => x.number === number);
-        return { ...p, part, seriesName: p.name, id: number, name: number };
+        return { ...p, part, seriesId: p.id, seriesName: p.name, id: number, name: number };
       })
       .filter(Boolean);
   }

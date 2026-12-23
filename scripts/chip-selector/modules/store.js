@@ -51,6 +51,9 @@ function createStore(DATA, config, catalog, environment, sharePayload) {
       } else if (allowed[k]?.includes(String(f[k])))
         out.filters[k] = String(f[k]);
     }
+    // Earlier shares encoded a TDM requirement as an I²S clock role.
+    if (f.i2sMode === "tdm" && f.i2sTdm == null && allowed.i2sTdm?.includes("yes"))
+      out.filters.i2sTdm = "yes";
     // Legacy speed is a capability, not an additional controller requirement.
     if (f.usb === "HS" && out.filters.usbhsMin === "0") out.filters.usbhsMin = "1";
     if (f.usb === "FS" && !(+out.filters.usbhsMin > 0)) {

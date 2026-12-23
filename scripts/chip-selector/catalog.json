@@ -198,6 +198,8 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": null,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "battery",
       "usbRole": "both",
       "docSection": {
@@ -370,6 +372,8 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": null,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
@@ -676,6 +680,8 @@
       "btVersion": "5.2",
       "btMode": "le",
       "i2sMode": "master",
+      "i2sTdm": null,
+      "i2sFormat": "PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "device",
       "i2sRestriction": "I²S1 仅接收，I²S2 支持收发，需核对具体型号引出",
@@ -912,6 +918,8 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "both",
+      "i2sTdm": null,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
@@ -1165,7 +1173,9 @@
       ],
       "btVersion": "6.3",
       "btMode": "dual",
-      "i2sMode": "tdm",
+      "i2sMode": "both",
+      "i2sTdm": true,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "battery",
       "usbRole": "both",
       "docSection": {
@@ -1411,7 +1421,9 @@
       ],
       "btVersion": "6.3",
       "btMode": "dual",
-      "i2sMode": "tdm",
+      "i2sMode": "both",
+      "i2sTdm": true,
+      "i2sFormat": "全双工，PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "docSection": {
@@ -1643,6 +1655,8 @@
       "btVersion": "6.3",
       "btMode": "dual",
       "i2sMode": "master",
+      "i2sTdm": null,
+      "i2sFormat": "PCM 最高 24 位",
       "supplyType": "regulated",
       "usbRole": "both",
       "i2sRestriction": "I²S1 仅接收，I²S2/3 支持收发",
@@ -2247,8 +2261,12 @@
         "SPI 支持主从模式和全双工，按通用控制器统计。UART 用于异步串行通信。时钟和波特率按规格书常用接口速率表列出。"
       ],
       [
-        "I²C / I²S / PDM",
-        "I²C 用于控制外设，不同地址的器件可共用总线。I²S 传输数字音频，主设备提供时钟，从设备接收时钟。PDM 是独立的麦克风接口。"
+        "I²C / AT",
+        "I²C 用于控制外设，不同地址的器件可共用总线。支持自动任务（AT）的 I²C 主设备可在配置地址、读写方向和长度后，由一次触发完成一次寄存器读写，结束时产生中断或事件。"
+      ],
+      [
+        "I²S / TDM / PDM",
+        "I²S 主设备提供位时钟（BCLK）和帧时钟（LRCK），从设备接收时钟。TDM（时分复用）用一帧中的不同时隙传输多个声道，与时钟角色分开选择。PDM 是独立的麦克风接口。"
       ],
       [
         "CAN / CAN FD",
@@ -2424,20 +2442,36 @@
       },
       {
         "key": "i2sMode",
-        "label": "I²S 模式",
-        "en": "I²S mode",
+        "label": "I²S 时钟角色",
+        "en": "I²S clock role",
         "enabled": false,
         "builtin": true,
         "options": [
+          {
+            "value": "master",
+            "label": "支持主模式",
+            "en": "Master mode supported",
+            "enabled": true,
+            "builtin": true
+          },
           {
             "value": "slave",
             "label": "支持从模式",
             "en": "Slave mode supported",
             "enabled": true,
             "builtin": true
-          },
+          }
+        ]
+      },
+      {
+        "key": "i2sTdm",
+        "label": "I²S 时分复用（TDM）",
+        "en": "I²S time-division multiplexing (TDM)",
+        "enabled": false,
+        "builtin": true,
+        "options": [
           {
-            "value": "tdm",
+            "value": "yes",
             "label": "支持 TDM",
             "en": "TDM supported",
             "enabled": true,

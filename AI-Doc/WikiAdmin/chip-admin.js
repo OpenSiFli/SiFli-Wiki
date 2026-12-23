@@ -3,14 +3,15 @@
   const ui = id => document.getElementById("chip-" + id);
   const dialog = ui("manager"), editor = ui("editor"), submit = ui("submit");
   const series = ui("series"), query = ui("query");
-  const titles = {add:"新增料号", edit:"编辑料号", delete:"删除料号", restore:"恢复备份"};
+  const titles = {add:"新增料号", edit:"编辑料号", delete:"删除料号", restore:"恢复备份",
+    addSeries:"新增芯片系列", deleteSeries:"删除芯片系列"};
   const extensions = window.chipSettingsExtensions || [];
   for (const {key,label} of extensions) {
     const tab = button(label);
     tab.dataset.view = key;
     ui("nav").append(tab);
   }
-  let settings;
+  let settings, returnSeries;
   let state, action, readOperation, plan, busy = false, listTop = 0, dirty = false;
 
   function message(text = "", status = "") {
@@ -28,12 +29,13 @@
       tab.disabled = busy || !state;
       tab.setAttribute("aria-pressed", String(tab.dataset.view === (settings?.view ?? "parts")));
     }
-    ui("back").textContent = plan ? "返回修改" : action ? "返回列表" : "关闭";
+    ui("back").textContent = plan ? "返回修改" : returnSeries ? "返回系列参数" : action ? "返回列表" : "关闭";
     submit.hidden = !action;
     submit.disabled = busy || !readOperation || !!plan && !plan.fingerprint || !!settings && !dirty;
-    submit.textContent = plan ? (action === "restore" ? "确认恢复" : action === "delete" ? "备份并删除" : "备份并保存") :
-      action === "restore" ? "预览恢复" : action === "delete" ? "预览删除" : "预览修改";
-    submit.classList.toggle("chip-danger", action === "delete");
+    const deleting = action === "delete" || action === "deleteSeries";
+    submit.textContent = plan ? (action === "restore" ? "确认恢复" : deleting ? "备份并删除" : "备份并保存") :
+      action === "restore" ? "预览恢复" : deleting ? "预览删除" : "预览修改";
+    submit.classList.toggle("chip-danger", deleting);
     ui("title").textContent = plan ? "核对变更" : titles[action] || "芯片选型管理";
     ui("list").hidden = !!action;
     editor.hidden = !action || !!plan;
@@ -51,7 +53,7 @@
   }
 
   function reset() {
-    action = readOperation = plan = settings = null;
+    action = readOperation = plan = settings = returnSeries = null;
     dirty = false;
     editor.replaceChildren();
     ui("preview").replaceChildren();
@@ -164,22 +166,22 @@
     return calculate;
   }
 
-  function partFields(box, product, part) {
+  function partFields(box, product, part, newSeries) {
     box.replaceChildren();
     const basic = node("div", "", "chip-grid");
     const requiredNumber = {numeric:true}, decimal = {numeric:true,decimal:true};
     const number = field(basic, "number", "完整料号", action === "edit" ? part.number : "", {hint:"SF32LB…"});
-    const source = field(basic, "source", "展示范围", action === "add" || part.wiki ? "wiki" : "ds",
-      {items:[["wiki","仅工作台"], ["ds","公开 · 规格书订购表"]]});
+    const source = field(basic, "source", "展示范围", newSeries ? "" : action === "add" || part.wiki ? "wiki" : "ds",
+      {items:[newSeries ? ["","请确认已核对订购表"] : ["wiki","仅工作台"], ["ds","公开 · 规格书订购表"]]});
     const pkg = field(basic, "package", "封装", part?.package, {hint:"例如 QFN68"});
     const size = field(basic, "dimensions", "长 × 宽 × 厚 (mm)", part?.packageDimensionsMM, {hint:"7×7×0.9"});
     const pitch = field(basic, "pitch", "引脚间距 (mm)", part?.packagePitchMM, decimal);
     const gpio = field(basic, "gpio", "GPIO 总数", part?.gpio, requiredNumber);
     const gpo = field(basic, "gpo", "GPO 仅输出", part?.gpo, {numeric:true, optional:true, hint:"可留空"});
-    let hp, io;
-    if (["55","56"].includes(product.id)) {
+    let hp, lp, io;
+    if (newSeries || ["55","56"].includes(product.id)) {
       hp = field(basic, "hcpuGpio", "HCPU GPIO", part?.hcpuGpio, requiredNumber);
-      const lp = node("p");
+      lp = node("p");
       const compute = () => {
         hp.max = gpio.value;
         lp.textContent = "LCPU GPIO　" + (gpio.value && hp.value ? Number(gpio.value) - Number(hp.value) : "—");
@@ -192,16 +194,28 @@
     const max = field(basic, "vmax", "最高供电 (V)", part?.voltage?.[1], decimal);
     min.oninput = () => { max.min = min.value; };
     min.oninput();
-    if (["52","52X"].includes(product.id)) {
+    if (newSeries || ["52","52X"].includes(product.id)) {
       io = field(basic, "ioVoltage", "I/O 电压 (V)", part?.ioVoltage || "",
         {items:[["","请选择"],["1.8 / 3.3","1.8 / 3.3"],["3.3","3.3"]]});
+    }
+    if (newSeries) {
+      // Special fields depend on the target family, not the selected template.
+      function syncFamily() {
+        const id = seriesId(newSeries.value);
+        lp.hidden = hp.parentElement.hidden = hp.disabled = !["55","56"].includes(id);
+        io.parentElement.hidden = io.disabled = !["52","52X"].includes(id);
+        number.placeholder = /^\d{2}X?$/.test(id) ? "SF32LB" + id.slice(0,2) + "…" : "SF32LB…";
+      }
+      newSeries.addEventListener("input", syncFamily);
+      syncFamily();
     }
     const info = node("details", "", "change");
     info.append(node("summary", product.name + " 系列参数（只读）· 蓝牙 " + product.btVersion + " · USB " + product.usb));
     for (const [section, values] of Object.entries(product.specs || {})) {
       info.append(node("h3",section), node("p",Object.entries(values).map(([k,v]) => k + " " + v).join("　·　")));
     }
-    box.append(info, node("p","只有已列入规格书订购表的料号才可公开。补充料号仅在工作台可见。", "before"), basic);
+    box.append(info, node("p",newSeries ? "首个料号须已列入规格书订购表。请核对后选择公开。" :
+      "只有已列入规格书订购表的料号才可公开。补充料号仅在工作台可见。", "before"), basic);
     const readSlots = slotFields(box, product, part);
     const overrides = node("div", "", "chip-grid");
     box.append(node("h3", "外设数量"), node("p", "留空继承系列值，填 0 表示没有，填 ? 表示未录入。USB 数量和速率由系列决定。"), overrides);
@@ -222,8 +236,9 @@
         packageDimensionsMM:size.value.trim().replace(/\s*[xX*×]\s*/g, "×"), packagePitchMM:Number(pitch.value),
         gpio:Number(gpio.value), gpo:gpo.value ? Number(gpo.value) : null,
         voltage:[Number(min.value), Number(max.value)], slots:readSlots()};
-      if (hp) result.hcpuGpio = Number(hp.value);
-      if (io) result.ioVoltage = io.value;
+      if (hp && !hp.disabled) result.hcpuGpio = Number(hp.value);
+      if (io && !io.disabled) result.ioVoltage = io.value;
+      if (newSeries && source.value !== "ds") throw Error("请核对首个料号并选择公开。");
       if (source.value === "wiki") result.wiki = true;
       else delete result.wiki;
       for (const [key,input] of Object.entries(notes)) {
@@ -238,6 +253,57 @@
       else delete result.peripheralCounts;
       return result;
     };
+  }
+
+  // An uppercase suffix is significant (e.g. 57x and 57X).
+  const seriesId = value => value.trim().replace(/^SF32LB/i,"").replace(/x$/,"");
+
+  function addSeries(template) {
+    editor.append(node("p","模板为 " + template.name + "。将沿用核心、协议、存储接口、外设默认数量和扩展规格。请先核对这些参数。料号、标签、备注和开发资源需另行填写。","warning"));
+    const basic = node("div","","chip-grid");
+    const id = field(basic,"series-id","新系列编号或全称","",{hint:"例如 59、59X 或 SF32LB59x"});
+    const label = field(basic,"series-label","系列定位","");
+    const name = node("p","例如编号 59 对应 SF32LB59x，59X 对应 SF32LB59X。");
+    id.oninput = () => {
+      const key = seriesId(id.value);
+      const valid = /^\d{2}X?$/.test(key);
+      const error = !valid ? "请输入两位数字，可带 x 或 X 后缀。" :
+        state.products.some(p => p.id === key) ? "该系列已存在，请更换编号。" : "";
+      id.setCustomValidity(error);
+      name.textContent = error || "新系列名称　SF32LB" + key + (key.endsWith("X") ? "" : "x");
+    };
+    editor.append(basic,name);
+    const summary = field(editor,"series-summary","系列简介","");
+    const docs = node("div","","chip-grid");
+    const zh = field(docs,"series-zh","中文章节标识","",{hint:"中文链接 # 后的内容"});
+    const en = field(docs,"series-en","英文章节标识","",{hint:"英文链接 # 后的内容"});
+    const parts = node("div","","boards");
+    editor.append(node("p","填写产品资料汇总页中对应的章节标识。新增系列只更新选型工具，中英文型号指南保持原样。"),
+      docs,node("h3","首个公开料号"),parts);
+    const read = partFields(parts, template, null, id);
+    return () => ({
+      action:"addSeries", revision:state.revision, template:template.id, series:seriesId(id.value),
+      family:{label:label.value.trim(), summary:summary.value.trim(), docSection:{zh:zh.value.trim(),en:en.value.trim()}},
+      part:{...read(), wiki:false},
+    });
+  }
+
+  function deleteSeries(product) {
+    editor.append(node("h3",product.name + " · " + product.orderingParts.length + " 个公开料号"),
+      node("p",product.orderingParts.map(p => p.number).join("、"),"before"),
+      node("p","将从选型工具移除整个系列及以上料号，并清理关联筛选和参数。中英文型号指南保持原样。确认后会先备份再删除。","warning"));
+    const name = field(editor,"confirm-series","输入完整系列名以确认删除（区分 x 和 X）","",{hint:product.name});
+    name.oninput = () => name.setCustomValidity(name.value.trim() === product.name ? "" : "请准确输入 " + product.name);
+    return () => ({action:"deleteSeries", revision:state.revision, series:product.id, confirmName:name.value.trim()});
+  }
+
+  function showSeries(id) {
+    configure("series");
+    const select = ui("family-edit");
+    if (select && state.products.some(p => p.id === id)) {
+      select.value = id;
+      select.dispatchEvent(new Event("change"));
+    }
   }
 
   function edit(kind, product, part) {
@@ -366,6 +432,25 @@
   ui("scope").onchange = series.onchange = query.oninput = renderList;
   ui("add").onclick = () => edit("add", state.products.find(p => p.id === series.value) || state.products[0]);
   ui("restore").onclick = () => edit("restore");
+  editor.addEventListener("click", event => {
+    const trigger = event.target.closest("#chip-add-series,#chip-delete-series");
+    if (!trigger || busy || plan || settings?.view !== "series") return;
+    if (dirty) return message("请先预览并保存当前配置，或返回列表放弃修改，再增删系列。","error");
+    const product = state.products.find(p => p.id === ui("family-edit").value);
+    const deleting = trigger.id === "chip-delete-series";
+    if (deleting && state.products.length === 1) return message("选型工具至少需要一个系列。","error");
+    if (deleting && product.orderingParts.some(p => p.wiki))
+      return message("该系列还有仅工作台可见的料号。请先在「料号」中核对和处理这些记录。","error");
+    returnSeries = product.id;
+    settings = null;
+    action = deleting ? "deleteSeries" : "addSeries";
+    editor.replaceChildren();
+    readOperation = deleting ? deleteSeries(product) : addSeries(product);
+    message();
+    controls();
+    dialog.scrollTop = 0;
+    ui(deleting ? "confirm-series" : "series-id").focus({preventScroll:true});
+  });
   editor.oninput = e => { if (!settings && e.target.id !== "chip-product") dirty = true; };
   ui("close").onclick = () => { if (discard()) dialog.close(); };
   dialog.oncancel = e => { if (busy || !discard()) e.preventDefault(); };
@@ -380,7 +465,11 @@
       controls();
       dialog.scrollTop = 0;
     } else if (!action) dialog.close();
-    else if (discard()) reset();
+    else if (discard()) {
+      const original = returnSeries;
+      reset();
+      if (original) showSeries(original);
+    }
   };
   ui("form").onsubmit = event => {
     event.preventDefault();
@@ -394,7 +483,8 @@
         return;
       }
       const result = await api("chip-save", plan);
-      const savedView = settings?.view;
+      const savedView = returnSeries ? "series" : settings?.view;
+      const savedSeries = action === "addSeries" ? plan.operation.series : ui("family-edit")?.value;
       const msg = result.message + "　备份编号 " + result.backup;
       if (action === "add" || action === "edit") {
         query.value = plan.operation.part.number;
@@ -407,7 +497,8 @@
       renderList();
       try {
         await refresh();
-        if (savedView) configure(savedView);
+        if (savedView === "series") showSeries(savedSeries);
+        else if (savedView) configure(savedView);
         message(msg, "done");
       } catch (err) {
         message(msg + "。刷新失败，请点击刷新。" + err.message, "error");
