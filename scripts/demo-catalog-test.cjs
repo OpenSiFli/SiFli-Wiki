@@ -12,8 +12,9 @@ const family = id => series.find(group => group.families.includes(id.split("-")[
 
 assert.equal(assignments.xiaozhi, "ai");
 assert.equal(assignments["audio-recorder"], "audio");
-assert.deepEqual(Object.keys(firmware.power), ["bt"]);
-assert.deepEqual([...new Set(boards("power"))], ["sf32lb52-core_n16r16"]);
+const powerBoards = ["sf32lb52-core_n16r16", "sf32lb52-core_n4"];
+assert.deepEqual(Object.keys(firmware.power), ["bt", "coremark"]);
+assert.deepEqual([...new Set(boards("power"))], powerBoards);
 
 async function check(browser, lang, width) {
     const page = await browser.newPage({viewport: {width, height: 900}});
@@ -29,32 +30,55 @@ async function check(browser, lang, width) {
         await page.waitForSelector("#demo-catalog.ready");
     };
     const click = (row, value) => page.click(`#demo-${row} button[value="${value}"]`);
-    const compact = () => page.isVisible("#demo-picker");
-    const visible = async () => await compact()
-        ? page.locator("#demo-picker option").evaluateAll(items => items.map(o => o.value))
-        : page.locator(".demo-cards button:visible").evaluateAll(items => items.map(b => b.dataset.demo));
-    const selected = async () => await compact() ? page.inputValue("#demo-picker")
-        : page.locator('.demo-cards [aria-pressed="true"]').getAttribute("data-demo");
+    const visible = () => page.locator("#demo-picker option").evaluateAll(items => items.map(o => o.value));
+    const selected = () => page.inputValue("#demo-picker");
     const board = () => page.inputValue("#demo-board");
     await open();
     assert.deepEqual(await visible(), demos);
+    const picker = page.locator("#demo-picker");
+    const setup = await page.locator(".demo-setup").boundingBox();
+    const choice = await picker.boundingBox();
+    assert(choice.y + choice.height <= setup.y);
+    assert.equal(setup.width, (await page.locator("#demo-catalog").boundingBox()).width);
     const summaries = new Set();
     for (const id of demos) {
-        const option = page.locator(`.demo-cards button[data-demo="${id}"]`);
-        if (await compact()) await page.selectOption("#demo-picker", id);
-        else await option.click();
-        assert.equal(await page.textContent("#demo-title"), await option.locator("strong").textContent());
+        await picker.selectOption(id);
+        assert.equal(await selected(), id);
+        assert.equal(new URL(page.url()).searchParams.get("demo"), id);
         assert(await page.isVisible("#demo-summary"));
         const summary = (await page.textContent("#demo-summary")).trim();
         assert(summary && !summaries.has(summary));
         summaries.add(summary);
     }
     await open("?demo=power&firmware=coremark&board=sf32lb52-core_n4");
-    assert.equal(await board(), "sf32lb52-core_n16r16");
-    assert.equal(await page.inputValue("#demo-version"), "2026-06-25");
-    assert.equal(await page.locator("#demo-variants input:visible").count(), 0);
-    assert.equal(await page.getAttribute("#demo-save", "href"), firmware.power.bt[0].files[await board()].url);
-    assert.equal(new URL(await page.getAttribute("#demo-guide", "href"), page.url()).hash, "");
+    assert.equal(await board(), powerBoards[1]);
+    assert.equal(await page.inputValue("#demo-variants :checked"), "coremark");
+    const hashes = new Set();
+    for (const id of powerBoards) {
+        await page.selectOption("#demo-board", id);
+        assert.equal(await page.inputValue("#demo-variants :checked"), "coremark");
+        for (const variant of ["bt", "coremark"]) {
+            await page.check(`#demo-variants input[value="${variant}"]`);
+            const release = firmware.power[variant].find(r => r.files[id]?.url);
+            const file = release.files[id];
+            assert.match(file.sha256, /^[0-9a-f]{64}$/);
+            hashes.add(file.sha256);
+            assert.equal(await page.inputValue("#demo-version"), release.version);
+            assert.equal(await page.getAttribute("#demo-save", "href"),
+                `https://downloads.sifli.com/sifli_demo_test/52coreMark-BLE-BT/lowpower_${variant}_${id.split("-")[1]}.7z`);
+            assert(await page.isVisible("#demo-flash"));
+            const guide = new URL(await page.getAttribute("#demo-guide", "href"), page.url());
+            assert.equal(guide.searchParams.get("board"), id);
+            assert.equal(guide.searchParams.get("firmware"), variant);
+            assert((await page.getAttribute("#demo-source", "href")).endsWith("/example/pm/" + variant));
+        }
+    }
+    assert.equal(hashes.size, 4);
+    await picker.selectOption("ble-range");
+    assert.equal(await board(), powerBoards[1]);
+    assert.equal(await page.inputValue("#demo-version"), "v5.2");
+    assert.equal(decodeURI(await page.getAttribute("#demo-save", "href")),
+        "https://downloads.sifli.com/sifli_demo_test/52拉距测试/400m_sf32lb52-core_n4_v5.2.zip");
     await open("?demo=xiaozhi&category=audio");
     assert.equal(await selected(), "xiaozhi");
     assert.equal(new URL(page.url()).searchParams.get("category"), "ai");
@@ -157,14 +181,10 @@ async function check(browser, lang, width) {
     assert.equal((await visible()).length, demos.length + extra.length);
     assert.equal(await selected(), "sample-119");
     assert(await page.locator("#demo-catalog").evaluate(el => el.scrollWidth <= el.clientWidth));
-    if (!await compact()) {
-        const list = page.locator(".demo-cards");
-        assert(await list.evaluate(el => el.scrollHeight > el.clientHeight && el.scrollTop > 0));
-        await list.locator('[aria-pressed="true"]').press("Home");
-        assert.equal(await selected(), "power");
-        await list.locator('[aria-pressed="true"]').press("End");
-        assert.equal(await selected(), "sample-119");
-    }
+    await picker.press("Home");
+    assert.equal(await selected(), "power");
+    await picker.press("End");
+    assert.equal(await selected(), "sample-119");
     await page.fill("#demo-search", "sample-108");
     assert.deepEqual(await visible(), ["sample-108"]);
     assert.equal(await selected(), "sample-108");

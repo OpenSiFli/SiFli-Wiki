@@ -2,26 +2,63 @@
   "power": {
     "bt": [
       {
-        "version": "2026-06-25",
+        "version": "2026-12-23",
         "files": {
           "sf32lb52-core_n16r16": {
-            "url": "https://downloads.sifli.com/52ble_range_test_latest/low-power/lowpower_bt_core_n16r16.7z",
+            "url": "https://downloads.sifli.com/sifli_demo_test/52coreMark-BLE-BT/lowpower_bt_core_n16r16.7z",
             "sha256": "12bedf15aa5b6e0d768643343edcab9e3361ba5d1244318b68c419d03a070c68"
+          },
+          "sf32lb52-core_n4": {
+            "url": "https://downloads.sifli.com/sifli_demo_test/52coreMark-BLE-BT/lowpower_bt_core_n4.7z",
+            "sha256": "cd05914a656b1d5bca18d2dc8201d8aae966dabab6d38cd1d1dea77be5f3e344"
           }
         }
       },
       {
         "version": "v2.5.2",
-        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.2/example/pm",
+        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.2/example/pm/bt",
         "files": {
-          "sf32lb52-core_n16r16": {}
+          "sf32lb52-core_n16r16": {},
+          "sf32lb52-core_n4": {}
         }
       },
       {
         "version": "v2.5.1",
-        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.1/example/pm",
+        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.1/example/pm/bt",
         "files": {
-          "sf32lb52-core_n16r16": {}
+          "sf32lb52-core_n16r16": {},
+          "sf32lb52-core_n4": {}
+        }
+      }
+    ],
+    "coremark": [
+      {
+        "version": "2026-12-23",
+        "files": {
+          "sf32lb52-core_n16r16": {
+            "url": "https://downloads.sifli.com/sifli_demo_test/52coreMark-BLE-BT/lowpower_coremark_core_n16r16.7z",
+            "sha256": "20f4b7dc9075578386e6de108ecbffbe376d701e8cfadf0c4baae3435e2ffd1a"
+          },
+          "sf32lb52-core_n4": {
+            "url": "https://downloads.sifli.com/sifli_demo_test/52coreMark-BLE-BT/lowpower_coremark_core_n4.7z",
+            "sha256": "450fc659686953c1397ec899973582353916dc190b2a0ab9f9120c8c39998996"
+          }
+        }
+      },
+      {
+        "version": "v2.5.2",
+        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.2/example/pm/coremark",
+        "files": {
+          "sf32lb52-core_n16r16": {},
+          "sf32lb52-core_n4": {}
+        }
+      },
+      {
+        "version": "v2.5.1",
+        "source": "https://github.com/OpenSiFli/SiFli-SDK/tree/v2.5.1/example/pm/coremark",
+        "files": {
+          "sf32lb52-core_n16r16": {},
+          "sf32lb52-core_n4": {}
         }
       }
     ]
@@ -69,7 +106,7 @@
         "version": "v5.2",
         "files": {
           "sf32lb52-core_n4": {
-            "url": "https://downloads.sifli.com/52ble_range_test_latest/400m_sf32lb52-core_n4_v5.2.zip",
+            "url": "https://downloads.sifli.com/sifli_demo_test/52%E6%8B%89%E8%B7%9D%E6%B5%8B%E8%AF%95/400m_sf32lb52-core_n4_v5.2.zip",
             "sha256": "5ab354bede081bfa4db183c614fcdc2b50c076947c7d3607b5d01de4eacf218a"
           }
         }
