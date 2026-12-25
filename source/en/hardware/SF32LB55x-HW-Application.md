@@ -50,17 +50,17 @@ The package information for SF32LB55x is shown in Table 2-1.
 
 ### BGA169 Package
 
-The BGA169 package has two ball maps, corresponding to SF32LB557V8N6 (already EOL) and SF32LB557VD3A6, respectively.
+The BGA169 package has two ball maps, corresponding to SF32LB557V8N6 (already EOL) and SF32LB557V3DA6, respectively.
 
-Compared with SF32LB557V8N6, SF32LB557VD3A6 has six NC balls.
+Compared with SF32LB557V8N6, SF32LB557V3DA6 has six NC balls.
 
 <img src="assets/55x/SF32LB55x-BGA169-1-Ballmap.svg" alt="SF32LB557V8N6 BGA169 Pin Distribution" width="100%" align="center" />
 
 <div align="center"> Figure 2-4 SF32LB557V8N6 BGA169 Pin Distribution </div>  <br> <br> <br>
 
-<img src="assets/55x/SF32LB55x-BGA169-2-Ballmap.svg" alt="SF32LB557VD3A6 BGA169 Pin Distribution" width="100%" align="center" />
+<img src="assets/55x/SF32LB55x-BGA169-2-Ballmap.svg" alt="SF32LB557V3DA6 BGA169 Pin Distribution" width="100%" align="center" />
 
-<div align="center"> Figure 2-5 SF32LB557VD3A6 BGA169 Pin Distribution </div>  <br> <br> <br>
+<div align="center"> Figure 2-5 SF32LB557V3DA6 BGA169 Pin Distribution </div>  <br> <br> <br>
 
 
 ## Schematic Design Guidelines

@@ -172,7 +172,7 @@ test("Two-digit family search handles a new x or X variant and leaves unrelated 
 });
 
 test("Use exact 55x parts and 56x packages instead of family maximums", () => {
-  assert.deepEqual(ids({series:"55", i2sMin:2}), ["SF32LB557VD3A6"]);
+  assert.deepEqual(ids({series:"55", i2sMin:2}), ["SF32LB557V3DA6"]);
   assert.equal(ids({series:"55", i2cMin:5}).length, 3);
   assert.equal(ids({series:"55", gpioMin:114}).length, 0);
   assert.equal(ids({series:"55", bluetooth:"dual"}).length, 0);
@@ -230,7 +230,7 @@ test("All peripheral filters are grouped once and respect the selected part", ()
   assert.equal(ids({search:"LIN"}).length,0);
   assert.equal(ids({search:"I3C"}).length,0);
   assert.deepEqual(ids({spiMin:4, uartMin:6, canMin:2}),numbers("58"));
-  assert.deepEqual(ids({sdioMin:2,series:"55"}),["SF32LB557VD3A6"]);
+  assert.deepEqual(ids({sdioMin:2,series:"55"}),["SF32LB557V3DA6"]);
 });
 
 test("HS satisfies FS but a single controller cannot meet two simultaneous requirements", () => {

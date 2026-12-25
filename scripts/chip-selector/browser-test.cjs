@@ -130,7 +130,7 @@ async function exercise(browser, lang) {
   await page.fill("#i2sMin","2");
   assert.equal(await rows.count(),1);
   await rows.first().locator(".part-detail").click();
-  assert.equal(await page.innerText("#dialogContent h2"), "SF32LB557VD3A6");
+  assert.equal(await page.innerText("#dialogContent h2"), "SF32LB557V3DA6");
   assert.equal(await page.innerText("#dialogContent [data-count=GPIO] dd"), "113");
   assert.match(await page.innerText("#dialogContent .interface-facts"),english ? /TDM unsupported/ : /不支持 TDM/);
   assert.match(await page.innerText("#dialogContent"),/仅设备 Device|Device only/);
