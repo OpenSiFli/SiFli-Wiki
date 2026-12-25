@@ -38,7 +38,6 @@ const isIndex = r => r.kind==="mirror";
 const firmwareName = r => [title(r.demo), title(r.variant), r.version].join(" · ");
 const compactBoard = s => s.replace("sf32lb","").replace("-core_", " Core ").replace("-lcd_", " LCD ").replace("-nano_", " Nano ").toUpperCase();
 const boardText = names => names.map(compactBoard).join(" / ");
-let siteInfo, connecting;
 
 let data, rows, pages, build, pending, category = "全部", pageNumber = 1;
 let sourceLine = 0;
@@ -65,77 +64,39 @@ async function api(path, body) {
   return result;
 }
 
-
-
-function siteBadge(info) {
-  siteInfo = info;
-  $("site").dataset.state = info.state;
-  $("site").textContent = {ready:"预览站已连接",off:"预览站未启动",starting:"正在构建中英文站",busy:"预览端口已占用",slow:"构建时间较长"}[info.state];
-  $("site-open").textContent = info.state === "off" ? "启动预览站" : "打开 Wiki ↗";
-}
-async function probe() {
-  try { siteBadge(await api("site")); } catch { $("site").textContent="预览服务不可用"; }
-}
-async function startSite() {
-  let info = await api("site", {});
-  siteBadge(info);
-  for (let i=0; i<100 && info.state==="starting"; i++) {
-    await new Promise(r=>setTimeout(r,1500));
-    info=await api("site");
-    siteBadge(info);
-    if(info.state==="ready") info=await api("site",{});
-    if(info.state==="off") throw Error("启动失败，请检查 WikiAdmin 下的 preview.log。");
-  }
-  if (info.state !== "ready") throw Error(info.state === "busy" ?
-    "8000 端口由其他服务使用，或预览站尚未就绪。请检查 start_dev 窗口。" :
-    "暂未连接到预览站，请稍后重试，或查看 WikiAdmin 下的 preview.log。");
-  return info;
-}
-async function preview(ref, lang="zh_CN", board, nth) {
-  const win = window.open("about:blank","_blank");
-  if(win) {
-    win.opener=null;
-    win.document.title="正在打开 Wiki";
-    win.document.body.textContent="正在连接本地 Wiki… 首次启动需要构建中英文页面，请稍候。";
-  }
-  try {
-    const info = await (connecting ||= startSite().finally(()=>connecting=null));
-    let destination;
-    if(typeof ref==="string") destination = info.origin+ref;
-    else {
-      const params = new URLSearchParams({kind:ref.kind,page:ref.preview||"",url:ref.url,
-        label:ref.label||"",title:[language(ref.page),ref.title,ref.section].filter(Boolean).join(" · ")});
-      if(nth!==undefined){
-        params.set("nth",nth);
-        params.set("label",ref.parts?.[nth]?.label||ref.label);
-      }
-      if(ref.kind==="tool"){
-        params.set("url",ref.toolURL);
-        params.set("anchor",ref.url);
-        params.set("version",ref.version);
-        params.set("title",language(ref.page)+" · "+ref.title+" · "+ref.toolName+" "+ref.version);
-      }
-      if(ref.key.startsWith("doc:")) {
-        const doc=ref.key.replace(/^doc:zh_CN\//,"/").replace(/^doc:en\//,"/en/");
-        params.set("doc",doc.replace(/^([^?#]*)/,"$1.html"));
-      }
-      if(ref.kind==="firmware"){
-        const target=board||ref.boards[0];
-        const state=new URLSearchParams({demo:ref.demo,board:target,firmware:ref.variant,version:ref.version});
-        if(ref.role==="source")state.set("sdk",ref.version);
-        params.set("page",(lang==="en"?"/en":"")+"/demo/index.html?"+state);
-        params.set("control",ref.role==="package"?"save":ref.role);
-        params.set("title",langName[lang]+" · "+firmwareName(ref)+" · "+compactBoard(target));
-      }
-      destination=info.viewer+"#"+params;
+desk.connect(api, err => {
+  alertUser(err.message);
+  if ($("editor").open) { $("error").hidden=false; $("error").textContent=err.message; }
+});
+function preview(ref, lang="zh_CN", board, nth) {
+  if (typeof ref === "string") return desk.preview(ref);
+  return desk.preview(info => {
+    const params = new URLSearchParams({kind:ref.kind,page:ref.preview||"",url:ref.url,
+      label:ref.label||"",title:[language(ref.page),ref.title,ref.section].filter(Boolean).join(" · ")});
+    if(nth!==undefined){
+      params.set("nth",nth);
+      params.set("label",ref.parts?.[nth]?.label||ref.label);
     }
-    if(!win)location.assign(destination);
-    else if(!win.closed)win.location.replace(destination);
-  } catch(err) {
-    if(win&&!win.closed)win.document.body.textContent=err.message;
-    alertUser(err.message);
-    if($("editor").open){$("error").hidden=false;$("error").textContent=err.message;}
-  }
+    if(ref.kind==="tool"){
+      params.set("url",ref.toolURL);
+      params.set("anchor",ref.url);
+      params.set("version",ref.version);
+      params.set("title",language(ref.page)+" · "+ref.title+" · "+ref.toolName+" "+ref.version);
+    }
+    if(ref.key.startsWith("doc:")) {
+      const doc=ref.key.replace(/^doc:zh_CN\//,"/").replace(/^doc:en\//,"/en/");
+      params.set("doc",doc.replace(/^([^?#]*)/,"$1.html"));
+    }
+    if(ref.kind==="firmware"){
+      const target=board||ref.boards[0];
+      const state=new URLSearchParams({demo:ref.demo,board:target,firmware:ref.variant,version:ref.version});
+      if(ref.role==="source")state.set("sdk",ref.version);
+      params.set("page",(lang==="en"?"/en":"")+"/demo/index.html?"+state);
+      params.set("control",ref.role==="package"?"save":ref.role);
+      params.set("title",langName[lang]+" · "+firmwareName(ref)+" · "+compactBoard(target));
+    }
+    return info.viewer+"#"+params;
+  });
 }
 
 function pagePriority(page) {
@@ -229,7 +190,7 @@ async function loadIndex(message, background) {
     $("newTool").disabled=!data.tools.length;
     alertUser(message||"");
     updatePages(true);render();
-    probe();
+    desk.ready();
     return true;
   } catch(err){alertUser("读取失败。"+err.message);}
   finally{$("reload").disabled=false;}
@@ -920,37 +881,58 @@ $("add").onclick = () => linkForm();
 $("release").onclick = () => releaseForm();
 $("manual").onchange=$("sort").onchange=$("multi").onchange=()=>{pageNumber=1;render();};
 $("newTool").onclick=()=>toolForm();
-$("site-open").onclick=()=>preview("/");
-$("demo-open").onclick=()=>preview("/demo/index.html");
-window.addEventListener("focus",probe);
-
 // 只广播保存事件。每个窗口仍独立读取同源索引，不共享表单或服务凭据。
 const deskSync = (() => {
-  const dialogs = [$("editor"), $("demo-manager"), $("chip-manager")].filter(Boolean);
-  const blocked = () => dialogs.some(dialog => dialog.open);
+  const managers = new Map();
+  let active = "links", requestedHash = location.hash;
+  const blocked = () => $("editor").open || active !== "links";
   const status = node("p", "", "warning");
   status.id = "desk-sync-status";
   status.setAttribute("role", "status");
   status.hidden = true;
-  $("notice").before(status);
-  let channel, initialUI, applied, requestedHash = location.hash, chipVersion;
+  $("link-manager").before(status);
+  let channel, initialUI, applied, chipVersion;
   let serial = Promise.resolve(), queued = false, legacyEvent = 0, legacyApplied = 0;
   function report(text) {
     status.textContent = text;
     status.hidden = !text;
   }
+  function register(name, manager) {
+    managers.set(name, manager);
+  }
+  function canLeave() {
+    const current = managers.get(active);
+    return !current || (!current.busy() && current.canLeave());
+  }
   function navigate() {
-    if (!data || blocked() || !requestedHash) return;
+    if (requestedHash === null || $("editor").open) return;
     const hash = requestedHash;
-    if (hash === "#demos" && !$("demo-manage")?.onclick) return;
-    requestedHash = "";
-    if (hash === "#demos") $("demo-manage").click();
-    else if (hash.startsWith("#page=")) {
+    const next = hash === "#chips" ? "chips" : hash === "#demos" ? "demos" : "links";
+    if (next !== "links" && !managers.has(next)) return;
+    if (!data && (hash.startsWith("#page=") || hash.startsWith("#search=") || hash.startsWith("#indexes"))) return;
+    requestedHash = null;
+    if (active !== next) {
+      if (!canLeave()) {
+        history.replaceState(history.state, "", "#" + active);
+        return;
+      }
+      const previous = managers.get(active);
+      previous?.close();
+      active = next;
+      $("link-manager").hidden = next !== "links";
+      $("chip-manager").hidden = next !== "chips";
+      $("demo-manager").hidden = next !== "demos";
+      window.scrollTo(0, 0);
+      managers.get(next)?.open();
+      if (next === "links") check();
+    }
+    desk.select(next);
+    if (hash.startsWith("#page=")) {
       const args=new URLSearchParams(hash.slice(1));
       const name=args.get("page")?.replace(/^source\//,"");
       if(name)showPage(name,args.get("line"));
     }
-    else if (hash === "#links" || hash.startsWith("#search=") || hash === "#indexes" || hash.startsWith("#indexes&")) {
+    else if (hash.startsWith("#search=") || hash === "#indexes" || hash.startsWith("#indexes&")) {
       category = hash.startsWith("#indexes")?aiCategory:"全部";
       reset();
       $("query").value = new URLSearchParams(hash.slice(1)).get("search") || "";
@@ -984,12 +966,12 @@ const deskSync = (() => {
     }
     const uiChanged = v && v.ui !== initialUI;
     const changed = !data || (v ? v.sources !== applied : event !== legacyApplied);
-    if (v && data && changed && chipVersion !== v.sources && $("chip-manager")?.open) {
+    if (v && data && changed && chipVersion !== v.sources && active === "chips") {
       const update = new Event("wiki-index-changed", {cancelable:true});
       if (!$("chip-manager").dispatchEvent(update)) chipVersion = v.sources;
     }
     const notices = [];
-    const reviews=document.querySelector(".review-entry");
+    const reviews=$("review-manage");
     if(reviews && v!==undefined){
       const outdated=!v || v.backend==="restart";
       reviews.onclick=outdated ? event=>{
@@ -1001,7 +983,7 @@ const deskSync = (() => {
     }
     if (v?.backend === "restart") notices.push("管理服务已更新，请保存手头工作后重启 Wiki 管理服务。");
     if (v === null) notices.push("当前服务仅支持同浏览器保存通知和切回时刷新。重启 Wiki 管理服务可启用自动检测。");
-    if (blocked() && data && (uiChanged || changed)) notices.push("有更新，关闭编辑窗口后会自动同步。");
+    if (blocked() && data && (uiChanged || changed)) notices.push("有更新，返回链接管理后会自动同步。");
     if (v !== undefined) report(notices.join(" "));
     if (!manual && (document.hidden || blocked())) return;
     if (uiChanged && !blocked() && !document.hidden) {
@@ -1035,12 +1017,25 @@ const deskSync = (() => {
     channel = new BroadcastChannel("wiki-admin:changes:v1");
     channel.onmessage = e => { if (e.data === "saved") check(true); };
   } catch { /* 不支持广播的浏览器使用版本检查 */ }
-  for (const dialog of dialogs) dialog.addEventListener("close", () => {
-    if (dialog.id === "demo-manager" && location.hash === "#demos") {
-      history.replaceState(history.state, "", location.pathname + location.search);
-    }
-    check();
+  $("editor").addEventListener("close", () => { check(); navigate(); });
+  desk.nav.addEventListener("click", event => {
+    const link = event.target.closest("a[data-module]");
+    if (!link || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const next = link.dataset.module;
+    if (managers.get(active)?.busy()) { event.preventDefault(); return; }
+    if (next === "reviews") return;
+    event.preventDefault();
+    if (next === active) { window.scrollTo(0, 0); return; }
+    requestedHash = "#" + next;
     navigate();
+    if (active === next) history.pushState(null, "", "#" + next);
+  });
+  window.addEventListener("beforeunload", event => {
+    const current = managers.get(active);
+    if (current?.dirty() || current?.busy()) {
+      event.preventDefault();
+      event.returnValue = "";
+    }
   });
   window.addEventListener("hashchange", () => { requestedHash = location.hash; navigate(); });
   document.addEventListener("DOMContentLoaded", navigate, {once:true});
@@ -1053,6 +1048,6 @@ const deskSync = (() => {
   window.addEventListener("pageshow", e => { if (e.persisted) resume(); });
   document.addEventListener("visibilitychange", () => { if (!document.hidden) resume(); });
   setInterval(() => check(), 4000);
-  return {blocked, saved, load:message => enqueue(() => sync(true, message))};
+  return {register, blocked, saved, load:message => enqueue(() => sync(true, message))};
 })();
-load();
+const initialIndex = load();

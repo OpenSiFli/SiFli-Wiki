@@ -44,8 +44,9 @@ root.innerHTML = `
     <div class="demo-setup">
         <div class="demo-intro">
             <div class="demo-header">
-                <strong>${t("测试目标", "Test objective")}</strong>
+                <strong id="demo-heading"></strong>
                 <div class="demo-actions">
+                    <a id="demo-project" target="_blank" rel="noopener noreferrer" hidden>${icon("code")}${t("Demo 源码", "Demo source")}</a>
                     <a id="demo-guide52" href="core-power-52.html" hidden>${icon("guide")}${t("52 Core 测试文档", "52 Core guide")}</a>
                     <a id="demo-guide">${icon("guide")}<span></span></a>
                 </div>
@@ -133,7 +134,11 @@ function selectDemo(item, target, firmware, tag) {
     picker.value = item.id;
     choice.dataset.demo = item.id;
     symbol.innerHTML = icon(item.icon);
+    el("heading").textContent = item.heading;
     el("summary").textContent = item.summary;
+    el("project").hidden = !item.source;
+    if (item.source) el("project").href = item.source;
+    else el("project").removeAttribute("href");
     const ids = targets(demo);
     board.replaceChildren(...ids.map(id => new Option(boardName(id), id)));
     if (ids.includes(target)) board.value = target;
@@ -146,12 +151,7 @@ function selectBoard(firmware, tag) {
     picture.classList.toggle("demo-illustration", !image);
     picture.replaceChildren();
     picture.style.backgroundImage = image ? `url("${new URL(image + ".webp", import.meta.url)}")` : "";
-    if (image) {
-        el("photo").href = `../board/${family.toLowerCase()}x/${family}-DevKit-${model}.html`;
-    } else {
-        picture.innerHTML = icon(demo.icon);
-    }
-    el("caption").textContent = image ? t("开发板说明", "Board guide") : t("测试说明", "Test guide");
+    if (!image) picture.innerHTML = icon(demo.icon);
     el("chip").textContent = image ? chip : family + "-DevKit-" + model;
 
     const choices = demo.firmware.filter(fw => fw.releases.some(r => r.files[board.value]));
@@ -186,10 +186,19 @@ function selectFirmware(id, tag) {
     el("version-field").hidden = !releases.length;
     sdk.parentElement.parentElement.hidden = !sources.length;
     if (releases.some(r => r.version === tag)) version.value = tag;
-    // Old bookmarks used version for the SDK. They should still show the official package.
-    const sdkTag = tag && (params.get("sdk") || tag);
-    if (sources.some(r => r.version === sdkTag)) sdk.value = sdkTag;
+    // Old bookmarks used version for an SDK-only release.
+    matchSource(tag || version.value);
     renderRelease();
+}
+
+function matchSource(tag) {
+    // Keep the independent SDK selection if a package has no matching source.
+    if (sources.some(r => r.version === tag)) sdk.value = tag;
+}
+
+function updateLocation(state) {
+    history.replaceState(null, "", state.size ? "?" + state : location.pathname);
+    for (const link of document.querySelectorAll(".nav-languages-choices a")) link.search = state;
 }
 
 function updateLinks() {
@@ -200,7 +209,6 @@ function updateLinks() {
     filters.write(state);
     const page = `${demo.id}.html?${state}`;
     el("guide").href = page + (firmware.section ? "#" + firmware.section : "");
-    if (!boards[board.value].image) el("photo").href = el("guide").href;
     el("guide52").hidden = demo.id !== "core-power";
     if (demo.id === "core-power") {
         const is52 = boards[board.value].family === "SF32LB52";
@@ -209,6 +217,19 @@ function updateLinks() {
     }
     el("guide").querySelector("span").textContent = demo.id === "core-power"
         ? t("57 Core 测试文档", "57 Core guide") : t("查看测试说明", "Test guide");
+    const {family, model, image} = boards[board.value];
+    const boardLink = demo.boardLinks[board.value] ||
+        (image && `../board/${family.toLowerCase()}x/${family}-DevKit-${model}.html`);
+    const photo = el("photo");
+    photo.href = boardLink || el("guide").href;
+    if (photo.origin !== location.origin) {
+        photo.target = "_blank";
+        photo.rel = "noopener noreferrer";
+    } else {
+        photo.removeAttribute("target");
+        photo.removeAttribute("rel");
+    }
+    el("caption").textContent = boardLink ? t("开发板说明", "Board guide") : t("测试说明", "Test guide");
     if (sdk.value) el("source").href = sources[sdk.selectedIndex].source;
     else el("source").removeAttribute("href");
     el("build").href = page + "#build-firmware";
@@ -217,8 +238,7 @@ function updateLinks() {
     if (choice.hidden) {
         for (const key of ["demo", "board", "firmware", "version", "sdk"]) state.delete(key);
     }
-    history.replaceState(null, "", "?" + state);
-    for (const link of document.querySelectorAll(".nav-languages-choices a")) link.search = state;
+    updateLocation(state);
 }
 
 function renderRelease() {
@@ -310,9 +330,25 @@ board.addEventListener("change", () => {
     selectBoard(firmware.id);
 });
 variants.addEventListener("change", event => selectFirmware(event.target.value));
-version.addEventListener("change", renderRelease);
+version.addEventListener("change", () => {
+    matchSource(version.value);
+    renderRelease();
+});
 sdk.addEventListener("change", updateLinks);
-selectDemo(demos.find(d => d.id === params.get("demo")) || demos[0],
-    params.get("board"), params.get("firmware"), params.get("version"));
-applyFilters();
+if (demos.length) {
+    const requested = demos.find(d => d.id === params.get("demo"));
+    if (requested || !params.has("demo")) {
+        selectDemo(requested || demos[0], params.get("board"), params.get("firmware"), params.get("version"));
+        matchSource(params.get("sdk"));
+    } else {
+        selectDemo(demos[0]);
+    }
+    applyFilters();
+} else {
+    const empty = el("empty");
+    empty.textContent = t("暂无可用的 Demo。", "No demos are currently available.");
+    empty.hidden = false;
+    root.replaceChildren(empty);
+    updateLocation(new URLSearchParams());
+}
 root.classList.add("ready");

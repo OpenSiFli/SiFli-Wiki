@@ -48,6 +48,16 @@ async function request(path, payload){
   if(!response.ok)throw Error(data.error||"读取清单失败。");
   return data;
 }
+desk.select("reviews");
+desk.connect(request, error);
+desk.nav.addEventListener("click", async event => {
+  const link = event.target.closest("a[data-module]");
+  if(!link || event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey)return;
+  if(link.dataset.module === "reviews"){event.preventDefault();window.scrollTo(0,0);return;}
+  if(!pending.size)return;
+  event.preventDefault();
+  if(await flush())location.assign(link.href);
+});
 function update(r,delay=0){
   const entry=clean(r);
   chosen.set(r.id,entry);
@@ -156,6 +166,7 @@ function error(e){$("topnote").textContent=e.message}
 async function load(preferred,initial){
   const index=await request("reviews");
   token=index.token;
+  desk.ready();
   $("report").replaceChildren(...index.reports.map(r=>new Option(r.review+" · "+r.count+" 条",r.id)));
   if(!index.reports.length){
     $("lede").textContent="导入一份本地审查清单开始核对。";

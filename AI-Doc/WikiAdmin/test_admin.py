@@ -145,8 +145,14 @@ class TestAdmin(unittest.TestCase):
                     conn.close()
                     return resp.status, raw
 
-                for path in ("/", "/admin.css", "/admin.js"):
+                for path in ("/admin.css", "/admin.js", "/desk.css", "/desk.js"):
                     self.assertEqual(request("GET", path)[0], 200)
+                for path in ("/", "/reviews"):
+                    status, html = request("GET", path)
+                    self.assertEqual(status, 200)
+                    self.assertIn(b'id="desk-header"', html)
+                    self.assertIn(b'href="/desk.css"', html)
+                    self.assertIn(b'src="/desk.js"', html)
                 self.assertEqual(request("GET", "/backups")[0], 404)
                 index = json.loads(request("GET", "/api/index")[1])
                 headers = {"Content-Type": "application/json", "Origin": server.origin,

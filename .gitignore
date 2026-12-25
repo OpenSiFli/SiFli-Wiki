@@ -33,6 +33,8 @@ source/_ext/__pycache__/*.pyc
 !/AI-Doc/WikiAdmin/preview_site.py
 !/AI-Doc/WikiAdmin/admin.js
 !/AI-Doc/WikiAdmin/admin.css
+!/AI-Doc/WikiAdmin/desk.css
+!/AI-Doc/WikiAdmin/desk.js
 !/AI-Doc/WikiAdmin/chip-admin.js
 !/AI-Doc/WikiAdmin/chip-settings.js
 !/AI-Doc/WikiAdmin/chip-extra.js

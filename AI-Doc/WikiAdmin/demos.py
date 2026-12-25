@@ -12,10 +12,11 @@ import secrets
 from urllib.parse import urlsplit
 import zipfile
 
-from links import FIRMWARE, atomic_write, ensure, read
+from links import FIRMWARE, atomic_write, checked_url, edit_release, ensure, read
 
 ENTRIES = "_static/demo/entries.json"
 CATEGORIES = "_static/demo/categories.json"
+SETTINGS = "_static/demo/settings.json"
 BUILTIN_TITLES = {
     "power": "52 平台功耗测试",
     "core-power": "52 / 57 Core 低功耗",
@@ -53,6 +54,78 @@ def label(value):
 
 def bilingual(obj):
     return {lang: label(obj[lang]) for lang in LANGS.values()}
+
+
+def setting_text(obj, limit, multiline=False):
+    ensure(isinstance(obj, dict) and set(obj) == {"zh", "en"}, "请填写中英文标题和说明。")
+    result = {}
+    for lang, text in obj.items():
+        ensure(isinstance(text, str) and 0 < len(text.strip()) <= limit and
+               not re.search(r"[\x00-\x09\x0b-\x1f\x7f<>]", text) and (multiline or "\n" not in text),
+               f"请填写 1 至 {limit} 字的纯文本" + ("说明。" if multiline else "标题，不能换行。"))
+        result[lang] = text.strip()
+    return result
+
+
+def checked_setting(value, variants):
+    ensure(isinstance(value, dict) and set(value) == {"visible", "heading", "summary", "source", "boardLinks"}
+           and type(value["visible"]) is bool and isinstance(value["source"], str)
+           and isinstance(value["boardLinks"], dict), "Demo 设置不完整，请重新打开管理窗口。")
+    boards = {board for records in variants.values() for record in records for board in record["files"]}
+    links = {}
+    for board, address in value["boardLinks"].items():
+        ensure(board in boards and isinstance(address, str), "请重新选择 Demo 支持的开发板。")
+        address = address.strip()
+        if address:
+            links[board] = checked_url(address, https_only=not address.startswith(("/", "./", "../")))
+    source = value["source"].strip()
+    return dict(visible=value["visible"], heading=setting_text(value["heading"], 60),
+                summary=setting_text(value["summary"], 500, multiline=True),
+                source=checked_url(source, https_only=True) if source else "", boardLinks=links)
+
+
+def demo_settings(text, fw, entries):
+    raw = json.loads(text if text is not None else "{}")
+    ensure(isinstance(raw, dict) and raw.keys() <= fw.keys(), "设置包含不存在的 Demo。")
+    merged = {}
+    for name, variants in fw.items():
+        item = raw.get(name, {})
+        ensure(isinstance(item, dict), "Demo 设置格式有误。")
+        default = dict(visible=True, heading=dict(zh="测试目标", en="Test objective"),
+                       summary=entries.get(name, {}).get("summary", dict(zh="", en="")),
+                       source="", boardLinks={})
+        merged[name] = checked_setting({**default, **item}, variants) if item else default
+    return raw, merged
+
+
+def update_release(op, fw, entries, warnings):
+    name, variant = identifier(op["id"]), identifier(op["variant"])
+    ensure(name in fw and variant in fw[name], "该 Demo 或固件类型已变化，请重新打开管理窗口。")
+    versions = fw[name][variant]
+    ensure(versions == op.get("previous"), "固件版本已有更新，请刷新后重新编辑。")
+    original, version = op["original"], op["version"]
+    ensure(isinstance(original, str) and isinstance(version, str) and type(op["first"]) is bool
+           and isinstance(op["files"], dict) and all(isinstance(x, dict) and
+           isinstance(x.get("url"), str) and isinstance(x.get("sha256"), str)
+           for x in op["files"].values()), "请检查固件版本和链接。")
+    if original:
+        current = next((r for r in versions if r["version"] == original), None)
+        ensure(current, "当前版本已变化，请刷新后重新编辑。")
+        info = entries.get(name)
+        if info and original == info["version"]:
+            # The resource editor resolves this exact file by version and board.
+            ensure(version == original, "导入包的当前版本不能改名，请新增版本或重新导入。")
+            file = op["files"].get(info["board"]["id"])
+            item = next(f for f in info["files"] if f["kind"] == "firmware" and f["id"] == variant)
+            ensure(file and file["sha256"].lower() == item["sha256"], "请保留当前导入包的 SHA-256。")
+            ensure(file["url"], "请填写固件链接，如需清空请使用「资源链接」。")
+        if version != original:
+            ensure(not any(r["version"] == version for r in versions), "该版本已存在。")
+            current["version"] = version
+        if op["first"]:
+            versions.remove(current)
+            versions.insert(0, current)
+    edit_release(fw, dict(op, demo=name, kind=variant, create=not original), warnings)
 
 
 def category_demos(fw, entries):
@@ -120,9 +193,19 @@ def restore_assignments(get, after, warnings):
         return
     prior = json.loads(get(FIRMWARE) or "{}")
     fw = json.loads(after[FIRMWARE] or "{}") if FIRMWARE in after else prior
+    removed = prior.keys() - fw.keys()
+    if removed and SETTINGS not in after:
+        try:
+            settings = json.loads(get(SETTINGS) or "{}")
+            ensure(isinstance(settings, dict), "设置格式有误。")
+            if removed & settings.keys():
+                after[SETTINGS] = dump({k: v for k, v in settings.items() if k not in removed})
+                warnings.append("同步移除已不存在的 Demo 设置。")
+        except (ValueError, RecursionError):
+            warnings.append(f"设置文件异常，已跳过关联清理，请检查 {SETTINGS}。")
     if CATEGORIES in after:
         config = categories(after[CATEGORIES])
-    elif prior.keys() - fw.keys():
+    elif removed:
         try:
             config = checked_categories(categories(get(CATEGORIES)), prior)
         except (ValueError, RecursionError):
@@ -250,7 +333,7 @@ class DemoStore:
         self.archive = catalogue.backups / "demos"
 
     def path(self, key):
-        ensure(key in (FIRMWARE, ENTRIES, CATEGORIES) or re.fullmatch(r"(zh_CN|en)/demo/"+KEY+r"\.md", key),
+        ensure(key in (FIRMWARE, ENTRIES, CATEGORIES, SETTINGS) or re.fullmatch(r"(zh_CN|en)/demo/"+KEY+r"\.md", key),
                "只允许修改应用 Demo 的目录、指南和清单。")
         p = self.source / key
         ensure(p.resolve() == p and not p.is_symlink(), "请检查目标文件位置。")
@@ -270,6 +353,10 @@ class DemoStore:
             if re.fullmatch(BACKUP, p.stem) and not p.is_symlink():
                 history.append(dict(key=p.stem,title=json.loads(read(p))["title"]))
         result = dict(items=items, history=history, categoryDemos=category_demos(fw, entries))
+        try:
+            result["settings"] = demo_settings(self.current(SETTINGS), fw, entries)[1]
+        except (ValueError, RecursionError) as exc:
+            result.update(settings=None, settingsError=f"请检查 {SETTINGS}。{exc}")
         try:
             result["categories"] = checked_categories(categories(self.current(CATEGORIES)), fw)
         except (ValueError, RecursionError) as exc:
@@ -301,6 +388,27 @@ class DemoStore:
             if categories(get(CATEGORIES)) != config:
                 after[CATEGORIES] = dump(config)
             title = "管理 Demo 分类"
+        elif kind in ("settings", "release"):
+            name = identifier(op["id"])
+            entries = json.loads(get(ENTRIES) or "{}")
+            fw = json.loads(get(FIRMWARE) or "{}")
+            ensure(name in fw, "Demo 已变化，请重新打开管理窗口。")
+            if kind == "settings":
+                raw, merged = demo_settings(get(SETTINGS), fw, entries)
+                ensure(op.get("previous") == merged[name], "Demo 设置已有更新，请刷新后重新编辑。")
+                item = checked_setting(op["settings"], fw[name])
+                if item != merged[name]:
+                    # Keep inheriting the imported description across future package updates.
+                    if name in entries and item["summary"] == entries[name]["summary"]:
+                        del item["summary"]
+                    raw[name] = item
+                    after[SETTINGS] = dump(raw)
+                title = "编辑 Demo 设置 · " + name
+            else:
+                update_release(op, fw, entries, warnings)
+                if fw[name][op["variant"]] != op["previous"]:
+                    after[FIRMWARE] = dump(fw)
+                title = f"编辑固件版本 · {name} · {op['variant']} · {op['version']}"
         else:
             entries = json.loads(get(ENTRIES) or "{}")
             fw = json.loads(get(FIRMWARE) or "{}")

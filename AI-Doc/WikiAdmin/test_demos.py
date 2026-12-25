@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 import unittest
 import zipfile
-from demos import CATEGORIES, DemoStore, ENTRIES, FIRMWARE
+from demos import CATEGORIES, DemoStore, ENTRIES, FIRMWARE, SETTINGS
 from links import Catalogue
 
 class DemoRoundTrip(unittest.TestCase):
@@ -41,6 +41,136 @@ class DemoRoundTrip(unittest.TestCase):
 
     def save(self, op):
         return self.store.save(op,self.store.plan(op)[0]["fingerprint"])["backup"]
+
+    def setting_op(self, name="power", **changes):
+        previous = self.store.index()["settings"][name]
+        item = dict(previous, summary=dict(zh="说明\n第二行", en="Details"))
+        item.update(changes)
+        return dict(kind="settings", id=name, settings=item, previous=previous)
+
+    def release_op(self, name="trial", **changes):
+        versions = json.loads(self.store.current(FIRMWARE))[name]["firmware"]
+        op = dict(kind="release", id=name, variant="firmware", version="v1", original="v1",
+                  source="", manual="", first=False, previous=versions,
+                  files={"sf32lb52-core_n4": dict(url="https://example.invalid/a.zip", sha256="a"*64)})
+        op.update(changes)
+        return op
+
+    def test_settings_preview_save_and_undo(self):
+        self.save(self.op())
+        self.save(self.setting_op())
+        before = self.snap()
+        op = self.setting_op("trial", visible=False, heading=dict(zh="Demo 功能", en="Features"),
+                             boardLinks={"sf32lb52-core_n4": "../board/core.html"},
+                             source="https://example.invalid/source")
+        self.assertEqual(list(self.store.plan(op)[2]), [SETTINGS])
+        self.assertEqual(before, self.snap())
+        backup = self.save(op)
+        current = self.store.index()["settings"]
+        self.assertEqual(current["trial"], op["settings"])
+        self.assertTrue(current["power"]["visible"])
+        self.assertRaises(ValueError, self.store.plan, op)
+        self.assertEqual(self.store.plan(dict(op, previous=op["settings"]))[0]["changes"], [])
+        self.save(dict(kind="undo", key=backup))
+        self.assertEqual(before, self.snap())
+
+    def test_settings_inherit_imported_description_and_follow_undo(self):
+        imported = self.save(self.op())
+        previous = self.store.index()["settings"]["trial"]
+        self.assertEqual(previous["summary"], dict(zh="测试版", en="Example"))
+        self.save(self.setting_op("trial", visible=False, summary=previous["summary"]))
+        self.assertNotIn("summary", json.loads(self.store.current(SETTINGS))["trial"])
+        self.save(self.setting_op())
+        before = self.snap()
+        undo = self.save(dict(kind="undo", key=imported))
+        self.assertEqual(list(json.loads(self.store.current(SETTINGS))), ["power"])
+        self.save(dict(kind="undo", key=undo))
+        self.assertEqual(before, self.snap())
+
+    def test_settings_validation_and_stale_preview(self):
+        self.save(self.op())
+        start = self.snap()
+        invalid = [dict(visible=0), dict(heading=dict(zh="a"*61, en="ok")),
+                   dict(heading=dict(zh="A\nB", en="ok")), dict(summary=dict(zh="说明", en="")),
+                   dict(summary=dict(zh="说明", en="a"*501)), dict(summary=dict(zh="说明", en="<b>")),
+                   dict(source="http://example.invalid"), dict(source="/board/guide"),
+                   dict(boardLinks={"other": "/board/guide"}), dict(extra=True)]
+        invalid += [dict(boardLinks={"sf32lb52-core_n4": value})
+                    for value in ("//example.invalid", "http://example.invalid", "javascript:alert",
+                                  "/%2Fexample.invalid", "/board/\\bad")]
+        for value in invalid:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.store.plan(self.setting_op("trial", **value))
+        self.assertEqual(start, self.snap())
+        op = self.setting_op("trial")
+        code = self.store.plan(op)[0]["fingerprint"]
+        self.save(self.setting_op())
+        self.assertRaises(ValueError, self.store.save, op, code)
+        self.assertEqual(self.store.index()["settings"]["trial"], op["previous"])
+
+    def test_invalid_settings_do_not_disable_resources_or_categories(self):
+        self.store.path(SETTINGS).write_bytes(b"{broken")
+        imported = self.save(self.op())
+        index = self.store.index()
+        self.assertIsNone(index["settings"])
+        self.assertIn(SETTINGS, index["settingsError"])
+        self.assertEqual(index["items"][0]["id"], "trial")
+        self.save(self.category_op())
+        self.save(dict(kind="undo", key=imported))
+        self.assertEqual(self.store.current(SETTINGS), "{broken")
+
+    def test_release_edit_create_rename_default_and_undo(self):
+        self.save(self.op())
+        start = self.snap()
+        update = self.release_op(source="https://example.invalid/src", manual="https://example.invalid/doc")
+        self.assertEqual(list(self.store.plan(update)[2]), [FIRMWARE])
+        self.assertEqual(self.snap(), start)
+        backup = self.save(update)
+        self.assertRaises(ValueError, self.store.plan, update)
+        self.assertEqual(self.store.index()["items"][0]["files"][0]["url"], "https://example.invalid/a.zip")
+        self.assertEqual(self.release_op()["previous"][0]["source"], update["source"])
+        second = self.save(self.release_op(version="v2", original=""))
+        self.assertRaises(ValueError, self.store.plan, self.release_op(version="v2", original=""))
+        self.assertRaises(ValueError, self.store.plan, self.release_op(version="v1", original="v2"))
+        third = self.save(self.release_op(version="v3", original="v2", first=True))
+        self.assertEqual([r["version"] for r in self.release_op()["previous"]], ["v3", "v1"])
+        self.assertEqual(self.store.index()["items"][0]["version"], "v1")
+        for key in [third, second, backup]:
+            self.save(dict(kind="undo", key=key))
+        self.assertEqual(self.snap(), start)
+
+    def test_release_preserves_import_identity_and_checks_boards_links(self):
+        self.save(self.op())
+        start = self.snap()
+        invalid = [dict(version="renamed"), dict(source="http://example.invalid/source"),
+                   dict(manual="//example.invalid"), dict(variant="unknown"), dict(previous=[]),
+                   dict(original="", version="v2", files={"other": dict(url="", sha256="")}),
+                   dict(original="", version="v2/invalid")]
+        invalid += [dict(files={"sf32lb52-core_n4": dict(url=address, sha256=sha)})
+                    for address, sha in [("https://example.invalid/b", "b"*64), ("", "a"*64),
+                                         ("http://example.invalid/b", "a"*64)]]
+        for value in invalid:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.store.plan(self.release_op(**value))
+        self.assertEqual(self.snap(), start)
+
+    def test_builtin_version_retains_boards_and_rechecks_preview(self):
+        source = "https://example.invalid/sdk"
+        boards = {"sf32lb52-core_n4": {}, "sf32lb52-core_n16r16": {}}
+        fw = dict(power={"firmware": [dict(version="v1", source=source, files=boards)]})
+        self.store.path(FIRMWARE).write_text(json.dumps(fw), encoding="utf8")
+        op = self.release_op("power", version="v2", source=source)
+        self.assertRaises(ValueError, self.store.plan, op)
+        op["files"]["sf32lb52-core_n16r16"] = dict(url="", sha256="")
+        code = self.store.plan(op)[0]["fingerprint"]
+        self.save(self.op())
+        self.assertRaises(ValueError, self.store.save, op, code)
+        self.save(op)
+        record = self.release_op("power")["previous"][0]
+        self.assertEqual(record["version"], "v2")
+        self.assertEqual(record["source"], source)
+        self.assertEqual(record["files"]["sf32lb52-core_n16r16"], {})
+        self.assertEqual(record["files"]["sf32lb52-core_n4"], op["files"]["sf32lb52-core_n4"])
 
     def category_op(self):
         return dict(kind="categories", categories=dict(

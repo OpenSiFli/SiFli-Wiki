@@ -8,12 +8,11 @@ export const boards = {
     "sf32lb57-core_n1": { family: "SF32LB57", model: "Core-3p3", variant: "N1", chip: "SF32LB57ZUN3N6", image: "core57" },
 };
 
-export const demos = [
+export const demos = [];
+const builtins = [
     {
         id: "power", icon: "pulse",
         title: t("52 平台功耗测试", "SF32LB52 Power"),
-        summary: t("调整 BLE 广播间隔，观察电流峰的间距如何变化。比较蓝牙连接、处理器空闲和运行 CoreMark 时的电流。",
-            "Vary the BLE advertising interval and watch the spacing between current peaks. Compare current during a Bluetooth connection, at idle and under a CoreMark workload."),
         firmware: [{
             id: "bt", title: t("蓝牙功耗", "Bluetooth power"),
             summary: t("测量 BLE 广播、连接和经典蓝牙扫描、Sniff 模式下的电流。",
@@ -27,8 +26,6 @@ export const demos = [
     {
         id: "core-power", icon: "battery",
         title: t("52 / 57 Core 低功耗", "52 / 57 Core Power"),
-        summary: t("开发板每秒唤醒一次读取 IO。分别在仅读 IO、BLE 广播和手机连接时，比较 Standby 与 DeepSleep 的平均电流。",
-            "The board wakes once a second to read GPIO. Compare average current in Standby and DeepSleep with GPIO reads alone, BLE advertising and a phone connection."),
         externalUart: true,
         firmware: [{
             id: "standby", title: t("Standby · 定时读 IO 与 BLE", "Standby · GPIO and BLE"),
@@ -47,8 +44,6 @@ export const demos = [
     {
         id: "ble-range", icon: "bluetooth",
         title: t("BLE 拉距测试", "BLE Range"),
-        summary: t("拉开两块 N4 开发板的距离，记录 LED 从常亮变为闪烁时的断连距离。再将两块板靠近，检查能否自动重连。",
-            "Move two N4 boards apart and record the distance when the LEDs start blinking. Bring the boards back together to check automatic reconnection."),
         firmware: [{
             id: "range", title: t("收发一体固件", "TX / RX firmware"),
             summary: t("两块 N4 烧录同一固件，启动前用 PA27 设置发射端和接收端。", "Flash both N4 boards with the same image. Set PA27 for TX or RX before startup."),
@@ -57,8 +52,6 @@ export const demos = [
     {
         id: "xiaozhi", icon: "mic",
         title: t("AI 小智语音助手", "Xiaozhi Voice Assistant"),
-        summary: t("小智通过手机蓝牙共享网络连接语音服务。连续提问并追问，检查小智能否听清问题、理解上文并用语音回答。",
-            "Connect Xiaozhi to the voice service through your phone’s Bluetooth tethering. Ask a follow-up question to check whether the spoken reply uses the earlier context."),
         firmware: [{
             id: "voice", title: t("语音对话固件", "Voice firmware"),
             summary: t("通过蓝牙 PAN 联网，使用麦克风和喇叭进行语音对话。", "Connect over Bluetooth PAN and talk through the microphone and speaker."),
@@ -91,8 +84,8 @@ function bindReleases(demo, manifest, singleBoard) {
     }
 }
 
-// WikiAdmin supplies data only. Keep the existing board images and guide paths local.
-function addEntry(id, entry, manifest) {
+// WikiAdmin supplies data only. Keep board images and test guide paths local.
+function importedDemo(id, entry, manifest) {
     const valid = value => typeof value === "string" && /^[a-z0-9][a-z0-9_-]*$/.test(value);
     const label = value => {
         const text = t(value?.zh, value?.en) || value?.zh;
@@ -101,7 +94,6 @@ function addEntry(id, entry, manifest) {
     };
     const board = entry.board;
     if (!valid(id) || !valid(board.id) || !entry.firmware?.length) throw new Error("Invalid demo or board");
-    if (demos.some(d => d.id === id)) return;
     const demo = {
         id, icon: entry.icon, title: label(entry.title), summary: label(entry.summary),
         firmware: entry.firmware.map(fw => {
@@ -118,21 +110,50 @@ function addEntry(id, entry, manifest) {
         if (!/^SF32LB\d+$/.test(family) || !model) throw new Error("Missing board details");
         boards[board.id] = {family, model, chip, variant};
     }
+    return demo;
+}
+
+function configuredLink(value, allowRelative = false) {
+    if (typeof value !== "string" || !value || /[\\\s]/.test(value) || value.startsWith("//")) return "";
+    try {
+        const absolute = /^https:\/\//i.test(value);
+        const url = new URL(value, location.href);
+        if (absolute && url.protocol === "https:" && !url.username && !url.password) return value;
+        if (allowRelative && /^(?:\.\.?)?\//.test(value) && url.origin === location.origin) return value;
+    } catch { /* An invalid override falls back to the built-in guide. */ }
+    return "";
+}
+
+function configure(demo, settings = {}) {
+    const text = label => t(label?.zh, label?.en) || label?.zh;
+    demo.heading = text(settings.heading) || t("测试目标", "Test objective");
+    demo.summary = text(settings.summary) || demo.summary;
+    demo.source = configuredLink(settings.source);
+    demo.boardLinks = Object.fromEntries(Object.entries(settings.boardLinks || {})
+        .map(([id, value]) => [id, configuredLink(value, true)]));
     demos.push(demo);
 }
 
 export async function loadReleases() {
-    const [manifest, entries] = await Promise.all([
+    const [manifest, settings, entries] = await Promise.all([
         catalogue("firmware.json"),
+        catalogue("settings.json"),
         catalogue("entries.json").catch(error => {
             console.warn("Additional demo catalogue unavailable", error);
             return {};
         }),
     ]);
-    for (const demo of demos) bindReleases(demo, manifest);
+    // Apply visibility before deriving board lists, search terms and filter counts.
+    demos.length = 0;
+    for (const demo of builtins) {
+        if (settings[demo.id]?.visible === false) continue;
+        bindReleases(demo, manifest);
+        configure({...demo}, settings[demo.id]);
+    }
     for (const [id, entry] of Object.entries(entries || {})) {
+        if (settings[id]?.visible === false || builtins.some(d => d.id === id)) continue;
         // An incomplete import must not take the other demos offline.
-        try { addEntry(id, entry, manifest); }
+        try { configure(importedDemo(id, entry, manifest), settings[id]); }
         catch (error) { console.warn("Skipping demo", id, error); }
     }
 }

@@ -1,7 +1,4 @@
-#chip-manage{margin-left:8px;box-shadow:0 2px 6px #1260cb21}
-#chip-manager{width:min(1020px,96%);max-width:96vw}
 #chip-manager section{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 24px}
-#chip-manager .bar a{font-size:14px}
 #chip-manager .chip-filters{gap:8px}
 #chip-query{flex:1;min-width:170px}
 #chip-message{flex:1 1 200px;max-height:14dvh;overflow:auto}
@@ -67,7 +64,6 @@
   #chip-manager .chip-option-fields .chip-actions{padding-top:0}
 }
 @media(max-width:760px){
-  #chip-manage{margin-left:0}
   #chip-manager section{padding:14px}
   #chip-manager .chip-columns{display:none}
   #chip-manager .chip-row{grid-template-columns:1fr 1fr;padding:12px 0;gap:7px}
@@ -78,7 +74,6 @@
   #chip-manager .chip-filters select{flex:1;padding-inline:5px}
   #chip-manager .chip-filters button{padding-inline:7px;flex:auto}
   #chip-query,#chip-message{flex-basis:100%}
-  #chip-manager .bar a{font-size:12px}
   #chip-manager h2{font-size:16px}
   #chip-manager .bar{gap:5px;padding:9px}
   #chip-manager .chip-slot select{padding-inline:4px}

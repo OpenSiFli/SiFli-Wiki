@@ -13,7 +13,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 from links import Catalogue, LANGUAGES, FIRMWARE, TOOLS, MIRRORS
-from demos import CATEGORIES, ENTRIES, DemoStore
+from demos import CATEGORIES, ENTRIES, SETTINGS, DemoStore
 from chips import ChipStore
 from reviews import ReviewStore
 from preview_site import PreviewSite
@@ -32,6 +32,7 @@ def build_id():
 
 BUILD_ID = build_id()
 STATIC = {"/": ("index.html", "text/html"), "/admin.css": ("admin.css", "text/css"),
+          "/desk.css": ("desk.css", "text/css"), "/desk.js": ("desk.js", "text/javascript"),
           "/reviews": ("reviews.html", "text/html"), "/reviews.js": ("reviews.js", "text/javascript"),
           "/reviews.css": ("reviews.css", "text/css"),
           "/demo-admin.css": ("demo-admin.css", "text/css"),
@@ -63,7 +64,7 @@ def desk_version(server):
         return server.version_cache
     source = server.catalogue.source
     root = source.parent
-    paths = [source / name for name in (FIRMWARE, TOOLS, *MIRRORS, ENTRIES, CATEGORIES)]
+    paths = [source / name for name in (FIRMWARE, TOOLS, *MIRRORS, ENTRIES, CATEGORIES, SETTINGS)]
     for lang in LANGUAGES:
         paths.append(source / lang / "conf.py")
         paths.extend(p for p in (source / lang).rglob("*") if p.suffix in (".md", ".rst"))
