@@ -1,7 +1,19 @@
-#demo-manage{color:var(--blue);border-color:#b4cfee;background:#f5f9ff}
-#demo-manager{width:min(880px,95%)}
 #demo-manager section,#demo-resources{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 #demo-manager section{padding:20px 24px}
+#demo-picker{padding:16px 24px;background:#f6f9fd;border-bottom:1px solid var(--edge)}
+#demo-picker label{flex:1 1 360px;display:flex;align-items:center;gap:14px;white-space:nowrap;min-width:0}
+#demo-picker select{flex:1}
+#demo-settings-error{margin:20px 24px}
+#demo-manager fieldset{display:grid;min-width:0;margin:0;padding:18px 24px;gap:15px;grid-template-columns:minmax(0,1fr);border:0}
+#demo-manager .demo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:16px}
+#demo-manager textarea{min-width:0;width:100%;resize:vertical;font:inherit;font-weight:400;line-height:1.55;padding:8px 13px;border:1px solid #cbd7e5;border-radius:7px;color:inherit}
+#demo-manager :is(textarea,input,select){scroll-margin-block:95px}
+#demo-manager input:read-only:not([type=checkbox],[type=file]){color:var(--dim);background:#f1f4f9}
+#demo-manager fieldset .check{overflow-wrap:anywhere}
+#demo-manager fieldset .check input{flex:none;width:16px;margin:0}
+#demo-manager fieldset .board{gap:10px}
+#demo-manager fieldset .board input{margin:0}
+#demo-board-links label{grid-template-columns:minmax(155px,1fr) minmax(0,2fr);align-items:center;overflow-wrap:anywhere;font-weight:500}
 #demo-manager #demo-archive{padding:16px;background:#f7faff;border:1px dashed #8db3df}
 #demo-archive::file-selector-button{font:inherit;color:var(--blue);padding:6px 12px;border-radius:6px;border:1px solid #b4cfee;background:white;margin-right:12px;cursor:pointer}
 #demo-manager code{font:12px/1.4 Consolas,monospace;overflow-wrap:anywhere;color:var(--dim);user-select:all}
@@ -29,9 +41,11 @@
 .demo-category+.demo-category{border-left:2px solid #b4cfee;padding-left:14px;margin-left:10px}
 #demo-series .demo-category{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr) auto;border:0;padding:0;margin:0}
 @media(max-width:760px){
-  #demo-manager section{padding:14px}
+  #demo-manager section,#demo-picker,#demo-manager fieldset{padding:14px}
   #demo-message{flex-basis:100%}
-  #demo-manager nav.row{gap:12px}
+  #demo-manager nav.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 6px}
+  #demo-view{margin-left:auto;min-height:28px;padding:2px}
+  #demo-manager .demo-pair,#demo-board-links label{grid-template-columns:minmax(0,1fr)}
+  #demo-manager :is(textarea,input,select){scroll-margin-block:120px}
   #demo-assignments label,.demo-category,#demo-series .demo-category{grid-template-columns:minmax(0,1fr);gap:5px}
-  #demo-manager .demo-category input{scroll-margin-block:120px}
 }

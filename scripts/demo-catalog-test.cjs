@@ -5,6 +5,7 @@ const { chromium } = require("playwright");
 const { functions, assignments, series } = require("../source/_static/demo/categories.json");
 const firmware = require("../source/_static/demo/firmware.json");
 const entries = require("../source/_static/demo/entries.json");
+const settings = require("../source/_static/demo/settings.json");
 const site = new URL(process.argv[2] || "http://127.0.0.1:8000");
 const demos = Object.keys(firmware);
 const boards = id => Object.values(firmware[id]).flat().flatMap(release => Object.keys(release.files));
@@ -34,6 +35,12 @@ async function check(browser, lang, width) {
     const selected = () => page.inputValue("#demo-picker");
     const board = () => page.inputValue("#demo-board");
     await open();
+    assert.deepEqual(await visible(), demos.filter(id => settings[id]?.visible !== false));
+    // Exercise every built-in flow even when an administrator has hidden a demo.
+    const defaults = Object.fromEntries(demos.map(id => [id, {...settings[id], visible: true}]));
+    let active = defaults;
+    await page.route("**/settings.json", route => route.fulfill({json: active}));
+    await open();
     assert.deepEqual(await visible(), demos);
     const picker = page.locator("#demo-picker");
     const setup = await page.locator(".demo-setup").boundingBox();
@@ -48,6 +55,7 @@ async function check(browser, lang, width) {
         assert(await page.isVisible("#demo-summary"));
         const summary = (await page.textContent("#demo-summary")).trim();
         assert(summary && !summaries.has(summary));
+        assert.equal(summary, (settings[id]?.summary || entries[id].summary)[lang]);
         summaries.add(summary);
     }
     await open("?demo=power&firmware=coremark&board=sf32lb52-core_n4");
@@ -168,6 +176,89 @@ async function check(browser, lang, width) {
     assert.equal(await selected(), "ble-range");
     await page.unroute("**/categories.json");
 
+    // Exercise admin edits without changing any published settings or packages.
+    const heading = {zh: "Demo 功能", en: "Demo features"};
+    const summary = {zh: "观察示例波形。\nTest-998 <b>文本</b>", en: "Inspect the waveform.\nTest-998 <b>text</b>"};
+    const source = "https://example.org/project";
+    const boardGuide = "https://example.org/boards/n4";
+    const recorder = "audio-recorder", acc = entries[recorder].board.id;
+    active = {
+        ...defaults,
+        power: {heading, summary, source, boardLinks: {[n4]: boardGuide}},
+        xiaozhi: {visible: false},
+        [recorder]: {visible: false},
+    };
+    await open("?demo=audio-recorder&board=" + acc);
+    const shown = demos.filter(id => active[id].visible !== false);
+    assert.deepEqual(await visible(), shown);
+    assert.equal(await selected(), shown[0]);
+    assert.equal(await page.locator('#demo-model option[value="' + acc + '"]').count(), 0);
+    assert.equal(parseInt(await page.textContent(".demo-results [role=status]"), 10), shown.length);
+    assert.equal(await page.textContent("#demo-heading"), heading[lang]);
+    assert.equal(await page.textContent("#demo-summary"), summary[lang]);
+    assert.equal(await page.locator("#demo-summary b").count(), 0);
+    assert.equal(await page.getAttribute("#demo-project", "href"), source);
+    assert(await page.isVisible("#demo-source"));
+    await page.selectOption("#demo-board", n4);
+    assert.equal(await page.getAttribute("#demo-photo", "href"), boardGuide);
+    assert.equal(await page.getAttribute("#demo-photo", "target"), "_blank");
+    await page.selectOption("#demo-board", powerBoards[0]);
+    assert.match(await page.getAttribute("#demo-photo", "href"), /^\.\.\/board\//);
+    assert.equal(await page.getAttribute("#demo-photo", "target"), null);
+    await picker.selectOption("ble-range");
+    assert.equal(await page.getAttribute("#demo-project", "href"), null);
+    assert(!await page.isVisible("#demo-project"));
+    assert.match(await page.getAttribute("#demo-photo", "href"), /^\.\.\/board\//);
+    await page.fill("#demo-search", "test-998");
+    assert.deepEqual(await visible(), ["power"]);
+    await page.fill("#demo-search", "xiaozhi");
+    assert.deepEqual(await visible(), []);
+
+    active[recorder] = {visible: true, heading, summary, source, boardLinks: {[acc]: "../board/acc.html"}};
+    const newFirmware = structuredClone(firmware);
+    const otherRelease = {version: "v10", files: {[acc]: {url: "https://example.org/v10.zip"}}};
+    newFirmware[recorder].program.unshift(otherRelease);
+    const longTag = "v10-" + "a".repeat(59);
+    newFirmware.power.bt.push({version: longTag, source: "https://example.org/pm/bt/v10",
+        files: {[n4]: {url: "https://example.org/pm/bt/v10.zip"}}});
+    await page.route("**/firmware.json", route => route.fulfill({json: newFirmware}));
+    await open("?demo=audio-recorder");
+    assert.equal(await selected(), recorder);
+    assert.equal(await page.textContent("#demo-heading"), heading[lang]);
+    assert.equal(await page.textContent("#demo-summary"), summary[lang]);
+    assert.equal(await page.getAttribute("#demo-project", "href"), source);
+    assert.equal(await page.getAttribute("#demo-photo", "href"), "../board/acc.html");
+    assert.equal(await page.inputValue("#demo-version"), otherRelease.version);
+    assert.equal(await page.getAttribute("#demo-save", "href"), otherRelease.files[acc].url);
+    await page.selectOption("#demo-version", entries[recorder].version);
+    assert.equal(await page.getAttribute("#demo-save", "href"), firmware[recorder].program[0].files[acc].url);
+    assert.equal(await page.getAttribute("#demo-photo", "href"), "../board/acc.html");
+    const powerQuery = "?demo=power&board=" + n4 + "&firmware=bt&version=" + longTag;
+    await open(powerQuery);
+    assert.equal(await page.inputValue("#demo-sdk"), longTag);
+    assert(await page.locator(".demo-setup").evaluate(el => el.scrollWidth <= el.clientWidth));
+    assert.equal(await page.getAttribute("#demo-source", "href"), "https://example.org/pm/bt/v10");
+    await open(powerQuery + "&sdk=v2.5.1");
+    assert.equal(await page.inputValue("#demo-sdk"), "v2.5.1");
+    await page.selectOption("#demo-version", firmware.power.bt[0].version);
+    assert.equal(await page.inputValue("#demo-sdk"), "v2.5.1");
+    await page.selectOption("#demo-version", longTag);
+    assert.equal(await page.inputValue("#demo-sdk"), longTag);
+    assert.equal(new URL(page.url()).searchParams.get("sdk"), longTag);
+    await page.unroute("**/firmware.json");
+
+    active[recorder] = {source: "javascript:alert(1)", boardLinks: {[acc]: "//example.org/acc"}};
+    await open("?demo=audio-recorder");
+    assert.equal(await page.textContent("#demo-summary"), entries[recorder].summary[lang]);
+    assert.equal(await page.getAttribute("#demo-project", "href"), null);
+    assert.equal(await page.getAttribute("#demo-photo", "href"), new URL(await page.getAttribute("#demo-guide", "href"), page.url()).href);
+    active = Object.fromEntries(demos.map(id => [id, {visible: false}]));
+    await open("?demo=power");
+    assert(await page.isVisible("#demo-empty"));
+    assert.equal(await page.locator("#demo-save, #demo-picker").count(), 0);
+    assert(!new URL(page.url()).searchParams.has("demo"));
+    active = defaults;
+
     // Simulate a growing catalogue without writing mock releases into the Wiki.
     const extra = Array.from({length: 120}, (_, i) => "sample-" + i);
     const moreEntries = {...entries}, moreFirmware = {...firmware};
@@ -193,7 +284,7 @@ async function check(browser, lang, width) {
     assert.equal((await visible()).length, demos.length + extra.length);
     assert.deepEqual(errors, []);
     await page.close();
-    console.log(`${lang} ${width}px: filters, summaries, firmware, guides, fallback and 120 extra demos passed`);
+    console.log(`${lang} ${width}px: visibility, editable text and links, filters, firmware, guides, fallback and 120 extra demos passed`);
 }
 
 (async () => {

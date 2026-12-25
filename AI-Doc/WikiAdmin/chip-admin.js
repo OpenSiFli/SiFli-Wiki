@@ -1,7 +1,7 @@
 "use strict";
 (() => {
   const ui = id => document.getElementById("chip-" + id);
-  const dialog = ui("manager"), editor = ui("editor"), submit = ui("submit");
+  const editor = ui("editor"), submit = ui("submit");
   const series = ui("series"), query = ui("query");
   const titles = {add:"新增料号", edit:"编辑料号", delete:"删除料号", restore:"恢复备份",
     addSeries:"新增芯片系列", deleteSeries:"删除芯片系列"};
@@ -21,7 +21,8 @@
 
   function controls() {
     ui("body").inert = busy;
-    ui("close").disabled = ui("back").disabled = busy;
+    ui("back").disabled = busy;
+    ui("back").hidden = !action;
     ui("add").disabled = !state;
     ui("restore").disabled = !state;
     ui("nav").hidden = !!plan || !!action && !settings;
@@ -29,7 +30,7 @@
       tab.disabled = busy || !state;
       tab.setAttribute("aria-pressed", String(tab.dataset.view === (settings?.view ?? "parts")));
     }
-    ui("back").textContent = plan ? "返回修改" : returnSeries ? "返回系列参数" : action ? "返回列表" : "关闭";
+    ui("back").textContent = plan ? "返回修改" : returnSeries ? "返回系列参数" : "返回列表";
     submit.hidden = !action;
     submit.disabled = busy || !readOperation || !!plan && !plan.fingerprint || !!settings && !dirty;
     const deleting = action === "delete" || action === "deleteSeries";
@@ -59,7 +60,7 @@
     ui("preview").replaceChildren();
     message();
     controls();
-    dialog.scrollTop = listTop;
+    window.scrollTo(0, listTop);
   }
 
   function renderList() {
@@ -308,7 +309,7 @@
   }
 
   function edit(kind, product, part) {
-    listTop = dialog.scrollTop;
+    listTop = window.scrollY;
     action = kind;
     message();
     editor.replaceChildren();
@@ -349,7 +350,7 @@
       selectProduct();
     }
     controls();
-    dialog.scrollTop = 0;
+    window.scrollTo(0, 0);
     (ui("number") || ui("backup") || ui("back")).focus({preventScroll:true});
   }
 
@@ -375,7 +376,7 @@
     plan = {operation, fingerprint:changed ? result.fingerprint : null};
     message(changed ? "请核对变更。确认后会先备份再写入本机 Wiki。" : "返回后可以继续修改。");
     controls();
-    dialog.scrollTop = 0;
+    window.scrollTo(0, 0);
   }
 
   function discard() {
@@ -384,7 +385,7 @@
 
   function configure(view) {
     if (!settings) {
-      listTop = dialog.scrollTop;
+      listTop = window.scrollY;
       settings = createChipSettings(editor, state, extensions, field, () => {
         if (!dirty) {
           dirty = true;
@@ -398,28 +399,22 @@
     }
     settings.show(view);
     controls();
-    dialog.scrollTop = 0;
+    window.scrollTo(0, 0);
   }
 
   function openManager() {
-    if (dialog.open) return;
     listTop = 0;
     state = null;
     reset();
     renderList();
-    dialog.showModal();
     run("正在读取选型配置…", refresh);
   }
 
-  ui("manage").onclick = () => {
-    if (location.hash !== "#chips") history.replaceState(null, "", "#chips");
-    openManager();
-  };
-  window.addEventListener("hashchange", () => { if (location.hash === "#chips") openManager(); });
+  deskSync.register("chips", {open:openManager, close:reset, dirty:()=>dirty, busy:()=>busy, canLeave:discard});
   ui("refresh").onclick = () => run("正在刷新…", refresh);
   // During edits, keep the version the form was started with. Retry when back on the list.
-  dialog.addEventListener("wiki-index-changed", event => {
-    if (!dialog.open || action || plan || busy || !state) return;
+  ui("manager").addEventListener("wiki-index-changed", event => {
+    if (ui("manager").hidden || action || plan || busy || !state) return;
     event.preventDefault();
     run("正在同步选型配置…", refresh);
   });
@@ -449,24 +444,17 @@
     readOperation = deleting ? deleteSeries(product) : addSeries(product);
     message();
     controls();
-    dialog.scrollTop = 0;
+    window.scrollTo(0, 0);
     ui(deleting ? "confirm-series" : "series-id").focus({preventScroll:true});
   });
   editor.oninput = e => { if (!settings && e.target.id !== "chip-product") dirty = true; };
-  ui("close").onclick = () => { if (discard()) dialog.close(); };
-  dialog.oncancel = e => { if (busy || !discard()) e.preventDefault(); };
-  dialog.onclose = () => {
-    if (location.hash === "#chips") history.replaceState(null, "", location.pathname + location.search);
-    reset();
-  };
   ui("back").onclick = () => {
     if (plan) {
       plan = null;
       message();
       controls();
-      dialog.scrollTop = 0;
-    } else if (!action) dialog.close();
-    else if (discard()) {
+      window.scrollTo(0, 0);
+    } else if (action && discard()) {
       const original = returnSeries;
       reset();
       if (original) showSeries(original);
@@ -506,5 +494,4 @@
       }
     });
   };
-  if (location.hash === "#chips") openManager();
 })();

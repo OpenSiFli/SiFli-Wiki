@@ -189,7 +189,7 @@ html.dark #demo-catalog {
     overflow-wrap: anywhere;
 }
 .demo-intro .demo-header { flex-wrap: wrap; gap: 8px; padding: 0; border: 0; }
-#demo-summary { margin-top: 7px; color: var(--muted); line-height: 1.7; }
+#demo-summary { margin-top: 7px; color: var(--muted); line-height: 1.7; white-space: pre-line; }
 .demo-heading { display: block; margin-bottom: 14px; font-size: 17px; }
 #demo-single { margin-top: 14px; font-size: 14px; line-height: 1.65; color: var(--muted); overflow-wrap: anywhere; }
 .demo-fields { min-width: 0; }
@@ -257,8 +257,9 @@ html.dark .demo-caution { background: #44301a; color: #ffcf88; }
     background: var(--surface); border-top: 1px solid var(--line);
     padding: 12px var(--gap); font-size: 14px;
 }
+.demo-sdk label { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 10px; max-width: 100%; }
 #demo-catalog #demo-sdk {
-    margin: 0 0 0 10px; padding: 6px 10px; min-width: 110px;
+    margin: 0; padding: 6px 10px; min-width: 110px; max-width: 100%;
     background: var(--paper); color: var(--ink); border-radius: 6px; border: 1px solid var(--line);
 }
 .demo-selects:has(#demo-version-field[hidden]) { grid-template-columns: 1fr; }

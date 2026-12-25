@@ -1,9 +1,9 @@
 
 :root{font:15px/1.65 "Segoe UI","Microsoft YaHei",sans-serif;color:#152f49;--blue:#125eae;--line:#dce4eb;--dim:#556d82;--paper:#fff;background:#f2f6f9}
 *{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,input,select,textarea{font:inherit;color:inherit;min-width:0}button,select,input,textarea,.btn{font-size:14px;background:#fff;border:1px solid #cbd7e0;border-radius:7px;padding:7px 12px}button,.btn,summary,select{cursor:pointer}button:hover,.btn:hover,select:hover{border-color:#488ed4;color:var(--blue)}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #80bcfa}a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}
-.wrap{width:min(1430px,94%);margin:auto}
+.wrap{margin:auto}
 .row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
-.end{margin-left:auto}header{background:#102e47;color:white}header .wrap{min-height:65px;padding:10px 0}header strong{font-size:19px}header span{font-size:13px;color:#c3d5e4}header select{color:#183247}header .btn{color:white;background:#21455f;border-color:#46617a}main{padding:24px 0 38px}h1{font-size:27px;letter-spacing:.4px}h2{font-size:18px}h3{font-size:15px}
+.end{margin-left:auto}main{padding-bottom:38px}h2{font-size:18px}h3{font-size:15px}
 .dim,small{color:var(--dim);font-size:13px}
 .lede{font-size:14px;color:var(--dim)}
 .primary{background:var(--blue);color:white;border-color:var(--blue)}button.primary:hover{color:white;background:#0d4f96}
@@ -73,13 +73,10 @@
 .tools{padding:10px}
 .detail h2{font-size:18px}
 .bar{padding:9px 11px}
-.list{max-height:248px}h1{font-size:24px}header span{display:none}}
+.list{max-height:248px}}
 
 [hidden]{display:none!important}
 select#report{max-width:100%;min-width:0}
-header .btn:hover{color:white}
-header .wrap{gap:14px}
-header .brand{color:white;font-size:18px;font-weight:650}
 #mine[aria-pressed=true]{background:#0b528e}
 .links{padding:12px 0 4px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .links .primary{font-weight:600}
@@ -96,8 +93,17 @@ header .brand{color:white;font-size:18px;font-weight:650}
 .detail .paths{max-height:400px}
 #empty{padding:30px;background:white;border-radius:10px}
 #message.warning{font-weight:600}
-header .row{min-width:0}
 #topnote{font-size:13px;color:#46607b;margin-top:8px}
 #message{max-width:100%;overflow-wrap:anywhere}
-#reportName{gap:6px}
-@media(max-width:650px){header .brand{font-size:16px}.links{gap:6px}.list-item .hot{bottom:11px}.nav{margin-left:0}.item .row{gap:6px}.stats strong{font-size:13px}.stats{gap:8px}.source .row{gap:10px}.fields select{font-size:14px}}
+#reportName{gap:6px;min-width:0;max-width:100%}
+@media(max-width:650px){
+  #reportName{width:100%}
+  #reportName button{flex:1;padding-inline:5px;font-size:13px}
+  .tools select{flex:1 1 30%;padding-inline:4px;font-size:13px}
+  .tools button{flex:1 1 45%}
+}
+@media(max-width:410px){
+  .tools select{flex-basis:45%}
+  .tools #cat{flex-basis:100%}
+}
+@media(max-width:650px){.links{gap:6px}.list-item .hot{bottom:11px}.nav{margin-left:0}.item .row{gap:6px}.stats strong{font-size:13px}.stats{gap:8px}.source .row{gap:10px}.fields select{font-size:14px}}

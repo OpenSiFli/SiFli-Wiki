@@ -2,20 +2,11 @@
 *{box-sizing:border-box}
 body,h1,h2,h3,p{margin:0}
 [hidden]{display:none!important}
-.frame{width:min(1200px,94%);margin:auto}
+.frame{margin:auto}
 .row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .push{margin-left:auto}
-header{background:white;border-bottom:1px solid var(--edge)}
-header .frame{min-height:62px;padding:10px 0}
-header strong{font-size:21px;letter-spacing:-.7px}
-header strong span{color:var(--blue)}
-.review-entry{display:inline-flex;align-items:center;min-height:40px;padding:7px 13px;border-radius:7px;background:#eaf3ff;border:1px solid #b8d6fb;font-size:14px;font-weight:600}
-.review-entry:hover{background:#daebff;text-decoration:none}
-.local{font-size:12px;color:var(--dim);padding-left:13px;border-left:1px solid var(--edge)}
 a{text-decoration:none;color:var(--blue);font-weight:500}
 a:hover{text-decoration:underline}
-header a{font-size:14px}
-.heading{margin:34px auto 22px}
 h1{font-size:28px;letter-spacing:-.4px}
 p,.foot,.meta,.columns{color:var(--dim);font-size:14px;overflow-wrap:anywhere}
 button,input,select{font:inherit;color:inherit;border:1px solid #cbd7e5;background:white;padding:8px 13px;border-radius:7px;min-height:40px;min-width:0}
@@ -70,9 +61,7 @@ pre span{display:block;padding:3px 9px}
 #error{margin:0 24px 16px;background:#ffe9e8;color:#ae2030}
 #notice{margin-bottom:15px;background:#e2efff;color:#17589f}
 @media(max-width:760px){
-  .heading{margin-top:18px}
   .heading .push{margin-left:0}
-  header a{font-size:12px}
   nav.row{gap:10px;padding-inline:14px}
   nav button{font-size:14px;padding:10px 0}
   nav button b{display:none}
@@ -88,10 +77,6 @@ pre span{display:block;padding:3px 9px}
   .foot span{font-size:12px}
 }
 
-.site{font-size:13px;color:#85601e;background:#fff6de;border-radius:14px;padding:4px 10px}
-.site:before{content:"";width:7px;height:7px;display:inline-block;background:currentColor;border-radius:100%;vertical-align:2px;margin-right:6px}
-.site[data-state=ready]{background:#e1f6ee;color:#126b50}
-#site-open,#demo-open{font-size:13px;min-height:34px;padding:5px 10px}
 #filters{padding-bottom:10px}
 #filters label{white-space:nowrap}
 #filters input[type=checkbox]{margin:0}
@@ -159,10 +144,6 @@ button.small{padding:4px 9px;min-height:28px;font-size:13px}
   .grid .location{grid-column:1/-1;grid-row:2}
   .grid>button.edit{grid-row:1}
   .heading .row button{padding:6px 9px;font-size:13px}
-  .local{display:none}
-  .site{margin-left:auto}
-  .heading{margin-bottom:15px}
-  header .frame{gap:7px}
   #summary{padding:0 14px 12px}
   #summary-count{max-width:65%}
   #page{max-width:100%}
@@ -195,4 +176,11 @@ button.copy{color:var(--blue);font-size:12px;white-space:nowrap;min-height:23px;
 #fields .revision{gap:8px}
 .revision label{flex:1;min-width:125px}
 .revision button{align-self:end}
+@media(max-width:520px){
+  #link-manager .heading .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  #tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 6px}
+  #tabs button{white-space:nowrap;font-size:12px}
+  #filters :is(#language,#manual){flex:1 1 45%;max-width:none}
+  #filters #page{flex:1}
+}
 @media(max-width:760px){.grid .urlrow{display:block}.grid .urlrow .copy{margin-top:3px}.grid .badge{margin-bottom:4px}.urlrow .url{font-size:12px}}

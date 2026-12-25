@@ -8,6 +8,8 @@
   <link rel="stylesheet" href="/demo-admin.css">
   <link rel="stylesheet" href="/chip-admin.css">
   <link rel="stylesheet" href="/chip-extra.css">
+  <link rel="stylesheet" href="/desk.css">
+  <script src="/desk.js" defer></script>
   <script src="/admin.js" defer></script>
   <script src="/chip-settings.js" defer></script>
   <script src="/chip-extra.js" defer></script>
@@ -15,22 +17,15 @@
   <script src="/demo-admin.js" defer></script>
 </head>
 <body>
-  <header><div class="frame row">
-    <strong><span>SiFli</span> Wiki 管理工作台</strong><span class="local">本机管理</span>
-    <a class="review-entry" href="/reviews">文档审查清单</a>
-    <button id="chip-manage" type="button" class="primary" aria-haspopup="dialog" aria-controls="chip-manager">芯片选型管理</button>
-    <span class="push site" id="site" role="status">正在检测预览站</span>
-    <button id="site-open" type="button">打开 Wiki ↗</button>
-    <button id="demo-open" class="flat" type="button">预览 Demo ↗</button>
-  </div></header>
+  <header id="desk-header">正在加载管理工作台… 如长时间未显示，请重新运行“启动Wiki管理.bat”。</header>
   <main class="frame">
+  <section id="link-manager" aria-labelledby="link-title">
     <div class="row heading">
-      <div><h1>链接管理</h1><p>同一地址只需维护一次。点击页面名称定位链接，保存前可逐项核对。</p></div>
+      <div><h1 id="link-title">链接管理</h1><p>同一地址只需维护一次。点击页面名称定位链接，保存前可逐项核对。</p></div>
       <div class="row push">
         <button id="reload" type="button">重新扫描</button>
         <button id="add" type="button" disabled>添加链接</button>
         <button id="newTool" type="button" disabled>新增工具版本</button>
-        <button id="demo-manage" type="button" aria-haspopup="dialog" aria-controls="demo-manager">Demo 导入、资源与分类</button>
         <button id="release" type="button" class="primary" disabled>新增固件版本</button>
       </div>
     </div>
@@ -62,7 +57,7 @@
         <button id="prev" class="push">上一页</button><span id="pagenum"></span><button id="next">下一页</button>
       </div>
     </section>
-  </main>
+  </section>
   <dialog id="editor" aria-labelledby="title">
     <form id="form">
       <div class="row bar"><h2 id="title">编辑</h2><button class="push flat" type="button" id="close" aria-label="关闭">✕</button></div>
@@ -75,20 +70,68 @@
       </div>
     </form>
   </dialog>
-  <dialog id="demo-manager" aria-labelledby="demo-title">
-    <form id="demo-form">
-      <div class="row bar">
-        <h2 id="demo-title">Demo 导入、资源与分类</h2>
-        <button class="push flat" type="button" id="demo-close" aria-label="关闭">✕</button>
-      </div>
+  <section id="demo-manager" aria-labelledby="demo-title" hidden>
+    <div class="row heading">
+      <div><h1 id="demo-title">Demo 测试管理</h1><p>配置各 Demo 的展示内容、适配开发板与固件版本。</p></div>
+    </div>
+    <form id="demo-form" class="desk-panel" autocomplete="off">
       <div id="demo-input">
         <nav class="row" aria-label="Demo 操作">
-          <button type="button" data-pane="import" aria-pressed="true">导入管理包</button>
-          <button type="button" data-pane="urls" aria-pressed="false">资源链接</button>
+          <button type="button" data-pane="settings" aria-pressed="true">页面设置</button>
+          <button type="button" data-pane="release" aria-pressed="false">固件版本</button>
           <button type="button" data-pane="categories" aria-pressed="false">分类管理</button>
+          <button type="button" data-pane="import" aria-pressed="false">导入管理包</button>
+          <button type="button" data-pane="urls" aria-pressed="false">资源链接</button>
           <button type="button" data-pane="undo" aria-pressed="false">恢复备份</button>
         </nav>
-        <section id="demo-import">
+        <div id="demo-picker" class="row" hidden>
+          <label>选择 Demo<select id="demo-choice"></select></label>
+          <button type="button" class="flat" id="demo-view">查看已保存页面 ↗</button>
+        </div>
+        <p id="demo-settings-error" role="alert" class="warning" hidden></p>
+        <fieldset id="demo-settings" hidden disabled>
+          <div class="row">
+            <label class="check"><input id="demo-visible" type="checkbox">在 Demo 列表中展示</label>
+            <span class="meta">隐藏后仍可在这里恢复，独立指南和文件会保留。</span>
+          </div>
+          <div class="demo-pair">
+            <div class="boards">
+              <label>中文标题<input id="demo-heading-zh" required maxlength="60" placeholder="例如 Demo 功能"></label>
+              <label>中文说明<textarea id="demo-summary-zh" required maxlength="500" rows="4"></textarea></label>
+            </div>
+            <div class="boards">
+              <label>英文标题<input id="demo-heading-en" lang="en" required maxlength="60" placeholder="Demo features"></label>
+              <label>英文说明<textarea id="demo-summary-en" lang="en" required maxlength="500" rows="4"></textarea></label>
+            </div>
+          </div>
+          <label>Demo 源码链接<input type="url" id="demo-source" placeholder="https://…　留空则不显示此链接"></label>
+          <div>
+            <h3>开发板说明链接</h3>
+            <p>按板型填写 HTTPS 地址或站内路径。留空使用该板型的默认说明。</p>
+          </div>
+          <div id="demo-board-links" class="boards"></div>
+        </fieldset>
+        <fieldset id="demo-release" hidden disabled>
+          <div class="demo-pair">
+            <label>固件类型<select id="demo-variant"></select></label>
+            <label>选择版本<select id="demo-original"></select></label>
+          </div>
+          <div class="demo-pair">
+            <label>版本号<input id="demo-version" required maxlength="63" placeholder="例如 v1.5.0 或 2026-12-23"></label>
+            <label class="check"><input type="checkbox" id="demo-first">将此版本移到首位，作为适配板型的默认版本</label>
+          </div>
+          <p class="warning" id="demo-bound" hidden>导入包已绑定版本号和校验值。更换固件包请新增版本，清空原下载地址请到「资源链接」。</p>
+          <div class="demo-pair">
+            <label>此版本的源码链接<input type="url" id="demo-release-source" placeholder="https://…　没有预编译包时必填"></label>
+            <label>手动烧录说明链接<input type="url" id="demo-manual" placeholder="https://…　可选"></label>
+          </div>
+          <div>
+            <h3>适配开发板</h3>
+            <p>每块板可单独填写固件下载地址。更换固件包时，请核对新包的 SHA-256。</p>
+          </div>
+          <div id="demo-targets" class="boards"></div>
+        </fieldset>
+        <section id="demo-import" hidden>
           <label>选择本机的 .demo.zip 管理包
             <input type="file" id="demo-archive" accept=".zip" aria-describedby="demo-help">
           </label>
@@ -135,19 +178,18 @@
       <section id="demo-preview" hidden></section>
       <div class="row bar bottom">
         <p id="demo-message" role="status" aria-live="polite"></p>
-        <button type="button" id="demo-back" class="push">取消</button>
+        <button type="button" id="demo-back" class="push">重置修改</button>
         <button type="submit" id="demo-submit" class="primary">预览修改</button>
       </div>
     </form>
-  </dialog>
-  <dialog id="chip-manager" aria-labelledby="chip-title">
-    <form id="chip-form" autocomplete="off">
+  </section>
+  <section id="chip-manager" aria-labelledby="chip-title" hidden>
+    <div class="row heading">
+      <div><h1 id="chip-title">芯片选型管理</h1><p>维护芯片料号、系列参数和选型工具的筛选与展示设置。</p></div>
+      <a class="push desk-tool" href="/chip-selector" target="_blank" rel="noopener">打开选型工具 ↗</a>
+    </div>
+    <form id="chip-form" class="desk-panel" autocomplete="off">
       <div class="chip-top">
-        <div class="row bar">
-          <h2 id="chip-title">芯片选型管理</h2>
-          <a class="push" href="/chip-selector" target="_blank" rel="noopener">打开选型工具 ↗</a>
-          <button type="button" class="flat" id="chip-close" aria-label="关闭芯片选型管理">✕</button>
-        </div>
         <nav id="chip-nav" class="row" aria-label="选型管理范围">
           <button type="button" data-view="parts" aria-pressed="true">料号</button>
           <button type="button" data-view="filters" aria-pressed="false">筛选项</button>
@@ -180,10 +222,11 @@
       </div>
       <div class="row bar bottom">
         <p id="chip-message" role="status" aria-live="polite"></p>
-        <button type="button" id="chip-back" class="push">关闭</button>
+        <button type="button" id="chip-back" class="push" hidden>返回列表</button>
         <button type="submit" class="primary" id="chip-submit" hidden>预览修改</button>
       </div>
     </form>
-  </dialog>
+  </section>
+  </main>
 </body>
 </html>

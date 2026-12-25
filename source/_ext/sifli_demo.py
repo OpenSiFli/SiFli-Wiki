@@ -7,6 +7,9 @@ from html import escape
 import json
 from urllib.parse import urlsplit
 
+from docutils import nodes
+from sphinx import addnodes
+
 
 def prepare_demo(app, config):
     static = Path(app.srcdir).parent / "_static"
@@ -30,6 +33,32 @@ def prepare_demo(app, config):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(data)
     config.html_context["demo_static"] = directory + "/demo/"
+    settings = json.loads(assets["demo/settings.json"])
+    app.hidden_demo_guides = {"demo/" + key for key, row in settings.items() if row.get("visible") is False}
+    if "demo/core-power" in app.hidden_demo_guides:
+        app.hidden_demo_guides.add("demo/core-power-52")
+
+
+def filter_demo_guides(app, doctree):
+    """Keep the no-JavaScript catalogue and navigation in sync with the picker."""
+    docname = app.env.docname
+    if not docname.startswith("demo/"):
+        return
+    directory = Path(app.srcdir).parent / "_static" / "demo"
+    for name in ("settings.json", "entries.json", "firmware.json"):
+        app.env.note_dependency(directory / name)
+
+    hidden = app.hidden_demo_guides
+    if docname in hidden:
+        # Existing guide URLs remain usable, but are no longer listed.
+        app.env.metadata[docname].update({"orphan": True, "no-search": True})
+    if docname == "demo/index" and hidden:
+        for tree in doctree.findall(addnodes.toctree):
+            tree["entries"] = [row for row in tree["entries"] if row[1] not in hidden]
+            tree["includefiles"] = [name for name in tree["includefiles"] if name not in hidden]
+            if not tree["entries"]:
+                message = "暂无可用的 Demo。" if app.config.language.startswith("zh") else "No demos are currently available."
+                tree.replace_self(nodes.paragraph("", message))
 
 
 def embed_video_subtitles(app, pagename, templatename, context, doctree):
@@ -60,8 +89,9 @@ def demo_resources(app, pagename, templatename, context, doctree):
     for row in entry["files"]:
         item = row
         if row["kind"] == "firmware":
-            version = next(v for v in firmware[row["id"]] if v["version"] == entry["version"])
-            item = version["files"][entry["board"]["id"]]
+            # A guide describes the original import. Newer packages belong in the picker.
+            item = next((release["files"][entry["board"]["id"]] for release in firmware[row["id"]]
+                         if release["version"] == entry["version"] and entry["board"]["id"] in release["files"]), {})
         name, label = escape(row["name"]), escape(row["title"][lang])
         url = item.get("url", "")
         if urlsplit(url).scheme == "https" and urlsplit(url).hostname:
@@ -78,5 +108,7 @@ def demo_resources(app, pagename, templatename, context, doctree):
 def setup(app):
     app.connect("html-page-context", demo_resources)
     app.connect("config-inited", prepare_demo)
+    # Filter before Sphinx builds the navigation tree and previous/next links.
+    app.connect("doctree-read", filter_demo_guides, priority=400)
     app.connect("html-page-context", embed_video_subtitles)
-    return {"parallel_read_safe": True, "parallel_write_safe": True}
+    return {"env_version": 1, "parallel_read_safe": True, "parallel_write_safe": True}
