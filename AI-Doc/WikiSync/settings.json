@@ -13,7 +13,26 @@
       "SF32LB52-DevKit-Core-3p3 Development Board Test Guide <pm/SF32LB52-DevKit-Core-3p3开发板测试指南>"
     ]
   },
-  "links": {},
+  "links": {
+    "https://epd.sifli.com/": "https://epd.sifli.com/en/",
+    "https://docs.sifli.com/projects/rpt5202_sf32lb52x-low-power-measurement-report/latest/zh_CN/brief_introduction.html": "https://docs.sifli.com/projects/rpt5202_sf32lb52x-low-power-measurement-report/latest/en/brief_introduction.html",
+    "https://wiki.sifli.com/board/sf32lb52x/SF32LB52-DevKit-Core-3p3.html#pcb": "https://wiki.sifli.com/en/board/sf32lb52x/SF32LB52-DevKit-Core-3p3.html#pcb-component-position-lookup",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/api/index.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/app_development/startup_flow.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/app_development/startup_flow.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/app_note/low_power.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/app_note/low_power.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/index.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/quickstart/get-started.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/quickstart/get-started.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/quickstart/index.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/quickstart/index.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb52x/quickstart/install/script/windows.html#sifli-sdk": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/quickstart/install/script/windows.html#get-sifli-sdk",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb55x/api/index.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb55x/api/index.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb55x/index.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb55x/index.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb56x/api/index.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb56x/api/index.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb56x/index.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb56x/index.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb57x/api/index.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb57x/api/index.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb57x/index.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb57x/index.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb58x/api/index.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb58x/api/index.html",
+    "https://docs.sifli.com/projects/sdk/latest/sf32lb58x/index.html": "https://docs.sifli.com/projects/sdk/latest/en/sf32lb58x/index.html"
+  },
   "page_links": {
     "board/sf32lb57x/SF32LB57-DevKit-Core-3p3.md": {
       "SF-DevKit-LCM-Adapter": "../sf32lb52x/SF-DevKit-LCM-Adapter",

@@ -1580,7 +1580,7 @@ PTH 工艺 PCB 需按照`图3-1-3-1` 执行通用线宽、线距设计规范，�
 
 HDI 工艺 PCB 需按照`图3-1-3-3` 执行通用线宽、线距设计规范，过孔相关设计参数与布局要求参照`图3-1-3-4` 执行。
 
-<img src="assets/57x/SF32LB57x-HDI-PCB-RULE.png" width="80%" align="center" />  
+<img src="assets/57x/SF32LB57x-HDI-PCB-RULE.PNG" width="80%" align="center" />
 
 <div align="center"> 图3-1-3-3 HDI 板通用设计规则 </div>   <br>  <br>
 

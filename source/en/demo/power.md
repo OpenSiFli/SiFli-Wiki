@@ -24,7 +24,7 @@ To keep a copy or if loading fails, click **Save firmware**. To use the saved 7z
 (build-firmware)=
 ## Build from source or import local firmware
 
-1. Choose the firmware type and **SDK source version**, then click **View source** to open the corresponding project. Switch to that version in your local [SiFli-SDK environment](https://docs.sifli.com/projects/sdk/latest/sf32lb52x/quickstart/get-started.html). Open `example/pm/bt/project/hcpu` for Bluetooth tests or `example/pm/coremark/project/hcpu` for processor tests.
+1. Choose the firmware type and **SDK source version**, then click **View source** to open the corresponding project. Switch to that version in your local [SiFli-SDK environment](https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/quickstart/get-started.html). Open `example/pm/bt/project/hcpu` for Bluetooth tests or `example/pm/coremark/project/hcpu` for processor tests.
 2. For R16N16, run `scons --board=sf32lb52-core_n16r16 -j8`. For N4, run `scons --board=sf32lb52-core_n4 -j8`. The Bluetooth project automatically includes the LCPU image in the HCPU build.
 3. Connect the board via USB. Return to the demo list, expand **Flash local firmware** and click **Build folder**. Select the matching `build_sf32lb52-core_n16r16_hcpu` or `build_sf32lb52-core_n4_hcpu` folder. To import an archive containing a flash manifest, select **ZIP / 7z**.
 4. Confirm that the chip is `SF32LB52` and the flash type is `NOR`. Check the files and addresses, select the serial port and start flashing. If the tool cannot find a supported configuration, run `uart_download.bat` in the build folder on Windows. Release the serial port after verification.

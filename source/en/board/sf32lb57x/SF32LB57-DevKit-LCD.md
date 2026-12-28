@@ -494,7 +494,7 @@ Connect the USB cable through the USB-to-UART port, open the SiFli Technologies 
 2. **Software development mode**
    - Remove the BOOT MODE jumper cap and power on; the board enters run mode at startup and outputs logs via the serial port, facilitating software debugging.
 
-**For details, please refer to**: [Firmware flashing tool Impeller](https://wiki.sifli.com/tools/%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.html)
+**For details, please refer to**: [Firmware flashing tool Impeller](https://wiki.sifli.com/en/tools/%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.html)
 
 ### JLink SWD Tool Download and Debugging
  
@@ -560,7 +560,7 @@ The RGB interface pin sequence of the SiFli Technologies SF32LB5xx-DevKit-LCD de
 
 <div align="center"> Wiring diagram of the 1.85-inch QSPI display </div>   <br> <br>
 
-**For details, please refer to:** [Screen debugging tool](https://wiki.sifli.com/tools/%E5%B1%8F%E5%B9%95%E6%A8%A1%E7%BB%84%E8%B0%83%E8%AF%95.html)
+**For details, please refer to:** [Screen debugging tool](https://wiki.sifli.com/en/tools/%E5%B1%8F%E5%B9%95%E6%A8%A1%E7%BB%84%E8%B0%83%E8%AF%95.html)
 
 ### Camera Interface
 

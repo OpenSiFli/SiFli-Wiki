@@ -178,7 +178,8 @@ SF32LB52x VBUS管脚输入电压范围：4.5V ~ 5.5V，所以只能选择下面�
 - 带Regulator输出的OVP芯片，参考芯片型号SGM4064YDE8G，LP5305AQVF
 
 图4-4是带OVLO可调的OVP芯片的典型应用电路图，其中OVP芯片的输出电压VIN_OVLO要设定为5.2V~5.5V之间，计算时要考虑芯片和电阻的误差。具体公式为：
-    
+
+<img src="assets/52xA/sf32lb52x-OVP-SET.png" alt="OVP 芯片的输入过压阈值计算公式" width="80%" align="center" />
 
 **要求：其中VOVLO_TH要求误差≦3%，R1和R2的电阻误差≦1%**
 

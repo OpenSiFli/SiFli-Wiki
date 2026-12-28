@@ -24,7 +24,7 @@ The SF32LB56xU supports three power supply topologies. Confirm which one your bo
 
 1. **All-1.8V supply**: PVDD and VDDIO1~VDDIO4 are all supplied with 1.8V, giving the lowest power consumption
 2. **3.3V peripheral supply (I)**: The MCU section is supplied with 1.8V and peripherals with 3.3V, giving moderate power consumption
-3. **3.3V peripheral supply (II)**: All IO except VDDIO1 is supplied with 3.3V, giving the highest power consumption
+3. **3.3V peripheral supply (II)**: VDDIO1 is supplied with 1.8 V and all other I/O rails with 3.3 V. This configuration has the highest power consumption.
    :::
 
 ### 1. Recommended Tools
@@ -265,7 +265,7 @@ If, after pressing reset, SFBL is output first and **CSFBL** is output after a w
 
 Software download tool: [Impeller download](https://downloads.sifli.com/tools/Impeller_COMMON.7z)
 
-Impeller: [User guide](https://wiki.sifli.com/tools/%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.html)
+Impeller: [User guide](https://wiki.sifli.com/en/tools/%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.html)
 
 :::
 
@@ -480,7 +480,7 @@ A: 1. Continuously powered Flash circuit: if there is no voltage, directly check
 
 Q: The corresponding flash id is not detected
 
-A: Flash not adapted: refer to the [flash id configuration document](https://wiki.sifli.com/tools/flash/Flash%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97.html)
+A: Flash not adapted: refer to the [flash id configuration document](https://wiki.sifli.com/en/tools/flash/Flash%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97.html)
 
 #### FAQ12: Probabilistic random flashing failures
 

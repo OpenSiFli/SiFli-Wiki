@@ -109,10 +109,10 @@ The following table provides detailed descriptions of the pins on the SF32LB52-D
 |10 | PA29 | **PA29**, UART, I2C, GPTIM, SPI1_CS, I2S1_BCK, and GPADC1   | PD |
 |11 | PA28 | **PA28**, UART, I2C, GPTIM, SPI1_CLK, I2S1_SDI, and GPADC0  | PD |
 |12 | PA25 | **PA25**, UART, I2C, GPTIM, SPI1_DI, I2S1_SDO, and WKUP1    | PD |
-|13 | 3.3V | 3.3VPower. When USB TypeC is not plugged in, it can be used as a 3.3V input; when USB TypeC is plugged in, it can be used as a 3.3V output    |  |
+|13 | 3.3V | 3.3 V power supply. When USB TypeC is not plugged in, it can be used as a 3.3V input; when USB TypeC is plugged in, it can be used as a 3.3V output    |  |
 |14 | GND  | Ground                     |  |
 |15 | PA24 | **PA24**, UART, I2C, GPTIM, SPI1_DIO, I2S1_MCLK, and WKUP0  | PD |
-|16 | 5V   | 5VPower. When USB TypeC is not plugged in, it can be used as a 5V input; when USB TypeC is plugged in, it can be used as a 5V output    |
+|16 | 5V   | 5 V power supply. When USB TypeC is not plugged in, it can be used as a 5V input; when USB TypeC is plugged in, it can be used as a 5V output    |
 
 ```
 
@@ -123,7 +123,7 @@ The following table provides detailed descriptions of the pins on the SF32LB52-D
 |Pin|	Pin Name           	   |   Reset Default and Multiplexed Functions  | Pull-up/Pull-down |
 |:--|:-----------------------|:-----------|------|
 |1 | GND   | Ground                     |  |
-|2 | 3.3V  | 3.3VPower. When USB TypeC is not plugged in, it can be used as a 3.3V input; when USB TypeC is plugged in, it can be used as a 3.3V output    |  |
+|2 | 3.3V  | 3.3 V power supply. When USB TypeC is not plugged in, it can be used as a 3.3V input; when USB TypeC is plugged in, it can be used as a 3.3V output    |  |
 |3 | PA39  | **PA39**, UART, I2C, GPTIM, SPI2_CLK, and WKUP15   | PU |
 |4 | PA37  | **PA37**, UART, I2C, GPTIM, SPI2_DIO, and WKUP13   | PD |
 |5 | PA38  | **PA38**, UART, I2C, GPTIM, SPI2_DI, and WKUP14    | PD |
@@ -131,12 +131,12 @@ The following table provides detailed descriptions of the pins on the SF32LB52-D
 |7 | PA40  | **PA40**, UART, I2C, GPTIM, SPI2_CS, and WKUP16    | PU |
 |8 | PA42  | **PA42**, UART, I2C, GPTIM, and WKUP18             | PU |
 |9 | GND   | Ground                     |  |
-|10 | 3.3V | 3.3VPower. When USB TypeC is not plugged in, it can be used as a 3.3V input; when USB TypeC is plugged in, it can be used as a 3.3V output    |  |
+|10 | 3.3V | 3.3 V power supply. When USB TypeC is not plugged in, it can be used as a 3.3V input; when USB TypeC is plugged in, it can be used as a 3.3V output    |  |
 |11 | PA43 | **PA43**, UART, I2C, GPTIM, and WKUP19             | PD |
 |12 | PA44 | **PA44**, UART, I2C, GPTIM, and WKUP20             | PD |
 |13 | PA35 | **PA35**, UART, I2C, GPTIM, USB_DP, and WKUP11     | PD |
 |14 | PA36 | **PA36**, UART, I2C, GPTIM, USB_DM, and WKUP12     | PD |
-|15 | 5V   | 5VPower. When USB TypeC is not plugged in, it can be used as a 5V input; when USB TypeC is plugged in, it can be used as a 5V output    |  |
+|15 | 5V   | 5 V power supply. When USB TypeC is not plugged in, it can be used as a 5V input; when USB TypeC is plugged in, it can be used as a 5V output    |  |
 |16 | GND   | Ground                     |  |
 
 ```
@@ -284,9 +284,11 @@ The development board requires an external microphone and a differential audio p
 - [Reference MEMS Microphone Board](https://detail.tmall.com/item.htm?id=814534179060&ns=1&pisk=g53Se-TCQTXSM7adOuA4GovZEnUEB2t27L5IsfeFzMU-hJej6Q2yx3DIcvH048eyZyZKpYHQxQ2UpJME90oW7FloZy4KRd8w7X1wqAH79uIJ9ZF_9IPRFEzkwy4pQd8w7bcu-A0VoWbdDSe0NMFKpuIvk72Y9gUKp-EY65W8JvHpksF3TaILvWIvG7VCJge8prBYaWILpvUpGje09yF-pyhh41NBV8cWwk_r8dRlbJwfJw3bMJDrGUSQ3cNSvRGRYjGxlNq7Bbef8d9YgqwQnVp2cjDr2YPmdF9bWcDjRlUBPOVSDfaYUPLRkzuowcEKWpjKNzwSpkiDCNP7zmZsP0AhHbHaFcUoT19rGkFsrzo2FNetfbnai2JcyJixv4ru-TpQKqGxyDsrmNy1kVsCGlbLGgAXGMjHuIb4G5SWKTq8i7Z2GI6-xObd8iRXGTnu2SV77IOfevf..&priceTId=213e054e17429838198525727ea59a&skuId=5678321102126&spm=a21n57.1.hoverItem.1&utparam=%7B%22aplus_abtest%22%3A%22730abba11fa183522caa7f9e2e59074c%22%7D&xxc=ad_ztc)
 - [Reference Audio Power Amplifier Board](https://item.taobao.com/item.htm?id=12602258834&pisk=g0_-U1DKS-2uuY_Ji_rm-FD4yzVGJofPMT5s-pvoAtBAOT9kKBTBGjOptDiCOpYdp9BpEHwyrwBvzZjo-L2yJ66MWR2gSPfPaF8QIRD0Vn9v5CJINvAShrTH9SVDsp5Pae8QIR4gS_kKdDDKAB9QMrOBteOBRHNYlBpjPBgWOxNv3KgWN3tWhrOkwQiCd3tjcBRHO0gIRKOX3BTBd9TQMs92OfrQpKGWK2I_ccEC086nR2_vwntcNLGv-ZOJCdCSx2gIYQKJC_94QNZ2_n1evwlEJnf5b9R1FYwpLZCfPG6_n0v5XBCGvOUs8IS5eZtdoWzNMUIAkUb7Lc5cMLt9oiq4EHYReGJwVoyVChCGjU7_HV9dVTWebw2ZzL1C_NSMWzHwwi19kgyOSNQhEAv9t0FARDoeVIyzIZjt6G1omIpgwynEYnPq-0Q3ZDoe0NRvI7E-YD-43&spm=a21xtw.29178619.product_shelf.2.654a20dbhEwOYd)
 
+<!--
 ### PCB Component Location Lookup
 
-<a href="../../_static/SF32LB52-DevKit-Nano-%E8%BE%85%E5%8A%A9%E7%84%8A%E6%8E%A5.html">SF32LB52-DevKit-Nano-PCB</a> 
+<a href="../../_static/SF32LB52-DevKit-Nano-%E8%BE%85%E5%8A%A9%E7%84%8A%E6%8E%A5.html">SF32LB52-DevKit-Nano-PCB</a>
+-->
 
 ## 5. Obtaining Samples
 

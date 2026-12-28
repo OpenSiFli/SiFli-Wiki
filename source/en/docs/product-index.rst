@@ -41,8 +41,8 @@ SF32LB57x - Lithium Battery-Powered Version
 
       **Development Materials**
       
-      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/index.html>`__)
-      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/api/index.html>`__)
+      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb57x/index.html>`__)
+      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb57x/api/index.html>`__)
 
 
 SF32LB57X - 3.3 V Supply Version
@@ -74,8 +74,8 @@ SF32LB57X - 3.3 V Supply Version
 
       **Development Materials**
       
-      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/index.html>`__)
-      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb57x/api/index.html>`__)
+      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb57x/index.html>`__)
+      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb57x/api/index.html>`__)
 
 
 
@@ -114,8 +114,8 @@ SF32LB52x - Lithium Battery-Powered Version
 
       **Development Materials**
       
-      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html>`__)
-      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html>`__)
+      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/index.html>`__)
+      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/api/index.html>`__)
 
       **Best Practices**
       
@@ -149,8 +149,8 @@ SF32LB52X - 3.3 V Supply Version
 
       **Development Materials**
       
-      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html>`__)
-      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html>`__)
+      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/index.html>`__)
+      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/api/index.html>`__)
 
       **Best Practices**
       
@@ -183,8 +183,8 @@ SF32LB58x Series
 
       **Development Materials**
       
-      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb58x/index.html>`__)
-      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb58x/api/index.html>`__)
+      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb58x/index.html>`__)
+      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb58x/api/index.html>`__)
 
 SF32LB56x Series
 ----------------
@@ -211,8 +211,8 @@ SF32LB56x Series
 
       **Development Materials**
       
-      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb56x/index.html>`__)
-      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb56x/api/index.html>`__)
+      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb56x/index.html>`__)
+      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb56x/api/index.html>`__)
 
 SF32LB55x Series
 ----------------
@@ -235,8 +235,8 @@ SF32LB55x Series
 
       **Development Materials**
       
-      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb55x/index.html>`__)
-      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/sf32lb55x/api/index.html>`__)
+      * SDK Documentation (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb55x/index.html>`__)
+      * API Reference (`View <https://docs.sifli.com/projects/sdk/latest/en/sf32lb55x/api/index.html>`__)
 
 SF30147 Series
 --------------

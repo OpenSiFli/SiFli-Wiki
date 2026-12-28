@@ -52,6 +52,7 @@ The suffix V indicates a BGA package with more pins.
 [PADS Library](https://downloads.sifli.com/hardware/files/documentation/PADS-SIFLI-IC.ZIP?)&nbsp;
 [OrCAD Library](https://downloads.sifli.com/hardware/files/documentation/OrCAD-SIFLI-IC.OLB?)&nbsp;
 [KiCad Library](https://github.com/OpenSiFli/kicad-libraries)&nbsp;
+[SF32LB57x KiCad Library](https://downloads.sifli.com/hardware/files/documentation/SiFLi_SF32LB57x_KiCad_Lib-20261201.7z?)
 
 
 ```{toctree}

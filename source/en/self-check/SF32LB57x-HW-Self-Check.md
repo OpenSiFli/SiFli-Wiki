@@ -289,7 +289,7 @@ If, after pressing reset, SFBL is output first and **CSFBL** is output after a w
 
 Software download tool: [Impeller download](https://downloads.sifli.com/tools/Impeller_COMMON.7z)
 
-Impeller: [User guide](https://wiki.sifli.com/tools/%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.html)
+Impeller: [User guide](https://wiki.sifli.com/en/tools/%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.html)
 
 :::
 
@@ -504,7 +504,7 @@ A: 1. Continuously powered Flash circuit: if there is no voltage, directly check
 
 Q: The corresponding flash id is not detected
 
-A: Flash not adapted: refer to the [flash id configuration document](https://wiki.sifli.com/tools/flash/Flash%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97.html)
+A: Flash not adapted: refer to the [flash id configuration document](https://wiki.sifli.com/en/tools/flash/Flash%E9%85%8D%E7%BD%AE%E6%8C%87%E5%8D%97.html)
 
 #### FAQ12: Probabilistic random flashing failures
 

@@ -548,7 +548,7 @@ As shown in the two figures below, use DuPont wires to connect the corresponding
 <div align="center"> Jlink Debugger Wiring Diagram </div>   <br> <br> <br> 
 
  
-For convenient connection, the development board comes with the adapter board shown below. The adapter board can be connected to the JLink debugger in the direction of the notch. Then plug in the included DuPont wires, and connect the other ends of the DuPont wires to the corresponding pins in 下图, where VCC is the 3.3 V pin.
+For convenient connection, the development board comes with the adapter board shown below. The adapter board can be connected to the JLink debugger in the direction of the notch. Then plug in the included DuPont wires, and connect the other ends of the DuPont wires to the corresponding pins in the figure below. VCC is the 3.3 V pin.
 
 <img src="assets/swd-adaptor.png" width="80%" align="center" /> 
 

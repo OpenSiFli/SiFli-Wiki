@@ -2,6 +2,10 @@
 
 During development and debugging, firmware often needs to be flashed frequently. If a manual reset and manual entry into download mode are required every time, the process becomes very cumbersome. Therefore, the sftool tool took this issue into consideration from the beginning of its design and provides automatic flashing. It is recommended to include the related circuit design during development and debugging.
 
+:::{attention}
+If the board does not provide automatic reset control through RST/EN, the serial tool may be unable to reset the chip. In Impeller monitor mode, you may need to reset or power-cycle the board manually to start flashing.
+:::
+
 ## 52 Series
 
 The 52 Series does not provide an RST/EN pin, so resetting requires cutting off the chip power supply (VCC for the 52x Series, and PVDD for the 52X Series). Therefore, an external load switch is generally required to control the chip power supply.
