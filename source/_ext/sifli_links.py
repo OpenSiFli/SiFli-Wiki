@@ -4,12 +4,37 @@ from sphinx.transforms.post_transforms import SphinxPostTransform
 
 # Keys are the old or mechanically generated location in the requested language.
 # Use the current document name for the menu and hreflang, and keep the old URL alive.
+OLD_RANGE_TEST = "appnote/pm/SF32LB52-DevKit-Core-3p3开发板测试指南"
+RANGE_TEST = "appnote/pm/思澈52平台拉距测试"
 ALIASES = {
     "zh_CN": {
         "application/E-paper": "application/E墨水屏",
-        "appnote/pm/SF32LB52-DevKit-Core-3p3开发板测试指南": "appnote/pm/思澈52平台拉距测试",
+        OLD_RANGE_TEST: RANGE_TEST,
     },
-    "en": {"application/E墨水屏": "application/E-paper"},
+    "en": {
+        "application/E墨水屏": "application/E-paper",
+        OLD_RANGE_TEST: RANGE_TEST,
+    },
+}
+
+# The current English guide combines the two LED tables and renames several sections.
+RANGE_FRAGMENTS = {
+    "sf32lb52-devkit-core-3p3-development-board-test-guide": "sifli-52-series-range-test",
+    "overview": "i-hardware-and-software",
+    "firmware-acquisition": "ii-getting-the-firmware",
+    "firmware-flashing": "iii-flashing-the-firmware",
+    "flashing-requirements": "requirements",
+    "flashing-steps": "flashing-procedure",
+    "range-test": "iv-range-test",
+    "id1": "range-test-mode",
+    "id2": "range-test-power",
+    "db-power-selection-example": "example-of-the-16-dbm-power-setting",
+    "tx-board": "led-status-pa32",
+    "rx-board": "led-status-pa32",
+    "tx-board-led": "range-test-led",
+    "rx-board-led": "range-test-led",
+    "connection-and-reconnection-behavior": "connection-and-reconnection",
+    "log-parsing-mode-confirmation": "interpreting-logs-to-verify-the-mode",
 }
 
 
@@ -29,7 +54,10 @@ def localized_links(app, pagename, templatename, context, doctree):
 def redirects(app):
     for alias, target in ALIASES.get(app.config.language, {}).items():
         if alias not in app.env.found_docs and target in app.env.found_docs:
-            yield alias, {"target": app.builder.get_relative_uri(alias, target)}, "moved.html"
+            context = {"target": app.builder.get_relative_uri(alias, target)}
+            if alias == OLD_RANGE_TEST and app.config.language == "en":
+                context["fragments"] = RANGE_FRAGMENTS
+            yield alias, context, "moved.html"
 
 
 class TableAnchor(SphinxPostTransform):
