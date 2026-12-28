@@ -6,6 +6,17 @@ This document applies to chips with suffix letters `B, E, G, J`, which use a 3.3
 Chips with suffix numbers `0, 3, 5, 7` belong to the SF32LB52x series, are powered by a lithium battery, and support USB charging. Refer to the [Hardware Design Guide](/hardware/SF32LB520-3-5-7-HW-Application).
 :::
 
+## Downloads
+
+[SIFLI-MCU-AVL Certification List](https://downloads.sifli.com/hardware/files/documentation/SIFLI-MCU-AVL-%E8%AE%A4%E8%AF%81%E8%A1%A8-V0.3-20260121.xlsx?)
+
+Component footprints and schematic symbols
+
+- [JLC EDA Library](https://downloads.sifli.com/hardware/files/documentation/ProPrj_sifli-iclib_2026-04-20.epro2?)
+- [PADS Library](https://downloads.sifli.com/hardware/files/documentation/PADS-SIFLI-IC.ZIP?)
+- [OrCAD Library](https://downloads.sifli.com/hardware/files/documentation/OrCAD-SIFLI-IC.OLB?)
+- [KiCad Library](https://github.com/OpenSiFli/kicad-libraries)
+
 ## Basic Introduction
 
 The main purpose of this document is to help developers develop watch solutions based on the SF32LB52X series chips. This document focuses on hardware design considerations during solution development, with the goal of minimizing developer workload and shortening the product time to market.

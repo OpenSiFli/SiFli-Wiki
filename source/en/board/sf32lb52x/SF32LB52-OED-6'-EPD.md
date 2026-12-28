@@ -318,7 +318,7 @@ Connect a USB cable to the USB-to-UART port, open SiFli Technology's firmware fl
 2.  Software Development Mode
 - Clear the BOOT option and power on. After startup, the board enters serial port log output mode, which is software debugging mode.
 
-**For details, refer to&emsp;[Firmware Flashing Tool Impeller](https://wiki.sifli.com/tools/%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.html)**
+**For details, refer to&emsp;[Firmware Flashing Tool Impeller](https://wiki.sifli.com/en/tools/%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.html)**
 
 ### Charging and Battery Selection
 

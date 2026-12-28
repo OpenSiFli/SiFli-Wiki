@@ -230,7 +230,7 @@ Each activity column shows the baseline-subtracted contribution averaged over 10
 | DeepSleep · GPIO + advertising | 20.28 | 2.91 | 12.95 | — | — |
 | DeepSleep · GPIO + connection | 19.85 | 2.87 | — | 8.36 | 1.83 |
 
-Samples above 300 µA and no more than 1.5 ms apart are grouped into bursts. Add 0.5 ms before each burst and 1.5 ms after it. The mean of the remaining samples estimates baseline current. Group the bursts by duration and period, subtract the baseline charge for each burst and divide each group's total net charge by 10 s. Rounding may affect the last digit.
+Samples above 300 µA and no more than 1.5 ms apart are grouped into bursts. Add 0.5 ms before each burst and 1.5 ms after it. The mean of the remaining samples estimates baseline current. Group the bursts by duration and period, subtract the baseline charge for each burst and divide each group's total net charge by 10 s. Rounding can cause the sum of the individual currents to differ from the overall average by 0.01 µA.
 ::::
 
 (power-screenshots)=

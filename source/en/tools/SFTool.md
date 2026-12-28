@@ -37,14 +37,14 @@ cargo install --git https://github.com/OpenSiFli/sftool
 ### Build from Source
 
 ```bash
-# 克隆仓库
+# Clone the repository
 git clone https://github.com/OpenSiFli/sftool.git
 cd sftool
 
-# 使用Cargo编译
+# Build with Cargo
 cargo build --release
 
-# 编译后的二进制文件位于
+# The compiled binary is located at
 # ./target/release/sftool
 ```
 
@@ -53,7 +53,7 @@ cargo build --release
 ### Basic Command Format
 
 ```bash
-sftool [选项] 命令 [命令选项]
+sftool [options] command [command options]
 ```
 
 ### Global Options
@@ -71,9 +71,9 @@ sftool [选项] 命令 [命令选项]
 
 ```bash
 # Linux/Mac
-sftool -c SF32LB52 -p /dev/ttyUSB0 write_flash [选项] <文件@地址>...
+sftool -c SF32LB52 -p /dev/ttyUSB0 write_flash [options] <file@address>...
 # Windows
-sftool -c SF32LB52 -p COM9 write_flash [选项] <文件@地址>...
+sftool -c SF32LB52 -p COM9 write_flash [options] <file@address>...
 ```
 
 #### Flash Write Options
@@ -88,25 +88,25 @@ sftool -c SF32LB52 -p COM9 write_flash [选项] <文件@地址>...
 Linux/Mac:
 
 ```bash
-# 写入单个文件到闪存
+# Write one file to flash
 sftool -c SF32LB52 -p /dev/ttyUSB0 write_flash app.bin@0x12020000
 
-# 写入多个文件到不同地址
+# Write multiple files to different addresses
 sftool -c SF32LB52 -p /dev/ttyUSB0 write_flash bootloader.bin@0x12010000 app.bin@0x12020000 ftab.bin@0x12000000
 
-# 写入并验证
+# Write and verify the data
 sftool -c SF32LB52 -p /dev/ttyUSB0 write_flash --verify app.bin@0x12020000
 
-# 写入前擦除所有闪存
+# Erase all flash regions before writing
 sftool -c SF32LB52 -p /dev/ttyUSB0 write_flash -e app.bin@0x12020000
 ```
 
 Windows:
 
 ```bash
-# 写入多个文件到不同地址
+# Write multiple files to different addresses
 sftool -c SF32LB52 -p /dev/ttyUSB0 write_flash bootloader.bin@0x1000 app.bin@0x12010000 ftab.bin@0x12000000
-# 其它同上
+# The other examples follow the same pattern
 ```
 
 ## Library Usage

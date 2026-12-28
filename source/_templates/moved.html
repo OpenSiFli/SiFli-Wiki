@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="{{ 'en' if language == 'en' else 'zh-CN' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,follow">
+  <title>{{ 'Page moved' if language == 'en' else '页面已迁移' }} | SiFli Wiki</title>
+  <script>location.replace({{ target|tojson }} + location.search + location.hash)</script>
+  <noscript><meta http-equiv="refresh" content="0; url={{ target|e }}"></noscript>
+</head>
+<body><a href="{{ target|e }}">{{ 'Open the current page' if language == 'en' else '打开当前页面' }}</a></body>
+</html>

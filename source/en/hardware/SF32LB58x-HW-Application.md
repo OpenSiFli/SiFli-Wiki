@@ -1,6 +1,17 @@
 # SF32LB58x Hardware Design Guide
 
 
+## Downloads
+
+[SIFLI-MCU-AVL Certification List](https://downloads.sifli.com/hardware/files/documentation/SIFLI-MCU-AVL-%E8%AE%A4%E8%AF%81%E8%A1%A8-V0.3-20260121.xlsx?)
+
+Component footprints and schematic symbols
+
+- [JLC EDA Library](https://downloads.sifli.com/hardware/files/documentation/ProPrj_sifli-iclib_2026-04-20.epro2?)
+- [PADS Library](https://downloads.sifli.com/hardware/files/documentation/PADS-SIFLI-IC.ZIP?)
+- [OrCAD Library](https://downloads.sifli.com/hardware/files/documentation/OrCAD-SIFLI-IC.OLB?)
+- [KiCad Library](https://github.com/OpenSiFli/kicad-libraries)
+
 ## Basic Introduction
 
 The main purpose of this document is to help hardware engineers complete schematic and PCB designs based on the SF32LB58x series chips.

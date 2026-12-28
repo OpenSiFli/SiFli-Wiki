@@ -32,7 +32,7 @@ Copy another driver for the `qspi` interface and rename it to `qspi_nv3041a`.<br
 #### 2.2 Add NV3041A in Menuconfig
 1) Modify Kconfig to generate an option for this screen in menuconfig.<br>
 Open sdk\customer\boards\Kconfig_lcd with a text editor, and add the option and resolution for this qspi screen as follows:<br>
-![alt text](./assets/NV3041A-kconfig0.png)<br>
+![alt text](./assets/nv3041a-kconfig0.png)<br>
 ```
 # menuconfig 生成菜单呈现的选项
         config LCD_USING_TFT_NV3041A

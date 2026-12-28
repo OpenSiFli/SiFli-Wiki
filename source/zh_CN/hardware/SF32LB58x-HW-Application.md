@@ -749,6 +749,7 @@ PCB焊盘设计信息，如图3.3所示。
 
 封装基板BALL信息，如图3.5所示。
 
+<img src="assets/58x/sf32lb58x-BALL-PCB.png" alt="SF32LB58x 封装基板的焊球、焊盘和开窗尺寸" width="80%" align="center" />
 
 <div align="center"> 图3.5 封装基板BALL信息 </div>  <br> <br> <br>
 

@@ -2,11 +2,11 @@
 ## 6.1 Trace32 Download and Configuration Method
 **1. Download Trace32** <br>
 You can download it directly from the official website of Lauterbach, as shown in the following figure:<br>
-Select the ARM version [simarm.zip](https://repo.lauterbach.com/download_demo.html)(https://repo.lauterbach.com/download_demo.html). The free version has limitations on online debugging and Script length. The full range of SiFli MCUs currently only uses the offline debugging function;
+Select the ARM version [simarm.zip](https://repo.lauterbach.com/download_demo.html). The free version has limitations on online debugging and Script length. The full range of SiFli MCUs currently only uses the offline debugging function;
 <br>![alt text](./assets/trace32018.png)<br>
 Download address for Lauterbach's offline debugging tool:<br>
 [Simulator for ARM/CORTEX/XSCALE
-  simarm.zip](https://repo.lauterbach.com/download_demo.html)(https://repo.lauterbach.com/download_demo.html) [[Usage](#Mark_用Trace32恢复Hcpu死机现场)]<br>
+  simarm.zip](https://repo.lauterbach.com/download_demo.html) [[Usage](#Mark_用Trace32恢复Hcpu死机现场)]<br>
 **2. Configuration Method**<br>
 Open the installation instructions file `SiFli-SDK\tools\crash_dump_analyser\INSTALL.md`
 ```
@@ -38,11 +38,11 @@ system heap: the pool used by rt_malloc and lv_mem_alloc<br>
 Each memheap_pool: a pool created using rt_memheap_init; allocation and release use rt_memheap_alloc and rt_memheap_free<br>
 The meanings of the fields in the allocation information list are:<br>
 ```
-BLOCK_ADDR: 分配的内存块的起始地址，包括了管理项
-BLOCK_SIZE: 申请的内存大小，不包括管理项长度
-USED：是否已分配，1表示已分配，0表示未分配
-TICK: 申请时间，单位为OS tick，即1ms
-RETURN ADDR: 申请者地址
+BLOCK_ADDR: Start address of the allocated block, including its management header.
+BLOCK_SIZE: Requested size, excluding the management header.
+USED: Allocation state (1 = allocated, 0 = free).
+TICK: Allocation time in OS ticks (1 ms per tick).
+RETURN ADDR: Address of the caller.
 ```
 6. Handling when the exception stack is not displayed<br>
 After completing the previous steps, sometimes the crash stack may not be displayed. It may be that the dump contents were not saved or were saved abnormally. You can try the following 3 methods:

@@ -109,6 +109,29 @@ Development board code| Module code | Flash capacity | PSRAM capacity | Standard
 SF32LB56-DevKit-LCD-N16R12N1  | SF32LB56-MOD-N16R12N1  | 16MB QSPI-NOR   | 4+8MB OPI-PSRAM | 1MB QSPI-NOR | -40~85C | 65*38
 SF32LB56-DevKit-LCD-A128R12N1 | SF32LB56-MOD-A128R12N1 | 128MB QSPI-NAND | 4+8MB OPI-PSRAM | 1MB QSPI-NOR | -40~85C | 65*38
 
+## SF32LB57-DevKit-LCD
+
+* Supports SF32LB57-MOD-WD series modules, which integrate an SF32LB57 with dual Cortex-M33 cores, an AIC8800D40LS-N Wi-Fi 6 chip, and QSPI boot flash
+* Accepts 5 V power through either USB Type-C connector
+* Provides a CH343P USB-to-UART debug port and a separate USB 2.0 full-speed device port
+* Exposes SWD on the 40-pin header (PA43 for SWCLK and PA44 for SWDIO)
+* Includes a boot mode jumper, three GPADC buttons that use a resistor divider, and a reset button
+* Provides a 24-bit parallel DPI-RGB display interface through a 40-pin FPC connector with a 0.5 mm pitch. RGB888 is the default. Software can select RGB565 or RGB666.
+* Provides a DCMI DVP camera interface through a 24-pin FPC connector with a 0.5 mm pitch
+* Includes a Raspberry Pi-compatible 40-pin (2 × 20) expansion header
+* Includes two PDM digital microphones in a dual-microphone array
+* Routes one 24-bit DAC output through a KSA7150UB Class-AB amplifier to an 8 Ω speaker connector (MX1.25-2P)
+* Includes one WS2812B addressable RGB LED and three user LEDs (red, green, and blue) driven by the AW9523B I/O expander
+* Includes a TF card socket with an SDIO interface
+* Provides Wi-Fi 6 through the AIC8800D40LS-N and an IPEX-1 antenna connector
+* Provides 16 configurable I/O lines through the AW9523B I²C expander
+* Uses separate 3.3 V rails for the main system and Wi-Fi, supplied by ETA3425D2G buck converters
+
+Development board code | Module code | Flash capacity | PSRAM capacity | Standard flash capacity | Ambient temperature | Board dimensions (mm)
+:-| :-|:-|:-|:-|:-|:-
+SF32LB57-DevKit-LCD-N16R8 | SF32LB57-MOD-N16R8 | 16 MB QSPI-NOR | 4+4 MB OPI-PSRAM | n/a | −40 to 85 °C | 65 × 55
+SF32LB57-DevKit-LCD-R16N16 | SF32LB57-MOD-R16N16 | n/a | 16 MB OPI-PSRAM | 16 MB QSPI-NOR | −40 to 85 °C | 65 × 55
+
 ## SF32LB58-DevKit-LCD
 
 * For use with SF32LB58-MOD series modules

@@ -1,5 +1,16 @@
 # SF32LB56xV Hardware Design Guide
 
+## Downloads
+
+[SIFLI-MCU-AVL Certification List](https://downloads.sifli.com/hardware/files/documentation/SIFLI-MCU-AVL-%E8%AE%A4%E8%AF%81%E8%A1%A8-V0.3-20260121.xlsx?)
+
+Component footprints and schematic symbols
+
+- [JLC EDA Library](https://downloads.sifli.com/hardware/files/documentation/ProPrj_sifli-iclib_2026-04-20.epro2?)
+- [PADS Library](https://downloads.sifli.com/hardware/files/documentation/PADS-SIFLI-IC.ZIP?)
+- [OrCAD Library](https://downloads.sifli.com/hardware/files/documentation/OrCAD-SIFLI-IC.OLB?)
+- [KiCad Library](https://github.com/OpenSiFli/kicad-libraries)
+
 ## Basic Introduction
 
 The main purpose of this document is to help developers complete watch solution development based on the SF32LB56xV series chips. This document focuses on hardware design considerations during solution development, reducing developers' workload as much as possible and shortening the product time to market.

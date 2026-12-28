@@ -173,8 +173,6 @@
 1. 在 [Demo 列表](index.md) 选择 **52 / 57 Core 低功耗 → SF32LB52-DevKit-Core-3p3 · N4**，按测试模式选择 [Standby 固件](https://downloads.sifli.com/sifli_demo_test/52-core%E4%BD%8E%E5%8A%9F%E8%80%97/52-core_standby.zip) 或 [DeepSleep 固件](https://downloads.sifli.com/sifli_demo_test/52-core%E4%BD%8E%E5%8A%9F%E8%80%97/52-core_deep.zip)。两份固件的 `main.bin` 日期均为 2026-12-16。
 2. 确认 **SF32LB52 / NOR**。两个包使用相同的烧录地址，`ftab.bin` 为 `0x10000000`，`bootloader.bin` 为 `0x10008000`，`main.bin` 为 `0x10030000`。
 
-<span id="boot"></span>
-
 (core52-boot)=
 ### 4. 在网页进入 BOOT 并烧录
 

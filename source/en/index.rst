@@ -24,12 +24,12 @@ SiFli Technologies
         Learn how to use SiFli Technology products and get started quickly.
 
     .. grid-item-card:: :octicon:`beaker` Getting Started Guide
-        :link: https://docs.sifli.com/projects/sdk/latest/sf32lb52x/quickstart/get-started.html
+        :link: https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/quickstart/get-started.html
 
         Start from scratch and get up to speed. Suitable for both new and experienced users.
 
     .. grid-item-card:: :octicon:`browser` API Description
-        :link: https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html
+        :link: https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/api/index.html
 
         Detailed API documentation to help you use it more effectively. Suitable for in-depth development.
 
@@ -44,7 +44,7 @@ SiFli Technologies
     :caption: Latest Recommendations
     :hidden:
 
-    SiFli EPD Platform <https://epd.sifli.com/>
+    SiFli EPD Platform <https://epd.sifli.com/en/>
 
 .. toctree::
     :caption: Application Guides
@@ -58,8 +58,8 @@ SiFli Technologies
     :caption: Software Development
     :hidden:
 
-    SDK Programming Guide  <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/index.html>
-    API Documentation <https://docs.sifli.com/projects/sdk/latest/sf32lb52x/api/index.html>
+    SDK Programming Guide  <https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/index.html>
+    API Documentation <https://docs.sifli.com/projects/sdk/latest/en/sf32lb52x/api/index.html>
     Solution Programming Guide <https://docs.sifli.com/projects/solution/0.introduction/index.html>
     faq/index
 

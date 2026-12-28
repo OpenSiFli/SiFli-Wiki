@@ -13,8 +13,8 @@ Some more experiments were performed today, and the root cause was identified;<b
 a. First, configure PB01 to output the 32768 clock for clock observation,<br>
 After Jlink is connected<br>
 ```
-a)，命令输入: w4 0x40043004 0x2f9 把PB01切换到function 9，
-b)，命令输入: w4 0x4004F018 0x8 把LSYSCFG其中的DBGCLKR bit3 CLK_EN置1，
+w4 0x40043004 0x2f9    # Switch PB01 to function 9.
+w4 0x4004F018 0x8      # Set CLK_EN (bit 3) in LSYSCFG.DBGCLKR to 1.
 ```
 <br>![alt text](./assets/rtc/rtc002.png)<br>  
 You can use the mem32 0x40043004 1 command to read back and confirm whether it has been written,
@@ -56,8 +56,8 @@ The specific configuration method is as follows:<br>
 For example: output the 32768 clock through PB01. The specific method is:<br>
 After Jlink is connected<br>
 ```
-A，命令输入: w4 0x40043004 0x2f9 把PB01切换到function 9，
-B，命令输入: w4 0x4004F018 0x8 把LSYSCFG其中的DBGCLKR bit3 CLK_EN置1，
+w4 0x40043004 0x2f9    # Switch PB01 to function 9.
+w4 0x4004F018 0x8      # Set CLK_EN (bit 3) in LSYSCFG.DBGCLKR to 1.
 ```
 <br>![alt text](./assets/rtc/rtc002.png)<br>  
 You can use the `mem32 0x40043004 1 ` command to read back and confirm whether it has been written,<br>
@@ -91,12 +91,14 @@ As above, calculation of the duration from sleep to wake:<br>
 (601272-160586)/9=48965(ms)
 ```
 3. The advantages and disadvantages of using rc10k versus an external 32768 crystal are as follows:<br>
-||rc10k|32768 crystal|
+
+|Feature|RC10K|32,768 Hz crystal|
 | ----- | --------------- | ---- |
 |Accuracy|Depends on the 48M crystal accuracy and calibration algorithm|High|
 |Power consumption|The wake-up overhead with a 15-second period increases by approximately 15 uA|Low|
 |Cost|Low|High|
-|I/O output 32K|Cannot output 32768 through I/O|Can be configured to output 32768 for peripherals such as Wi-Fi/GPS|
+|32 kHz output on an I/O pin|Cannot output 32768 through I/O|Can be configured to output 32768 for peripherals such as Wi-Fi/GPS|
+
 ## 5.4 Reason Why the Timestamp Obtained by RTC Is Year 100, Month 00, Day 01, 0:0:0
 1. First case: the whole device is reset or Lcpu is reset, before the clock has been written to the RTC<br>
 As shown in the following figure:<br>
@@ -140,7 +142,7 @@ int app_set_default_system_time(void)
 1. Ensure that 48Mhz has been calibrated to guarantee the Accuracy of the 48M crystal;<br>
 2. The calibration compensation can be adjusted as follows:<br>
 ```c
-#define RTC_PPM 75 //可以为负数
+#define RTC_PPM 75 // Negative values are allowed.
 ```
 <br>![alt text](./assets/rtc/rtc007.png)<br> 
  Calculation algorithm:<br>

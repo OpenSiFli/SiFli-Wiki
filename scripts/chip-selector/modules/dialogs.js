@@ -81,8 +81,12 @@ function createDialogs(context) {
       const value = (!key || catalog.hasPeripheral(p,key,part)) && (f.values?.[p.id] || (f.builtin ? builtin[f.key] : null));
       return `<div><dt>${esc(textFor(f))}</dt><dd>${esc(value || "不支持")}</dd></div>`;
     });
+    // Product pages provide English copies of the 52 and 57 hardware guides.
+    const guideUrl = url => context.i18n.language === "en"
+      ? url.replace(/^https:\/\/wiki\.sifli\.com\/hardware\/(SF32LB(?:52B-E-G-J|57x)-HW-Application\.html)(?=$|[?#])/, "https://wiki.sifli.com/en/hardware/$1")
+      : url;
     const resources = p.resources.map(([label, url]) =>
-      `<a class="resource-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("ext")}</a>`
+      `<a class="resource-link" href="${esc(guideUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("ext")}</a>`
     ).join("");
     showDialog(
       part ? "PART DETAILS" : "PRODUCT FAMILY",

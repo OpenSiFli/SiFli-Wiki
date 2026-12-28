@@ -6,7 +6,7 @@ The Core development board is a standard development board for commercial custom
 
 ## 2. Firmware Acquisition
 
-Firmware acquisition path:
+For the N4 board, see the [SiFli 52 Series Range Test](思澈52平台拉距测试.md) for the v5.2 range-test firmware, source code, and measurement results.
 
 ## 3. Firmware Flashing
 
@@ -193,4 +193,4 @@ After the BLE protocol stack is initialized, the following log is printed:
 This line confirms that the power setting has been delivered to the BLE controller.
 
 [Impeller]: https://downloads.sifli.com/tools/Impeller/Impeller_latest.7z
-[Impeller User Guide]: https://wiki.sifli.com/tools/%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.html
+[Impeller User Guide]: https://wiki.sifli.com/en/tools/%E7%83%A7%E5%BD%95%E5%B7%A5%E5%85%B7.html

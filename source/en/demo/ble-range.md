@@ -4,7 +4,7 @@
 
 **Expected results**　Both LEDs stay on at close range, blink when the connection drops and turn steady again when the boards move closer without a reset. Record the distance at disconnection three times.
 
-[Return to the demo list](index.md) · [Source code](https://github.com/OpenSiFli/sifli-sdk-demo/tree/main/ble_range_test) · [Full application note (Chinese)](https://wiki.sifli.com/appnote/pm/思澈52平台拉距测试.html)
+[Return to the demo list](index.md) · [Source code](https://github.com/OpenSiFli/sifli-sdk-demo/tree/main/ble_range_test) · [Full application note](../appnote/pm/思澈52平台拉距测试.md)
 
 ## Prepare the boards for flashing
 
@@ -17,7 +17,7 @@ With both boards powered off, set jumpers ①, ② and ③ to 3V3 and jumper ④
 ```
 
 1. In desktop Chrome or Edge, open the demo list, select N4 and v5.2, then click **Download to board**. Wait for the page to load the official firmware and check for `SF32LB52`, `NOR` and all three firmware files.
-2. Click **Select port**, choose the first board's serial port and click **Start flashing**. After verification, disconnect that port and repeat for the second board. You can also use [Impeller](../tools/烧录工具.md) as described in the [application note (Chinese)](https://wiki.sifli.com/appnote/pm/思澈52平台拉距测试.html).
+2. Click **Select port**, choose the first board's serial port and click **Start flashing**. After verification, disconnect that port and repeat for the second board. You can also use [Impeller](../tools/烧录工具.md) as described in the [application note](../appnote/pm/思澈52平台拉距测试.md).
 3. Disconnect power from both boards. Set PA27 as shown below, select the same transmit power on both boards and power them back on. Before changing the power level or antenna, check the jumper diagrams in the application note.
 
 If the page cannot load the firmware, click **Save firmware**, expand **Flash local firmware** and use **ZIP / 7z** to import the complete v5.2 archive.

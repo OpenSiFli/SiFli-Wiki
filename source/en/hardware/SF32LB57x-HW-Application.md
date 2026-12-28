@@ -1443,13 +1443,13 @@ The chip supports four program download methods in total: DBG-UART, SWD, ordinar
 | Any of PA00 and the BOOT register is 1| Any of PA00 and the BOOT register is 1| L | Any | BOOT MODE, PA19 outputs boot messages, supports DBG-UART/SWD/UART/USB programming, PA18/PA19 are DBG-UART, PA43/PA44 are SWD  |
 | Any of PA00 and the BOOT register is 1| Any of PA00 and the BOOT register is 1| H | Any | BOOT MODE, PA19 does not output boot messages, supports SWD/USB programming, PA18/PA19 switch from DBG-UART to SWD, the SWD function of PA43/PA44 is disabled  |
 ```
-For download tools, refer to [Software and Hardware Tools Summary](https://wiki.sifli.com/tools/index.html)
+For download tools, refer to [Software and Hardware Tools Summary](https://wiki.sifli.com/en/tools/index.html)
 
 ### 2.10. Production Line Programming and Crystal Calibration
 
 SiFli Technology provides an offline downloader to complete production line program programming and crystal calibration. During hardware design, please make sure to reserve at least the following test points: VBAT, PVDD, GND, AVDD33, DB_UART_RXD, DB_UART_RXD, PA00 and PA01.
 
-For detailed programming and crystal calibration, refer to [Software and Hardware Tools Summary](https://wiki.sifli.com/tools/index.html).
+For detailed programming and crystal calibration, refer to [Software and Hardware Tools Summary](https://wiki.sifli.com/en/tools/index.html).
 
 
 ### 2.11. Minimum System Schematics
@@ -1470,7 +1470,7 @@ For detailed programming and crystal calibration, refer to [Software and Hardwar
 
 <div align="center"> Figure 2-11-4 Minimum system schematic of the QFN80L 3.3V-powered series chip </div>   <br>  <br>
 
-<img src="assets/57x/SF32LB57-VH-MHS-SCH-V3.svg" width="80%" align="center" />
+<img src="assets/57x/SF32LB57-VH-MHS-SCH-V4.svg" width="80%" align="center" />
 
 <div align="center"> Figure 2-11-5 Minimum system schematic of the BGA112 battery-powered series chip </div>   <br>  <br>
 
@@ -1581,7 +1581,7 @@ PTH process PCBs must follow the general trace width and spacing design specific
 
 HDI process PCBs must follow the general trace width and spacing design specifications shown in `Figure 3-1-3-3`, and the via-related design parameters and layout requirements must follow `Figure 3-1-3-4`.
 
-<img src="assets/57x/SF32LB57x-HDI-PCB-RULE.png" width="80%" align="center" />
+<img src="assets/57x/SF32LB57x-HDI-PCB-RULE.PNG" width="80%" align="center" />
 
 <div align="center"> Figure 3-1-3-3 General design rules for HDI boards </div>   <br>  <br>
 
