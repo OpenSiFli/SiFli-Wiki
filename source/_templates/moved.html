@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex,follow">
   <title>{{ 'Page moved' if language == 'en' else '页面已迁移' }} | SiFli Wiki</title>
-  <script>location.replace({{ target|tojson }} + location.search + location.hash)</script>
+  <script>
+    const fragments = new Map(Object.entries({{ fragments|default({})|tojson }}));
+    const section = fragments.get(location.hash.slice(1));
+    location.replace({{ target|tojson }} + location.search + (section ? "#" + section : location.hash));
+  </script>
   <noscript><meta http-equiv="refresh" content="0; url={{ target|e }}"></noscript>
 </head>
 <body><a href="{{ target|e }}">{{ 'Open the current page' if language == 'en' else '打开当前页面' }}</a></body>

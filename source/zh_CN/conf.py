@@ -90,6 +90,7 @@ sitemap_locales = []
 sitemap_excludes = [
     "genindex.html",
     "search.html",
+    "appnote/pm/SF32LB52-DevKit-Core-3p3开发板测试指南.html",
 ]
 
 html_context = {

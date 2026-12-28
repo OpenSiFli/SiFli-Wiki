@@ -8,11 +8,7 @@
   "keep_english": [
     "appnote/pm/SF32LB52-DevKit-Core-3p3开发板测试指南.md"
   ],
-  "extra_toc": {
-    "appnote/index.md": [
-      "SF32LB52-DevKit-Core-3p3 Development Board Test Guide <pm/SF32LB52-DevKit-Core-3p3开发板测试指南>"
-    ]
-  },
+  "extra_toc": {},
   "links": {
     "https://epd.sifli.com/": "https://epd.sifli.com/en/",
     "https://docs.sifli.com/projects/rpt5202_sf32lb52x-low-power-measurement-report/latest/zh_CN/brief_introduction.html": "https://docs.sifli.com/projects/rpt5202_sf32lb52x-low-power-measurement-report/latest/en/brief_introduction.html",

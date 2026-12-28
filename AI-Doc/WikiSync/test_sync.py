@@ -288,7 +288,16 @@ class SyncTest(unittest.TestCase):
         self.go()
         self.assertFalse((self.e/'tools/墨水屏波形转换工具.md').exists())
         self.assertEqual((self.e/extra).read_text(),'Keep unchanged')
-        self.assertIn(CFG['extra_toc']['appnote/index.md'][0],(self.e/'appnote/index.md').read_text(encoding='utf8'))
+        # A preserved draft must not reappear in the published table of contents.
+        self.assertNotIn(Path(extra).stem,(self.e/'appnote/index.md').read_text(encoding='utf8'))
+
+    def test_custom_english_toc(self):
+        entry='English supplement <supplement>'
+        cfg={**CFG,'extra_toc':{'appnote/index.md':[entry]}}
+        save_json(self.home/'settings.json',cfg)
+        self.write(self.z/'appnote/index.md','# 应用笔记\n\n```{toctree}\n:hidden:\n\n../guide\n```\n')
+        self.go()
+        self.assertIn(entry,(self.e/'appnote/index.md').read_text(encoding='utf8'))
 
     def test_wrong_path_and_links(self):
         for s in ['../zh_CN/index.md','C:/a.md','/a.md','x\\..\\a.md']:
