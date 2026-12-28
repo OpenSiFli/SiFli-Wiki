@@ -346,6 +346,6 @@ USB-TypeC的VBUS只是用来充电，不能给板子直接供电运行。
 
 ## 相关文档
 
-- [DS5203-SF32LB52-MOD-1技术规格书](https://downloads.sifli.com/user%20manual/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf)
+- [DS5203-SF32LB52-MOD-1技术规格书](https://downloads.sifli.com/docs/Datasheet/52-MOD-1/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf)
 - [SF32LB52-OED-6'-EPD设计图纸](https://downloads.sifli.com/hardware/files/documentation/ProPrj_SF32-OED-6'-EPD-V120.epro?)
 - [SiFli EPD_Reader开源软件](https://github.com/OpenSiFli/EPD_Reader)

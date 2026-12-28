@@ -53,7 +53,8 @@
 [中文简介30147]: https://downloads.sifli.com/silicon/PB0002-SF30147-%E4%BA%A7%E5%93%81%E7%AE%80%E4%BB%8B%20V0p9.pdf
 [英文简介30147]: https://downloads.sifli.com/silicon/PB0002-SF30147-Product%20Brief%20V0p9.pdf
 
-[中文规格书52-MOD-1]: https://downloads.sifli.com/user%20manual/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf
+[中文规格书52-MOD-1]: https://downloads.sifli.com/docs/Datasheet/52-MOD-1/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf
+[英文规格书52-MOD-1]: https://downloads.sifli.com/docs/Datasheet/52-MOD-1/DS5203-SF32LB52-MOD-1Datasheet%20V0p3.pdf
 
 [中文规格书56-MOD]: https://downloads.sifli.com/user%20manual/DS5602-SF32LB56-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf
 
@@ -78,7 +79,7 @@
     * 芯片简介（[中文][中文简介52x-vbat]，[EN][英文简介52x-vbat]）
     * 芯片规格书（[中文][中文规格书52x-vbat]，[EN][英文规格书52x-vbat]）
     * 用户手册（[中文][中文用户手册52x]，[EN][英文用户手册52x]）
-    * SF32LB52-MOD-1模组规格书（[中文][中文规格书52-MOD-1]）
+    * SF32LB52-MOD-1模组规格书（[中文][中文规格书52-MOD-1]，[EN][英文规格书52-MOD-1]）
 * SF32LB52X-3.3V供电系列
     * 芯片简介（[中文][中文简介52X-3p3]，[EN][英文简介52X-3p3]）
     * 芯片规格书（[中文][中文规格书52X-3p3]，[EN][英文规格书52X-3p3]）

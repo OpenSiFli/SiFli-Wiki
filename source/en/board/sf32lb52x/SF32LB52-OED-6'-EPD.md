@@ -344,6 +344,6 @@ The development board has an onboard MEMS MIC and audio power amplifier chip.
 
 ## Related Documents
 
-- [DS5203-SF32LB52-MOD-1 Technical Datasheet (Chinese)](https://downloads.sifli.com/user%20manual/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf)
+- [DS5203-SF32LB52-MOD-1 Technical Datasheet](https://downloads.sifli.com/docs/Datasheet/52-MOD-1/DS5203-SF32LB52-MOD-1Datasheet%20V0p3.pdf)
 - [SF32LB52-OED-6'-EPD Design Files](https://downloads.sifli.com/hardware/files/documentation/ProPrj_SF32-OED-6'-EPD-V120.epro?)
 - [SiFli EPD_Reader Open-Source Software](https://github.com/OpenSiFli/EPD_Reader)
