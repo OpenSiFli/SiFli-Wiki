@@ -238,6 +238,36 @@ class SyncTest(unittest.TestCase):
             self.go(backend=mutate)
         self.assertEqual((self.e/'guide.md').read_bytes(),EN.encode())
 
+    def test_doc_role_reuses_visible_labels_without_changing_paths(self):
+        zh=('   使用 :doc:`芯片选型工具 <../silicon/chip-selector>` 或查看 :doc:`芯片型号指南 <../silicon/芯片型号指南>`。\n'
+            '      * SF32LB57-DevKit-EPD（:doc:`使用指南 <../board/EPD>`）\n'
+            ':doc:`使用指南 <guide>`\n')
+        en=('   Use the :doc:`Chip Selector <../silicon/chip-selector>` or see :doc:`chip model guide <../silicon/芯片型号指南>`.\n'
+            '      * SF32LB57-DevKit-EPD (:doc:`User Guide <../board/EPD>`)\n'
+            ':doc:`User Guide <guide>`\n')
+        engine=Engine(self.home,CFG,offline=True)
+        for _ in range(2):
+            result=render(zh,zh,en,'docs/product-index.rst',CFG,{},engine)
+            self.assertEqual(result,en)
+            en=result
+        self.assertEqual(engine.sent,0)
+
+    def test_doc_role_translates_caption_only_and_checks_boundaries(self):
+        page='docs/index.rst'
+        src=':doc:`使用指南 <../application/E墨水屏>`'
+        fragment='@@0@@使用指南@@1@@'
+        def generate(answer):
+            def translate(name,missing):
+                self.assertEqual(missing,{fragment:1})
+                return {fragment:answer}
+            return render(src,'','',page,CFG,{},SimpleNamespace(translate=translate))
+        self.assertEqual(generate('@@0@@User Guide@@1@@'),':doc:`User Guide <../application/E-paper>`')
+        for bad in ('User Guide', '@@0@@@@1@@User Guide', '@@0@@使用指南@@1@@', '@@0@@User Guide >@@1@@'):
+            with self.assertRaises(ValueError):
+                generate(bad)
+        fixed=':doc:`../silicon/芯片型号指南` and :ref:`中文标记`'
+        self.assertEqual(render(fixed,'','',page,CFG,{},Engine(self.home,CFG,offline=True)),fixed)
+
     def test_rst_and_alias(self):
         page='index.rst'
         raw='新标题\n=====\n\n.. toctree::\n    :caption: 应用笔记\n    :hidden:\n\n    application/E墨水屏\n    新入口 <guide>\n\n.. code-block:: c\n\n    // 原样保留\n'
