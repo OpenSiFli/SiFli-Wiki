@@ -5134,10 +5134,6 @@ window.SIFLI_DATA = {
       "notes": [],
       "resources": [
         [
-          "电子纸开发板",
-          "https://www.sifli.com/zh/products/devkits/sf32lb57-devkit-epd"
-        ],
-        [
           "LCD 开发板",
           "https://www.sifli.com/zh/products/devkits/SF32LB57X-devkit-lcd"
         ],
@@ -5419,6 +5415,10 @@ window.SIFLI_DATA = {
       ],
       "notes": [],
       "resources": [
+        [
+          "电子纸开发板",
+          "https://www.sifli.com/zh/products/devkits/sf32lb57-devkit-epd"
+        ],
         [
           "SF32LB57X 硬件设计指南",
           "https://wiki.sifli.com/hardware/SF32LB57x-HW-Application.html"
@@ -7512,9 +7512,11 @@ function createDialogs(context) {
       const value = (!key || catalog.hasPeripheral(p,key,part)) && (f.values?.[p.id] || (f.builtin ? builtin[f.key] : null));
       return `<div><dt>${esc(textFor(f))}</dt><dd>${esc(value || "不支持")}</dd></div>`;
     });
-    // Product pages provide English copies of the 52 and 57 hardware guides.
+    // Use verified English copies of the 52 and 57 hardware guides and the 57 EPD board page.
     const guideUrl = url => context.i18n.language === "en"
-      ? url.replace(/^https:\/\/wiki\.sifli\.com\/hardware\/(SF32LB(?:52B-E-G-J|57x)-HW-Application\.html)(?=$|[?#])/, "https://wiki.sifli.com/en/hardware/$1")
+      ? url
+        .replace(/^https:\/\/wiki\.sifli\.com\/hardware\/(SF32LB(?:52B-E-G-J|57x)-HW-Application\.html)(?=$|[?#])/, "https://wiki.sifli.com/en/hardware/$1")
+        .replace(/^https:\/\/www\.sifli\.com\/zh\/products\/devkits\/sf32lb57-devkit-epd(?=$|[?#])/, "https://www.sifli.com/en/products/devkits/sf32lb57-devkit-epd")
       : url;
     const resources = p.resources.map(([label, url]) =>
       `<a class="resource-link" href="${esc(guideUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)}${icon("ext")}</a>`

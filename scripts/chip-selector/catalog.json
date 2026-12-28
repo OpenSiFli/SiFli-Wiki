@@ -1159,10 +1159,6 @@
       "notes": [],
       "resources": [
         [
-          "电子纸开发板",
-          "https://www.sifli.com/zh/products/devkits/sf32lb57-devkit-epd"
-        ],
-        [
           "LCD 开发板",
           "https://www.sifli.com/zh/products/devkits/SF32LB57X-devkit-lcd"
         ],
@@ -1414,6 +1410,10 @@
       ],
       "notes": [],
       "resources": [
+        [
+          "电子纸开发板",
+          "https://www.sifli.com/zh/products/devkits/sf32lb57-devkit-epd"
+        ],
         [
           "SF32LB57X 硬件设计指南",
           "https://wiki.sifli.com/hardware/SF32LB57x-HW-Application.html"

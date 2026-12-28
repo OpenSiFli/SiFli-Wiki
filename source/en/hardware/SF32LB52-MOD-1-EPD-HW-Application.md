@@ -12,7 +12,7 @@ SF32LB52-MOD-1-N16R8 | SF32LB525UC6 | 16MB QSPI-NOR | 8MB OPI-PSRAM | -40~85C | 
 SF32LB52-MOD-1-A128R16 | SF32LB527UD6 | 128MB SPI-Nand | 16MB OPI-PSRAM | -40~85C | 18*27.9
 
 ```{NOTE}
-The SF32-OED-6'-EDP development board and open-source software use the `SF32LB52-MOD-1-N16R8` module.
+The SF32LB52-OED-6'-EPD development board and open-source software use the `SF32LB52-MOD-1-N16R8` module.
 ```
 
 ## SF32LB52-MOD-1 Module Package

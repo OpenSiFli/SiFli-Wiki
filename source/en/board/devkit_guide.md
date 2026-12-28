@@ -156,14 +156,15 @@ SF32LB58-DevKit-LCD-N16R32N1  | SF32LB58-MOD-N16R32N1  | 16MB QSPI-NOR   | 16+16
 SF32LB58-DevKit-LCD-A128R32N1 | SF32LB58-MOD-A128R32N1 | 128MB QSPI-NAND | 16+16MB HPI-PSRAM | 1MB QSPI-NOR | -40~85C | 65*50
 
 
-## SF32-OED-6'-EDP
+(sf32-oed-6-edp)=
+## SF32LB52-OED-6'-EPD
 
 * For use with the SF32LB52-MOD-1 module
 * Development board power supply: lithium-ion battery
 * Supports charging, with a USB-Type-C charging port. A 1500 mAh single-cell polymer lithium battery is recommended, with a nominal voltage of 3.7 V and a fully charged voltage of 4.2 V
 * Onboard CH340N chip, supporting one USB-to-UART debug port
 * Onboard 3 GPADC buttons
-* Onboard x8 EDP display interface, using a 34p, 0.5 mm-pitch FPC adapter connector
+* Onboard x8 EPD display interface, using a 34p, 0.5 mm-pitch FPC adapter connector
 * Onboard touchscreen interface, using an 8p, 0.5 mm-pitch FPC adapter connector
 * Onboard 1-channel MEMS MIC
 * Onboard 1-channel audio amplifier, supporting connection of 1-channel SPK (up to 3 W/4 ohms)
@@ -173,5 +174,5 @@ SF32LB58-DevKit-LCD-A128R32N1 | SF32LB58-MOD-A128R32N1 | 128MB QSPI-NAND | 16+16
 
 Development board code| Module code | Flash capacity | PSRAM capacity | Ambient temperature | Development board dimensions (mm)
 :- | :-|:-|:-|:-|:-
-SF32-OED-6'-EDP-N16R8   | SF32LB52-MOD-1-N16R8   | 16MB QSPI-NOR   | 8MB OPI-PSRAM  | -40~85C | 106*64
-SF32-OED-6'-EDP-A128R16 | SF32LB52-MOD-1-A128R16 | 128MB QSPI-NAND | 16MB OPI-PSRAM | -40~85C | 106*64
+SF32LB52-OED-6'-EPD-N16R8   | SF32LB52-MOD-1-N16R8   | 16MB QSPI-NOR   | 8MB OPI-PSRAM  | -40~85C | 106*64
+SF32LB52-OED-6'-EPD-A128R16 | SF32LB52-MOD-1-A128R16 | 128MB QSPI-NAND | 16MB OPI-PSRAM | -40~85C | 106*64

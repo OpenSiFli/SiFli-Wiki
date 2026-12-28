@@ -80,6 +80,14 @@ def inline(text, mapper):
     protected = []
     def stash(m):
         val = m[0]
+        # A Sphinx doc role has visible prose and a separate, protected target.
+        # Keep implicit titles and other roles opaque, including Chinese filenames.
+        if val.startswith(':doc:`'):
+            role = re.fullmatch(r':doc:`([^`<>\n]+?)([ \t]*)<([^`<>\n]+)>`', val)
+            if role and role[1].strip() and role[3].strip() and not MARK.search(role[1]):
+                first = len(protected)
+                protected.extend([':doc:`', role[2]+'<'+mapper(role[3])+'>`'])
+                return f'@@{first}@@'+role[1]+f'@@{first+1}@@'
         if m.lastgroup == 'parameter':
             first=len(protected)
             protected.extend(['<','>'])
@@ -203,7 +211,7 @@ def parse(text, path, cfg, mapper=lambda s:s):
             result.append(Line(raw,'blank' if not st else 'raw'))
             continue
         opt=OPTION.match(raw)
-        if opt:
+        if opt and not st.startswith(':doc:`'):
             key=opt[1].strip()
             if key in (':alt:',':caption:',':title:',':description:'):
                 result.append(phrase(raw,'option:'+key,opt[1]))
@@ -451,6 +459,14 @@ def render(text, old, en, page, cfg, docs, engine, refresh=False):
             dst=answers.get(src)
             if not valid(src,dst):
                 raise ValueError(f'{page} 第 {n+1} 行翻译缺失或标记、型号、数值不匹配')
+        for j,piece in enumerate(protected):
+            if piece == ':doc:`':
+                def label(value):
+                    return value.partition(f'@@{j}@@')[2].partition(f'@@{j+1}@@')[0]
+                before,after=label(src),label(dst)
+                if before!=after and (not valid(before,after) or re.search(r'[<>`]',after)
+                                      or after!=after.strip()):
+                    raise ValueError(f'{page} 第 {n+1} 行 :doc: 显示文字异常，请检查译文。')
         if lines[n].kind=='table':
             boundaries=[i for i,v in enumerate(protected) if v=='|']
             def cells(value):
