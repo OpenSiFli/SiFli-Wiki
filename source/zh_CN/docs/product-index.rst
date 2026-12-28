@@ -101,7 +101,7 @@ SF32LB52x - 锂电池供电版本
       
       **模组文档**
       
-      * SF32LB52-MOD-1模组规格书（`中文 <https://downloads.sifli.com/user%20manual/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf>`__）
+      * SF32LB52-MOD-1模组规格书（`中文 <https://downloads.sifli.com/docs/Datasheet/52-MOD-1/DS5203-SF32LB52-MOD-1%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf>`__ | `English <https://downloads.sifli.com/docs/Datasheet/52-MOD-1/DS5203-SF32LB52-MOD-1Datasheet%20V0p3.pdf>`__）
     
       **开发板文档**
 
