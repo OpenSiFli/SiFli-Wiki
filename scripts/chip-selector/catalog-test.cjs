@@ -172,7 +172,7 @@ test("Two-digit family search handles a new x or X variant and leaves unrelated 
 });
 
 test("Use exact 55x parts and 56x packages instead of family maximums", () => {
-  assert.deepEqual(ids({series:"55", i2sMin:2}), ["SF32LB557V3DA6"]);
+  assert.deepEqual(ids({series:"55", i2sMin:2}), ["SF32LB557VD3A6"]);
   assert.equal(ids({series:"55", i2cMin:5}).length, 3);
   assert.equal(ids({series:"55", gpioMin:114}).length, 0);
   assert.equal(ids({series:"55", bluetooth:"dual"}).length, 0);
@@ -223,14 +223,19 @@ test("All peripheral filters are grouped once and respect the selected part", ()
       .filter(x => catalog.peripheral(p,key === "USBFS" ? "USB" : key,x) >= 1).map(x => x.number));
     assert.deepEqual(ids({[field]:1}),expected.sort(),key);
   }
-  assert.equal(ids({adcchMin:12}).length,8);
+  // ADC channel counts remain in the data even when the filter is not offered.
+  const sample = structuredClone(data);
+  if (!sample.peripherals.some(x => x.key === "ADCCH"))
+    sample.peripherals.push({...sample.peripherals.find(x => x.key === "ADC"),key:"ADCCH",label:"ADC 通道"});
+  sample.peripherals.find(x => x.key === "ADCCH").filter = true;
+  assert.deepEqual(withOptionalFilters(sample).ids({adcchMin:12}),numbers("57","57X"));
   assert.deepEqual(withOptionalFilters().ids({iso7816Min:1}),numbers("56"));
   assert.deepEqual(ids({search:"SWD"}),numbers());
   assert.equal(ids({search:"CAN-FD"}).length,0);
   assert.equal(ids({search:"LIN"}).length,0);
   assert.equal(ids({search:"I3C"}).length,0);
   assert.deepEqual(ids({spiMin:4, uartMin:6, canMin:2}),numbers("58"));
-  assert.deepEqual(ids({sdioMin:2,series:"55"}),["SF32LB557V3DA6"]);
+  assert.deepEqual(ids({sdioMin:2,series:"55"}),["SF32LB557VD3A6"]);
 });
 
 test("HS satisfies FS but a single controller cannot meet two simultaneous requirements", () => {
@@ -281,7 +286,7 @@ test("FS can use spare HS controllers even with the HS and total filters hidden"
   assert.deepEqual(withOptionalFilters(compile(sample)).ids({series:"58",usbRole:"host"}),[]);
 });
 
-test("Family sources use the Wiki index and both guides retain the numbering rules and comparison chart", () => {
+test("Family sources use the Wiki index and both guides retain the numbering rules and live comparison link", () => {
   for (const lang of ["zh","en"]) {
     const anchors = new Set();
     for (const p of data.products) {
@@ -294,9 +299,26 @@ test("Family sources use the Wiki index and both guides retain the numbering rul
     }
     const guide = readFileSync(resolve(__dirname, "../../source", lang === "en" ? "en" : "zh_CN", "silicon/芯片型号指南.md"), "utf8");
     assert.match(guide, /^## .*SF32LB5xyZxYx6/m);
-    assert.equal(guide.match(/^Part #\s*\|/gm).length,6);
-    assert.match(guide, /<img src="silicon\.png"/);
+    assert.equal(guide.match(/^[ \t]*\|?\s*Part #\s*\|/gm).length,6);
+    assert.match(guide, /## (?:芯片型号对比表|Chip Model Comparison Table)\s+[^\n]*\(chip-selector\.md\)/);
+    assert.doesNotMatch(guide, /<img src="silicon\.png"/);
     assert.doesNotMatch(guide, /接口与蓝牙版本说明|Interfaces and Bluetooth versions|草稿|\bdraft\b/i);
   }
   assert.doesNotMatch(JSON.stringify(data), /(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i);
+});
+
+test("The recommended 523L and 557 variants match the ordering tables", () => {
+  const get = series => data.products.find(p => p.id === series).orderingParts;
+  const entry = get("52").find(x => x.number === "SF32LB523LUB6");
+  assert.equal(entry.package,"QFN68L");
+  assert.equal(entry.psramMbit,32);
+  const bga = get("55").find(x => x.number === "SF32LB557VD3A6");
+  assert.equal(bga.package,"BGA169");
+  assert.deepEqual([bga.hcpuGpio,bga.gpio-bga.hcpuGpio,bga.gpio],[71,42,113]);
+  assert.deepEqual([bga.psramMbit,bga.norFlashMbit],[144,8]);
+  for (const lang of ["zh_CN","en"]) {
+    const path = file => readFileSync(resolve(__dirname,"../../source",lang,file),"utf8");
+    assert(path("hardware/SF32LB55x-HW-Application.md").includes(bga.number));
+    assert.match(path("diagrams/sf32lb55x.svg"),/113 (?:个 )?GPIO/);
+  }
 });

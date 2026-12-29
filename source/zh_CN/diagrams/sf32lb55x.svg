@@ -99,7 +99,7 @@
 <text x="462" y="853" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">2 × SD / SDIO / eMMC</text>
 <text x="462" y="884" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">4 × QSPI  ·  1 × DDR OPI</text>
 <text x="462" y="915" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">1 × USB 2.0 FS  ·  设备模式</text>
-<text x="462" y="946" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">最多 119 个 GPIO</text>
+<text x="462" y="946" font-size="20" font-weight="400" fill="#304e68" text-anchor="start">最多 113 个 GPIO</text>
 <rect x="856" y="710" width="392" height="256" rx="10" fill="#f5f9fc" stroke="#bcd0df" stroke-width="1.6"/>
 <path d="M22 12a10 10 0 1 1-20 0a10 10 0 0 1 20 0 M12 6V12L16 15" transform="translate(873 724) scale(1.125)" stroke="#006f9b" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <text x="911" y="746" font-size="23" font-weight="700" fill="#006f9b" text-anchor="start">定时器</text>

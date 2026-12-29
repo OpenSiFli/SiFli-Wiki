@@ -119,7 +119,7 @@ const series55 = {
   memory: ['SiP  ·  1 / 4 MB QSPI NOR', 'SiP  ·  4 / 8 / 16 MB OPI PSRAM',
     '557  ·  2 MB QPI PSRAM', '外挂 QSPI / OPI PSRAM|External QSPI / OPI PSRAM', flash, sd, decrypt],
   io: ['5 × UART  ·  6 × I²C  ·  4 × SPI', '2 × I²S  ·  2 × PDM', extSD,
-    '4 × QSPI  ·  1 × DDR OPI', '1 × USB 2.0 FS  ·  设备模式|1 × USB 2.0 FS  ·  Device', '最多 119 个 GPIO|Up to 119 GPIOs'],
+    '4 × QSPI  ·  1 × DDR OPI', '1 × USB 2.0 FS  ·  设备模式|1 × USB 2.0 FS  ·  Device', '最多 113 个 GPIO|Up to 113 GPIOs'],
   timers: timers(5, 4, 0, 3),
   analog: ['1 × 10-bit SAR ADC  ·  8 通道|1 × 10-bit SAR ADC  ·  8 channels',
     '1 × 16-bit ΣΔ ADC  ·  551 除外|1 × 16-bit ΣΔ ADC  ·  Except 551',

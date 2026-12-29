@@ -138,8 +138,8 @@ function changePart(catalog, hidden, zh, en, op) {
     syncPartReferences(catalog,oldPart,newPart,changes);
     syncChoices(catalog,changes);
     if (!p.selectorOnly) {
-      zh = updateGuide(zh,false,oldPart,newPart);
-      en = updateGuide(en,true,oldPart,newPart);
+      zh = updateGuide(zh,false,oldPart,newPart,p);
+      en = updateGuide(en,true,oldPart,newPart,p);
     }
   }
   const verb = {edit:"修改",add:"新增",delete:"删除"}[op.action];
@@ -154,7 +154,21 @@ function plan({catalog, private: hidden, zh, en, operation:op}) {
     assert(catalog.products.some(f => f.id === key) && Array.isArray(parts) && parts.every(x => x.wiki === true),
       "内部数据格式错误。");
   let result;
-  if (op.action === "configure") result = {...configure(catalog,op),zh,en,publicChange:true};
+  if (op.action === "configure") {
+    // Device-specific display overrides take precedence over the series default.
+    const defaults = new Map(catalog.products.map(p => [p.id,p.specs.图形?.显示接口]));
+    const configured = configure(catalog,op);
+    for (const p of catalog.products) {
+      const prior = defaults.get(p.id);
+      if (p.selectorOnly || !["55","56"].includes(p.id) || prior === p.specs.图形?.显示接口) continue;
+      const oldProduct = {specs:{图形:{显示接口:prior}}};
+      for (const x of p.orderingParts) {
+        zh = updateGuide(zh,false,x,x,p,oldProduct);
+        en = updateGuide(en,true,x,x,p,oldProduct);
+      }
+    }
+    result = {...configured,zh,en,publicChange:true};
+  }
   else if (op.action === "addSeries" || op.action === "deleteSeries")
     result = changeSeries(catalog,hidden,zh,en,op,readPart,changesFor);
   else result = changePart(catalog,hidden,zh,en,op);

@@ -24,27 +24,46 @@ function tables(lines, en) {
   const result = new Map();
   const error = (en ? "英文" : "中文") + "型号指南的料号表格式异常";
   for (let i = 0; i < lines.length; i++) {
-    if (!/^Part #\s*\|/.test(lines[i])) continue;
-    const start = i, rows = [];
-    while (lines[i]?.includes("|")) rows.push(lines[i++].split("|"));
+    if (!/^\s*\|?\s*Part #\s*\|/.test(lines[i])) continue;
+    const start = i, rows = [], edges = [];
+    // Markdown editors can add outer pipes. They are not extra part columns.
+    while (lines[i]?.includes("|")) {
+      const line = lines[i++];
+      const left = line.match(/^\s*\|/)?.[0] ?? "";
+      const right = line.match(/\|\s*$/)?.[0] ?? "";
+      edges.push([left,right]);
+      rows.push(line.slice(left.length,line.length-right.length).split("|"));
+    }
     const names = rows[0].slice(1).map(short);
     const id = series(names[0]);
     assert(!result.has(id) && names.every(n => series(n) === id) && new Set(names).size === names.length, error);
     assert(rows.every(r => r.length === names.length + 1) && label(rows.at(-1)) === "Temperature", error);
-    result.set(id, {start, rows, names});
+    result.set(id, {start, rows, names, edges});
   }
   assert(result.size === 6, error);
   return result;
 }
 
-function fields(x) {
+function fields(x, product) {
   if (!x) return {};
+  // These guide-only fields are absent from the selector schema. Restrict the
+  // fallbacks to the documented packages (57x HW tables 2-1-1 to 2-1-6, DS5801).
+  let io = x.ioVoltage;
+  if (!io && ["57","57X"].includes(product?.id) && ["QFN68","QFN80","BGA112"].includes(x.package))
+    io = product.id === "57" && x.package === "QFN68" ? "3.3" : "1.8 / 3.3";
+  const split58 = product?.id === "58" && x.package === "BGA256" && x.gpio === 154;
+  const hp = x.hcpuGpio ?? (split58 ? 94 : null);
   const values = {
     "Part #":x.number, Package:x.package, Sizes:x.packageDimensionsMM.replaceAll("×","x") + " mm",
     Pitch:x.packagePitchMM + "mm", "\\# of GPIOs":x.gpio,
-    "HCPU GPIOs":x.hcpuGpio, "LCPU GPIOs":x.hcpuGpio == null ? null : x.gpio-x.hcpuGpio,
-    "AON GPO":x.gpo, "Display Interface":x.display, "I/O Voltage":x.ioVoltage && x.ioVoltage + "V",
-    "Power Supply":[...new Set(x.voltage)].join("~") + "V",
+    "HCPU GPIOs":hp, "LCPU GPIOs":hp == null ? null : x.gpio-hp,
+    "AON GPO":x.gpo, GPO:x.gpo,
+    "Display Interface":x.display ?? product?.specs?.图形?.显示接口,
+    "I/O Voltage":io?.split(/\s*\/\s*/).map(v => v+"V").join("/"),
+    "Power Supply":[...new Set(x.voltage)].map(v => v===3 ? "3.0" : v).join("~") + "V",
+    // The 55 table gives DS5501 Table 4-1 ambient conditions. The order-code
+    // temperature grade is explained separately in the guide.
+    Temperature:product?.id === "55" || x.number.endsWith("6") ? "-40~85C" : x.number.endsWith("5") ? "-20~70C" : null,
   };
   for (const {name, type, mb} of x.slots)
     values[name] = type ? (mb < 1 ? mb*1024 + "KB" : mb + "MB") + " " + type : "n/a";
@@ -54,6 +73,7 @@ function fields(x) {
 function verifyGuide(text, catalog, en, hidden = {}) {
   const linked = catalog.products.filter(p => !p.selectorOnly);
   const parts = new Map(linked.flatMap(p => p.orderingParts.map(x => [short(x.number),x])));
+  const owners = new Map(linked.map(p => [p.id,p]));
   const detached = new Set(catalog.detachedGuideSeries ?? []);
   for (const p of linked) detached.delete(p.id);
   const internal = new Set(Object.values(hidden).flat().map(x => short(x.number)));
@@ -67,33 +87,38 @@ function verifyGuide(text, catalog, en, hidden = {}) {
       const owner = /^52[A-Z]/.test(name) ? "52X" : series(name);
       if (!part) return assert(guideOnly.has(name) || detached.has(owner), error + name);
       parts.delete(name);
-      const values = fields(part);
-      const keys = part.hcpuGpio != null ? ["HCPU GPIOs","LCPU GPIOs"]
-        : series(name) === "58" ? ["AON GPO"] : ["\\# of GPIOs"];
-      for (const key of [...keys,...part.slots.map(s => s.name)]) {
+      const values = fields(part,owners.get(owner));
+      const keys = ["Package","Sizes","Pitch","Power Supply",...part.slots.map(s => s.name)];
+      if (values["HCPU GPIOs"] != null) keys.push("HCPU GPIOs","LCPU GPIOs");
+      if (part.hcpuGpio == null) keys.push("\\# of GPIOs");
+      if (owner === "58") keys.push("AON GPO");
+      if (owner === "57" || owner === "57X") keys.push("GPO");
+      if (owner === "55" || owner === "56") keys.push("Display Interface");
+      if (values["I/O Voltage"]) keys.push("I/O Voltage");
+      if (values.Temperature) keys.push("Temperature");
+      for (const key of keys) {
         const cell = columns.get(key)?.[i+1].trim();
-        // The restored table lists 1 MB for this boot slot. Keep it until edited.
-        if (name === "566VCB36" && key === "MPI5" && cell === "1MB NOR" && values[key] === "512KB NOR") continue;
         assert.equal(cell, String(values[key] ?? "—"), error + name + " " + key);
+      }
+      if (owner === "58" && values["HCPU GPIOs"] == null) {
+        const split = ["HCPU GPIOs","LCPU GPIOs"].map(k => columns.get(k)?.[i+1].trim());
+        assert(split.every(v => v === "—") ||
+          (split.every(v => /^\d+$/.test(v)) && Number(split[0])+Number(split[1]) === part.gpio),
+          error + name + " HCPU + LCPU GPIOs");
       }
     });
   }
-  // This part was not in the historical list of recommended 57x models.
-  parts.delete("570VN7N6");
   assert(!parts.size, error + parts.keys().next().value);
 }
 
-function updateGuide(text, en, before, after) {
+function updateGuide(text, en, before, after, product, oldProduct = product) {
   const nl = text.includes("\r\n") ? "\r\n" : "\n";
   const lines = text.split(nl);
   const name = short((before || after).number);
-  const {start,rows,names} = tables(lines,en).get(series(name));
+  const {start,rows,names,edges} = tables(lines,en).get(series(name));
   const col = names.indexOf(name) + 1;
-  if (before && !col) {
-    assert(name === "570VN7N6", "型号指南找不到原料号 " + name);
-    if (!after || after.number === before.number) return text;
-  }
-  const old = fields(col ? before : null), current = fields(after);
+  assert(!before || col, "型号指南找不到原料号 " + name);
+  const old = fields(col ? before : null,oldProduct), current = fields(after,product);
   rows.forEach((row,i) => {
     const key = label(row);
     const value = i === 1 ? "-:" : current[key] ?? "—";
@@ -105,7 +130,7 @@ function updateGuide(text, en, before, after) {
       row[col] = " " + value;
       if (col < row.length-1) row[col] = row[col].padEnd(width);
     }
-    lines[start+i] = row.join("|");
+    lines[start+i] = edges[i][0] + row.join("|") + edges[i][1];
   });
   return lines.join(nl);
 }

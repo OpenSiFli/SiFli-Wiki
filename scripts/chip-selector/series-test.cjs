@@ -114,7 +114,7 @@ test("Family operations reject incomplete, duplicate, private, stale and destruc
   const withLocal = apply(saved,{action:"add",series:draft.series,part:internal});
   assert.throws(()=>apply(withLocal,remove(withLocal,draft.series)),/仅工作台|内部料号/);
   assert.throws(()=>apply(saved,{...remove(saved,draft.series),confirmName:""}),/确认/);
-  const bad = {...init,en:init.en.replace("523UB6","529TEST6")};
+  const bad = {...init,en:init.en.replace("523LUB6","529TEST6")};
   assert.throws(()=>apply(bad,remove(bad,"52")),/型号指南/);
   let state = init;
   for (const p of init.catalog.products.slice(1)) state = apply(state,remove(state,p.id));
