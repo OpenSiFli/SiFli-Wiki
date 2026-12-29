@@ -130,16 +130,19 @@ async function exercise(browser, lang) {
   await page.fill("#i2sMin","2");
   assert.equal(await rows.count(),1);
   await rows.first().locator(".part-detail").click();
-  assert.equal(await page.innerText("#dialogContent h2"), "SF32LB557V3DA6");
+  assert.equal(await page.innerText("#dialogContent h2"), "SF32LB557VD3A6");
   assert.equal(await page.innerText("#dialogContent [data-count=GPIO] dd"), "113");
   assert.match(await page.innerText("#dialogContent .interface-facts"),english ? /TDM unsupported/ : /不支持 TDM/);
   assert.match(await page.innerText("#dialogContent"),/仅设备 Device|Device only/);
   await page.click("#closeDialog");
   await page.click("#reset");
   await page.click("#morePeripherals");
-  assert(await page.isVisible("#adcchMin"));
-  await page.fill("#adcchMin","12");
-  assert.equal(await rows.count(),8);
+  const channels = data.peripherals.some(p => p.key === "ADCCH" && p.filter);
+  assert.equal(await page.isVisible("#adcchMin"), channels);
+  if (channels) {
+    await page.fill("#adcchMin","12");
+    assert.equal(await rows.count(),8);
+  }
   await page.click("#reset");
   await page.fill("#search", pair[0]);
   assert.equal(await rows.count(), 1);

@@ -594,7 +594,7 @@
           ]
         },
         {
-          "number": "SF32LB557V3DA6",
+          "number": "SF32LB557VD3A6",
           "package": "BGA169",
           "packageDimensionsMM": "7×7×0.94",
           "packagePitchMM": 0.5,
@@ -763,35 +763,36 @@
       },
       "orderingParts": [
         {
-          "number": "SF32LB567VND36",
-          "package": "WBBGA175",
-          "packageDimensionsMM": "6.5×6.1×0.94",
-          "packagePitchMM": 0.4,
-          "embedded": "PSRAM 128 + NOR 8 Mbit",
-          "norFlashMbit": 8,
-          "psramMbit": 128,
-          "gpio": 120,
+          "number": "SF32LB563UCN26",
+          "package": "QFN68L",
+          "packageDimensionsMM": "7×7×0.75",
+          "packagePitchMM": 0.35,
+          "embedded": "PSRAM 64 + NOR 4 Mbit",
+          "norFlashMbit": 4,
+          "psramMbit": 64,
+          "gpio": 44,
           "gpo": 0,
           "voltage": [
             1.7,
             3.6
           ],
-          "hcpuGpio": 79,
+          "display": "SPI / DSPI / QSPI-DDR",
+          "hcpuGpio": 24,
           "slots": [
             {
               "name": "MPI5",
               "type": "NOR",
-              "mb": 1
+              "mb": 0.5
             },
             {
               "name": "MPI1",
-              "type": "",
-              "mb": 0
+              "type": "OPI-P",
+              "mb": 8
             },
             {
               "name": "MPI2",
-              "type": "OPI-P",
-              "mb": 16
+              "type": "",
+              "mb": 0
             }
           ]
         },
@@ -829,36 +830,35 @@
           ]
         },
         {
-          "number": "SF32LB563UCN26",
-          "package": "QFN68L",
-          "packageDimensionsMM": "7×7×0.75",
-          "packagePitchMM": 0.35,
-          "embedded": "PSRAM 64 + NOR 4 Mbit",
-          "norFlashMbit": 4,
-          "psramMbit": 64,
-          "gpio": 44,
+          "number": "SF32LB567VND36",
+          "package": "WBBGA175",
+          "packageDimensionsMM": "6.5×6.1×0.94",
+          "packagePitchMM": 0.4,
+          "embedded": "PSRAM 128 + NOR 8 Mbit",
+          "norFlashMbit": 8,
+          "psramMbit": 128,
+          "gpio": 120,
           "gpo": 0,
           "voltage": [
             1.7,
             3.6
           ],
-          "display": "SPI / DSPI / QSPI-DDR",
-          "hcpuGpio": 24,
+          "hcpuGpio": 79,
           "slots": [
             {
               "name": "MPI5",
               "type": "NOR",
-              "mb": 0.5
+              "mb": 1
             },
             {
               "name": "MPI1",
-              "type": "OPI-P",
-              "mb": 8
+              "type": "",
+              "mb": 0
             },
             {
               "name": "MPI2",
-              "type": "",
-              "mb": 0
+              "type": "OPI-P",
+              "mb": 16
             }
           ]
         }
@@ -992,6 +992,38 @@
       },
       "orderingParts": [
         {
+          "number": "SF32LB570VN7N6",
+          "package": "BGA112",
+          "packageDimensionsMM": "5.4×4.4×0.98",
+          "packagePitchMM": 0.4,
+          "embedded": "NOR 128 Mbit",
+          "norFlashMbit": 128,
+          "psramMbit": 0,
+          "gpio": 58,
+          "gpo": 6,
+          "voltage": [
+            3,
+            4.7
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 16
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
+          ]
+        },
+        {
           "number": "SF32LB573UB7N6",
           "package": "QFN68",
           "packageDimensionsMM": "7×7×0.9",
@@ -1079,38 +1111,6 @@
               "name": "MPI2",
               "type": "",
               "mb": 0
-            },
-            {
-              "name": "MPI3",
-              "type": "",
-              "mb": 0
-            }
-          ]
-        },
-        {
-          "number": "SF32LB570VN7N6",
-          "package": "BGA112",
-          "packageDimensionsMM": "5.4×4.4×0.98",
-          "packagePitchMM": 0.4,
-          "embedded": "NOR 128 Mbit",
-          "norFlashMbit": 128,
-          "psramMbit": 0,
-          "gpio": 58,
-          "gpo": 6,
-          "voltage": [
-            3,
-            4.7
-          ],
-          "slots": [
-            {
-              "name": "MPI1",
-              "type": "",
-              "mb": 0
-            },
-            {
-              "name": "MPI2",
-              "type": "NOR",
-              "mb": 16
             },
             {
               "name": "MPI3",
@@ -1895,7 +1895,7 @@
       ]
     }
   ],
-  "date": "2026-12-23",
+  "date": "2026-12-29",
   "version": "2.11",
   "sources": [
     {

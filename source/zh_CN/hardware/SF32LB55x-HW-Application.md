@@ -59,17 +59,17 @@ SF32LB55x 的封装信息如表2-1所示。
 
 ### BGA169封装
 
-BGA169封装有两种Ballmap，分别对应SF32LB557V8N6（已经EOL）和SF32LB557V3DA6。
+BGA169封装有两种Ballmap，分别对应SF32LB557V8N6（已经EOL）和SF32LB557VD3A6。
 
-SF32LB557V3DA6与SF32LB557V8N6相比，有6个Ballshi NC。
+与已停产的 SF32LB557V8N6 相比，SF32LB557VD3A6 有 6 个焊球为未连接（NC）。SF32LB557VD3A6 共提供 113 个 GPIO，其中 HCPU 71 个，LCPU 42 个。
 
 <img src="assets/55x/SF32LB55x-BGA169-1-Ballmap.svg" alt="SF32LB557V8N6 BGA169管脚分布" width="100%" align="center" />
 
 <div align="center"> 图2-4 SF32LB557V8N6 BGA169管脚分布 </div>  <br> <br> <br>
 
-<img src="assets/55x/SF32LB55x-BGA169-2-Ballmap.svg" alt="SF32LB557V3DA6 BGA169管脚分布" width="100%" align="center" />
+<img src="assets/55x/SF32LB55x-BGA169-2-Ballmap.svg" alt="SF32LB557VD3A6 BGA169管脚分布" width="100%" align="center" />
 
-<div align="center"> 图2-5 SF32LB557V3DA6 BGA169管脚分布 </div>  <br> <br> <br>
+<div align="center"> 图2-5 SF32LB557VD3A6 BGA169管脚分布 </div>  <br> <br> <br>
 
 
 ## 原理图设计指导

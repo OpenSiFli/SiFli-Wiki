@@ -3795,7 +3795,7 @@ legend, .header nav a, .header .text-btn { font-size:13px; }
           <b>SiFli 芯片选型工作台</b>
         </div>
         <div>
-          <span>资料整理于 2026-12-23</span
+          <span>资料整理于 2026-12-29</span
           ><button class="text-btn" id="sourceBottom">
             数据来源与使用说明 ↗
           </button>
@@ -4507,7 +4507,7 @@ window.SIFLI_DATA = {
           "packageDetail": "BGA145 · 7×7×0.94 mm · P0.5"
         },
         {
-          "number": "SF32LB557V3DA6",
+          "number": "SF32LB557VD3A6",
           "package": "BGA169",
           "packageDimensionsMM": "7×7×0.94",
           "packagePitchMM": 0.5,
@@ -4686,7 +4686,7 @@ window.SIFLI_DATA = {
           "USB 角色": "主机 / 设备 Host / Device",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，不支持自动任务模式（AT）",
           "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位 · 不支持 TDM",
-          "GPIO": "120 / 44",
+          "GPIO": "44 / 120",
           "UART": "6",
           "I2C": "7",
           "SPI": "4",
@@ -4698,43 +4698,44 @@ window.SIFLI_DATA = {
           "PTM": "0"
         },
         "封装": {
-          "封装": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4\nQFN68L · 7×7×0.75 mm · P0.35"
+          "封装": "QFN68L · 7×7×0.75 mm · P0.35\nWBBGA175 · 6.5×6.1×0.94 mm · P0.4"
         }
       },
       "orderingParts": [
         {
-          "number": "SF32LB567VND36",
-          "package": "WBBGA175",
-          "packageDimensionsMM": "6.5×6.1×0.94",
-          "packagePitchMM": 0.4,
-          "embedded": "PSRAM 128 + NOR 8 Mbit",
-          "norFlashMbit": 8,
-          "psramMbit": 128,
-          "gpio": 120,
+          "number": "SF32LB563UCN26",
+          "package": "QFN68L",
+          "packageDimensionsMM": "7×7×0.75",
+          "packagePitchMM": 0.35,
+          "embedded": "PSRAM 64 + NOR 4 Mbit",
+          "norFlashMbit": 4,
+          "psramMbit": 64,
+          "gpio": 44,
           "gpo": 0,
           "voltage": [
             1.7,
             3.6
           ],
-          "hcpuGpio": 79,
+          "display": "SPI / DSPI / QSPI-DDR",
+          "hcpuGpio": 24,
           "slots": [
             {
               "name": "MPI5",
               "type": "NOR",
-              "mb": 1
+              "mb": 0.5
             },
             {
               "name": "MPI1",
-              "type": "",
-              "mb": 0
+              "type": "OPI-P",
+              "mb": 8
             },
             {
               "name": "MPI2",
-              "type": "OPI-P",
-              "mb": 16
+              "type": "",
+              "mb": 0
             }
           ],
-          "packageDetail": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4"
+          "packageDetail": "QFN68L · 7×7×0.75 mm · P0.35"
         },
         {
           "number": "SF32LB566VCB36",
@@ -4771,39 +4772,38 @@ window.SIFLI_DATA = {
           "packageDetail": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4"
         },
         {
-          "number": "SF32LB563UCN26",
-          "package": "QFN68L",
-          "packageDimensionsMM": "7×7×0.75",
-          "packagePitchMM": 0.35,
-          "embedded": "PSRAM 64 + NOR 4 Mbit",
-          "norFlashMbit": 4,
-          "psramMbit": 64,
-          "gpio": 44,
+          "number": "SF32LB567VND36",
+          "package": "WBBGA175",
+          "packageDimensionsMM": "6.5×6.1×0.94",
+          "packagePitchMM": 0.4,
+          "embedded": "PSRAM 128 + NOR 8 Mbit",
+          "norFlashMbit": 8,
+          "psramMbit": 128,
+          "gpio": 120,
           "gpo": 0,
           "voltage": [
             1.7,
             3.6
           ],
-          "display": "SPI / DSPI / QSPI-DDR",
-          "hcpuGpio": 24,
+          "hcpuGpio": 79,
           "slots": [
             {
               "name": "MPI5",
               "type": "NOR",
-              "mb": 0.5
+              "mb": 1
             },
             {
               "name": "MPI1",
-              "type": "OPI-P",
-              "mb": 8
+              "type": "",
+              "mb": 0
             },
             {
               "name": "MPI2",
-              "type": "",
-              "mb": 0
+              "type": "OPI-P",
+              "mb": 16
             }
           ],
-          "packageDetail": "QFN68L · 7×7×0.75 mm · P0.35"
+          "packageDetail": "WBBGA175 · 6.5×6.1×0.94 mm · P0.4"
         }
       ],
       "peripheralCounts": {
@@ -4937,7 +4937,7 @@ window.SIFLI_DATA = {
           "USB 角色": "主机 / 设备 Host / Device",
           "I²C 模式与速率": "主从、多主、DMA，最高 3.4 Mbit/s，支持自动任务模式（AT）",
           "I²S 模式与格式": "主从模式 · 全双工，PCM 最高 24 位 · 支持 TDM",
-          "GPIO": "46 / 58",
+          "GPIO": "58 / 46",
           "UART": "3",
           "I2C": "4",
           "SPI": "2",
@@ -4956,10 +4956,43 @@ window.SIFLI_DATA = {
           "蓝牙接收峰值电流": "BR 2.0 mA @ 3.8 V"
         },
         "封装": {
-          "封装": "QFN68 · 7×7×0.9 mm · P0.35\nBGA112 · 5.4×4.4×0.98 mm · P0.4"
+          "封装": "BGA112 · 5.4×4.4×0.98 mm · P0.4\nQFN68 · 7×7×0.9 mm · P0.35"
         }
       },
       "orderingParts": [
+        {
+          "number": "SF32LB570VN7N6",
+          "package": "BGA112",
+          "packageDimensionsMM": "5.4×4.4×0.98",
+          "packagePitchMM": 0.4,
+          "embedded": "NOR 128 Mbit",
+          "norFlashMbit": 128,
+          "psramMbit": 0,
+          "gpio": 58,
+          "gpo": 6,
+          "voltage": [
+            3,
+            4.7
+          ],
+          "slots": [
+            {
+              "name": "MPI1",
+              "type": "",
+              "mb": 0
+            },
+            {
+              "name": "MPI2",
+              "type": "NOR",
+              "mb": 16
+            },
+            {
+              "name": "MPI3",
+              "type": "",
+              "mb": 0
+            }
+          ],
+          "packageDetail": "BGA112 · 5.4×4.4×0.98 mm · P0.4"
+        },
         {
           "number": "SF32LB573UB7N6",
           "package": "QFN68",
@@ -5058,39 +5091,6 @@ window.SIFLI_DATA = {
             }
           ],
           "packageDetail": "QFN68 · 7×7×0.9 mm · P0.35"
-        },
-        {
-          "number": "SF32LB570VN7N6",
-          "package": "BGA112",
-          "packageDimensionsMM": "5.4×4.4×0.98",
-          "packagePitchMM": 0.4,
-          "embedded": "NOR 128 Mbit",
-          "norFlashMbit": 128,
-          "psramMbit": 0,
-          "gpio": 58,
-          "gpo": 6,
-          "voltage": [
-            3,
-            4.7
-          ],
-          "slots": [
-            {
-              "name": "MPI1",
-              "type": "",
-              "mb": 0
-            },
-            {
-              "name": "MPI2",
-              "type": "NOR",
-              "mb": 16
-            },
-            {
-              "name": "MPI3",
-              "type": "",
-              "mb": 0
-            }
-          ],
-          "packageDetail": "BGA112 · 5.4×4.4×0.98 mm · P0.4"
         }
       ],
       "peripheralCounts": {
@@ -5933,7 +5933,7 @@ window.SIFLI_DATA = {
       ]
     }
   ],
-  "date": "2026-12-23",
+  "date": "2026-12-29",
   "version": "2.11",
   "sources": [
     {
