@@ -307,9 +307,9 @@ test("Family sources use the Wiki index and both guides retain the numbering rul
   assert.doesNotMatch(JSON.stringify(data), /(?:DS|UM)\d{4}|\.pdf\b|#page=|\bV\d+\.\d+\.\d+/i);
 });
 
-test("The recommended 523L and 557 variants match the ordering tables", () => {
+test("The recommended 523 and 557 variants match the ordering tables", () => {
   const get = series => data.products.find(p => p.id === series).orderingParts;
-  const entry = get("52").find(x => x.number === "SF32LB523LUB6");
+  const entry = get("52").find(x => x.number === "SF32LB523UB6");
   assert.equal(entry.package,"QFN68L");
   assert.equal(entry.psramMbit,32);
   const bga = get("55").find(x => x.number === "SF32LB557VD3A6");
