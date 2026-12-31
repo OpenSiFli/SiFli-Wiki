@@ -10,7 +10,7 @@ html.dark #rec-dock{--ink:#e0ebf3;--paper:#152635;--edge:#3b5264;--accent:#14787
 #rec-dock :is(button,input,select):disabled{opacity:.52;cursor:default}
 #rec-dock button.rc-main,.rec-open{background:var(--accent,#026d70);color:white;border-color:transparent;font-weight:600}
 .rec-open{position:fixed;bottom:22px;right:24px;box-shadow:0 5px 16px #092f4630;z-index:189;padding:10px 17px;font-size:15px;border-radius:24px}
-.rc-box{max-width:1400px;margin:auto;padding:10px 22px max(13px,env(safe-area-inset-bottom));max-height:55dvh;overflow:auto}
+.rc-box{max-width:1400px;margin:auto;padding:10px 22px max(13px,env(safe-area-inset-bottom));max-height:78dvh;overflow:auto}
 #rec-dock .rc-row{display:flex;align-items:center;gap:7px;flex-wrap:wrap;min-width:0}
 .rc-head{padding-bottom:9px}
 .rc-head strong{font-size:16px}
@@ -19,7 +19,14 @@ html.dark #rec-dock{--ink:#e0ebf3;--paper:#152635;--edge:#3b5264;--accent:#14787
 #rec-state[data-online=true]::before{background:#16ab75}
 #rec-dock .rc-space{margin-left:auto}
 .rc-col{min-width:0;display:flex;flex-direction:column;gap:7px}
-#rec-log{background:#102936;color:#d2f1f0;font:13px/1.52 ui-monospace,Consolas,monospace;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;white-space:pre-wrap;overflow:auto;min-height:86px;height:clamp(102px,15vh,174px);margin:0;flex:auto}
+#rec-log{background:#102936;color:#d2f1f0;font:13px/1.52 ui-monospace,Consolas,monospace;border-radius:8px;padding:10px 12px;overflow-wrap:anywhere;white-space:pre-wrap;overflow:auto;min-height:150px;height:clamp(180px,28vh,420px);max-height:65vh;margin:0;flex:auto}
+.rc-resize-handle{height:18px;min-height:18px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none;outline-offset:-2px}
+.rc-resize-handle span{width:58px;height:6px;border-radius:999px;background:#70969b;box-shadow:0 1px 3px #16394840}
+html.dark .rc-resize-handle span{background:#87adb2;box-shadow:0 1px 3px #0008}
+.rc-resize-handle:hover span{background:#087b7c}
+html.dark .rc-resize-handle:hover span{background:#70e0d3}
+.rc-resize-handle:focus-visible{outline:2px solid #16b6b6}
+#rec-dock[data-resizing=true],#rec-dock[data-resizing=true] *{user-select:none}
 #rec-dock #rec-command{cursor:text;font-family:ui-monospace,Consolas,monospace;flex:1 0 140px;min-width:0}
 #rec-hint{font-size:13px;overflow-wrap:anywhere;margin:0}
 #rec-hint[data-error=true]{color:#bf432d}html.dark #rec-hint[data-error=true]{color:#ffbbaa}
@@ -29,12 +36,13 @@ html.dark #rec-dock{--ink:#e0ebf3;--paper:#152635;--edge:#3b5264;--accent:#14787
 #rec-hint{padding-top:5px;color:var(--sub)}
 #rec-dock .rc-shell{min-width:0}
 @media(max-width:860px){
- .rc-box{padding:8px 10px 12px;max-height:56dvh}
+ .rc-box{padding:8px 10px 12px;max-height:78dvh}
  #rec-dock :is(button,a,select,input){font-size:13px;padding:4px 7px;min-height:30px}
  #rec-dock .rc-head{gap:5px}#rec-state{font-size:12px}.rc-head strong{font-size:14px}
  .rec-open{bottom:12px;right:12px;font-size:14px}
  #rec-dock #rec-state{order:3;width:100%}
- #rec-log{font-size:12px}
+ #rec-log{font-size:12px;min-height:130px;height:clamp(150px,30vh,360px);max-height:60vh}
+ .rc-resize-handle{height:20px;min-height:20px}
 }
 @media print{#rec-dock,.rec-open,.rec-pick,#rec-spacer{display:none!important}}
 #rec-reset-controls{display:inline-flex;align-items:center;gap:7px;flex-wrap:nowrap}

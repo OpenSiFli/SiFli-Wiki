@@ -25,22 +25,15 @@ const openConsole=mountConsole({
 });
 
 function setupRecorder({$,command,serial,run,busy,show,log,info,refresh}) {
-    command.maxLength=116;
     command.value="pdm help";
     const files=$("select"), results=$("results"), channel=$("channel");
     let transferring=null, waitText, bootLog=null;
     let fileSizes = new Map(), round = 0, stage = "board", take = 0, originalURL, listenURL;
     const tracks = new Map(), dec = new TextDecoder();
     const unavailable=t("目录读取失败","Directory unavailable");
-    function unknown(line) {
-        const cmd=line.split(" ")[0];
-        setList("",unavailable);
-        return Error(cmd+t(" 指令未被当前串口识别。请取消勾选 BOOT，点 RTS 复位或按板上复位键，等到 4mic Record Example. 后再试 pdm help。若仍失败，用 version 和 help 核对固件和端口。",
-            " was not recognized on this port. Clear BOOT and use RTS reset or the reset button. Wait for 4mic Record Example. and retry pdm help. If needed, check the firmware and port with version and help."));
-    }
     function execute(line) {
         const job=/^pdm (?:play|rec4?|aec)\s/.test(line);
-        let buf="", timer;
+        let buf="", timer, started=false;
         return new Promise((resolve,reject)=>{
             function end(err) {
                 clearTimeout(timer);
@@ -50,9 +43,10 @@ function setupRecorder({$,command,serial,run,busy,show,log,info,refresh}) {
             }
             waitText={end, feed(s){
                 buf=(buf+s).slice(-50000);
-                if (/command not found/i.test(buf)) end(unknown(line));
-                else if (/hard fault|assertion failed|pdm: (FAILED|busy)/i.test(buf)) end(Error(t("执行失败，请检查日志。","Command failed. Check the log.")));
-                else if(job?/pdm: done/.test(buf):/msh (?:\/)?>/.test(buf))end();
+                if (/pdm: started/i.test(buf)) started=true;
+                if (/hard fault|assertion failed|pdm: (FAILED|busy)/i.test(buf)) end(Error(t("执行失败，请检查日志。","Command failed. Check the log.")));
+                else if(job?/pdm: done/.test(buf):/msh [^\r\n>]*>/.test(buf))end();
+                else if(job&&!started&&/msh [^\r\n>]*>/.test(buf))end();
             }};
             timer=setTimeout(()=>end(Error(t("等待超时，请查看日志及串口设置。","Timeout. Check the log and port settings."))),job?120000:6000);
             log("\n› "+line+"\n");
@@ -150,19 +144,21 @@ function setupRecorder({$,command,serial,run,busy,show,log,info,refresh}) {
     async function receive(name) {
         const control=new AbortController();
         transferring=control;
-        const line="pdm export "+name;
+        const remote=name.replace(/^\/+/,"");
+        const filename=remote.split("/").at(-1);
+        const line="pdm export "+remote;
         log("\n› "+line+"\n");
         $("progress").value=0;$("progress").hidden=false;
         info(t("接收中 · ","Receiving · ")+name);
         try {
-            const {bytes,tail}=await serial.transfer(line,io=>receiveWav({...io,name,progress(n,total){
+            const {bytes,tail}=await serial.transfer(line,io=>receiveWav({...io,name:filename,progress(n,total){
                 $("progress").value=total?n/total:0;
             }}),control.signal);
             if (tail)log(tail+"\n");
-            if (fileSizes.has(name) && bytes.length!==fileSizes.get(name))throw Error(t("文件大小已变化，请刷新文件后重试。","File size changed. Refresh the list and retry."));
+            if (fileSizes.has(filename) && bytes.length!==fileSizes.get(filename))throw Error(t("文件大小已变化，请刷新文件后重试。","File size changed. Refresh the list and retry."));
             const id=String(++take);
             const tag=(stage==="offline"&&name!=="aec_output.wav")?"input":stage;
-            const file=[String(round).padStart(2,"0"),tag,id,name].join("-");
+            const file=[String(round).padStart(2,"0"),tag,id,filename].join("-");
             tracks.set(id,{bytes,fmt:chunkInfo(bytes),file});
             results.add(new Option("#"+id+" · "+tag+" · "+name,id));
             results.value=id;listen(true);
@@ -182,20 +178,12 @@ function setupRecorder({$,command,serial,run,busy,show,log,info,refresh}) {
     $("dir").onclick=()=>run(directory);
     const overwrite = t("操作将覆盖板上同名文件，请先保存需要保留的录音。继续执行？","This replaces files on the board. Save any recordings you need first. Continue?");
     function submit(input) {
-        const line=input.trim().replace(/\s+/g," ");
-        const [first,op,a,b,...extra]=line.split(" ");
-        if(!keys.includes(line) && !["pdm","ls","pwd"].includes(line)){
-            const good=first==="pdm" && !extra.length && (
-                (op==="rec" && /^[1-9]\d{0,3}$/.test(a) && /^(1|2)$/.test(b)) ||
-                (op==="rec4" && /^[1-9]\d{0,3}$/.test(a) && b===undefined) ||
-                (op==="play" && selectable(a) && (!b||/^[0124]$/.test(b))) ||
-                (op==="aec" && selectable(a) && selectable(b)) ||
-                (op==="export" && selectable(a) && b===undefined));
-            if(!good)return info(t("网页未发送。请使用上方快捷指令、ls、pwd 或教程中的单条 pdm 指令。","Not sent. Use a shortcut, ls, pwd or one pdm command from this guide."),true);
-        }
-        if(op==="export")return exportFiles([a]);
-        if(line==="ls /" || line==="ls")return run(()=>directory(line));
-        const writes=op==="rec"||op==="rec4"||op==="aec"||(op==="play"&&Number(b)>0);
+        const line=input.trim();
+        if(!line)return;
+        const [first,op,...args]=line.split(/\s+/);
+        if(first==="pdm"&&op==="export"&&args.length===1&&exportable(args[0]))return exportFiles([args[0]]);
+        if(line==="ls /")return run(()=>directory(line));
+        const writes=first==="pdm"&&(op==="rec"||op==="rec4"||op==="aec"||(op==="play"&&Number(args[1])>0));
         if(writes&&!confirm(line+"\n\n"+overwrite))return;
         return run(async()=>{
             info(t("等待开发板完成…","Waiting for the board…"));
@@ -222,7 +210,7 @@ function setupRecorder({$,command,serial,run,busy,show,log,info,refresh}) {
     setList("");
     return {
         submit,
-        hint: t("烧录后先释放串口。连接后点击 ls / 读取板上文件。","Release the flasher port. Connect, then click ls / to list files."),
+        hint: t("可输入任意单条串口命令后发送，板端响应会显示在日志中。","Send any single-line command. Board output appears in the log."),
         connected: t("串口已连接。烧录后请取消勾选 BOOT，点 RTS 复位，看到 4mic Record Example. 后点 pdm help 确认录音卡已启动。","Port open. After flashing, clear BOOT and click RTS reset. Wait for 4mic Record Example. and check pdm help."),
         onText(text) {
             waitText?.feed(text);
@@ -256,6 +244,11 @@ function setupRecorder({$,command,serial,run,busy,show,log,info,refresh}) {
 
 function selectable(name) {
     return typeof name==="string" && !name.startsWith(".") && !/[:*?~]/.test(name) && /^[^\s/\\;|&<>`$'"\x00-\x1f]+\.wav$/iu.test(name) && new TextEncoder().encode(name).length<=80;
+}
+function exportable(name) {
+    if(typeof name!=="string")return false;
+    const parts=name.replace(/^\/+/,"").split("/");
+    return parts.length<=2 && parts.every(part=>part!=="."&&part!==".."&&/^[^\s\\;|&<>`$'"\x00-\x1f]+$/u.test(part)) && /\.wav$/i.test(parts.at(-1));
 }
 // The local image inspector can select a track before the terminal is opened.
 window.addEventListener("audio-track",ev=>{
