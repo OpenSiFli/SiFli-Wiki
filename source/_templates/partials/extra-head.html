@@ -1,6 +1,6 @@
 {% if pagename.startswith("demo/") %}
 <link rel="stylesheet" href="{{ pathto(demo_static ~ 'demo-console.css', 1) }}">
-{% if pagename != "demo/audio-recorder" %}
+{% if pagename != "demo/audio-recorder" and not pagename.startswith("demo/audio-recorder.v-") %}
 <script type="module">
   import { mountConsole } from "{{ pathto(demo_static ~ 'demo-console.js', 1) }}";
   mountConsole({page: {{ pagename.split('/')[-1] | tojson }}});
@@ -31,7 +31,7 @@
   }
 </script>
 {% elif pagename.startswith("demo/") %}
-{% if pagename == "demo/audio-recorder" %}
+{% if pagename == "demo/audio-recorder" or pagename.startswith("demo/audio-recorder.v-") %}
 <link rel="stylesheet" href="{{ pathto(demo_static ~ 'audio-console.css', 1) }}">
 <link rel="stylesheet" href="{{ pathto(demo_static ~ 'audio-fs.css', 1) }}">
 <script type="module" src="{{ pathto(demo_static ~ 'audio-console.js', 1) }}"></script>

@@ -74,5 +74,16 @@ export async function readManifests(items, tool) {
         sources.push(filename);
     }
     if (!entries) throw new Error(t("未找到可识别的 BIN 烧录清单。", "No supported BIN flash manifest found."));
-    return {entries, sources, options, directory};
+    // Historical output is optional, never a source of addresses or a current result.
+    const history = items.find(item => item.name.toLowerCase() === directory.toLowerCase() + "imgburn.log");
+    let previousLog = "";
+    if (history?.file.size) {
+        if (history.file.size > 1024 * 1024) {
+            previousLog = t("历史日志超过 1 MiB，请在原目录查看。", "Open logs over 1 MiB in the original folder.");
+        } else {
+            try { previousLog = await history.file.text(); }
+            catch { previousLog = t("无法读取历史日志。", "Could not read the historical log."); }
+        }
+    }
+    return {entries, sources, options, directory, previousLog};
 }

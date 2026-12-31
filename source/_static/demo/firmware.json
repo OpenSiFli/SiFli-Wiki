@@ -143,6 +143,20 @@
   "audio-recorder": {
     "program": [
       {
+        "version": "d4ed3edc",
+        "files": {
+          "sf32lb57-devkit-acc": {
+            "name": "audio-recorder-program.zip",
+            "sha256": "e2fc37d1067bf575e835cbbadea02225087946c65cfc6248f9230e92c288add7",
+            "url": "https://downloads.sifli.com/sifli_demo_test/%E5%BD%95%E9%9F%B3%E5%8D%A1demo/20261231/audio-recorder-program.zip"
+          }
+        },
+        "versionLabel": "长录音版",
+        "versionLabelEn": "Long recording",
+        "generatedAt": "2026-12-30T20:23:53+08:00",
+        "uploadedAt": "2026-12-31T10:19:07+08:00"
+      },
+      {
         "version": "dc512935",
         "files": {
           "sf32lb57-devkit-acc": {
@@ -150,10 +164,28 @@
             "sha256": "d98aec2cbd800a12dd89bc77ea1dc4a1dd8069691c1e8ffdbea7df5ab0118297",
             "url": "https://downloads.sifli.com/sifli_demo_test/%E5%BD%95%E9%9F%B3%E5%8D%A1demo/audio-recorder-program.zip"
           }
-        }
+        },
+        "versionLabel": "基线版",
+        "versionLabelEn": "Baseline",
+        "generatedAt": "2026-12-18T16:33:57+08:00",
+        "uploadedAt": "2026-12-18T18:57:52+08:00"
       }
     ],
     "starter": [
+      {
+        "version": "d4ed3edc",
+        "files": {
+          "sf32lb57-devkit-acc": {
+            "name": "audio-recorder-starter.zip",
+            "sha256": "82a924287027e048049cdb8c7679a2099ed1668d332d362ce0a0f97346bde46f",
+            "url": "https://downloads.sifli.com/sifli_demo_test/%E5%BD%95%E9%9F%B3%E5%8D%A1demo/20261231/audio-recorder-starter.zip"
+          }
+        },
+        "versionLabel": "长录音版",
+        "versionLabelEn": "Long recording",
+        "generatedAt": "2026-12-30T20:23:53+08:00",
+        "uploadedAt": "2026-12-31T10:19:07+08:00"
+      },
       {
         "version": "dc512935",
         "files": {
@@ -162,7 +194,11 @@
             "sha256": "90095e7d58b99104e88a1184004bb6fd9a4d2f787fe5af1209a886878868e0f9",
             "url": "https://downloads.sifli.com/sifli_demo_test/%E5%BD%95%E9%9F%B3%E5%8D%A1demo/audio-recorder-starter.zip"
           }
-        }
+        },
+        "versionLabel": "基线版",
+        "versionLabelEn": "Baseline",
+        "generatedAt": "2026-12-18T16:33:57+08:00",
+        "uploadedAt": "2026-12-18T18:57:52+08:00"
       }
     ]
   }

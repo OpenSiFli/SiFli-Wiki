@@ -29,6 +29,20 @@
 #demo-message[data-status=error]{color:#ae2030}
 #demo-message[data-status=done]{color:#166a56}
 #demo-preview details pre{max-height:40dvh;overflow:auto}
+#demo-manager .demo-version-summary{border-left:4px solid var(--blue);overflow-wrap:anywhere}
+#demo-version-current,#demo-version-controls .row,#demo-manager .demo-comparison{overflow-wrap:anywhere}
+#demo-manager .demo-comparison .demo-pair{align-items:stretch}
+#demo-manager .demo-comparison details{font-size:14px}
+#demo-manager .demo-comparison details summary{padding:6px 0;color:var(--blue);cursor:pointer}
+#demo-manager .demo-file{min-width:0;padding:10px 12px;background:white;border:1px solid var(--edge);border-radius:7px;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:5px}
+#demo-manager .demo-file .meta{font-size:12px}
+#demo-manager .demo-file .meta:first-child{color:#255581;font-weight:600}
+#demo-manager .demo-file code{user-select:text}
+#demo-manager .demo-confirm{background:#fff4f3;border:1px solid #edc0bf;padding:12px 16px;border-radius:8px;color:#942537;overflow-wrap:anywhere}
+#demo-manager .demo-confirm input{max-width:420px;color:#142842}
+#demo-manager .demo-removal{color:#ae2030;font-weight:600}
+#demo-submit.demo-danger{background:#ae2030;border-color:#ae2030}
+#demo-submit.demo-danger:hover:not(:disabled){background:#8f1726}
 #demo-assignment-search{flex:1 1 200px;min-height:34px;padding:5px 10px;font-size:14px}
 #demo-assignments{max-height:min(40dvh,385px);overflow:auto;padding-right:5px}
 #demo-assignments label{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}

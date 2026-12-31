@@ -81,6 +81,7 @@
           <button type="button" data-pane="release" aria-pressed="false">固件版本</button>
           <button type="button" data-pane="categories" aria-pressed="false">分类管理</button>
           <button type="button" data-pane="import" aria-pressed="false">导入管理包</button>
+          <button type="button" data-pane="versions" aria-pressed="false">版本管理</button>
           <button type="button" data-pane="urls" aria-pressed="false">资源链接</button>
           <button type="button" data-pane="undo" aria-pressed="false">恢复备份</button>
         </nav>
@@ -117,10 +118,19 @@
             <label>选择版本<select id="demo-original"></select></label>
           </div>
           <div class="demo-pair">
-            <label>版本号<input id="demo-version" required maxlength="63" placeholder="例如 v1.5.0 或 2026-12-23"></label>
-            <label class="check"><input type="checkbox" id="demo-first">将此版本移到首位，作为适配板型的默认版本</label>
+            <label>版本号<input id="demo-version" required maxlength="63" placeholder="稳定标识，例如 d4ed3edc"></label>
+            <label class="check"><input type="checkbox" id="demo-first">固定为默认版本（取消后自动按时间选择）</label>
           </div>
-          <p class="warning" id="demo-bound" hidden>导入包已绑定版本号和校验值。更换固件包请新增版本，清空原下载地址请到「资源链接」。</p>
+          <div class="demo-pair">
+            <label>显示名称（可选）<input id="demo-version-label" maxlength="240" placeholder="例如 长录音版"></label>
+            <label>英文显示名称（可选）<input id="demo-version-label-en" maxlength="240" placeholder="留空沿用显示名称"></label>
+          </div>
+          <div class="demo-pair">
+            <label>生成时间（可选）<input id="demo-generated-at" maxlength="64" placeholder="例如 2026-12-30T20:23:53+08:00"></label>
+            <label>上传时间（可选）<input id="demo-uploaded-at" maxlength="64" placeholder="例如 2026-12-31T10:19:07+08:00"></label>
+          </div>
+          <p>每版优先用上传时间，未填时用生成时间。默认选时间最新的一版，同一时间按清单顺序。建议填写带时区的时间，也支持 YYYY-MM-DD。导入版的名称和时间会同步到各固件包及指南。</p>
+          <p class="warning" id="demo-bound" hidden>导入包已绑定版本号和校验值。切换当前版请到「版本管理」，更换固件包请导入新版本，清空下载地址请到「资源链接」。</p>
           <div class="demo-pair">
             <label>此版本的源码链接<input type="url" id="demo-release-source" placeholder="https://…　没有预编译包时必填"></label>
             <label>手动烧录说明链接<input type="url" id="demo-manual" placeholder="https://…　可选"></label>
@@ -135,12 +145,39 @@
           <label>选择本机的 .demo.zip 管理包
             <input type="file" id="demo-archive" accept=".zip" aria-describedby="demo-help">
           </label>
-          <p id="demo-help">包内包含 demo.json、中英文指南和文件校验清单，大小不超过 1 MiB。固件和工具包单独放在上传目录。导入后可在「资源链接」补齐下载地址。</p>
+          <p id="demo-help">包内包含 demo.json、中英文指南和文件校验清单，大小不超过 1 MiB。固件和工具包单独放在上传目录。未声明生成时间时，首次导入用管理包文件的修改时间估算，可在「固件版本」修正。导入后可在「资源链接」补齐下载地址。</p>
+          <label>同一 Demo 有其他版本时
+            <select id="demo-policy">
+              <option value="keep">保留旧版，新增版本设为当前</option>
+              <option value="replace">完全替换，删除此前导入的所有版本</option>
+            </select>
+          </label>
+          <p id="demo-policy-hint">推荐保留旧版。可在「版本管理」切换当前版本，或单独删除历史版本。首次导入无需处理旧版。</p>
+        </section>
+        <section id="demo-versions" hidden>
+          <p id="demo-version-empty" hidden>还没有已导入的 Demo。请先导入管理包。</p>
+          <div id="demo-version-controls" class="boards">
+            <label>已导入的 Demo<select id="demo-version-item"></select></label>
+            <div id="demo-version-current" class="row"></div>
+            <p id="demo-version-none">尚无历史版本。导入该 Demo 的新版时选择「保留旧版」，即可在此比较或切换版本。</p>
+            <div class="demo-pair" id="demo-version-actions">
+              <label>对比历史版本<select id="demo-version-target"></select></label>
+              <label>预览操作<select id="demo-version-action">
+                <option value="activate">设为当前版本，保留原当前版</option>
+                <option value="deleteVersion">删除选中的历史版本</option>
+              </select></label>
+            </div>
+            <p id="demo-version-hint"></p>
+            <div id="demo-version-diff" class="boards"></div>
+          </div>
         </section>
         <section id="demo-urls" hidden>
           <p id="demo-empty" hidden>还没有导入的 Demo。请先导入管理包。</p>
           <div id="demo-resources">
-            <label>已导入的 Demo<select id="demo-item"></select></label>
+            <div class="demo-pair">
+              <label>已导入的 Demo<select id="demo-item"></select></label>
+              <label>资源所属版本<select id="demo-resource-version"></select></label>
+            </div>
             <p>用 COSBrowser 上传下列文件，核对文件名和 SHA-256，再粘贴公开的 HTTPS 下载地址。可分批保存。留空会在 Wiki 显示待上传状态，清空已有地址会移除下载链接。</p>
             <div id="demo-files" class="boards"></div>
           </div>

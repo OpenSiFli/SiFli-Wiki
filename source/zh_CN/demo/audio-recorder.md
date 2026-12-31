@@ -4,6 +4,8 @@
 
 **预期结果**　按第 4 节使用 8 秒示例时，喇叭先播放上行四音，再播放下行四音。串口显示 `pdm: done` 后，网页应能接收并播放以下三份文件，字节数与板上 `ls /` 的结果一致。
 
+**长录音**　只需保存一份四声道 WAV 时，见第 7 节的板载录音和 TF 卡操作。
+
 ```{raw} html
 <div data-audio-flow lang="zh-CN"></div>
 ```
@@ -18,7 +20,7 @@
 
 准备 ACC 板、四路麦克风、配套喇叭、USB 数据线和电脑。断电检查连接，保持拾音孔通畅。使用桌面版 Chrome 或 Edge，通过 HTTPS 或本机地址打开网页。烧录、串口操作、导出及逐路试听都可以在浏览器中完成。录音前请征得在场人员同意。
 
-**有旧数据先备份。** 如果板上已有本 Demo，在串口中执行 `ls /`，按第 5 节逐个导出需要保留的 WAV。其他固件请先用其配套工具备份。即使仅更新程序，首次启动时若无法挂载原文件系统，固件也会尝试格式化。
+**先备份重要文件。** 请确认板型为 SF32LB57-DevKit-ACC，配备 16 MiB NOR 和 8 MiB PSRAM。版本 `d4ed3edc` 为 `main.bin` 的 SHA-256 前八位。本版分区表将主程序区限制为 768 KiB，新增独立的 `/rec` 录音区。升级或回退前先从根目录和录音区导出所需文件。挂载失败时不会自动格式化根目录，首次使用 `/rec` 时只会初始化全空的录音区。
 
 | 场景 | 选择的文件 | 会写入什么 |
 | --- | --- | --- |
@@ -48,7 +50,7 @@
 
 **在教程里使用串口。** 从烧录页断开端口后，点本节的“打开串口与录音”或页面右下角的“串口与录音”。点击“连接串口”，在浏览器弹窗里选刚才的端口。面板已设置 1000000 波特、8N1、无流控和回车结尾。
 
-**启动录音程序。** 保持 **BOOT** 未勾选（默认），点 **RTS 复位**。看到 `----4mic Record Example.` 后再发 `pdm help`。要进入 BOOT，先勾选 **BOOT** 再点 **RTS 复位**。
+**正常启动**　保持 BOOT 未勾选，按板上复位键。RTS 已接复位脚时也可点“RTS 复位”。看到 `----4mic Record Example.` 后发 `pdm help`。如需进入烧录模式，使用 1000000 波特，勾选 BOOT 后在 30 秒内复位，等待握手完成。
 
 **如果提示 `command not found`**，先发送 `help`。如果命令表里有 `burn_write` 和 `burn_verify`，开发板仍在运行烧录程序。取消勾选 **BOOT**，点 **RTS 复位**，等启动横幅出现后再发 `pdm help` 和 `ls /`。如果仍未出现启动横幅，请核对串口和烧录校验日志。
 
@@ -57,6 +59,7 @@
 ```text
 version
 pdm help
+pdm storage flash
 ls /
 df
 ```
@@ -142,7 +145,7 @@ pdm aec pdm_dump.wav speaker_output.wav
 
 ## 7. 操作指令速查
 
-表中的 `3` 代表录音秒数，可换成其他正整数。播放命令末尾的数字代表麦克风数量。每次切换模式前，先保存上一轮需要保留的输出。
+时长可填 1 至 3600 整秒，受空间和模式限制。播放命令中音源后的数字依次为麦克风数和可选的时长。每次切换模式前请先导出需要保留的文件。
 
 | 串口命令 | 操作目的 | 更新的板端文件 |
 | --- | --- | --- |
@@ -157,10 +160,44 @@ pdm aec pdm_dump.wav speaker_output.wav
 | `pdm export pdm_dump.wav` | 将指定 WAV 发给电脑。可换成其他板上 WAV 文件名 | 无 |
 | `pdm aec pdm_dump.wav speaker_output.wav` | 使用已有的同轮 MIC 和 TX 做离线回声消除 | 离线 AEC，覆盖同名的实时输出 |
 
-- **命名**　文件放在板端根目录，可省略开头的 `/`。建议用简短英文、数字和下划线，扩展名为 `.wav`。避免空格、子目录及带 `~` 的短名。导出文件名最长 100 字节。
+- **命名**　支持根目录、`/rec` 和 `/tf`，可省略开头的 `/`。使用简短英文、数字和下划线，以 `.wav` 结尾，避免空格、`~` 和其他子目录。文件名最长 100 字节。
 - **输入**　支持 8–48 kHz、1–4 声道的 PCM16 WAV。浮点 WAV、24 位 WAV 及 MP3 需先转码。播放统一为 16 kHz 单声道。边播边录的播放源不能与三个输出同名。离线两份输入必须不同，都不能叫 `aec_output.wav`。
-- **模式**　单独录四麦用 `rec4`。实时录放选择 1、2 或 4 麦，录音随播放结束。指定时长的独录只写 MIC，目录中旧的 TX 和 AEC 不属于这次独录。
-- **容量**　文件系统为 4 MiB。独录使用 3 MiB MIC 缓存，实时录放时其中 1 MiB 留给 AEC，TX 另有 1 MiB 缓存。每秒每声道需要 32,000 字节，实际还要预留启动、收尾及文件系统空间。建议先用 8 秒示例。
+- **模式**　不指定录放时长时跟随音源播放到结束。只录原声时请忽略目录中上次留下的 TX 与 AEC 文件。
+- **容量**　根文件系统为 4 MiB，板载录音区另有 9.25 MiB。每个声道每秒需要 32,000 字节，每份 WAV 另有 44 字节文件头。
+
+### 长录音、定时录放与增益
+
+以下命令适用于 `d4ed3edc`。用 `pdm gain` 查看两个 PDM 口的采集增益。可设 −15 到 45 dB 的整数。若大声说话时每路 `full-scale` 计数持续增长，可先从默认 16 dB 降至 13 dB，再在相同距离试录。降低增益不会修复已削顶的样本。
+
+**用板载录音区**　先导出旧的 `/rec/pdm_dump.wav`。选好存储位置后先看 `pdm mem` 的四麦可录秒数，确认至少有 60 秒余量后再录。长录音可能需要准备空间，看到 `PDM opened` 后开始采集。
+
+```text
+pdm storage rec
+pdm mem
+pdm gain 13
+pdm rec4 60
+```
+
+四路原声保存在同一个 `/rec/pdm_dump.wav`。等 `pdm: done` 后用 `ls /rec` 核对。空录音区四麦单文件最多 75 整秒。若要同时播放，只保存原始四麦，用 `pdm play live_music.wav 4 60 raw`。去掉 `raw` 后会同时生成 MIC、TX 和 AEC 三个文件，板载四麦三份同存最多 40 秒，可用 `pdm play live_music.wav 4 40`。短音源循环，长音源截断。
+
+**改用 TF 卡**　复位前插卡，执行 `pdm storage tf`，确认返回 `recording storage tf (/tf)` 后再继续。电脑上的调试串口不会显示 TF 盘符。每次复位后需重新选择存储位置并设置增益。
+
+```text
+pdm gain 13
+pdm play live_music.wav 4 90 raw
+```
+
+等 `pdm: done`，执行 `ls /tf`，按 `saved` 行显示的编号找新文件。只录不播可用 `pdm rec4 60`。每次新建一个四声道 `MICnnnnn.wav`。挂载失败先检查插卡并复位，或用 `pdm storage rec` 明确切回板载录音区。固件不会自动格式化 TF 卡。
+
+**检查和导出**　在 SF32LB57-DevKit-ACC 上用 TF 卡和 13 dB 增益实测，四麦纯录 60 秒为 7,680,044 字节，定时录放 90 秒只存四麦为 11,520,044 字节。两次均以 16 kHz、16 位 PCM 保存。文件时长以采样点数为准。用配套电脑工具导出子目录中的 WAV 时，先断开网页串口，解压工具包后在该目录执行对应的一条导出命令。把端口及文件编号换成实际值。
+
+```text
+python -m pip install pyserial
+python pdm_uart.py --port COM4 export rec/pdm_dump.wav --out-dir onboard01
+python pdm_uart.py --port COM4 export tf/MIC00001.wav --out-dir tf01
+```
+
+每次导出使用新的电脑目录，完成后再重新连接网页串口。若要回到第 3–6 节的根目录示例，先执行 `pdm storage flash`。
 
 ## 8. 怎样判断成功
 
@@ -201,13 +238,13 @@ $LASTEXITCODE
 
 ```powershell
 Set-Location build_sf32lb57-devkit-acc_hcpu
-$port = "COM37"
+$port = "COM4"
 sftool -c SF32LB57 -m nor -p $port -b 1000000 write_flash --verify "ftab/ftab.bin@0x14000000" "bootloader/bootloader.bin@0x14010000" "main.bin@0x14020000" "acpu/acpu.bin@0x14720000"
 ```
 
 `ftab` 定义分区，`bootloader` 引导启动，`main` 运行主应用，`acpu` 运行实时音频算法。四份镜像应来自同次构建。
 
-**仅在需要替换板上全部文件、且已完成备份时执行下一条。** 在同一目录确认有本次编译生成的 `fs_root.bin`。若只需更新程序，跳过此步。
+**仅在需要替换板载根目录全部文件、且已完成备份时执行下一条。** 在同一目录确认有本次编译生成的 `fs_root.bin`。若只需更新程序，跳过此步。
 
 ```powershell
 sftool -c SF32LB57 -m nor -p $port -b 1000000 write_flash --verify "fs_root.bin@0x148E0000"

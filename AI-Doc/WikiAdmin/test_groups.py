@@ -190,6 +190,24 @@ class LinkGroups(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.store.plan(dict(tool, ids=[tool["ids"][0] + ":0"]))
 
+    def test_module_datasheet_version_before_language_suffix(self):
+        base = "https://downloads.sifli.com/docs/Datasheet/"
+        for series, rev in (("56", "0.3"), ("58", "0.1")):
+            code = f"DS{series}02"
+            url = f"{base}{series}-Mod/{code}-SF32LB{series}-MOD-Datasheet-V{rev}-EN.pdf"
+            self.assertEqual(links.manual_info(url + "?download=1#page=3"), (code, "英文", rev))
+            alerts = []
+            links.check_manual_change(url, url.replace(rev, "0.10"), alerts)
+            self.assertEqual(alerts, [])
+            links.check_manual_change(url, url.replace(rev, "0.0"), alerts)
+            self.assertIn("回退", alerts.pop())
+            links.check_manual_change(url, url.replace(code, "DS5203"), alerts)
+            self.assertIn("编号或语言", alerts.pop())
+            cn = f"{base}{code}-模组技术规格书%20V{rev.replace('.', 'p')}.pdf"
+            self.assertEqual(links.manual_info(cn), (code, "中文", rev.replace(".", "p")))
+            links.check_manual_change(url, cn, alerts)
+            self.assertIn("编号或语言", alerts.pop())
+
     def test_manual_kind_warning_only_for_selected_links(self):
         old = "https://wiki.sifli.com/docs/product-index.html"
         for lang, labels in [(ZH, ["芯片规格书", "用户手册", "芯片简介"]),

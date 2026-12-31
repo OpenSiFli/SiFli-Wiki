@@ -25,6 +25,12 @@ export async function getPackage(file, signal, progress) {
         if (signal.aborted || !(error instanceof TypeError) || url.href === file.url) throw error;
         response = await fetch(file.url, options);
     }
+    if (response.status === 401 || response.status === 403) {
+        throw new Error(t(
+            `HTTP ${response.status} · 下载服务器拒绝访问。请刷新页面并核对版本，或用“自编译固件烧录”导入同版本的本地包。若仍失败，请联系维护者检查公开链接。`,
+            `HTTP ${response.status} · Download denied. Refresh the page and check the version, or use Flash local firmware with a matching package. If this persists, ask the maintainer to check the public link.`
+        ));
+    }
     if (!response.ok) throw new Error("HTTP " + response.status);
     const total = Number(response.headers.get("content-length"));
     const reader = response.body.getReader();
@@ -135,7 +141,16 @@ export function createPanel(root, panel, official, local) {
                 <div class="flash-configs"></div>
                 <div class="flash-files"></div>
             </details>
-            <details class="flash-log" hidden><summary>${t("烧录日志", "Flash log")}</summary><pre></pre></details>
+            <details class="flash-log" hidden><summary>${t("本次烧录日志", "Current flash log")}</summary>
+                <button type="button" class="demo-btn flash-log-save" id="flash-log-save">${t("保存日志", "Save log")}</button>
+                <pre></pre>
+            </details>
+            <details class="flash-history" hidden>
+                <summary>${t("历史日志 · ImgBurn.log（仅供参考）", "Previous session · ImgBurn.log (reference only)")}</summary>
+                <div>${t("来自导入文件，与本次烧录结果无关。可能包含原电脑路径和串口信息。", "Imported from a previous session. It may contain local paths and serial port details.")}</div>
+                <button type="button" class="demo-btn flash-log-save" id="flash-history-save">${t("另存历史日志", "Save previous log")}</button>
+                <pre></pre>
+            </details>
             <div class="flash-local">
                 <span>${t("本地导入", "Local import")}</span>
                 <button type="button" id="local-archive">ZIP / 7z</button>
@@ -143,7 +158,7 @@ export function createPanel(root, panel, official, local) {
                 <button type="button" id="local-folder">${t("编译目录","Build folder")}</button>
                 <input type="file" webkitdirectory multiple hidden>
                 <button type="button" id="local-config">${t("查看配置地址","Inspect addresses")}</button>
-                <input type="file" multiple accept=".ini,.json,.bat,.sh,.jlink" hidden>
+                <input type="file" multiple accept=".ini,.json,.bat,.sh,.jlink,.log" hidden>
             </div>
         </div>`;
     const find = selector => panel.querySelector(selector);
@@ -158,6 +173,14 @@ export function createPanel(root, panel, official, local) {
     const next = find(".flash-next");
     const details = find(".flash-data");
     const ui = {progress: find("progress"), percent: find(".flash-percent"), status: find("[role=status]"), log: find("pre")};
+    const live = find(".flash-log");
+    const historyLog = find(".flash-history");
+    const previous = historyLog.querySelector("pre");
+    function log(line) {
+        live.hidden = false;
+        ui.log.append("[" + new Date().toISOString().slice(11, 23) + " UTC] " + line + "\n");
+        ui.log.scrollTop = ui.log.scrollHeight;
+    }
     const supported = window.isSecureContext && !!navigator.serial;
     find(".flash-warning").hidden = supported;
     let selection, connection, task, images, tool;
@@ -173,6 +196,8 @@ export function createPanel(root, panel, official, local) {
     function message(text, error = false) {
         ui.status.textContent = text;
         ui.status.classList.toggle("failed", error);
+        if (text) log((error ? "ERROR · " : "") + text);
+        if (error) live.open = true;
     }
     window.addEventListener("demo-port-change", update);
     function update() {
@@ -214,8 +239,9 @@ export function createPanel(root, panel, official, local) {
         task?.abort();
         task = images = null;
         confirmData.checked = false;
-        details.hidden = next.hidden = retry.hidden = find(".flash-log").hidden = true;
-        ui.log.textContent = "";
+        details.hidden = next.hidden = retry.hidden = live.hidden = historyLog.hidden = true;
+        historyLog.open = live.open = false;
+        ui.log.textContent = previous.textContent = "";
         progress(0);
         message("");
         update();
@@ -228,6 +254,8 @@ export function createPanel(root, panel, official, local) {
         const {signal} = current;
         update();
         try {
+            log(new Date().toISOString() + " · " + board + " · " +
+                (local ? t("本地导入", "Local import") : selection.versionText || selection.version));
             message(local ? t("读取本地固件…", "Reading local firmware…") : t("正在获取固件…", "Fetching firmware…"));
             tool = await engine();
             signal.throwIfAborted();
@@ -236,6 +264,9 @@ export function createPanel(root, panel, official, local) {
                 if (local?.[0].size > maxPackage) throw new Error(t("固件包超过 128 MiB。", "Package exceeds 128 MiB."));
                 const bytes = local ? new Uint8Array(await local[0].arrayBuffer()) : await getPackage(file, signal, progress);
                 signal.throwIfAborted();
+                const filename = local ? local[0].name : new URL(file.url).pathname.split("/").pop();
+                log(filename + " · " + bytes.length + " B");
+                if (!local && file.sha256) log("SHA-256 OK · " + file.sha256);
                 message(t("正在解压并检查烧录配置…", "Unpacking and checking the flash manifest…"));
                 files = await unpack(bytes, signal);
             }
@@ -253,6 +284,10 @@ export function createPanel(root, panel, official, local) {
             }));
             details.hidden = false;
             details.open = mode === "local-config";
+            log(t("烧录清单 · ", "Flash manifests · ") + manifest.sources.join(" · "));
+            previous.textContent = manifest.previousLog;
+            historyLog.hidden = !manifest.previousLog;
+            for (const {path, address} of manifest.entries) log(path + " → " + hex(address));
             if (mode === "local-config") {
                 message(t("仅读取地址，未加载固件。烧录请导入完整的固件包或编译目录。", "Address preview only. Import a complete package or build folder to flash."));
                 progress(100);
@@ -262,8 +297,11 @@ export function createPanel(root, panel, official, local) {
             await tool.initFlasher();
             signal.throwIfAborted();
             images = list;
-            images.forEach(({file}, i) => {
-                find(".flash-files").children[i].textContent += "    " + Math.ceil(file.size / 1024) + " KiB";
+            images.forEach(({file, address}, i) => {
+                const size = file.size + " B";
+                find(".flash-files").children[i].textContent += "    " + size;
+                log("BIN " + (i + 1) + "/" + images.length + " · " + manifest.entries[i].path +
+                    " @ " + hex(address) + " · " + size);
             });
             const origin = local ? t("本地文件", "Local files") : new URL(file.url).pathname.split("/").pop();
             find("summary").textContent = origin + " · " + images.length + " BIN · " + boards[board].family + " / NOR" +
@@ -275,7 +313,7 @@ export function createPanel(root, panel, official, local) {
         } catch (error) {
             if (signal.aborted) return;
             message(error instanceof TypeError && !local
-                ? t("浏览器无法读取在线包。可点击“保存固件包”，再用“自编译固件烧录”导入。","Can't load this package. Use Save firmware, then import it with Flash local firmware.")
+                ? t("浏览器无法读取在线包。请检查网络和跨域访问设置，或用“自编译固件烧录”导入同版本的本地包。","The browser could not read this package. Check the network and CORS settings, or use Flash local firmware with a matching package.")
                 : error.message, true);
             retry.hidden = !!local;
         } finally {
@@ -298,6 +336,7 @@ export function createPanel(root, panel, official, local) {
         try {
             await port.requestAndOpen(1000000);
             connection = port;
+            log("Web Serial · 1000000 baud · 8N1");
             message(selection.externalUart
                 ? t("串口已连接。点击“进入 BOOT”后再长按 KEY1。", "Connected. Click Enter BOOT before holding KEY1.")
                 : t("已连接。烧录后将自动校验。", "Connected. Firmware will be verified after writing."));
@@ -351,17 +390,21 @@ export function createPanel(root, panel, official, local) {
         writing = true;
         task = new AbortController();
         next.hidden = true;
-        find(".flash-log").hidden = false;
-        ui.log.textContent = "";
+        live.open = true;
+        log("===== " + t("开始烧录", "Flash started") + " · " + boards[selection.board].family +
+            " / NOR · compare + verify =====");
         update();
         try {
             await tool.flashImages(connection, images, task.signal, ui, boards[selection.board].family);
+            task.signal.throwIfAborted();
+            log("PASS · " + images.length + "/" + images.length + " BIN · CRC verified");
             message(selection.externalUart
                 ? t("校验完成。关闭 PPK2 输出，断开外接串口板，再重新上电测量。", "Flash verified. Turn off the PPK2 output, remove the UART adapter, then power up for measurement.")
                 : t("烧录和校验完成。请复位开发板，按说明测试。","Flash verified. Reset the board and follow the test guide."));
             next.href = selection.guide;
             next.hidden = false;
         } catch (error) {
+            log(task.signal.aborted ? "ABORT" : "FAIL");
             message(task.signal.aborted ? t("写入中断，请重新完整烧录。","Interrupted. Flash all images again.") : error.message, true);
         } finally {
             task = null;
@@ -372,13 +415,27 @@ export function createPanel(root, panel, official, local) {
     stop.onclick = () => {
         task?.abort();
         if (!writing && !booting) {
-            clear();
+            task = images = null;
             retry.hidden = !find(".flash-local").hidden;
+            update();
             message(t("已取消加载。", "Loading cancelled."));
         }
     };
     retry.onclick = () => load();
-    find("#local-config").title = configNames.join(" · ");
+    function saveLog(content, name) {
+        const data = new Blob([content], {type: "text/plain;charset=utf-8"});
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(data);
+        link.download = name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    }
+    find("#flash-log-save").onclick = () => {
+        const tag = find(".flash-local").hidden ? selection.version : selection.board + "-local";
+        saveLog(ui.log.textContent, (tag || "firmware") + "-flash.log");
+    };
+    find("#flash-history-save").onclick = () => saveLog(previous.textContent, "previous-ImgBurn.log");
+    find("#local-config").title = [...configNames, "ImgBurn.log"].join(" · ");
     for (const id of ["local-archive", "local-folder", "local-config"]) {
         const button = find("#" + id);
         const input = button.nextElementSibling;
@@ -414,9 +471,9 @@ export function createPanel(root, panel, official, local) {
         toggle.setAttribute("aria-expanded", "true");
         const isLocal = toggle === local;
         find(".flash-title").textContent = isLocal ? t("自编译固件烧录", "Flash local firmware") : t("下载官方固件到开发板", "Download official firmware to board");
-        find(".flash-label").textContent = isLocal && selection.board === "sf32lb57-devkit-acc"
-            ? "SF32LB57-DevKit-ACC · " + t("本地文件", "Local files")
-            : selection.label + (isLocal ? "" : " · " + selection.version);
+        find(".flash-label").textContent = isLocal
+            ? selection.board + " · " + t("本地文件", "Local files")
+            : selection.label + " · " + (selection.versionText || selection.version);
         find(".flash-local").hidden = !isLocal;
         if (isLocal) message(t("请选择编译目录或带烧录配置的固件包。", "Select a build folder or an archive containing a flash manifest."));
         else load();
