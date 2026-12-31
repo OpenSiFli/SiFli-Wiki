@@ -17,3 +17,6 @@ The currently implemented features are:
 - [Building from Source](https://docs.sifli.com/projects/xiaozhi/source-build/)
 - [Custom Features](https://docs.sifli.com/projects/xiaozhi/custom/)
 - [Video Demo](https://space.bilibili.com/351087246/lists/5880195)
+- [XiaoZhi AI Upstream Protocol & Reference Repo (78/xiaozhi-esp32)](https://github.com/78/xiaozhi-esp32)
+- [XiaoZhi AI User & Developer Guides (docs.xiaozhi.me)](https://docs.xiaozhi.me/en/)
+- [XiaoZhi AI Console (xiaozhi.me)](https://xiaozhi.me/)
