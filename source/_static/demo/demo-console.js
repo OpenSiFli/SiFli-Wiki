@@ -40,7 +40,8 @@ function createConsole(open,title,{page,tabs="",panel="",setup}) {
     dock.dataset.pane = "shell";
     dock.hidden = true;
     dock.setAttribute("aria-label",title);
-    dock.innerHTML = '<div class="rc-box"><div class="rc-row rc-head"><strong>'+title+
+    dock.innerHTML = '<div id="rec-log-resize" class="rc-resize-handle" role="separator" aria-orientation="horizontal" aria-label="'+t("调整日志高度","Resize log height")+'" aria-controls="rec-log" tabindex="0"><span aria-hidden="true"></span></div>'+
+        '<div class="rc-box"><div class="rc-row rc-head"><strong>'+title+
         '</strong><span id="rec-state"></span><button id="rec-connect" class="rc-space rc-main"></button>'+
         '<button id="rec-hide">'+t("收起","Collapse")+'</button></div>'+
         tabs+
@@ -103,15 +104,70 @@ function createConsole(open,title,{page,tabs="",panel="",setup}) {
         renderHint();
     }
     window.addEventListener("demo-port-change", refresh);
+    let lastLogHeight=0;
     function adjust() {
+        const logEl=$("log");
+        const keepLogBottom=!!(logEl && lastLogHeight &&
+            logEl.scrollTop + lastLogHeight >= logEl.scrollHeight - 22);
         const px=dock.hidden?0:dock.offsetHeight;
         spacer.style.height=px+"px";
         document.documentElement.style.scrollPaddingBottom=px+12+"px";
+        if(logEl) {
+            lastLogHeight=logEl.clientHeight;
+            if(keepLogBottom) logEl.scrollTop=logEl.scrollHeight;
+        }
     }
-    new ResizeObserver(adjust).observe(dock);
+    const layoutObserver=new ResizeObserver(adjust);
+    layoutObserver.observe(dock);
+    layoutObserver.observe($("log"));
+    const resizeGrip=$("log-resize");
+    let resizeStart=null;
+    function setLogHeight(height) {
+        const style=getComputedStyle($("log"));
+        const min=parseFloat(style.minHeight)||86;
+        const max=parseFloat(style.maxHeight)||window.innerHeight*.65;
+        const next=Math.max(min,Math.min(max,height));
+        $("log").style.height=next+"px";
+        resizeGrip.setAttribute("aria-valuemin",String(Math.round(min)));
+        resizeGrip.setAttribute("aria-valuemax",String(Math.round(max)));
+        resizeGrip.setAttribute("aria-valuenow",String(Math.round(next)));
+        resizeGrip.setAttribute("aria-valuetext",t(next+" 像素",next+" pixels"));
+    }
+    resizeGrip.addEventListener("pointerdown",event=>{
+        if(event.button!==0&&event.pointerType==="mouse")return;
+        resizeStart={y:event.clientY,height:$("log").clientHeight,id:event.pointerId};
+        resizeGrip.setPointerCapture(event.pointerId);
+        dock.dataset.resizing="true";
+        event.preventDefault();
+    });
+    resizeGrip.addEventListener("pointermove",event=>{
+        if(!resizeStart||resizeStart.id!==event.pointerId)return;
+        setLogHeight(resizeStart.height+resizeStart.y-event.clientY);
+    });
+    const finishResize=event=>{
+        if(!resizeStart||resizeStart.id!==event.pointerId)return;
+        if(resizeGrip.hasPointerCapture(event.pointerId))resizeGrip.releasePointerCapture(event.pointerId);
+        resizeStart=null;
+        delete dock.dataset.resizing;
+    };
+    resizeGrip.addEventListener("pointerup",finishResize);
+    resizeGrip.addEventListener("pointercancel",finishResize);
+    resizeGrip.addEventListener("keydown",event=>{
+        if(event.key==="ArrowUp"||event.key==="ArrowDown"){
+            event.preventDefault();
+            setLogHeight($("log").clientHeight+(event.key==="ArrowUp"?32:-32));
+        }else if(event.key==="Home"){
+            event.preventDefault();
+            setLogHeight(parseFloat(getComputedStyle($("log")).minHeight)||86);
+        }else if(event.key==="End"){
+            event.preventDefault();
+            setLogHeight(parseFloat(getComputedStyle($("log")).maxHeight)||window.innerHeight*.65);
+        }
+    });
     function show(pane="shell") {
         dock.hidden=false;
         dock.dataset.pane=pane;
+        setLogHeight($("log").clientHeight);
         for(const b of dock.querySelectorAll("#rec-tabs button[data-pane]"))b.setAttribute("aria-pressed",b.dataset.pane===pane);
         open.hidden=true;
         open.setAttribute("aria-expanded","true");
