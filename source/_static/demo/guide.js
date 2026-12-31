@@ -1,7 +1,13 @@
 // Restore the matching Demo even when the guide was opened directly from a search result.
 const demo = location.pathname.split("/").pop().replace(/\.html$/, "");
 const params = new URLSearchParams(location.search);
-params.set("demo", demo === "core-power-52" ? "core-power" : demo);
+// Sphinx already resolved the release that owns this page, including archived guides.
+const release = document.querySelector(".demo-resources[data-demo]")?.dataset;
+params.set("demo", release?.demo || (demo === "core-power-52" ? "core-power" : demo));
+if (release) {
+    params.set("version", release.version);
+    params.set("board", release.board);
+}
 if (demo === "core-power-52" || demo === "core-power") {
     params.set("board", demo === "core-power-52" ? "sf32lb52-core_n4" : "sf32lb57-core_n1");
 }

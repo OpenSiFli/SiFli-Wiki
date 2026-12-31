@@ -58,7 +58,7 @@ root.innerHTML = `
                 <strong class="demo-heading">${t("官方固件下载", "Official firmware")}</strong>
                 <div class="demo-selects">
                     <label>${t("开发板", "Board")}<select id="demo-board"></select></label>
-                    <label id="demo-version-field">${t("固件版本", "Firmware version")}<select id="demo-version"></select></label>
+                    <label id="demo-version-field">${t("固件版本", "Firmware version")}<select id="demo-version"></select><small id="demo-version-info" hidden></small></label>
                 </div>
                 <fieldset>
                     <legend>${t("固件类型", "Firmware type")}</legend>
@@ -176,12 +176,21 @@ function selectBoard(firmware, tag) {
 
 function selectFirmware(id, tag) {
     firmware = demo.firmware.find(fw => fw.id === id);
-    el("warning").textContent = firmware.warning || "";
-    el("warning").hidden = !firmware.warning;
     const available = firmware.releases.filter(r => r.files[board.value]);
-    releases = available.filter(r => r.files[board.value].url);
+    // A named package without a URL is still a release. Keep unnamed SDK-only records in the SDK picker.
+    releases = available.filter(r => r.files[board.value].url || r.files[board.value].name);
     sources = available.filter(r => r.source);
-    version.replaceChildren(...releases.map(r => new Option(r.version, r.version)));
+    version.classList.toggle("demo-editions", Boolean(demo.version));
+    version.replaceChildren(...releases.map(r => {
+        const label = t(r.versionLabel, r.versionLabelEn) || r.versionLabel || r.version;
+        const timestamp = r.uploadedAt || r.generatedAt;
+        const date = timestamp?.slice(0, 16).replace("T", " ");
+        const state = r.version === demo.version ? t("当前版", "Current") :
+            demo.history?.some(h => h.version === r.version) ? t("历史版", "Archived") : "";
+        const pending = r.files[board.value].url ? "" : t("待上传", "Upload pending");
+        return new Option([date, label, state, pending, label === r.version ? "" : r.version]
+            .filter(Boolean).join(" · "), r.version);
+    }));
     sdk.replaceChildren(...sources.map(r => new Option(r.version, r.version)));
     el("version-field").hidden = !releases.length;
     sdk.parentElement.parentElement.hidden = !sources.length;
@@ -207,7 +216,8 @@ function updateLinks() {
     if (sdk.value) state.set("sdk", sdk.value);
     // The guide carries the current list back to the catalogue on return.
     filters.write(state);
-    const page = `${demo.id}.html?${state}`;
+    const archivedGuide = demo.history?.find(item => item.version === version.value)?.guide;
+    const page = `${archivedGuide || demo.id}.html?${state}`;
     el("guide").href = page + (firmware.section ? "#" + firmware.section : "");
     el("guide52").hidden = demo.id !== "core-power";
     if (demo.id === "core-power") {
@@ -246,13 +256,36 @@ function renderRelease() {
     saveTask = null;
     save.querySelector("span").textContent = t("保存固件包","Save firmware");
     const release = releases[version.selectedIndex];
-    const file = release?.files[board.value];
+    const record = release?.files[board.value];
+    const file = record?.url ? record : undefined;
+    const pending = !file && record?.name;
+    const archived = demo.history?.find(item => item.version === version.value);
+    const describe = fw => archived?.firmware.find(item => item.id === fw.id) || fw;
+    const selected = describe(firmware);
+    el("summary").textContent = archived?.summary || demo.summary;
+    el("warning").textContent = selected.warning || "";
+    el("warning").hidden = !selected.warning;
+    if (demo.history?.length) {
+        if (!el("single").hidden) el("single").textContent = selected.summary;
+        for (const label of variants.querySelectorAll("label")) {
+            const variant = describe(demo.firmware.find(fw => fw.id === label.querySelector("input").value));
+            label.querySelector("strong").textContent = variant.title;
+            label.querySelector("span span").textContent = variant.summary;
+        }
+    }
     updateLinks();
     const name = file ? new URL(file.url).pathname.split("/").pop() : "";
+    const releaseName = t(release?.versionLabel, release?.versionLabelEn) || release?.versionLabel || release?.version;
+    const info = el("version-info");
+    const stamp = release?.uploadedAt || release?.generatedAt;
+    info.hidden = !stamp && releaseName === release?.version;
+    const origin = release?.uploadedAt ? t("上传", "Uploaded") : t("生成", "Generated");
+    info.textContent = [stamp && origin + " " + stamp.replace("T", " "), release?.version]
+        .filter(Boolean).join(" · ");
+    version.title = version.selectedOptions[0]?.text || "";
     el("package").textContent = name || t("当前板型和固件类型暂无官方固件包。", "No prebuilt firmware for this board and firmware type.");
-    const pending = !file && firmware.releases.find(r => r.files[board.value]?.name);
     if (pending) {
-        el("package").textContent = t("固件包待上传", "Upload pending") + " · " + pending.version + " · " + pending.files[board.value].name;
+        el("package").textContent = t("固件包待上传", "Upload pending") + " · " + releaseName + " · " + record.name;
     }
     save.hidden = !file;
     if (file) save.href = file.url;
@@ -266,9 +299,9 @@ function renderRelease() {
     el("local").classList.toggle("demo-btn", !file);
     el("local").classList.toggle("action", !file);
     panel.reset({
-        file, board: board.value, version: version.value, externalUart: demo.externalUart,
+        file, board: board.value, version: version.value, versionText: version.selectedOptions[0]?.text, externalUart: demo.externalUart,
         guide: demo.externalUart && boards[board.value].family === "SF32LB52" ? el("guide52").href : el("guide").href,
-        label: [board.selectedOptions[0].text, firmware.title].join(" · "),
+        label: [board.selectedOptions[0].text, selected.title].join(" · "),
     });
 
     if (release?.manual) {
@@ -289,7 +322,8 @@ function renderRelease() {
 }
 
 save.addEventListener("click", async event => {
-    const file = releases[version.selectedIndex].files[board.value];
+    const file = releases[version.selectedIndex]?.files[board.value];
+    if (!file?.url) return event.preventDefault();
     // External release hosts may only support a direct attachment download.
     if (!file.sha256) return;
     event.preventDefault();
@@ -329,7 +363,7 @@ board.addEventListener("change", () => {
     }
     selectBoard(firmware.id);
 });
-variants.addEventListener("change", event => selectFirmware(event.target.value));
+variants.addEventListener("change", event => selectFirmware(event.target.value, demo.history?.length ? version.value : undefined));
 version.addEventListener("change", () => {
     matchSource(version.value);
     renderRelease();

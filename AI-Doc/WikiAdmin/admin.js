@@ -115,7 +115,7 @@ function rowLabel(refs) {
   const tool = refs.find(r=>r.kind==="tool");
   if(tool)return tool.label;
   const file = decoded(refs[0].url.split(/[?#]/)[0].split("/").at(-1));
-  if(/^(DS|UM|PB)\d{4}-/i.test(file))return file.replace(/\.pdf$/i,"").replace(/\s+([vV]\d+(?:[p.]\d+)+)$/,(_,v)=>" · "+v.replaceAll("p","."));
+  if(/^(DS|UM|PB)\d{4}-/i.test(file))return file.replace(/\.pdf$/i,"").replace(/(?:\s+|-)(V\d+(?:[p.]\d+)+)(-EN)?$/i,(_,v,lang)=>" · "+v.replace(/p/gi,".")+(lang?" · EN":""));
   const labels=refs.filter(r=>r.kind==="page").flatMap(r=>r.labels);
   return labels.find(t=>t.length>2 && !/^(English|Chinese|查看|中文|详情|View|查看详情 →|Read more|Download|下载|点击下载|更多|下载地址|https?:)/i.test(t)) || file || labels[0] || refs[0].url;
 }
@@ -583,7 +583,7 @@ function bulkForm(g){
   fields.append(node("h3",g.label),node("p","原地址　"+g.url,"before"));
   const url=control("新链接地址",g.url);
   url.onfocus=()=>url.select();
-  const versionPattern=/([Vv])(\d+(?:[p.]\d+)+)(?=\.pdf(?:[?#]|$))/i;
+  const versionPattern=/(V)(\d+(?:[p.]\d+)+)(?=(?:-EN)?\.pdf(?:[?#]|$))/i;
   const original=g.manual && g.url.match(versionPattern);
   if(original){
     const row=node("div","","row revision");

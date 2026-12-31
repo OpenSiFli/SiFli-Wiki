@@ -176,7 +176,7 @@ SF32LB58x 系列
 
       **模组文档**
       
-      * SF32LB58-MOD模组规格书（`中文 <https://downloads.sifli.com/user%20manual/DS5802-SF32LB58-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p1.pdf>`__）
+      * SF32LB58-MOD模组规格书（`中文 <https://downloads.sifli.com/user%20manual/DS5802-SF32LB58-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p1.pdf>`__ | `English <https://downloads.sifli.com/docs/Datasheet/58-Mod/DS5802-SF32LB58-MOD-Datasheet-V0.1-EN.pdf>`__）
 
    .. grid-item-card:: 软件文档
       :class-card: software-docs
@@ -204,7 +204,7 @@ SF32LB56x 系列
       
       **模组文档**
       
-      * SF32LB56-MOD模组规格书（`中文 <https://downloads.sifli.com/user%20manual/DS5602-SF32LB56-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf>`__）
+      * SF32LB56-MOD模组规格书（`中文 <https://downloads.sifli.com/user%20manual/DS5602-SF32LB56-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf>`__ | `English <https://downloads.sifli.com/docs/Datasheet/56-Mod/DS5602-SF32LB56-MOD-Datasheet-V0.3-EN.pdf>`__）
 
    .. grid-item-card:: 软件文档
       :class-card: software-docs

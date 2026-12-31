@@ -13,9 +13,10 @@ from sphinx import addnodes
 
 def prepare_demo(app, config):
     static = Path(app.srcdir).parent / "_static"
-    # Include the lazy-loaded flasher module. Its WASM already has a hashed URL.
+    # Include the lazy-loaded engine and WASM for both language roots.
     files = [p for p in (static / "demo").rglob("*") if p.is_file()]
-    files.extend((static / "sftool" / "assets").glob("*.js"))
+    for pattern in ("*.js", "*.wasm"):
+        files.extend((static / "sftool" / "assets").glob(pattern))
     revision = sha256()
     assets = {}
     for path in sorted(files):
@@ -80,8 +81,16 @@ def demo_resources(app, pagename, templatename, context, doctree):
         return
     directory = Path(app.srcdir).parent / "_static" / "demo"
     key = pagename.split("/")[-1]
-    entry = json.loads((directory / "entries.json").read_text(encoding="utf-8"))[key]
-    firmware = json.loads((directory / "firmware.json").read_text(encoding="utf-8"))[key]
+    entries = json.loads((directory / "entries.json").read_text(encoding="utf-8"))
+    demo_id = key
+    entry = entries.get(key)
+    if entry is None:
+        archived = next(((name, release) for name, current in entries.items()
+                         for release in current.get("history", []) if release.get("guide") == key), None)
+        if archived is None:
+            return
+        demo_id, entry = archived
+    firmware = json.loads((directory / "firmware.json").read_text(encoding="utf-8"))[demo_id]
     lang = "zh" if Path(app.srcdir).name == "zh_CN" else "en"
     waiting = "待上传" if lang == "zh" else "Upload pending"
     heading = "资源下载" if lang == "zh" else "Downloads"
@@ -99,8 +108,31 @@ def demo_resources(app, pagename, templatename, context, doctree):
         else:
             content = f'<code>{name}</code> · {waiting}'
         items.append(f'<li>{label} · {content}</li>')
-    block = f'<div class="demo-resources"><strong>{heading} · {escape(entry["version"])}</strong><ul>{"".join(items)}</ul></div>'
-    if key == "audio-recorder":
+    version = escape(entry["version"])
+    name = entry.get("versionLabelEn") if lang == "en" else ""
+    display_version = escape(name or entry.get("versionLabel", ""))
+    stamp = entry.get("uploadedAt") or entry.get("generatedAt") or ""
+    date = escape(stamp[:16].replace("T", " "))
+    board = escape(entry["board"]["id"])
+    block = (f'<div class="demo-resources" data-demo="{escape(demo_id)}" data-version="{version}" data-board="{board}">'
+             f'<strong>{heading}'
+             + (f' · {date}' if date else "")
+             + (f' · {display_version}' if display_version else "")
+             + f' · <code>{version}</code></strong><ul>{"".join(items)}</ul></div>')
+    if demo_id == "audio-recorder":
+        # Browser help follows the Wiki tools, independently of the imported firmware revision.
+        block += (
+            '<p id="demo-download-help"><strong>网页显示 HTTP 401 或 403？</strong> '
+            '下载服务器拒绝了请求，此时还未写入开发板。刷新页面，核对上方版本号，从“资源下载”获取对应的程序包或初始化包。'
+            '回到 Demo 列表，点“自编译固件烧录 → ZIP / 7z”导入。初始化包会覆盖根文件系统，请先备份。'
+            '若公开链接也被拒绝，请将版本号和文件名反馈给维护者。</p>'
+            if lang == "zh" else
+            '<p id="demo-download-help"><strong>HTTP 401 or 403?</strong> '
+            'The server denied the download before flashing began. Refresh the page, check the version above '
+            'and get the matching program or starter ZIP from Downloads. Return to the demo list and select '
+            'Flash local firmware → ZIP / 7z. Back up the root filesystem before using the starter package. '
+            'If the public link also fails, report the version and filename to the maintainer.</p>'
+        )
         block += '<div data-audio-fs lang="' + lang + '"></div>'
     context["body"] = context["body"].replace(marker, block)
 

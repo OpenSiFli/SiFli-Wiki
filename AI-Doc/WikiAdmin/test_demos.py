@@ -25,12 +25,14 @@ class DemoRoundTrip(unittest.TestCase):
         self.store = DemoStore(Catalogue(src, root/"backups"))
         self.snap = lambda: {p.relative_to(src):p.read_bytes() for p in src.rglob("*") if p.is_file()}
 
-    def op(self, version="v1", sha="a", extra=None):
+    def op(self, version="v1", sha="a", extra=None, asset_changes=None):
         title = {"zh":"测试版","en":"Example"}
         data = dict(schema=1,id="trial",version=version,board=dict(id="sf32lb52-core_n4",
                     family="SF32LB52",model="Core-3p3",chip="SF32LB52BU56"),title=title,summary=title,
                     files=[dict(kind=k,id=k,title=title,summary=title,name=k+".zip",size=15,sha256=sha*64)
                            for k in ["firmware","asset"]])
+        if asset_changes:
+            data["files"][1].update(asset_changes)
         blob = BytesIO()
         with zipfile.ZipFile(blob,"w") as z:
             z.writestr("demo.json",json.dumps(data))
@@ -153,6 +155,41 @@ class DemoRoundTrip(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 self.store.plan(self.release_op(**value))
         self.assertEqual(self.snap(), start)
+
+    def test_metadata_pending_reimport_edit_and_undo(self):
+        op = dict(self.op(), packageModifiedAt="2026-12-30T12:00:00.000Z")
+        self.save(op)
+        self.assertEqual(self.store.index()["items"][0]["generatedAt"], op["packageModifiedAt"])
+        before = self.snap()
+        meta = dict(versionLabel="长录音", uploadedAt="2026-12-31T10:19:07+08:00", generatedAt="2026-12-30")
+        edit = self.release_op(**meta, files={"sf32lb52-core_n4": dict(url="", sha256="a"*64)})
+        self.assertEqual(set(self.store.plan(edit)[2]), {ENTRIES, FIRMWARE})
+        self.assertEqual(self.snap(), before)
+        backup = self.save(edit)
+        self.assertFalse(self.store.index()["items"][0]["files"][0]["url"])
+        for key, value in meta.items():
+            self.assertEqual(self.store.index()["items"][0][key], value)
+            self.assertEqual(self.release_op()["previous"][0][key], value)
+        self.assertFalse(self.store.plan(op)[0]["changes"])
+        self.save(dict(kind="undo", key=backup))
+        self.assertEqual(self.snap(), before)
+
+    def test_bad_dates_and_labels_rejected(self):
+        self.save(self.op())
+        before = self.snap()
+        for fields in [dict(versionLabel="<x>"), dict(generatedAt="2026-02-30"),
+                       dict(uploadedAt="20261231"), dict(uploadedAt="2026-12-31T12:00+00:90")]:
+            with self.subTest(fields=fields), self.assertRaises(ValueError):
+                self.store.plan(self.release_op(**fields))
+        self.assertEqual(self.snap(), before)
+
+    def test_rollback_pins_dated_version_until_next_import(self):
+        self.save(dict(self.op(), packageModifiedAt="2026-12-18"))
+        self.save(dict(self.op(version="v2", sha="b"), packageModifiedAt="2026-12-31"))
+        self.save(dict(kind="activate", id="trial", version="v1"))
+        self.assertTrue(self.release_op()["previous"][0]["preferred"])
+        self.save(self.op(version="v3", sha="c"))
+        self.assertFalse(any(r.get("preferred") for r in self.release_op()["previous"]))
 
     def test_builtin_version_retains_boards_and_rechecks_preview(self):
         source = "https://example.invalid/sdk"
@@ -293,3 +330,212 @@ class DemoRoundTrip(unittest.TestCase):
         self.save(self.op())
         self.assertRaises(ValueError,self.store.plan,dict(kind="urls",id="trial",urls={"firmware":"http://example.invalid/fw","asset":""}))
         self.assertEqual(len(json.loads(self.store.current(ENTRIES))),1)
+
+    def urls(self, version, prefix):
+        return dict(kind="urls", id="trial", version=version, urls={
+            k: f"https://example.invalid/{prefix}/{k}.zip" for k in ["firmware", "asset"]})
+
+    def test_keep_activate_and_reactivate_guides_with_their_own_links(self):
+        self.save(self.op())
+        self.save(self.urls("v1", "one"))
+        guides = {loc: self.store.path(f"{loc}/demo/trial.md") for loc in ["zh_CN", "en"]}
+        for loc, path in guides.items():
+            path.write_bytes(f"# {loc} v1\r\n".encode())
+        self.save(self.setting_op("trial", visible=False))
+        op = self.op(version="v2", sha="b")
+        before = self.snap()
+        result = self.store.plan(op)[0]
+        change = result["upgrade"]
+        self.assertEqual((change["current"], change["incoming"]), ("v1", "v2"))
+        self.assertEqual((change["policy"], change["retained"], change["removed"]), ("keep", ["v1"], []))
+        self.assertEqual(change["beforeFiles"][1]["url"], "https://example.invalid/one/asset.zip")
+        self.assertEqual([f["url"] for f in result["files"]], ["", ""])
+        self.assertEqual(before, self.snap())
+        self.save(op)
+        self.assertEqual(self.store.plan(op)[0]["changes"], [])
+        self.save(self.urls("v2", "two"))
+        self.save(self.urls("v1", "one-new"))
+        entry = self.store.index()["items"][0]
+        archived = entry["history"][0]
+        self.assertEqual([f["url"] for f in entry["files"]], list(self.urls("v2", "two")["urls"].values()))
+        self.assertEqual([f["url"] for f in archived["files"]], list(self.urls("v1", "one-new")["urls"].values()))
+        self.assertRegex(archived["guide"], r"^trial\.v-[a-f0-9]{16}$")
+        self.assertEqual(self.store.plan(op)[0]["changes"], [])
+        self.assertRaises(ValueError, self.store.plan, self.op())
+        self.assertRaises(ValueError, self.store.plan, self.urls("missing", "bad"))
+        self.assertRaises(ValueError, self.store.plan, self.release_op(version="unbound"))
+        for loc in guides:
+            content = self.store.current(f"{loc}/demo/{archived['guide']}.md")
+            self.assertIn("orphan: true", content)
+            self.assertTrue(content.endswith(f"# {loc} v1\r\n"))
+        upgraded = self.snap()
+        activate = dict(kind="activate", id="trial", version="v1")
+        key = self.save(activate)
+        old = self.store.index()["items"][0]
+        self.assertEqual(old["version"], "v1")
+        self.assertEqual(old["files"], archived["files"])
+        self.assertEqual(old["history"][0]["files"], entry["files"])
+        self.assertEqual(self.release_op()["previous"][0]["version"], "v1")
+        self.assertFalse(self.store.index()["settings"]["trial"]["visible"])
+        for loc, path in guides.items():
+            self.assertEqual(path.read_bytes(), f"# {loc} v1\r\n".encode())
+        self.save(dict(kind="undo", key=key))
+        self.assertEqual(self.snap(), upgraded)
+        self.save(activate)
+        self.save(dict(activate, version="v2"))
+        self.assertEqual(self.snap(), upgraded)
+
+    def test_delete_only_selected_history_requires_confirmation_and_fresh_preview(self):
+        for version, char in [("v1", "a"), ("v2", "b"), ("v3", "c")]:
+            self.save(self.op(version=version, sha=char))
+        op = dict(kind="deleteVersion", id="trial", version="v2")
+        preview = self.store.plan(op)[0]
+        self.assertEqual(preview["upgrade"]["confirm"], "v2")
+        self.assertEqual(preview["upgrade"]["removed"], ["v2"])
+        self.assertEqual(preview["upgrade"]["retained"], ["v1"])
+        self.assertEqual(preview["upgrade"]["beforeFiles"][0]["sha256"], "b"*64)
+        self.assertEqual(preview["files"][0]["sha256"], "c"*64)
+        before = self.snap()
+        for value in (None, "v1", "v2 ", "V2", "v3"):
+            self.assertRaises(ValueError, self.save, dict(op, confirm=value))
+        for kind in ("activate", "deleteVersion"):
+            for version in ("v3", "missing"):
+                self.assertRaises(ValueError, self.store.plan, dict(op, kind=kind, version=version))
+        self.assertEqual(before, self.snap())
+        guide = self.store.index()["items"][0]["history"][0]["guide"]
+        path = self.store.path(f"en/demo/{guide}.md")
+        path.write_bytes(path.read_bytes() + b"updated\n")
+        op["confirm"] = "v2"
+        self.assertRaises(ValueError, self.store.save, op, preview["fingerprint"])
+        before = self.snap()
+        key = self.save(op)
+        self.assertFalse(path.exists())
+        self.assertEqual([r["version"] for r in self.release_op()["previous"]], ["v3", "v1"])
+        self.assertEqual([r["version"] for r in self.store.index()["items"][0]["history"]], ["v1"])
+        self.save(dict(kind="undo", key=key))
+        self.assertEqual(self.snap(), before)
+
+    def test_replace_imported_only_preserves_other_boards_and_manual_releases(self):
+        self.save(self.op())
+        self.save(self.urls("v1", "one"))
+        self.save(self.release_op(original="", version="manual"))
+        self.save(self.op(version="v2", sha="b"))
+        data = json.loads(self.store.current(FIRMWARE))
+        other = {"sf32lb52-core_n16r16": {"url": "https://example.invalid/another.zip"}}
+        data["trial"]["firmware"][1]["files"].update(other)
+        self.store.path(FIRMWARE).write_text(json.dumps(data), encoding="utf8")
+        op = dict(self.op(version="v3", sha="c"), policy="replace")
+        before = self.snap()
+        change = self.store.plan(op)[0]["upgrade"]
+        self.assertEqual(change["removed"], ["v2", "v1"])
+        self.assertEqual(change["confirm"], "v2")
+        self.assertEqual(change["retained"], [])
+        self.assertRaises(ValueError, self.save, op)
+        self.assertRaises(ValueError, self.save, dict(op, confirm="v1"))
+        self.assertRaises(ValueError, self.store.plan, dict(op, policy="bad"))
+        self.assertRaises(ValueError, self.store.plan, self.op("manual"))
+        self.assertEqual(self.snap(), before)
+        key = self.save(dict(op, confirm="v2"))
+        self.assertEqual(self.store.index()["items"][0]["history"], [])
+        self.assertFalse(any(".v-" in p.name for p in self.snap()))
+        versions = self.release_op()["previous"]
+        self.assertEqual([r["version"] for r in versions], ["v3", "v1", "manual"])
+        self.assertEqual(versions[1]["files"], other)
+        self.assertEqual(self.store.plan(op)[0]["changes"], [])
+        self.save(dict(kind="undo", key=key))
+        self.assertEqual(self.snap(), before)
+
+    def test_protect_attachments_archive_collisions_and_exact_hash_reuse(self):
+        self.save(self.op())
+        self.save(self.urls("v1", "one"))
+        for changes in (dict(size=16), dict(sha256="b"*64), dict(name="other.zip")):
+            self.assertRaises(ValueError, self.store.plan, self.op(asset_changes=changes))
+        unchanged = self.op(version="v2")
+        self.assertEqual([f["url"] for f in self.store.plan(unchanged)[0]["files"]],
+                         list(self.urls("v1", "one")["urls"].values()))
+        path = next(p for p in self.store.plan(unchanged)[2] if ".v-" in p)
+        self.store.path(path).write_bytes(b"manual guide")
+        self.assertRaises(ValueError, self.store.plan, unchanged)
+        self.assertEqual(self.store.current(path), "manual guide")
+
+    def test_incomplete_version_write_rolls_back_both_languages(self):
+        self.save(self.op())
+        before = self.snap()
+        write = self.store.write
+        def interrupted(path, value):
+            if path == ENTRIES:
+                raise OSError("simulated write failure")
+            write(path, value)
+        self.addCleanup(setattr, self.store, "write", write)
+        self.store.write = interrupted
+        self.assertRaises(OSError, self.save, self.op("v2", "b"))
+        self.assertEqual(self.snap(), before)
+        self.assertEqual(len(self.store.index()["history"]), 1)
+
+    def test_same_version_cannot_silently_replace_guides_or_metadata(self):
+        self.save(self.op())
+        before = self.snap()
+        op = self.op()
+        def replace_guide(encoded, lang, marker):
+            data = base64.b64decode(encoded)
+            dest = BytesIO()
+            with zipfile.ZipFile(BytesIO(data)) as source, zipfile.ZipFile(dest, "w") as result:
+                for name in source.namelist():
+                    body = source.read(name)
+                    if name == f"guide.{lang}.md":
+                        body += marker
+                    result.writestr(name, body)
+            op["archive"] = base64.b64encode(dest.getvalue()).decode()
+        replace_guide(op["archive"], "en", "\nChanged under same version".encode())
+        with self.assertRaises(ValueError):
+            self.store.plan(op)
+        self.assertEqual(before, self.snap())
+        altered = self.op()
+        def replace_meta():
+            data = base64.b64decode(altered["archive"])
+            dest=BytesIO()
+            with zipfile.ZipFile(BytesIO(data)) as source, zipfile.ZipFile(dest, "w") as result:
+                for name in source.namelist():
+                    body=source.read(name)
+                    if name=="demo.json":
+                        manifest=json.loads(body)
+                        manifest["summary"]["zh"]="新的说明"
+                        body=json.dumps(manifest).encode()
+                    result.writestr(name,body)
+            altered["archive"]=base64.b64encode(dest.getvalue()).decode()
+        replace_meta()
+        with self.assertRaises(ValueError):
+            self.store.plan(altered)
+        self.assertEqual(before,self.snap())
+
+    def test_same_version_cannot_silently_change_asset_title(self):
+        self.save(self.op())
+        before=self.snap()
+        op=self.op()
+        raw=base64.b64decode(op["archive"])
+        changed=BytesIO()
+        with zipfile.ZipFile(BytesIO(raw)) as source, zipfile.ZipFile(changed,"w") as target:
+            for name in source.namelist():
+                content=source.read(name)
+                if name=="demo.json":
+                    metadata=json.loads(content)
+                    metadata["files"][1]["title"]["zh"]="改过的附件"
+                    content=json.dumps(metadata).encode()
+                target.writestr(name,content)
+        op["archive"]=base64.b64encode(changed.getvalue()).decode()
+        with self.assertRaises(ValueError):
+            self.store.plan(op)
+        self.assertEqual(before,self.snap())
+
+    def test_archived_import_cannot_become_default_without_activation(self):
+        self.save(self.op())
+        self.save(self.op(version="v2", sha="b"))
+        op = self.release_op(version="v1", original="v1", first=True)
+        with self.assertRaises(ValueError):
+            self.store.plan(op)
+        self.assertEqual([x["version"] for x in self.release_op()["previous"]], ["v2", "v1"])
+        self.assertEqual(self.store.index()["items"][0]["version"], "v2")
+        backup = self.save(dict(kind="activate", id="trial", version="v1"))
+        self.assertEqual([x["version"] for x in self.release_op()["previous"]], ["v1", "v2"])
+        self.assertEqual(self.store.index()["items"][0]["version"], "v1")
+        self.save(dict(kind="undo", key=backup))

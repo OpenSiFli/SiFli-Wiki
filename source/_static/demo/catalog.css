@@ -195,6 +195,9 @@ html.dark #demo-catalog {
 .demo-fields { min-width: 0; }
 .demo-config { display: grid; grid-template-columns: minmax(0, 1fr) 24%; gap: var(--gap); padding: var(--gap); }
 .demo-selects { display: grid; grid-template-columns: minmax(0, 1fr) minmax(138px, 29%); gap: 16px; }
+.demo-selects:has(.demo-editions) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#demo-version-info { display: block; margin-top: 5px; font: 12px/1.5 system-ui, sans-serif; color: var(--muted); overflow-wrap: anywhere; }
+#demo-version-info[hidden] { display: none; }
 .demo-selects label, #demo-catalog legend { font-weight: 600; font-size: 14px; }
 .demo-selects select {
     display: block;
@@ -279,7 +282,7 @@ html.dark .demo-caution { background: #44301a; color: #ffcf88; }
 
 #demo-panel { border-top: 1px solid var(--line); font-size: 14px; }
 #demo-panel .demo-header { background: var(--surface); padding-block: 12px; }
-.demo-port, .flash-local, .flash-meter, .flash-data, .flash-log { color: var(--muted); font-size: 13px; }
+.demo-port, .flash-local, .flash-meter, .flash-data, .flash-log, .flash-history { color: var(--muted); font-size: 13px; }
 .demo-port::before { content: ""; display: inline-block; margin-right: 7px; width: 8px; height: 8px; background: currentColor; border-radius: 50%; }
 .demo-port.connected { color: #159971; }
 .flash-body { padding: 18px var(--gap); }
@@ -296,6 +299,9 @@ html.dark .demo-caution { background: #44301a; color: #ffcf88; }
 .flash-warning, .flash-meter .failed { color: #b4482a; }
 .dark :is(.flash-warning, .flash-meter .failed) { color: #ffb79b; }
 .flash-warning { margin-bottom: 12px; }
+.flash-log-save { margin-top: 8px; }
+#demo-panel .flash-log pre, #demo-panel .flash-history pre { max-height: min(44vh, 360px); }
+#demo-panel .flash-log summary { font-weight: 600; color: var(--blue); }
 .flash-boot { margin: 12px 0; color: var(--muted); font-size: 14px; }
 .flash-boot label { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 #demo-catalog .flash-boot input { appearance: auto; width: 16px; height: 16px; accent-color: var(--blue); flex-shrink: 0; }
@@ -311,6 +317,7 @@ html.dark .demo-caution { background: #44301a; color: #ffcf88; }
 @container (max-width: 840px) {
     .demo-config { grid-template-columns: minmax(0, 1fr) 22%; }
     .demo-selects { grid-template-columns: minmax(0, 1fr) 120px; gap: 12px; }
+    .demo-selects:has(.demo-editions) { grid-template-columns: minmax(0, 1fr); }
     #demo-chip { font-size: 12px; }
 }
 @container (max-width: 720px) {

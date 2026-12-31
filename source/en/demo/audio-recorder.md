@@ -4,6 +4,8 @@
 
 **Expected results**  With the eight-second sample in section 4, you should hear four rising notes followed by four falling notes. After the console prints `pdm: done`, check that the browser can receive and play all three files and that each byte count matches `ls /` on the board.
 
+**Long recordings**  For a single four-channel WAV, follow the on-board or TF card steps in section 7.
+
 ```{raw} html
 <div data-audio-flow lang="en"></div>
 ```
@@ -18,7 +20,7 @@
 
 Use the ACC board, four microphones, a speaker, a USB data cable and a computer running desktop Chrome or Edge on HTTPS or localhost. Power off before checking connections. Keep the microphones clear. Flash, send commands, receive WAVs and listen in your browser. Get permission before recording.
 
-**Back up existing data first.** If this demo is already running, send `ls /` and follow section 5 to export each WAV you want to keep. If the board runs other firmware, use its backup tools. Even after a program-only update, the firmware attempts to format the file system if it cannot mount it at startup.
+**Back up important files.** Use SF32LB57-DevKit-ACC with 16 MiB NOR and 8 MiB PSRAM. Release `d4ed3edc` uses the first eight hex digits of the `main.bin` SHA-256. This layout limits the main image to 768 KiB and adds a dedicated `/rec` volume. Export recordings from both the root and the recording volume before updating or reverting. Mount failure does not trigger automatic formatting of the root volume. First use of `/rec` only initializes a completely blank recording area.
 
 | Use case | File | Contents and effect |
 | --- | --- | --- |
@@ -48,7 +50,7 @@ If your board already runs this demo, go to section 3.
 
 **Use the built-in console.** Disconnect the flasher first. Click **Open serial & audio** here or **Serial & audio** at the bottom right. Select **Connect** and choose the same port. The page uses 1000000 baud, 8N1, no flow control and a carriage return.
 
-**Start the recorder.** Leave **BOOT** unchecked (the default) and click **RTS reset**. Wait for `----4mic Record Example.` before sending `pdm help`. To enter BOOT mode, check **BOOT** first, then click **RTS reset**.
+**Start the recorder**  Leave BOOT unchecked and press reset on the board. Use **RTS reset** if RTS is wired to reset. Send `pdm help` after `----4mic Record Example.`. For BOOT mode use 1000000 baud, check BOOT, reset within 30 seconds and wait for the handshake.
 
 **If you see `command not found`**, send `help`. If the list includes `burn_write` and `burn_verify`, the flash loader is still running. Clear **BOOT**, click **RTS reset** and wait for the startup banner before retrying `pdm help` and `ls /`. If the banner is missing, check the serial port and the flash verification log.
 
@@ -57,6 +59,7 @@ The console shortcuts run queries directly. The guide and diagram buttons fill i
 ```text
 version
 pdm help
+pdm storage flash
 ls /
 df
 ```
@@ -138,7 +141,7 @@ The board reads the two files, estimates their start offset and processes 10 ms 
 
 ## 7. Command reference
 
-The recording duration of `3` seconds is an example. Use a positive whole number. The last number in a playback command selects the microphone count. Save any outputs you need before changing modes.
+Specify 1 to 3600 whole seconds, subject to storage and mode limits. After the playback filename, enter the microphone count followed by an optional duration. Export previous outputs before changing modes.
 
 | Serial command | Purpose | Board files replaced |
 | --- | --- | --- |
@@ -153,10 +156,44 @@ The recording duration of `3` seconds is an example. Use a positive whole number
 | `pdm export pdm_dump.wav` | Send the named WAV to the PC. Substitute any other board WAV as needed | None |
 | `pdm aec pdm_dump.wav speaker_output.wav` | Run offline AEC on MIC and TX from one session | Offline AEC replaces live AEC |
 
-- **Filenames.** Store files in the root directory. The leading `/` is optional. Use short ASCII names with letters, digits or underscores and the `.wav` extension. Avoid spaces, subdirectories and short-name aliases containing `~`. Export filenames are limited to 100 bytes.
+- **Names**  Use the root, `/rec` or `/tf`. The leading `/` is optional. Use short names ending in `.wav` with no spaces, `~` or other directories. The filename limit is 100 bytes.
 - **Input.** Use PCM16 WAV at 8–48 kHz with one to four channels. Convert floating-point WAV, 24-bit WAV or MP3 first. Playback converts to 16 kHz mono. When recording during playback, the source name must differ from all three outputs. Use distinct offline inputs and exclude `aec_output.wav` from both.
-- **Modes.** Use `rec4` for four-microphone recording without playback. Real-time recording supports one, two or four microphones and stops with playback. Timed recording updates only MIC. Any other files left from earlier runs belong to those runs.
-- **Capacity.** The file system is 4 MiB. Timed recording has a 3 MiB MIC buffer. Real-time recording reserves 1 MiB of it for AEC and another 1 MiB separately for TX. Allow 32,000 bytes per second per channel plus room for startup, drain and file system overhead. Start with the eight-second sample.
+- **Modes**  Without a duration, recording ends with playback. For raw microphone capture, ignore TX and AEC files left from earlier runs.
+- **Capacity**  The 4 MiB root filesystem and the dedicated 9.25 MiB recording volume are separate. Each channel needs 32,000 bytes per second. Each WAV has a 44-byte header.
+
+### Long recordings, timed playback and gain
+
+These commands apply to `d4ed3edc`. Run `pdm gain` to check the input gain for both PDM ports. Set a whole number from −15 to 45 dB. If channel `full-scale` counts keep rising during loud speech, try 13 dB instead of the default 16 dB and record again at the same distance. Lower gain cannot restore clipped samples in an existing recording.
+
+**On-board recording**  Export the previous `/rec/pdm_dump.wav` first. Select storage and check the four-microphone limit with `pdm mem`. Continue if at least 60 seconds fit. Wait for `PDM opened` while the board prepares space.
+
+```text
+pdm storage rec
+pdm mem
+pdm gain 13
+pdm rec4 60
+```
+
+All four channels share one `/rec/pdm_dump.wav`. Wait for `pdm: done` and check `ls /rec`. An empty recording volume holds up to 75 whole seconds of four-channel PCM. To play a track and save only the four raw microphone channels, use `pdm play live_music.wav 4 60 raw`. Omitting `raw` saves MIC, TX and AEC files. On board, four microphones with all three outputs allow up to 40 seconds. Try `pdm play live_music.wav 4 40`. Short tracks loop and long tracks are trimmed.
+
+**TF card**  Insert the card before reset, send `pdm storage tf` and wait for `recording storage tf (/tf)`. The debug serial port does not expose a drive on your PC. Select storage and set gain again after every reset.
+
+```text
+pdm gain 13
+pdm play live_music.wav 4 90 raw
+```
+
+Wait for `pdm: done` and run `ls /tf`. Look for the number printed in the `saved` line. Use `pdm rec4 60` for recording alone. Each operation creates one four-channel `MICnnnnn.wav`. If mounting fails, check the card and reset, or explicitly switch to the on-board volume with `pdm storage rec`. The firmware never formats the TF card automatically.
+
+**Verify and export**  With a TF card and 13 dB input gain on SF32LB57-DevKit-ACC, a 60-second four-microphone recording produced 7,680,044 bytes. Timed playback with raw capture for 90 seconds produced 11,520,044 bytes. Both files contain 16 kHz PCM16. Use sample counts to calculate duration. To export from a subdirectory, disconnect the browser terminal, extract the PC tools and run the matching export command from that directory. Substitute your port and actual file number.
+
+```text
+python -m pip install pyserial
+python pdm_uart.py --port COM4 export rec/pdm_dump.wav --out-dir onboard01
+python pdm_uart.py --port COM4 export tf/MIC00001.wav --out-dir tf01
+```
+
+Choose a fresh destination folder for each transfer. Reconnect the browser terminal after export. Send `pdm storage flash` to return to the root directory examples in sections 3–6.
 
 ## 8. Verify the results
 
@@ -197,13 +234,13 @@ After `scons: done building targets.` and exit code 0, enter the build directory
 
 ```powershell
 Set-Location build_sf32lb57-devkit-acc_hcpu
-$port = "COM37"
+$port = "COM4"
 sftool -c SF32LB57 -m nor -p $port -b 1000000 write_flash --verify "ftab/ftab.bin@0x14000000" "bootloader/bootloader.bin@0x14010000" "main.bin@0x14020000" "acpu/acpu.bin@0x14720000"
 ```
 
 Use all four images from the same build. The partition table is in `ftab`, `bootloader` starts the board, `main` runs the application and `acpu` runs the real-time audio algorithm.
 
-**Only run the following command after backing up your board and deciding to replace all files.** Confirm the current build generated `fs_root.bin` in this directory. Skip this step for a program-only update.
+**Only run the following command after backing up your board and deciding to replace all files on the root volume.** Confirm the current build generated `fs_root.bin` in this directory. Skip this step for a program-only update.
 
 ```powershell
 sftool -c SF32LB57 -m nor -p $port -b 1000000 write_flash --verify "fs_root.bin@0x148E0000"

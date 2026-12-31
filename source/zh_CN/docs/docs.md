@@ -57,8 +57,10 @@
 [英文规格书52-MOD-1]: https://downloads.sifli.com/docs/Datasheet/52-MOD-1/DS5203-SF32LB52-MOD-1Datasheet%20V0p3.pdf
 
 [中文规格书56-MOD]: https://downloads.sifli.com/user%20manual/DS5602-SF32LB56-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p3.pdf
+[英文规格书56-MOD]: https://downloads.sifli.com/docs/Datasheet/56-Mod/DS5602-SF32LB56-MOD-Datasheet-V0.3-EN.pdf
 
 [中文规格书58-MOD]: https://downloads.sifli.com/user%20manual/DS5802-SF32LB58-MOD%E6%8A%80%E6%9C%AF%E8%A7%84%E6%A0%BC%E4%B9%A6%20V0p1.pdf
+[英文规格书58-MOD]: https://downloads.sifli.com/docs/Datasheet/58-Mod/DS5802-SF32LB58-MOD-Datasheet-V0.1-EN.pdf
 
 
 * SF32LB55x系列
@@ -69,12 +71,12 @@
     * 芯片简介（[中文][中文简介58x]，[EN][英文简介58x]）
     * 芯片规格书（[中文][中文规格书58x]，[EN][英文规格书58x]）
     * 用户手册（[中文][中文用户手册58x]，[EN][英文用户手册58x]）
-    * SF32LB58-MOD模组规格书（[中文][中文规格书58-MOD]）
+    * SF32LB58-MOD模组规格书（[中文][中文规格书58-MOD]，[EN][英文规格书58-MOD]）
 * SF32LB56x系列
     * 芯片简介（[中文][中文简介56x]，[EN][英文简介56x]）
     * 芯片规格书（[中文][中文规格书56x]，[EN][英文规格书56x]）
     * 用户手册（[中文][中文用户手册56x]，[EN][英文用户手册56x]）
-    * SF32LB56-MOD模组规格书（[中文][中文规格书56-MOD]）
+    * SF32LB56-MOD模组规格书（[中文][中文规格书56-MOD]，[EN][英文规格书56-MOD]）
 * SF32LB52x-锂电池供电系列
     * 芯片简介（[中文][中文简介52x-vbat]，[EN][英文简介52x-vbat]）
     * 芯片规格书（[中文][中文规格书52x-vbat]，[EN][英文规格书52x-vbat]）

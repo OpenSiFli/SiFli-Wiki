@@ -42,6 +42,7 @@ const desk = (() => {
 
   function badge(info) {
     site.dataset.state = info.state;
+    if (info.sandbox) header.querySelector(".desk-local").textContent = "模拟工作台 · 仅保存到副本";
     site.textContent = {ready:"预览站已连接",off:"预览站未启动",starting:"正在构建中英文站",busy:"预览端口已占用",slow:"构建时间较长"}[info.state];
     wiki.textContent = info.state === "off" ? "启动预览站" : "打开 Wiki ↗";
   }

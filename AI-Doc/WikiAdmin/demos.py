@@ -24,6 +24,7 @@ BUILTIN_TITLES = {
     "xiaozhi": "AI 小智语音助手",
 }
 LANGS = {"zh_CN": "zh", "en": "en"}
+RELEASE_META = ("versionLabel", "versionLabelEn", "generatedAt", "uploadedAt")
 MEMBERS = {"demo.json", "guide.zh.md", "guide.en.md"}
 KEY = r"[a-z0-9][a-z0-9_-]{0,63}"
 BACKUP = r"\d{8}-\d{6}-[a-f0-9]{8}"
@@ -54,6 +55,35 @@ def label(value):
 
 def bilingual(obj):
     return {lang: label(obj[lang]) for lang in LANGS.values()}
+
+
+def release_metadata(raw):
+    """Read an optional human label and build/upload timestamps for a release."""
+    result = {}
+    if not isinstance(raw, dict):
+        return result
+    for key in ("versionLabel", "versionLabelEn"):
+        text = raw.get(key, "")
+        if isinstance(text, str) and not text.strip():
+            continue
+        result[key] = label(text)
+    for key in ("generatedAt", "uploadedAt"):
+        value = raw.get(key, "")
+        ensure(isinstance(value, str) and len(value) <= 64,
+               f"{key} 应使用 ISO 8601 时间或留空。")
+        value = value.strip()
+        if value:
+            # Accept the same calendar syntax in Python and in browser Date.parse.
+            ensure(re.fullmatch(r"\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)?)?", value),
+                   f"{key} 请填写 YYYY-MM-DD 或带时间的 ISO 8601 日期。")
+            try:
+                datetime.fromisoformat(value.replace("Z", "+00:00"))
+            except ValueError as exc:
+                raise ValueError(
+                    f"{key} 应使用 ISO 8601 时间，例如 2026-12-31T10:20:00+08:00。"
+                ) from exc
+            result[key] = value
+    return result
 
 
 def setting_text(obj, limit, multiline=False):
@@ -98,6 +128,22 @@ def demo_settings(text, fw, entries):
     return raw, merged
 
 
+def apply_metadata(target, meta):
+    for key in RELEASE_META:
+        if key in meta:
+            target[key] = meta[key]
+        else:
+            target.pop(key, None)
+
+
+def prefer(records, selected=None):
+    for record in records:
+        if selected is record:
+            record["preferred"] = True
+        else:
+            record.pop("preferred", None)
+
+
 def update_release(op, fw, entries, warnings):
     name, variant = identifier(op["id"]), identifier(op["variant"])
     ensure(name in fw and variant in fw[name], "该 Demo 或固件类型已变化，请重新打开管理窗口。")
@@ -108,24 +154,54 @@ def update_release(op, fw, entries, warnings):
            and isinstance(op["files"], dict) and all(isinstance(x, dict) and
            isinstance(x.get("url"), str) and isinstance(x.get("sha256"), str)
            for x in op["files"].values()), "请检查固件版本和链接。")
+    current = None
+    bound = None
+    pending = False
     if original:
         current = next((r for r in versions if r["version"] == original), None)
         ensure(current, "当前版本已变化，请刷新后重新编辑。")
-        info = entries.get(name)
-        if info and original == info["version"]:
-            # The resource editor resolves this exact file by version and board.
-            ensure(version == original, "导入包的当前版本不能改名，请新增版本或重新导入。")
+        root = entries.get(name)
+        if root and original in {item["version"] for item in root.get("history", [])}:
+            ensure(not op["first"], "归档版不能设为默认版本，请先切换为当前版本。")
+        for info in ([root, *root.get("history", [])] if root else []):
+            if info["version"] != original or variant not in {i["id"] for i in info["firmware"]}:
+                continue
+            # The resource editor resolves current and archived files by version and board.
+            ensure(version == original, "已导入的版本不能改名，请新增版本。")
             file = op["files"].get(info["board"]["id"])
             item = next(f for f in info["files"] if f["kind"] == "firmware" and f["id"] == variant)
             ensure(file and file["sha256"].lower() == item["sha256"], "请保留当前导入包的 SHA-256。")
-            ensure(file["url"], "请填写固件链接，如需清空请使用「资源链接」。")
+            bound = info
+            pending = not file["url"] and not current["files"][info["board"]["id"]].get("url")
+            if pending:
+                ensure(any(key in op for key in RELEASE_META) and
+                       op.get("manual", "") == current.get("manual", "") and
+                       op.get("source", "") == current.get("source", "") and
+                       set(op["files"]) == {info["board"]["id"]},
+                       "请先到「资源链接」补齐地址，或仅编辑版本信息。")
+            else:
+                ensure(file["url"], "请填写固件链接，如需清空请使用「资源链接」。")
         if version != original:
             ensure(not any(r["version"] == version for r in versions), "该版本已存在。")
             current["version"] = version
         if op["first"]:
             versions.remove(current)
             versions.insert(0, current)
-    edit_release(fw, dict(op, demo=name, kind=variant, create=not original), warnings)
+    meta = release_metadata({**(current or {}), **op})
+    if not pending:
+        edit_release(fw, dict(op, demo=name, kind=variant, create=not original), warnings)
+    affected = [versions]
+    if bound:
+        # One imported edition owns both its guides and all packaged variants.
+        apply_metadata(bound, meta)
+        affected = [fw[name][item["id"]] for item in bound["firmware"]]
+    for records in affected:
+        record = next(r for r in records if r["version"] == version)
+        apply_metadata(record, meta)
+        if op["first"]:
+            prefer(records, record)
+        else:
+            record.pop("preferred", None)
 
 
 def category_demos(fw, entries):
@@ -247,6 +323,7 @@ def manifest(raw):
     ensure(re.fullmatch(r"[a-zA-Z0-9][\w.+-]{0,62}", raw["version"]), "请核对版本号。")
     info = dict(id=name, board=board, version=raw["version"], icon=identifier(raw.get("icon","pulse")),
                 title=bilingual(raw["title"]), summary=bilingual(raw["summary"]), firmware=[], files=[])
+    info.update(release_metadata(raw))
     ensure(1 <= len(raw["files"]) <= 32, "导入包应包含 1 至 32 项上传文件。")
     seen = set()
     names = set()
@@ -327,13 +404,209 @@ def rows(info, fw):
     return result
 
 
+# The current entry retains the original schema. Only previous releases have a
+# guide suffix. Keep binary links in firmware.json so they have one owner.
+ORPHAN = "---\norphan: true\n---\n\n"
+
+
+def guide_key(info):
+    return info["id"] + ".v-" + digest(info["version"])[:16]
+
+
+def version_info(current, version):
+    if current["version"] == version:
+        return current
+    previous = next((item for item in current.get("history", []) if item["version"] == version), None)
+    ensure(previous, "版本不存在，请刷新后重新选择。")
+    return previous
+
+
+def file_id(item):
+    return tuple(item[k] for k in ("id", "name", "kind", "sha256", "size"))
+
+
+def archive_guides(info, get, after):
+    key = guide_key(info)
+    for loc in LANGS:
+        path = f"{loc}/demo/{key}.md"
+        original = get(f"{loc}/demo/{info['id']}.md")
+        ensure(original is not None, "缺少当前指南，无法保留旧版本。")
+        ensure(get(path) is None, f"已有同名文件，无法归档 {path}。")
+        after[path] = ORPHAN + original
+    return {**{k: v for k, v in info.items() if k != "history"}, "guide": key}
+
+
+def take_guides(info, get, after, activate=False):
+    key = guide_key(info)
+    ensure(info["guide"] == key, "归档标识不一致，请核对版本。")
+    for loc in LANGS:
+        path = f"{loc}/demo/{key}.md"
+        text = get(path)
+        ensure(text and text.startswith(ORPHAN), f"缺少归档指南或格式有误，请核对 {path}。")
+        if activate:
+            after[f"{loc}/demo/{info['id']}.md"] = text[len(ORPHAN):]
+        after[path] = None
+
+
+def remove_release(info, fw):
+    """Remove only the bindings owned by this import, never another board."""
+    variants = fw[info["id"]]
+    board = info["board"]["id"]
+    for item in info["files"]:
+        if item["kind"] != "firmware":
+            continue
+        records = variants[item["id"]]
+        record = next((r for r in records if r["version"] == info["version"]), None)
+        file = record and record["files"].get(board)
+        ensure(file and file.get("sha256") == item["sha256"] and file.get("name", item["name"]) == item["name"],
+               "固件记录与导入版本不一致，无法移除。")
+        del record["files"][board]
+        if not record["files"]:
+            records.remove(record)
+        if not records:
+            del variants[item["id"]]
+
+
+def import_files(info, old, fw):
+    name, board = info["id"], info["board"]["id"]
+    previous = {file_id(item): item for item in rows(old, fw)} if old else {}
+    repeat = old and info["version"] == old["version"]
+    if repeat:
+        old_items = {item["id"]: {key: value for key, value in item.items() if key != "url"}
+                     for item in old["files"]}
+        new_items = {item["id"]: item for item in info["files"]}
+        ensure(old_items == new_items,
+               "同一版本的文件清单、名称、大小、说明或校验值不同，请更新版本号。")
+    for item in info["files"]:
+        match = previous.get(file_id(item))
+        if item["kind"] == "asset":
+            if match and match["url"]:
+                item["url"] = match["url"]
+            continue
+        records = fw.setdefault(name, {}).setdefault(item["id"], [])
+        record = next((r for r in records if r["version"] == info["version"]), None)
+        if repeat:
+            file = record and record["files"].get(board)
+            ensure(file and file.get("sha256") == item["sha256"] and file.get("name", item["name"]) == item["name"],
+                   "请核对已导入固件的版本和校验值。")
+            continue
+        if record is None:
+            record = dict(version=info["version"], files={})
+            records.insert(0, record)
+        else:
+            ensure(board not in record["files"], "已有独立维护的同号固件，请使用新版本号。")
+        prefer(records)
+        apply_metadata(record, info)
+        file = dict(name=item["name"], sha256=item["sha256"])
+        if match and match["url"]:
+            file["url"] = match["url"]
+        record["files"][board] = file
+
+
+def plan_version(op, entries, fw, get, after, warnings):
+    kind = op["kind"]
+    removed = []
+    if kind == "import":
+        policy = op.get("policy", "keep")
+        ensure(policy in ("keep", "replace"), "请选择保留历史或完全替换。")
+        info, docs = unpack(op["archive"])
+        name = info["id"]
+        old = entries.get(name)
+        before_files = rows(old, fw) if old else []
+        before_summary = old.get("summary", {"zh": "", "en": ""}) if old else {"zh": "", "en": ""}
+        history = list(old.get("history", [])) if old else []
+        ensure(old or name not in fw, "固件标识与已有 Demo 冲突。")
+        for other in entries.values():
+            if other["board"]["id"] == info["board"]["id"]:
+                ensure(other["board"] == info["board"], "同板型的定义不一致。")
+        if old:
+            ensure(old["board"] == info["board"], "板型变更请使用新的 Demo 标识。")
+            ensure(all(item["version"] != info["version"] for item in history),
+                   "这个版本已归档。请在版本管理中切换为当前版本。")
+            if policy == "keep":
+                ensure({x["id"] for x in old["firmware"]} <= {x["id"] for x in info["firmware"]},
+                       "保留历史时请保留已有固件类型。")
+            if old["version"] == info["version"]:
+                stable = ("board", "icon", "title", "summary", "firmware")
+                ensure(all(old.get(field) == info.get(field) for field in stable),
+                       "导入内容有变化但固件版本未变，请更新版本号。")
+                for loc, lang in LANGS.items():
+                    current_guide = get(f"{loc}/demo/{name}.md")
+                    ensure(current_guide == render(docs[f"guide.{lang}.md"], name, lang),
+                           "同版本指南有变化，请更新版本号。")
+        if old and old["version"] == info["version"]:
+            # Re-checking the bundle must not undo changes made in the editor.
+            apply_metadata(info, release_metadata(old))
+        elif not info.get("generatedAt") and op.get("packageModifiedAt"):
+            info.update(release_metadata({"generatedAt": op["packageModifiedAt"]}))
+        import_files(info, old, fw)
+        if old and old["version"] != info["version"]:
+            if policy == "keep":
+                history.insert(0, archive_guides(old, get, after))
+            else:
+                for item in history:
+                    take_guides(item, get, after)
+                removed = [old, *history]
+                history = []
+        for loc, lang in LANGS.items():
+            guide = f"{loc}/demo/{name}.md"
+            nav = f"{loc}/demo/index.md"
+            ensure(get(guide) is None or old, "已有同名 Wiki 页面，请更换标识。")
+            after[guide] = render(docs[f"guide.{lang}.md"], name, lang)
+            after[nav] = register(get(nav), name)
+        title = "导入 · " + info["title"]["zh"] + " · " + info["version"]
+    else:
+        policy = kind
+        name = identifier(op["id"])
+        old = entries[name]
+        target = version_info(old, op["version"])
+        ensure(target is not old, "请选择历史版本，当前版本不能删除或重复切换。")
+        history = [item for item in old["history"] if item is not target]
+        if kind == "activate":
+            before_files = rows(old, fw)
+            before_summary = old.get("summary", {"zh": "", "en": ""})
+            history.insert(0, archive_guides(old, get, after))
+            take_guides(target, get, after, activate=True)
+            info = {k: v for k, v in target.items() if k != "guide"}
+            for variant in info["firmware"]:
+                records = fw[name][variant["id"]]
+                record = next(r for r in records if r["version"] == info["version"])
+                records.remove(record)
+                records.insert(0, record)
+                # A manual rollback must outrank a more recent archived build.
+                prefer(records, record if any(r.get("uploadedAt") or r.get("generatedAt") for r in records) else None)
+            title = "切换当前版本 · " + name + " · " + info["version"]
+        else:
+            before_files = rows(target, fw)
+            before_summary = target.get("summary", {"zh": "", "en": ""})
+            take_guides(target, get, after)
+            removed = [target]
+            info = {k: v for k, v in old.items() if k != "history"}
+            title = "删除历史版本 · " + name + " · " + target["version"]
+
+    if history:
+        info["history"] = history
+    entries[name] = info
+    for item in removed:
+        remove_release(item, fw)
+    if removed:
+        warnings.append("将从本地 Wiki 移除所列版本的双语指南和资源记录，COS 对象不变。")
+    upgrade = dict(id=name, current=old["version"] if old else "", incoming=info["version"], policy=policy,
+                   incomingMeta=release_metadata(info), currentMeta=release_metadata(old),
+                   retained=[x["version"] for x in history], removed=[x["version"] for x in removed],
+                   beforeFiles=before_files, beforeSummary=before_summary,
+                   afterSummary=info.get("summary", {"zh": "", "en": ""}),
+                   confirm=removed[0]["version"] if removed else "")
+    return info, title, upgrade
+
+
 class DemoStore:
     def __init__(self, catalogue):
         self.source = catalogue.source
         self.archive = catalogue.backups / "demos"
 
     def path(self, key):
-        ensure(key in (FIRMWARE, ENTRIES, CATEGORIES, SETTINGS) or re.fullmatch(r"(zh_CN|en)/demo/"+KEY+r"\.md", key),
+        ensure(key in (FIRMWARE, ENTRIES, CATEGORIES, SETTINGS) or re.fullmatch(r"(zh_CN|en)/demo/"+KEY+r"(?:\.v-[0-9a-f]{16})?\.md", key),
                "只允许修改应用 Demo 的目录、指南和清单。")
         p = self.source / key
         ensure(p.resolve() == p and not p.is_symlink(), "请检查目标文件位置。")
@@ -347,7 +620,13 @@ class DemoStore:
         entries = json.loads(self.current(ENTRIES) or "{}")
         fw = json.loads(self.current(FIRMWARE) or "{}")
         items = [dict(id=v["id"], title=v["title"]["zh"], board=v["board"]["id"],
-                      version=v["version"], files=rows(v,fw)) for v in entries.values()]
+                      version=v["version"], **release_metadata(v),
+                      summary=v.get("summary", {"zh": "", "en": ""}),
+                      files=rows(v, fw),
+                      history=[dict(version=h["version"], **release_metadata(h),
+                                    summary=h.get("summary", {"zh": "", "en": ""}),
+                                    files=rows(h, fw), guide=h["guide"])
+                               for h in v.get("history", [])]) for v in entries.values()]
         history = []
         for p in sorted(self.archive.glob("*.json"), reverse=True):
             if re.fullmatch(BACKUP, p.stem) and not p.is_symlink():
@@ -366,6 +645,7 @@ class DemoStore:
 
     def plan(self, op):
         kind = op["kind"]
+        upgrade = None
         before, after, warnings, files = {}, {}, [], []
         def get(key):
             if key not in before:
@@ -406,52 +686,18 @@ class DemoStore:
                 title = "编辑 Demo 设置 · " + name
             else:
                 update_release(op, fw, entries, warnings)
-                if fw[name][op["variant"]] != op["previous"]:
-                    after[FIRMWARE] = dump(fw)
+                for key, value in [(FIRMWARE, fw), (ENTRIES, entries)]:
+                    if json.loads(before[key] or "{}") != value:
+                        after[key] = dump(value)
                 title = f"编辑固件版本 · {name} · {op['variant']} · {op['version']}"
         else:
             entries = json.loads(get(ENTRIES) or "{}")
             fw = json.loads(get(FIRMWARE) or "{}")
-            if kind == "import":
-                info, docs = unpack(op["archive"])
-                name = info["id"]
-                old = entries.get(name)
-                board = info["board"]["id"]
-                ensure(old or name not in fw, "固件标识与已有 Demo 冲突。")
-                for other in entries.values():
-                    if other["board"]["id"] == board:
-                        ensure(other["board"] == info["board"], "同板型的定义不一致。")
-                if old:
-                    ensure(old["board"] == info["board"], "板型变更请使用新的 Demo 标识。")
-                    ensure({x["id"] for x in old["firmware"]} <= {x["id"] for x in info["firmware"]},
-                           "请保留已有固件类型以保留历史版本。")
-                for loc,lang in LANGS.items():
-                    guide = f"{loc}/demo/{name}.md"
-                    nav = f"{loc}/demo/index.md"
-                    ensure(old or get(guide) is None, "已有同名 Wiki 页面，请更换标识。")
-                    get(guide)
-                    after[guide] = render(docs[f"guide.{lang}.md"], name,lang)
-                    after[nav] = register(get(nav), name)
-                for item in info["files"]:
-                    fid = item["id"]
-                    if item["kind"] == "firmware":
-                        versions = fw.setdefault(name,{}).setdefault(fid,[])
-                        existing = next((r for r in versions if r["version"] == info["version"]), None)
-                        if existing:
-                            f = existing["files"][board]
-                            ensure(f.get("sha256") == item["sha256"] and f.get("name",item["name"])==item["name"],
-                                   "同版本固件的文件或校验值不同，请更新版本号。")
-                        else:
-                            versions.insert(0,dict(version=info["version"],files={board:dict(name=item["name"],sha256=item["sha256"])}))
-                    elif old:
-                        match = next((x for x in old["files"] if x["id"]==fid and
-                                     x["sha256"]==item["sha256"] and x["name"]==item["name"]), None)
-                        if match and match.get("url"):
-                            item["url"] = match["url"]
-                entries[name] = info
-                title = "导入 · "+info["title"]["zh"]+" · "+info["version"]
+            if kind in ("import", "activate", "deleteVersion"):
+                info, title, upgrade = plan_version(op, entries, fw, get, after, warnings)
             elif kind == "urls":
-                info = entries[identifier(op["id"])]
+                current = entries[identifier(op["id"])]
+                info = version_info(current, op.get("version", current["version"]))
                 links = op["urls"]
                 ensure(set(links) == {x["id"] for x in info["files"]}, "文件清单已变化，请重新打开。")
                 for item in info["files"]:
@@ -461,7 +707,7 @@ class DemoStore:
                         target["url"] = value
                     else:
                         target.pop("url", None)
-                title = "更新资源 · "+info["title"]["zh"]
+                title = "更新资源 · "+info["title"]["zh"]+" · "+info["version"]
             else:
                 raise ValueError("未知 Demo 操作。")
             files = rows(info,fw)
@@ -472,11 +718,12 @@ class DemoStore:
                 if json.loads(before[key] or "{}") != value:
                     after[key] = dump(value)
         after = {k:v for k,v in after.items() if before[k] != v}
-        fingerprint = digest(dump([dict(sorted(before.items())),dict(sorted(after.items()))]))
+        fingerprint = digest(dump([kind, upgrade, dict(sorted(before.items())), dict(sorted(after.items()))]))
         changes = [dict(path=k, diff="\n".join(difflib.unified_diff((before[k] or "").splitlines(),
                    (v or "").splitlines(), fromfile=k if before[k]!=None else "/dev/null",
                    tofile=k if v!=None else "/dev/null", n=2,lineterm=""))) for k,v in after.items()]
-        return dict(title=title, fingerprint=fingerprint,changes=changes,files=files,warnings=warnings),before,after
+        return dict(title=title, fingerprint=fingerprint, changes=changes, files=files,
+                    warnings=warnings, upgrade=upgrade), before, after
 
     def write(self, key, value):
         path = self.path(key)
@@ -489,6 +736,8 @@ class DemoStore:
         plan, before, after = self.plan(op)
         ensure(plan["fingerprint"]==fingerprint, "预览后文件已变化，请重新预览。")
         ensure(after, "内容已经一致，无需保存。")
+        if plan["upgrade"] and plan["upgrade"]["confirm"]:
+            ensure(op.get("confirm") == plan["upgrade"]["confirm"], "请准确输入待移除的版本号。")
         key = datetime.now().strftime("%Y%m%d-%H%M%S-")+secrets.token_hex(4)
         self.archive.mkdir(exist_ok=True, parents=True)
         file = self.archive/(key+".json")

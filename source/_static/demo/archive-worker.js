@@ -6,7 +6,7 @@ self.onmessage = async ({data}) => {
         const listing = [];
         const zip = await SevenZip({print: line => listing.push(line), printErr: () => {}});
         const format = data[0] === 0x37 && data[1] === 0x7a ? "7z" : "zip";
-        const args = ["-t" + format, "-bsp0", "-p-", "-r", "-ssc-", "package", "*.bin", ...configNames];
+        const args = ["-t" + format, "-bsp0", "-p-", "-r", "-ssc-", "package", "*.bin", "ImgBurn.log", ...configNames];
         zip.FS.writeFile("package", data);
         if (zip.callMain(["l", "-ba", "-slt", ...args])) throw new Error("Cannot read ZIP / 7z");
         let size = 0;

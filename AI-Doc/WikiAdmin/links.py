@@ -203,7 +203,7 @@ MIRRORS = ("_extra/data/downloads.json", "_extra/data/products.json", "_extra/da
            "_extra/llms-products.txt", "_extra/llms-boards.txt", "_extra/llms-hardware.txt",
            "_extra/llms-tools.txt", "_extra/llms-faq.txt", "_extra/llms.txt")
 EXTRA_URL = re.compile(r'https?://[^\s"<>\\]+')
-MANUAL = re.compile(r"(?P<id>(?:DS|UM|PB)\d{4})-.*?[vV](?P<rev>\d+(?:[p.]\d+)+)\.pdf$", re.I)
+MANUAL = re.compile(r"(?P<id>(?:DS|UM|PB)\d{4})-.*?V(?P<rev>\d+(?:[p.]\d+)+)(?:-EN)?\.pdf$", re.I)
 
 
 def canonical_external(url):

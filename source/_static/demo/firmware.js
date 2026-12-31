@@ -68,7 +68,11 @@ async function catalogue(name) {
 // Each release lists only the board targets that can use it. The first is preferred.
 function bindReleases(demo, manifest, singleBoard) {
     for (const fw of demo.firmware) {
-        fw.releases = manifest[demo.id][fw.id];
+        const records = manifest[demo.id][fw.id];
+        // Stable sort keeps manifest order on ties and for undated releases.
+        const timestamp = r => Date.parse(r.uploadedAt || r.generatedAt) || 0;
+        fw.releases = [...records].sort((a, b) =>
+            Number(!!b.preferred) - Number(!!a.preferred) || timestamp(b) - timestamp(a));
         if (!fw.releases?.length) throw new Error("Missing release: " + fw.id);
         for (const release of fw.releases) {
             if (singleBoard && !Object.hasOwn(release.files, singleBoard)) throw new Error("Missing board: " + singleBoard);
@@ -94,15 +98,24 @@ function importedDemo(id, entry, manifest) {
     };
     const board = entry.board;
     if (!valid(id) || !valid(board.id) || !entry.firmware?.length) throw new Error("Invalid demo or board");
+    const describe = fw => {
+        if (!valid(fw.id)) throw new Error("Invalid firmware ID");
+        return {
+            id: fw.id, title: label(fw.title), summary: label(fw.summary),
+            warning: fw.warning ? label(fw.warning) : "",
+        };
+    };
     const demo = {
         id, icon: entry.icon, title: label(entry.title), summary: label(entry.summary),
-        firmware: entry.firmware.map(fw => {
-            if (!valid(fw.id)) throw new Error("Invalid firmware ID");
-            return {
-                id: fw.id, title: label(fw.title), summary: label(fw.summary),
-                warning: fw.warning ? label(fw.warning) : "",
-            };
-        }),
+        version: entry.version, versionLabel: entry.versionLabel,
+        generatedAt: entry.generatedAt, uploadedAt: entry.uploadedAt,
+        history: (entry.history || []).map(release => ({
+            version: release.version, versionLabel: release.versionLabel,
+            generatedAt: release.generatedAt, uploadedAt: release.uploadedAt,
+            guide: release.guide, summary: label(release.summary),
+            firmware: release.firmware.map(describe),
+        })),
+        firmware: entry.firmware.map(describe),
     };
     bindReleases(demo, manifest, board.id);
     if (!Object.hasOwn(boards, board.id)) {
